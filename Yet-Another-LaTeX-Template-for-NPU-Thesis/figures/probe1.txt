@@ -1,0 +1,5 @@
+10.1007/978-3-032-05435-7_17 || CoCAI: Copula-Based Conformal Anomaly Identification for Multivariate  || Lecture Notes in Computer Science || vNone pg296-316 | type=book-chapter
+10.1145/3637528.3671451 || Foundation Models for Time Series Analysis: A Tutorial and Survey || Proceedings of the 30th ACM SIGKDD Conference on Knowledge D || vNone pg6555-6565 | type=proceedings-article
+10.1016/j.inffus.2023.101819 || Long sequence time-series forecasting with deep learning: A survey || Information Fusion || v97 pg101819 | type=journal-article
+10.1145/3773966.3777914 || A Comprehensive Guide to Time-Series Anomaly Detection || Proceedings of the Nineteenth ACM International Conference o || vNone pg1363-1366 | type=proceedings-article
+10.36227/techrxiv.176978429.90235801 ERR HTTP Error 404: Not Found

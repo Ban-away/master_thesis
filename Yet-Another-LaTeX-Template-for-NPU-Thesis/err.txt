@@ -1,0 +1,30 @@
+eight is too small (15.07993pt): 
+(fancyhdr)                Make it at least 24.73552pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.73552pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-9.6556pt}.
+
+[83]
+! Misplaced alignment tab character &.
+<recently read> &
+                 
+l.303   Discovery \\&
+                      Data Mining.
+I can't figure out why you would want to use a tab mark
+here. If you just want an ampersand, the remedy is
+simple: Just type `I\&' now. But if some right brace
+up above has ended a previous alignment prematurely,
+you're probably due for more error messages, and you
+might try typing `S' now just to see what is salvageable.
+
+! Misplaced alignment tab character &.
+<recently read> &
+                 
+l.334   Discovery \\&
+                      Data Mining.
+I can't figure out why you would want to use a tab mark
+here. If you just want an ampersand, the remedy is
+simple: Just type `I\&' now. But if some right brace
+up above has ended a previous alignment prematurely,
+you're probably due for more error messages, and you
+might try typing `S' now just to see what is 

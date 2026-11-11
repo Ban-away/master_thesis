@@ -1,0 +1,41 @@
+
+===== chronos_universal_gpu0_full.json dict 9
+   EP_400 | comp=0.6053376958690122
+   grad_clip_2.0 | comp=0.8828489283564556
+   loss_huber | comp=0.8749850941670925
+   combo_EP400_gc2.0 | comp=0.885330156995371
+   combo_EP400_huber | comp=0.8775435812541623
+   combo_EP400_gc2.0_huber | comp=0.8767407521346917
+   combo_EP400_huber_lr5e-3 | comp=0.8853512188483916
+   combo_gc2.0_huber | comp=0.876441786190032
+   combo_gc2.0_huber_lr5e-3 | comp=0.8782764069099186
+
+===== chronos_universal_gpu1_full.json dict 9
+   grad_clip_0.5 | comp=0.8814435591621428
+   lr_head_5e-3 | comp=0.876826575429078
+   lr_head_3e-3 | comp=0.881168551383722
+   W_120 | comp=0.870602087490279
+   combo_gc2.0_lr5e-3 | comp=0.8770588194592965
+   combo_gc2.0_lr15 | comp=0.8675673583651825
+   combo_gc2.0_mae | comp=0.8833615109910504
+   combo_huber_lr15 | comp=0.8518370315951785
+   combo_gc2.0_mae_lr15 | comp=0.8362269131265528
+
+===== chronos_universal_gpu2_full.json dict 8
+   combo_huber_lr5e-3 | comp=0.8817614770023501
+   combo_huber_lr15 | comp=0.8518370315951785
+   combo_mae_lr5e-3 | comp=0.8916340206190937
+   combo_huber_lr15_klcyc | comp=0.8774812141099763
+   beta_0.01 | comp=0.8645153280604816
+   wd_0.0001 | comp=0.8701597718497553
+   combo_EP400_gc2.0_huber | comp=0.8767407521346917
+   combo_gc2.0_lr15 | comp=0.8675673583651825
+
+===== chronos_universal_gpu1.json dict 7
+   C0_all_winners | comp=None
+   loss_mae | comp=None
+   beta_0.0005 | comp=None
+   combo_EP400_mae | comp=None
+   combo_EP400_lr5e-3 | comp=None
+   C0_EP300 | comp=None
+   C5_cfg4 | comp=None

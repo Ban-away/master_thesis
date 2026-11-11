@@ -1,0 +1,4 @@
+has_url=True
+has_note=True
+has_howpublished=True
+has_Eprint=True

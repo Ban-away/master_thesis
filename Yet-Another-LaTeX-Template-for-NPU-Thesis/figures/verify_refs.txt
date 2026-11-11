@@ -1,0 +1,43 @@
+OK  chandola2009 | 2009 | Anomaly detection | ACM Computing Surveys | v41 p1-58
+OK  ruff2021 | 2021 | A Unifying Review of Deep and Shallow Anomaly Detection | Proceedings of the IEEE | v109 p756-795
+OK  goldstein2016 | 2016 | A Comparative Evaluation of Unsupervised Anomaly Detection Algorithms for Mult | PLOS ONE | v11 pe0152173
+OK  hodge2004 | 2004 | A Survey of Outlier Detection Methodologies | Artificial Intelligence Review | v22 p85-126
+CHK roberts1959 | 1959 | Measurements Made by Matching with Known Standards | Technometrics | v1 p101-109
+OK  killick2012 | 2012 | Optimal Detection of Changepoints With a Linear Computational Cost | Journal of the American Statistica | v107 p1590-1598
+OK  park2018 | 2018 | A Multimodal Anomaly Detector for Robot-Assisted Feeding Using an LSTM-Based V | IEEE Robotics and Automation Lette | v3 p1544-1551
+OK  su2019 | 2019 | Robust Anomaly Detection for Multivariate Time Series through Stochastic Recur | Proceedings of the 25th ACM SIGKDD | v p2828-2837
+OK  audibert2020 | 2020 | USAD | Proceedings of the 26th ACM SIGKDD | v p3395-3404
+OK  hundman2018 | 2018 | Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic Threshold | Proceedings of the 24th ACM SIGKDD | v p387-395
+CHK ren2019 | 2019 | MetaPred | Proceedings of the 25th ACM SIGKDD | v p2487-2495
+OK  ahmad2017 | 2017 | Unsupervised real-time anomaly detection for streaming data | Neurocomputing | v262 p134-147
+OK  zhang2019madgan | 2019 | A Deep Neural Network for Unsupervised Anomaly Detection and Diagnosis in Mult | Proceedings of the AAAI Conference | v33 p1409-1416
+OK  zhao2020mtadgat | 2020 | Multivariate Time-Series Anomaly Detection via Graph Attention Network | 2020 IEEE International Conference | v p841-850
+OK  hochreiter1997 | 1997 | Long Short-Term Memory | Neural Computation | v9 p1735-1780
+OK  zhou2021informer | 2021 | Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasti | Proceedings of the AAAI Conference | v35 p11106-11115
+OK  zeng2023dlinear | 2023 | Are Transformers Effective for Time Series Forecasting? | Proceedings of the AAAI Conference | v37 p11121-11128
+ERR challu2023nhits | HTTP Error 404: Not Found
+ERR ioffe2015bn | HTTP Error 404: Not Found
+OK  wu2018gn | 2018 | Group Normalization | Lecture Notes in Computer Science | v p3-19
+CHK huang2017adain | 2017 | A 3D Morphable Model of Craniofacial Shape and Texture Variation | 2017 IEEE International Conference | v p3104-3112
+CHK volponi2014 | 2014 | Analysis of Fluid Systems: Stability, Receptivity, Sensitivity | Applied Mechanics Reviews | v66 p
+OK  jardine2006 | 2006 | A review on machinery diagnostics and prognostics implementing condition-based | Mechanical Systems and Signal Proc | v20 p1483-1510
+OK  lei2020 | 2020 | Applications of machine learning to machine fault diagnosis: A review and road | Mechanical Systems and Signal Proc | v138 p106587
+OK  fink2020 | 2020 | Potential, challenges and future directions for deep learning in prognostics a | Engineering Applications of Artifi | v92 p103678
+CHK doel1994 | 1994 | The Evolution of Thermal Barrier Coatings in Gas Turbine Engine Applications | Journal of Engineering for Gas Tur | v116 p250-257
+OK  sun2016coral | 2016 | Deep CORAL: Correlation Alignment for Deep Domain Adaptation | Lecture Notes in Computer Science | v p443-450
+OK  tzeng2017adda | 2017 | Adversarial Discriminative Domain Adaptation | 2017 IEEE Conference on Computer V | v p2962-2971
+OK  saito2015 | 2015 | The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluatin | PLOS ONE | v10 pe0118432
+OK  davis2006 | 2006 | The relationship between Precision-Recall and ROC curves | Proceedings of the 23rd internatio | v p233-240
+OK  dietterich1998 | 1998 | Approximate Statistical Tests for Comparing Supervised Classification Learning | Neural Computation | v10 p1895-1923
+OK  lecun2015 | 2015 | Deep learning | Nature | v521 p436-444
+OK  bengio2013 | 2013 | Representation Learning: A Review and New Perspectives | IEEE Transactions on Pattern Analy | v35 p1798-1828
+ERR zhou2022fedformer | HTTP Error 404: Not Found
+ERR liu2024timer | HTTP Error 404: Not Found
+ERR garza2023timegpt | <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>
+ERR ekambaram2023lagllama | <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>
+ERR shi2024timemoe | <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>
+ERR li2017adabn | <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>
+ERR ba2016layernorm | <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>
+ERR adams2007bocpd | <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>
+ERR oreshkin2020nbeats | <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>
+ERR higgins2017betavae | <urlopen error [WinError 10060] 由于连接方在一段时间后没有正确答复或连接的主机没有反应，连接尝试失败。>

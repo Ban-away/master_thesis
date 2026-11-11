@@ -1,0 +1,83 @@
+hits 82
+9 journa 1986 | Learning representations by back-propagating errors
+15 journa  | 9.Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer
+24 confer 2024 | Large Language Models for Time Series: A Survey
+28 journa 2023 | Long sequence time-series forecasting with deep learning: A survey
+34 prepri 2024 | ++++（激活解码）In-Context Sharpness as Alerts: An Inner Representation Perspective for Hallucinat
+36 prepri 2025 | 0与准确性相关的层（Repe）Representation Engineering: A Top-Down Approach to AI Transparency
+49 prepri 2018 | 0.2.3 ELMo（一词多义）: Deep contextualized word representations
+99 confer 2014 | 0.2.2 √/ Glove: Global Vectors for Word Representation
+100 journa  | 0.2.1 √ 分层softmax、负采样：Distributed Representations of Words and Phrases and their Composition
+103 confer 2014 | 0.0 √ Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Tran
+111 journa 2023 | Are Transformers Effective for Time Series Forecasting?
+112 confer 2023 | TSMixer: Lightweight MLP-Mixer Model for Multivariate Time Series Forecasting
+114 confer 2018 | 106. ELMo：Deep Contextualized Word Representations
+125 journa  | 103.2. Fast Inference from Transformers via Speculative Decoding
+127 journa 2025 | Efficient Generalized Temporal Pattern Mining in Time Series Using Mutual Information
+129 journa  | 104. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding
+3105 confer 2020 | +++（Attention Rollout）Quantifying Attention Flow in Transformers
+3504 prepri 2025 | （不确定性量化）Credal Transformer: A Principled Approach for Quantifying and Mitigating Hallucinati
+3524 prepri 2025 | Improving Time Series Forecasting via Instance-aware Post-hoc Revision
+3653 prepri 2025 | （注意力原理）Mechanism and Emergence of Stacked Attention Heads in Multi-Layer Transformers
+3764 prepri 2026 | Adaptive Conformal Anomaly Detection with Time Series Foundation Models for Signal Monitorin
+3772 journa 2024 | A self-supervised contrastive change point detection method for industrial time series
+3779 prepri 2024 | Model-Free Unsupervised Anomaly Detection Framework in Multivariate Time-Series of Industria
+3783 journa 2024 | Gas turbine multi-working conditions identification and performance prediction based on deep
+3786 journa 2021 | Graph Neural Network-Based Anomaly Detection in Multivariate Time Series
+3789 journa 2022 | Learning Graph Structures With Transformer for Multivariate Time-Series Anomaly Detection in
+3791 journa  | Learning Probabalistic Graph Neural Networks for Multivariate Time Series Anomaly Detection
+3794 journa 2024 | Edge conditional node update graph neural network for multivariate time series anomaly detec
+3795 journa 2026 | Graph neural networks for anomaly detection: a systematic review of dynamic temporal approac
+3801 journa 2022 | TS2Vec: Towards Universal Representation of Time Series
+3804 prepri 2023 | Soft Contrastive Learning for Time Series
+3807 confer 2023 | TSMixer: Lightweight MLP-Mixer Model for Multivariate Time Series Forecasting
+3809 prepri 2025 | THEMIS: Unlocking Pretrained Knowledge with Foundation Model Embeddings for Anomaly Detectio
+3813 confer 2024 | Anomaly Detection In Time Series Data Using Reinforcement Learning, Variational Autoencoder,
+3814 prepri 2025 | DRTA: Dynamic Reward Scaling for Reinforcement Learning in Time Series Anomaly Detection
+3816 prepri 2025 | Dynamic Reward Scaling for Multivariate Time Series Anomaly Detection: A VAE-Enhanced Reinfo
+3818 prepri 2026 | LLM-Enhanced Reinforcement Learning for Time Series Anomaly Detection
+3826 journa 2023 | A novel digital twin approach based on deep multimodal information fusion for aero-engine fa
+3830 journa  | Conformal Anomaly Detection in Event Sequences
+3831 prepri 2023 | Conformal prediction for time series
+3835 prepri 2023 | Conformal PID Control for Time Series Prediction
+3839 prepri 2025 | Conformal Prediction for Time-series Forecasting with Change Points
+3842 bookSe 2026 | CoCAI: Copula-based Conformal Anomaly Identification for Multivariate Time-Series
+3846 prepri 2026 | Online Conformal Anomaly Detection with Prediction-Powered Data Acquisition
+3849 journa 2026 | A novel dual-knowledge embedded graph convolutional network method combining knowledge quant
+3852 journa 2026 | A Multi-Attention Gated Fusion and Physics-Informed Model for Steam Turbine Regulating-Stage
+3855 journa 2025 | Weld penetration state identification based on time series multi-source data fusion
+3859 confer 2026 | Intelligent Anomaly Detection with Attention-Based Fusion of Multi-Source Heterogeneous Data
+3861 journa 2024 | MFGAN: Multimodal Fusion for Industrial Anomaly Detection Using Attention-Based Autoencoder 
+3863 prepri 2026 | Unsupervised Anomaly Detection in Process-Complex Industrial Time Series: A Real-World Case 
+3867 journa 2024 | IMAD-DS: A Dataset for Industrial Multi-Sensor Anomaly Detection Under Domain Shift Conditio
+3870 journa 2026 | An anomaly detection method for gas turbines in power plants using conditional variational a
+3873 journa 2025 | Deep learning for multivariate time series anomaly detection: an evaluation of reconstructio
+3877 confer 2024 | Foundation Models for Time Series Analysis: A Tutorial and Survey
+3881 journa 2027 | Empowering time series analysis with foundation models: A comprehensive survey
+3884 prepri 2025 | Foundation Models for Time Series: A Survey
+3887 prepri 2026 | From Pre-training to Post-training: A Survey on Time Series Foundation Models
+3891 journa 2024 | Intelligent fault diagnosis methods toward gas turbine: A review
+3894 journa 2025 | Comprehensive review of gas turbine fault diagnostic strategies
+3897 journa 2021 | Machine-Learning-Based Condition Assessment of Gas Turbines—A Review
+3899 prepri 2019 | On Accurate and Reliable Anomaly Detection for Gas Turbine Combustors: A Deep Learning Appro
+3903 journa 2017 | Performance-based health monitoring, diagnostics and prognostics for condition-based mainten
+3906 journa 2023 | Construction of Data-Driven Performance Digital Twin for a Real-World Gas Turbine Anomaly De
+3908 prepri 2024 | Dive into Time-Series Anomaly Detection: A Decade Review
+3911 journa 2024 | The Elephant in the Room: Towards A Reliable Time-Series Anomaly Detection Benchmark
+3913 confer 2026 | A Comprehensive Guide to Time-Series Anomaly Detection
+3915 journa 2025 | Deep learning for multivariate time series anomaly detection: an evaluation of reconstructio
+3917 journa 2024 | A Comprehensive Survey of Deep Transfer Learning for Anomaly Detection in Industrial Time Se
+3921 journa 2026 | Graph neural networks for anomaly detection: a systematic review of dynamic temporal approac
+3984 journa 2019 | DeepAnT: A Deep Learning Approach for Unsupervised Anomaly Detection in Time Series
+3988 journa 2022 | An Evaluation of Anomaly Detection and Diagnosis in Multivariate Time Series
+4014 prepri 2025 | Chronos-2: From Univariate to Universal Forecasting
+4017 prepri 2023 | iTransformer: Inverted Transformers Are Effective for Time Series Forecasting
+4018 prepri 2024 | Chronos: Learning the Language of Time Series
+4019 confer 2023 | A Time Series is Worth 64 Words: Long-term Forecasting with Transformers
+4020 confer 2023 | TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis
+4021 prepri 2024 | Moirai: A Time Series Foundation Model for Universal Forecasting
+4022 confer 2014 | Auto-Encoding Variational Bayes
+4027 prepri 2016 | Instance Normalization: The Missing Ingredient for Fast Stylization
+4032 prepri 2016 | LSTM-based Encoder-Decoder for Multi-sensor Anomaly Detection
+4038 journa 2021 | Aircraft Engine Run-to-Failure Dataset under Real Flight Conditions for Prognostics and Diag
+4040 journa 2024 | Assessing Helicopter Turbine Engine Health: A Simple Yet Robust Probabilistic Approach

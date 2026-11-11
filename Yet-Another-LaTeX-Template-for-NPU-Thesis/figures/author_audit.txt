@@ -1,0 +1,137 @@
+ansari2024chronos          bib首作者=Ansari           前文人名=TimesFM/Moirai/MOMENT | 码器结构与统一接口适配不同的预测长度与变量数，MOMENT 则以掩码重构目标构建开放模型族
+ansari2025chronos2         bib首作者=Ansari           前文人名=TimesFM/Moirai/MOMENT | 码器结构与统一接口适配不同的预测长度与变量数，MOMENT 则以掩码重构目标构建开放模型族
+das2024timesfm             bib首作者=Das              前文人名=TimesFM/Moirai/MOMENT | 码器结构与统一接口适配不同的预测长度与变量数，MOMENT 则以掩码重构目标构建开放模型族
+rasul2024moirai            bib首作者=Rasul            前文人名=TimesFM/Moirai/MOMENT | 码器结构与统一接口适配不同的预测长度与变量数，MOMENT 则以掩码重构目标构建开放模型族
+goswami2024moment          bib首作者=Goswami          前文人名=TimesFM/Moirai/MOMENT | 码器结构与统一接口适配不同的预测长度与变量数，MOMENT 则以掩码重构目标构建开放模型族
+tahan2017                  bib首作者=?                前文人名=- | 法，指出性能偏差是退化最直接的观测量，并比较了不同层次性能模型在诊断精度与建模成本上的权衡
+jardine2006                bib首作者=Jardine          前文人名=Jardine |  等关于机械设备诊断与预测的综述则从基于状态的维护角度梳理了同类方法走向工程应用的完整链条
+soleimani2025              bib首作者=Soleimani        前文人名=Soleimani | 策略分为机理驱动、数据驱动与混合三类，认为机理模型在小样本与可解释性方面具有不可替代的优势
+chenjinwei2026             bib首作者=Chen             前文人名=Chen | n 等把机理知识与图卷积网络结合，以知识量化约束变量间的连接结构，提升气路分析的诊断稳定性
+huang2023                  bib首作者=Huang            前文人名=Huang | ，Huang 等以多模态数字孪生体融合机理模型与传感数据，为难以获取的故障模式提供仿真支撑
+soleimani2025              bib首作者=Soleimani        前文人名=- | 策略中，混合方法正是针对单一模型的局限而提出，其价值在于以机理约束为骨架、以数据证据为补充
+khaleghi2013multisensor    bib首作者=Khaleghi         前文人名=- | 5}。多源量测的配准、关联与加权本身已有成熟的融合框架，为诊断结论的合并提供了可操作的手段
+liuxiaofeng2024            bib首作者=Liu              前文人名=- | 涵盖叶片断裂、燃油系统等特定失效模式的专用诊断流程，体现了机理方法在高后果失效模式上的深度
+liuxiaofeng2024            bib首作者=Liu              前文人名=- | 的谱系，但多数方法仍以已确诊的故障样本为输入，对尚未确诊但已偏离健康的早期状态缺乏专门设计
+decastrocros2021           bib首作者=de Castro-Cros   前文人名=- | 的谱系，但多数方法仍以已确诊的故障样本为输入，对尚未确诊但已偏离健康的早期状态缺乏专门设计
+chandola2009               bib首作者=Chandola         前文人名=- | 前提是正常样本的分布形态可由样本矩或分位数刻画，这一前提在异常检测的早期综述中已被系统讨论
+hodge2004                  bib首作者=Hodge            前文人名=- | 前提是正常样本的分布形态可由样本矩或分位数刻画，这一前提在异常检测的早期综述中已被系统讨论
+page1954                   bib首作者=Page             前文人名=Page | 适合抑制短时野值。累积和控制图由 Page 提出，通过对偏差的累积求和放大微小但持续的偏移
+scholkopf2001              bib首作者=Sch{\"o}lkopf    前文人名=- | 间中的分布形态。支持向量数据描述在高维特征空间中估计正常样本的最小包围球，球外样本判为异常
+breunig2000                bib首作者=Breunig          前文人名=- | 类参考，学习分离正常样本的超平面。局部离群因子以样本与其近邻的局部可达密度之比衡量离群程度
+ramaswamy2000              bib首作者=Ramaswamy        前文人名=- | 000}，能够适应不同区域的密度差异；基于距离的近邻方法以第 $k$ 近邻距离作为离群分数
+liu2008iforest             bib首作者=Liu              前文人名=- | 2000}。孤立森林以随机切分的方式隔离样本，异常样本因更易被孤立而获得较短的平均路径长度
+ester1996                  bib首作者=Ester            前文人名=- | rest}。密度聚类方法如 DBSCAN 以密度可达性划分簇，把不属于任何簇的样本视为噪声
+goldstein2016              bib首作者=Goldstein        前文人名=Goldstein/Uchida | hida 在多变量数据上的比较评估进一步表明，这类方法的相对排序会随数据规模与维度显著变化
+ruff2021                   bib首作者=Ruff             前文人名=- | 判据放在同一框架下比较的统一评述则指出，两者的评分函数可以共享，分野主要来自表征的获取方式
+tahan2017                  bib首作者=?                前文人名=Tahan | 的工程实践。Tahan 等在其综述中总结了以性能参数统计特征为基础的燃机状态监测与预警做法
+decastrocros2021           bib首作者=de Castro-Cros   前文人名=Castro-Cros | 一步梳理了机器学习方法在燃机状态评估中的应用，指出统计特征与工况信息的结合是工程落地的关键
+xuru2025                   bib首作者=Xu               前文人名=- | 时刻。Xu 等对基于深度学习的变点检测方法做了系统综述，按监督方式与网络结构归纳了现有工作
+killick2012                bib首作者=Killick          前文人名=Killick | 最优分割把精确变点搜索的计算代价降到与序列长度近似成正比，使长序列的离线分割具备工程可行性
+wadinger2024changepoint    bib首作者=Wadinger         前文人名=Wadinger | 处理工业数据流的变点检测，把动力学模式在空间、时间与频谱上的变化同设备老化、季节性联系起来
+alamir2024model            bib首作者=Alamir           前文人名=Alamir/Dion | epoint}；Alamir 与 Dion 则提出不依赖系统模型的多元工业时序异常检测框架
+bao2024                    bib首作者=Bao              前文人名=Bao | o 等提出自监督对比的变点检测方法，通过构造正负样本对学习工况切换与状态改变在表征上的差异
+krasnikov2026unsupervised  bib首作者=Krasnikov        前文人名=- | 以刻画非周期、多尺度的过程变化，自编码器一类模型的表现更稳定，其中时序卷积自编码器最为稳健
+lei2020                    bib首作者=Lei              前文人名=- | 断与健康管理中的整体进展已有权威综述，其在特征学习、迁移能力与工程部署上的位置已被反复讨论
+fink2020                   bib首作者=Fink             前文人名=- | 断与健康管理中的整体进展已有权威综述，其在特征学习、迁移能力与工程部署上的位置已被反复讨论
+ancho2015                  bib首作者=An               前文人名=Cho | ，An 与 Cho 进一步以变分自编码器输出的重构概率替代重构误差，使异常分数具有概率意义
+kingma2014                 bib首作者=Kingma           前文人名=Kingma/Welling |  与 Welling 提出的变分推断框架与重参数化技巧为隐空间的概率建模提供了可训练的实现
+malhotra2016               bib首作者=Malhotra         前文人名=Malhotra | tra 等以长短期记忆网络的编码解码结构处理多传感器时序，用重构误差在时间上的分布确定阈值
+park2018                   bib首作者=Park             前文人名=Park | }。Park 等把长短期记忆网络与变分自编码器结合，用于机器人辅助喂食场景的多模态异常检测
+tuli2022                   bib首作者=Tuli             前文人名=TranAD | anAD 以 Transformer 为骨干，并采用对抗式训练放大正常与异常之间的误差差异
+munir2019deepant           bib首作者=Munir            前文人名=- | cite{tuli2022}。更早的 DeepAnT 以卷积网络做逐窗预测并以预测残差判异
+hundman2018                bib首作者=Hundman          前文人名=Hundman | eepant}；Hundman 等以长短期记忆网络预测航天器遥测并以非参数动态阈值确定告警
+ahmad2017                  bib首作者=Ahmad            前文人名=Ahmad | ite{hundman2018}；Ahmad 等针对流式数据设计了可增量更新的实时检测结构
+xu2022anomaly              bib首作者=Xu               前文人名=- | former 以关联差异作为判据，用先验关联与序列关联的差异衡量某一点偏离上下文关联的程度
+deng2021                   bib首作者=Deng             前文人名=- | 方法把传感器建为图节点，以图注意力学习变量间的依赖，用偏离学习到的图结构的程度作为异常分数
+su2019                     bib首作者=Su               前文人名=- | 方法的变体相当丰富：随机循环网络以随机隐变量刻画多变量时序的分布并以重构概率的输出作为分数
+audibert2020               bib首作者=Audibert         前文人名=- | 的输出作为分数\cite{su2019}，USAD 以对抗式自编码在训练速度与稳定性上改进
+zhang2019mscrd             bib首作者=Zhang            前文人名=- | 点间的相关性、以注意力卷积长短期记忆网络捕捉时间模式，再重构签名矩阵并以残差完成检测与诊断
+zhao2020mtadgat            bib首作者=Zhao             前文人名=MTAD-GAT | cite{zhang2019mscrd}，MTAD-GAT 把图注意力与时序注意力并行使用
+chen2022graphstructure     bib首作者=Chen             前文人名=Chen | 20mtadgat}，Chen 等以 Transformer 直接从数据学习测点间的图结构
+jo2024edge                 bib首作者=Jo               前文人名=Lee | hen2022graphstructure}，Jo 与 Lee 进一步把边条件引入节点更新
+ares2026gnnreview          bib首作者=Ares-Robledo     前文人名=- | 动态关系建模的图神经网络检测也已出现系统综述，其覆盖以网络安全与工业控制系统的入侵检测为主
+nie2023patchtst            bib首作者=Nie              前文人名=- | view}。在通用时序建模方面，PatchTST 把序列切分为子序列块并以通道独立方式建模
+wu2023timesnet             bib首作者=Wu               前文人名=- | atchtst}，TimesNet 把一维时序折叠为二维变化以同时捕获周期内与周期间的变化
+liu2024itransformer        bib首作者=Liu              前文人名=- | snet}，iTransformer 反转注意力维度、以变量为 token 建模多变量相关
+yahya2025                  bib首作者=Yahya            前文人名=- | 选择与点调整策略上的差异足以改变方法排序，许多报告的性能提升来自评价方式的差异而非模型本身
+boniol2024                 bib首作者=Boniol           前文人名=Boniol | 十余年文献的回顾中得出类似结论，并指出多数方法在真实工业数据上的表现明显低于论文报告的水平
+garg2022evaluation         bib首作者=Garg             前文人名=Garg | cite{boniol2024}。Garg 等对多变量时序检测与诊断方法的评估得出相近结论
+paparrizos2026guide        bib首作者=Paparrizos       前文人名=Paparrizos | parrizos 等的系统梳理进一步指出，不少检测算法在统一基准下甚至难以稳定优于随机选择
+saito2015                  bib首作者=Saito            前文人名=- | 指标本身而言，精确率--召回率曲线在类别极不平衡时比受试者工作特征曲线更能反映实际检出质量
+davis2006                  bib首作者=Davis            前文人名=- | 特征曲线更能反映实际检出质量\cite{saito2015}，两者的构造关系也已有理论分析
+liu2024benchmark           bib首作者=Liu              前文人名=Liu/Paparrizos | 进一步指出，以点调整为核心的评估会系统性地奖励密集报警的策略，使误报率高的方法获得虚高分数
+liuxiaofeng2024            bib首作者=Liu              前文人名=Liu/Castro-Cros | 联合建模等任务，Liu 等的综述与 de Castro-Cros 等的综述对此已有系统梳理
+decastrocros2021           bib首作者=de Castro-Cros   前文人名=Liu/Castro-Cros | 联合建模等任务，Liu 等的综述与 de Castro-Cros 等的综述对此已有系统梳理
+chendongchao2026           bib首作者=Chen             前文人名=Chen | 做燃机异常检测，在隐空间引入条件约束，并以优化算法调整超参数，是与本文思路最接近的一项工作
+ma2023                     bib首作者=Ma               前文人名=- | ao2026}。Ma 等构建了面向真实燃机的性能数字孪生体，并在异常检测中显式建模不确定性
+yan2019combustor           bib首作者=Yan              前文人名=Yan | 燃烧室排气温度的测点数据中层级学习特征，并以学到的特征作为神经网络分类器的输入来提升检测率
+han2024helicopter          bib首作者=Han              前文人名=Han | 019combustor}；Han 等以简单而稳健的概率方法评估直升机涡轴发动机的健康状态
+yan2024transfer            bib首作者=Yan              前文人名=Yan | licopter}；Yan 等系统评述了深度迁移学习在工业时序异常检测中的方法、应用与方向
+qu2024mfgan                bib首作者=Qu               前文人名=- | transfer}。在多源异构量测的融合方面，已有以注意力自编码结合生成对抗的工业检测方案
+ma2026steam                bib首作者=Ma               前文人名=- | 24mfgan}，以及面向汽轮机调节级、焊接过程与刀具状态的物理信息建模或多源融合识别工作
+wang2025weld               bib首作者=Wang             前文人名=- | 24mfgan}，以及面向汽轮机调节级、焊接过程与刀具状态的物理信息建模或多源融合识别工作
+hasanlu2025sensor          bib首作者=Hasanlu          前文人名=- | 24mfgan}，以及面向汽轮机调节级、焊接过程与刀具状态的物理信息建模或多源融合识别工作
+ansari2024chronos          bib首作者=Ansari           前文人名=- | 回归语言模型的方式在大量公开时序语料上预训练，推理时把预测问题转化为 token 序列生成
+ansari2025chronos2         bib首作者=Ansari           前文人名=Chronos- | os}。Chronos-2 把适用范围从单变量扩展到含协变量的多变量场景，并支持零样本预测
+das2024timesfm             bib首作者=Das              前文人名=TimesFM | sFM 采用仅解码器的 Transformer 结构，以分块输入与长程输出适配不同预测长度
+rasul2024moirai            bib首作者=Rasul            前文人名=Moirai | Moirai 以任意变量数、任意预测长度的统一接口建模，通过可变的输入输出维度适配异构数据
+goswami2024moment          bib首作者=Goswami          前文人名=MOMENT | moirai}。MOMENT 则以掩码重构为预训练目标，构建了面向通用时序分析的开放模型族
+ye2026survey               bib首作者=Ye               前文人名=- | 、数据规模与适配方式三个维度的组合，并指出下游任务的适配策略往往比模型规模更能决定最终效果
+liang2024foundation        bib首作者=Liang            前文人名=Liang | 6survey}。Liang 等的教程与综述把基础模型在时序分析中的用法按任务类型做了归并
+kottapalli2025foundation   bib首作者=Kottapalli       前文人名=Kottapalli | ，Kottapalli 等的综述则按架构设计、输出形式与训练目标等维度梳理了同类模型的谱系
+chen2023longsequence       bib首作者=Chen             前文人名=- | 长序列预测的综述与语言模型用于时序分析的综述分别从任务难度与接口迁移两个角度补充了这一图景
+zhang2024llmts             bib首作者=Zhang            前文人名=- | 长序列预测的综述与语言模型用于时序分析的综述分别从任务难度与接口迁移两个角度补充了这一图景
+zeng2023dlinear            bib首作者=Zeng             前文人名=- | 样存在反向证据：线性模型的有效性研究表明 Transformer 的精度优势并非无条件成立
+ekambaram2023tsmixer       bib首作者=Ekambaram        前文人名=- | 条件成立\cite{zeng2023dlinear}，轻量的混合感知机结构也能取得可比精度
+yue2022ts2vec              bib首作者=Yue              前文人名=Vec |  通过层级对比学习在时间与实例两个维度上学习通用表示，其表示可直接用于分类、预测与异常检测
+dong2023simmtm             bib首作者=Dong             前文人名=SimMTM | 22ts2vec}。以掩码重建为目标的 SimMTM 通过邻域聚合把局部片段还原为整体形态
+lee2023soft                bib首作者=Lee              前文人名=- | ong2023simmtm}，SoftCLT 则以软对比的方式缓解同类样本被过度推开的问题
+themis2025                 bib首作者=Lorik Yadav      前文人名=- | 考分布的程度作为异常分数。有研究系统比较了以预训练模型嵌入做异常检测的可行性与不同层的效果
+angelopoulos2023conformal  bib首作者=Angelopoulos     前文人名=- | 的尺度对齐与工况对齐问题。在判据的统计保证方面，保形预测为分数阈值提供了有限样本覆盖率框架
+pearson2026cocai           bib首作者=Pearson          前文人名=- | angelopoulos2023conformal}，其在多变量与相依结构下的变体也已出现
+augusti2024imad            bib首作者=Augusti          前文人名=- | ，也缺少在航空发动机与燃机数据上的实证。公开数据中已有专门针对域偏移条件构建的工业检测基准
+liuzhenyu2024              bib首作者=Liu              前文人名=Liu | 与性能预测的工作体现了这一路线：先识别当前工况再调用对应的预测模型，以稳态段为单位组织建模
+ansari2025chronos2         bib首作者=Ansari           前文人名=Chronos- | 法在多变量预测中较为常见，Chronos-2 等支持协变量输入的基础模型也采用了类似的接口
+perez2018film              bib首作者=Perez            前文人名=Modulation/Perez | z 等在视觉推理任务中提出，用条件信号生成逐通道的缩放因子与偏移因子，对中间特征做仿射变换
+ulyanov2016                bib首作者=Ulyanov          前文人名=- | 族的有条件批归一化与自适应实例归一化，后者以风格图像的统计量替代条件信号，广泛用于风格迁移
+wu2018gn                   bib首作者=Wu               前文人名=- | lyanov2016}；归一化族中的组归一化以通道分组替代批统计量，在批规模受限时更为稳定
+kim2022revin               bib首作者=Kim              前文人名=Kim | im 等提出的可逆实例归一化以逐实例的均值与标准差做归一化并在输出端还原，用以对抗分布偏移
+sun2016coral               bib首作者=Sun              前文人名=- | 度对齐与对抗式域适应分别从二阶统计量与判别边界给出了实现，其思路与本节所述的特征级调制互补
+tzeng2017adda              bib首作者=Tzeng            前文人名=- | 度对齐与对抗式域适应分别从二阶统计量与判别边界给出了实现，其思路与本节所述的特征级调制互补
+chendongchao2026           bib首作者=Chen             前文人名=Chen | 自注意力做燃机异常检测，在隐空间引入条件约束，使健康样本在隐空间中形成条件分布而非单一分布
+ma2023                     bib首作者=Ma               前文人名=- | 与本节所述的调制位置一致。Ma 等把工况与不确定性一并纳入数字孪生体，用区间估计替代点估计
+ariaschao2021              bib首作者=Chao             前文人名=- | 发动机模型与真实飞行剖面生成，退化起始时刻由领域专家根据故障模式与影响分析确定并随数据发布
+saxena2008                 bib首作者=Saxena           前文人名=C-MAPSS | {ariaschao2021}；C-MAPSS 数据集同样提供完整的退化起始与失效时刻标注
+saito2015                  bib首作者=Saito            前文人名=- | 比例不敏感，在正负样本极度不平衡时会掩盖精确率的下降，这正是下文同时报告阈值相关指标的原因
+dietterich1998             bib首作者=Dietterich       前文人名=- | 的显著性；配对检验与交叉验证下的显著性判断对样本独立性尤为敏感，相关判据已在文献中系统讨论
+ariaschao2021              bib首作者=Chao             前文人名=- | 据构成，包含十四个传感器通道与四个工况变量，以约一赫兹的频率记录二十个机组的运行至失效过程
+liuzhenyu2024              bib首作者=Liu              前文人名=- | 关键环节，已有工作专门针对燃机多工况辨识与性能预测开展研究，先识别当前工况再调用对应的模型
+saxena2008                 bib首作者=Saxena           前文人名=- | 仿真数据中，退化发生在单次运行周期内，以小时级速度演变，退化起始点由健康状态的翻转判定给出
+ariaschao2021              bib首作者=Chao             前文人名=- | 仿真数据中，退化发生在单次运行周期内，以小时级速度演变，退化起始点由健康状态的翻转判定给出
+ansari2024chronos          bib首作者=Ansari           前文人名=- | 以自回归语言模型的方式在海量时序语料上预训练，推理时将预测问题转化为 token 序列生成
+ansari2025chronos2         bib首作者=Ansari           前文人名=- | 词表，通过分组标识区分不同变量序列，输入侧将历史窗口与协变量拼接，输出侧自回归生成未来取值
+hochreiter1997             bib首作者=Hochreiter       前文人名=- | 2}。  时序骨干经历了从循环结构到注意力结构的演进：长短期记忆网络以门控机制缓解梯度消失
+pascanu2013difficulty      bib首作者=Pascanu          前文人名=- | 解梯度消失\cite{hochreiter1997}，循环网络训练困难及其成因已有专门分析
+zhou2021informer           bib首作者=Zhou             前文人名=Informer | 3difficulty}；Informer 以稀疏注意力与生成式解码降低长序列预测的复杂度
+lecun2015                  bib首作者=LeCun            前文人名=- | 力之所以能够从海量语料迁移到具体任务，其背景是深度表征学习在分层抽象与迁移方式上的长期积累
+bengio2013                 bib首作者=Bengio           前文人名=- | 力之所以能够从海量语料迁移到具体任务，其背景是深度表征学习在分层抽象与迁移方式上的长期积累
+rasul2024moirai            bib首作者=Rasul            前文人名=Moirai | 盖的取值。Moirai 以任意变量数与任意预测长度的统一接口建模，其预训练包含掩码重构目标
+goswami2024moment          bib首作者=Goswami          前文人名=MOMENT | 4moirai}；MOMENT 面向通用时序分析构建开放模型族，同样以掩码重构为预训练目标
+yue2022ts2vec              bib首作者=Yue              前文人名=Vec | 例两个维度构造正负样本对，使表示在语义上对齐、在实例间分离，TS2Vec 是这一路线的代表
+ye2026survey               bib首作者=Ye               前文人名=- | 、数据规模与适配方式三个维度的组合共同决定下游效果，适配策略往往比模型规模更能决定最终表现
+kingma2014                 bib首作者=Kingma           前文人名=Welling/Cho | 建模为概率分布，An 与 Cho 进一步提出以重构概率替代重构误差，使异常分数具有概率意义
+ancho2015                  bib首作者=An               前文人名=Welling/Cho | 建模为概率分布，An 与 Cho 进一步提出以重构概率替代重构误差，使异常分数具有概率意义
+malhotra2016               bib首作者=Malhotra         前文人名=Malhotra | tra 等以长短期记忆网络的编码解码结构处理多传感器时序，用重构误差在时间上的分布确定阈值
+ancho2015                  bib首作者=An               前文人名=Cho | Cho 的分析表明，当输出方差由网络估计时，重构概率对自身方差较大的样本更宽容，可降低误报
+perez2018film              bib首作者=Perez            前文人名=Perez | 制以条件向量生成逐通道的缩放与偏移参数，对特征图逐元素调制，在视觉问答任务中验证了其有效性
+ariaschao2021              bib首作者=Chao             前文人名=- | 01 至 DS08 多个子集，数据以 1Hz 采样，并随发动机退化标注了运行循环与健康状态
+saxena2008                 bib首作者=Saxena           前文人名=PSS | 供 FD001 至 FD004 四个子集，每个子集包含二十一路传感器信号与剩余使用寿命标注
+ariaschao2021              bib首作者=Chao             前文人名=- |       \midrule         N-CMAPSS DS02 & 公开仿真数据
+saxena2008                 bib首作者=Saxena           前文人名=C-MAPSS | 验证与测试 \\         C-MAPSS FD001/FD004 & 公开仿真数据
+ansari2025chronos2         bib首作者=Ansari           前文人名=- | 冻结与随机初始化，而后两者水平相当。这一结果说明两点：预训练权重确实携带了对检测有用的先验
+ye2026survey               bib首作者=Ye               前文人名=- | 结表征或随机初始化训练，无法达到可用的检测水平。时序基础模型的迁移方式选择已有相关综述讨论
+ansari2025chronos2         bib首作者=Ansari           前文人名=InstanceNorm | 窗口施加实例归一化（InstanceNorm），即对每个样本独立计算均值与方差并据此归一化
+rasul2024moirai            bib首作者=Rasul            前文人名=- | 式预训练的骨干显著优于掩码重构预训练的骨干，其定量结果与归因分析已在第~2.3.3~节给出
+goswami2024moment          bib首作者=Goswami          前文人名=- | 式预训练的骨干显著优于掩码重构预训练的骨干，其定量结果与归因分析已在第~2.3.3~节给出
+ye2026survey               bib首作者=Ye               前文人名=- | 式预训练的骨干显著优于掩码重构预训练的骨干，其定量结果与归因分析已在第~2.3.3~节给出
+ansari2025chronos2         bib首作者=Ansari           前文人名=Chronos- | 等归一化替代实例归一化。Chronos-2 编码器在 patch 化输入后施加实例归一化层

@@ -1,0 +1,9 @@
+Overfull总数=8
+  Overfull \hbox (13.53278pt too wide) in paragraph at lines 206--206
+  Overfull \hbox (35.99998pt too wide) in alignment at lines 220--220
+  Overfull \hbox (47.99954pt too wide) in alignment at lines 220--220
+  Overfull \hbox (0.37978pt too wide) detected at line 3
+  Overfull \hbox (5.24428pt too wide) detected at line 4
+  Overfull \hbox (1.08168pt too wide) detected at line 5
+  Overfull \hbox (3.09442pt too wide) in paragraph at lines 1359--1368
+  Overfull \hbox (10.5092pt too wide) in paragraph at lines 2158--2158

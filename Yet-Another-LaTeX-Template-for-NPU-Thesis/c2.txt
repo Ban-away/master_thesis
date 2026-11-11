@@ -1,0 +1,96 @@
+.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-9.6556pt}.
+
+[89]
+
+Package fancyhdr Warning: \headheight is too small (15.07993pt): 
+(fancyhdr)                Make it at least 24.77068pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.77068pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-9.69075pt}.
+
+[90]
+
+Package fancyhdr Warning: \headheight is too small (15.07993pt): 
+(fancyhdr)                Make it at least 24.77068pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.77068pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-9.69075pt}.
+
+[91]
+
+Package fancyhdr Warning: \headheight is too small (15.07993pt): 
+(fancyhdr)                Make it at least 24.77068pt, for example:
+(fancyhdr)                \setlength{\headheight}{24.77068pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-9.69075pt}.
+
+[92]
+Underfull \hbox (badness 10000) in paragraph at lines 2158--2158
+[] []
+
+Underfull \hbox (badness 10000) in paragraph at lines 2158--2158
+[]
+
+Overfull \hbox (10.5092pt too wide) in paragraph at lines 2158--2158
+[]
+
+Underfull \hbox (badness 10000) in paragraph at lines 2158--2158
+[]
+[1] (./yanputhesis-sample.aux
+
+Package natbib Warning: Citation(s) may have changed.
+(natbib)                Rerun to get citations correct.
+
+) )
+(see the transcript file for additional information)
+Output written on yanputhesis-sample.xdv (119 pages, 2479968 bytes).
+Transcript written on yanputhesis-sample.log.
+Latexmk: Getting log file 'yanputhesis-sample.log'
+Latexmk: Examining 'yanputhesis-sample.fls'
+Latexmk: Examining 'yanputhesis-sample.log'
+Latexmk: Found input bbl file 'yanputhesis-sample.bbl'
+Latexmk: References changed.
+Latexmk: Log file says output to 'yanputhesis-sample.xdv'
+  ===Source file 'yanputhesis-sample.bbl' for 'xelatex'
+Latexmk: Using bibtex to make bibliography file(s).
+Latexmk: Found bibliography file(s):
+  ./reference.bib
+Latexmk: applying rule 'bibtex yanputhesis-sample'...
+Rule 'bibtex yanputhesis-sample':  Reasons for rerun
+Changed files or newly in use/created:
+  yanputhesis-sample.aux
+
+------------
+Run number 2 of rule 'bibtex yanputhesis-sample'
+------------
+------------
+Running 'bibtex  "yanputhesis-sample.aux"'
+------------
+This is BibTeX, Version 0.99e (TeX Live 2026)
+The top-level auxiliary file: yanputhesis-sample.aux
+The style file: nputhesis-noslash.bst
+Database file #1: reference.bib
+I was expecting a `,' or a `}'---line 1091 of file reference.bib
+ :   title     = {DeepAnT}
+ :                        : A Deep Learning Approach for Unsupervised Anomaly Detection in Time Series},
+I'm skipping whatever remains of this entry
+Warning--empty year in munir2019deepant
+Warning--empty year in munir2019deepant
+Warning--empty journal in munir2019deepant
+Warning--empty year in munir2019deepant
+(There was 1 error message)
+Latexmk: Errors, so I did not complete making targets
+Collected error summary (may duplicate other messages):
+  bibtex yanputhesis-sample: Bibtex errors: See file 'yanputhesis-sample.blg'
+
+Latexmk: Sometimes, the -f option can be used to get latexmk
+  to try to force complete processing.
+  But normally, you will need to correct the file(s) that caused the
+  error, and then rerun latexmk.
+  In some cases, it is best to clean out generated files before rerunning
+  latexmk after you've corrected the files.
+Reverting Windows console CPs to (in,out) = (65001,65001)
+D:\Applications\texlive\2026\bin\windows\runscript.tlu:933: command failed with exit code 12:
+perl.exe d:\Applications\texlive\2026\texmf-dist\scripts\latexmk\latexmk.pl -xelatex -shell-escape -interaction=nonstopmode yanputhesis-sample.tex

@@ -1,0 +1,36 @@
+OK      | \nomenclature{$s_{t,c}$}{时刻 $t$ 通道 $c$ 的重构误差}
+OK      | \nomenclature{$K$}{传感通道数，本文取 14}
+OK      | \nomenclature{$S$}{窗口异常分数}
+OK      | 综合得分 & $S$ & 五项指标的等权平均
+OK      | 对第 $c$ 个传感通道，记 $x_{t,c}$ 为窗口内第 $t$ 个时刻的量测，$\mu_c
+OK      | \hat{x}_{t,c} = \frac{x_{t,c} - \mu_c}{\sigma_c}
+OK      | 这一标准化与窗口内容无关：$\mu_c$、$\sigma_c$ 在训练阶段
+OK      | $h \in \mathbb{R}^{N_S \times D_M}$，其中 $N_S$ 为传感
+OK      | 相比表征维度 $N_S \times D_M$ 是一个强压缩
+OK      | s_{t,c} = (x_{t,c} - \hat{x}_{t,c})^2
+OK      | 其中 $t$ 遍历窗口内时刻、$c$ 遍历传感通道
+OK      | s_{\mathrm{max}} = \max_{c} \left( \frac{1}{W} \
+OK      | 设工况向量为 $u \in \mathbb{R}^{4}$
+OK      | \gamma = W_\gamma u + b_\gamma, \quad \delta = W
+OK      | 窗口分数 & $(B)$ & 通道维与时间维最大聚合
+OK      | 调制网络新增的参数规模为 $2L+2L$，与隐空间维度同阶
+OK      | 这也是 MAE 在本框架中更合适的一层原因。
+OK      | 在涵盖统计方法、传统机器学习与深度自编码的十一种方法对比中全面领先，最强基线仅 0.696
+OK      | 六类决策层后处理改进经系统验证均不成立
+OK      | 性能下降可归因于健康段仅 29 个窗口
+OK      | All eleven compared methods are outperformed, th
+OK      | Six decision-layer improvements prove ineffectiv
+OK      | the drop attributable to the 29 healthy training
+OK      | 以及重构式深度学习类共十一种方法的统一对比
+OK      | 以预测目标替代重构目标五组配置的消融与显著性检验
+OK      | 完成与十一种典型方法的对比、五组配置的消融与显著性检验
+OK      | 同样配置下，数据量更充足的 FD004 综合得分高于 FD001，符合数据量约束的解释。
+OK      | 性能下降可归因于训练数据规模而非模型结构失效
+OK      | 性能下降可归因于训练健康段样本量不足而非结构失配
+OK      | 引入变分自编码器对潜变量进行分布建模
+OK      | 对潜变量进行通道级仿射调制
+OK      | 经系统验证全部失效
+OK      | 在包含统计方法、传统机器学习方法与深度学习方法在内的十一方法对比中全面领先
+OK      | 完成十一种方法对比、四项消融
+OK      | [G1] 删 3.3.4 小结后附加段
+OK      | [G2] 段移到小结标题前

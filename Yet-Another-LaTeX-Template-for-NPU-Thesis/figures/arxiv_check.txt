@@ -1,0 +1,13 @@
+OK  kottapalli2025foundation arXiv:2504.04011 | Foundation Models for Time Series: A Survey
+OK  yan2019combustor arXiv:1908.09238 | On Accurate and Reliable Anomaly Detection for Gas Turbine Combustors: A Deep Learning Approach
+OK  wadinger2024changepoint arXiv:2407.05976 | Change-Point Detection in Industrial Data Streams based on Online Dynamic Mode Decomposition wit
+OK  alamir2024model arXiv:2405.08349 | Model-Free Unsupervised Anomaly Detection Framework in Multivariate Time-Series of Industrial Dy
+OK  lee2023soft arXiv:2312.16424 | Soft Contrastive Learning for Time Series
+OK  krasnikov2026unsupervised arXiv:2604.13928 | Unsupervised Anomaly Detection in Process-Complex Industrial Time Series: A Real-World Case Stud
+OK  angelopoulos2023conformal arXiv:2307.16895 | Conformal PID Control for Time Series Prediction
+
+以下条目无 Crossref DOI 且非 arXiv，无法在线核验（来自用户 Zotero 库）：
+  - dong2023simmtm (NeurIPS 2023)
+  - augusti2024imad (Zenodo 数据集)
+  - zhang2024llmts (IJCAI 2024)
+  - pascanu2013difficulty (ICML 2013)

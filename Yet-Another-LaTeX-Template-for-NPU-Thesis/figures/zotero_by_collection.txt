@@ -1,0 +1,117 @@
+
+########## [11] 毕业论文参考文献  (23 条)
+   3763 attachment          v       p             DOI:                                 |  | 基于深度学习模型的燃气轮机剩余寿命预测和异常检测方法研究_赵飞 | 
+   3983 attachment          v       p             DOI:                                 |  | 数据驱动的重型燃机自适应智能运维研究_漆超 | 
+   3984 journalArticle 2019 v7      p1991-2005    DOI:10.1109/ACCESS.2018.2886457      | Munir; Siddiqui; Dengel | DeepAnT: A Deep Learning Approach for Unsupervised Anomaly Detection in Time Series | IEEE Access
+   3986 attachment          v       p             DOI:                                 |  | 过程运行数据的稳态检测方法综述_刘吉臻 | 
+   3988 journalArticle 2022 v33     p2508-2517    DOI:10.1109/TNNLS.2021.3105827       | Garg; Zhang; Samaran | An Evaluation of Anomaly Detection and Diagnosis in Multivariate Time Series | IEEE Transactions on Neural Networks and Lea
+   4014 preprint       2025 v       p             DOI:10.48550/arXiv.2510.15821        | Ansari; Shchur; Küken | Chronos-2: From Univariate to Universal Forecasting | 
+   4064 attachment          v       p             DOI:                                 |  | 基于时序大模型的发动机运行状态预测技术研究 | 
+   4066 attachment          v       p             DOI:                                 |  | 重型燃气轮机性能衰减状态识别与预警_纪传旺 | 
+   4067 attachment          v       p             DOI:                                 |  | 基于数据驱动的燃气轮机故障诊断及状态预测方法研究_王济民 | 
+   4068 attachment          v       p             DOI:                                 |  | 基于改进性能模型的燃气轮机气路故障诊断方法_张鹏 | 
+   4070 attachment          v       p             DOI:                                 |  | 基于本体理论的燃气轮机故障诊断研究_卢禹 | 
+   4071 attachment          v       p             DOI:                                 |  | 基于热力和振动参数相结合的联合循环机组故障诊断系统研制_冀大伟 | 
+   4075 attachment          v       p             DOI:                                 |  | 基于深度学习的重型燃气轮机故障诊断_张楷 | 
+   4078 attachment          v       p             DOI:                                 |  | 燃气轮机排温异常检测研究_刘娇 | 
+   4079 attachment          v       p             DOI:                                 |  | 船用燃气轮机燃油系统故障模拟及诊断研究_秦宇 | 
+   4082 attachment          v       p             DOI:                                 |  | 融合先验知识的燃气轮机欠定气路故障诊断方法研究_蔡鼎 | 
+   4084 attachment          v       p             DOI:                                 |  | 重型燃气轮机健康状态评价及故障诊断研究_王浩 | 
+   4086 attachment          v       p             DOI:                                 |  | 重型燃气轮机故障分析与诊断_孙宇 | 
+   4087 attachment          v       p             DOI:                                 |  | 工业燃气轮机状态监测与故障诊断方法研究_石永强 | 
+   4090 attachment          v       p             DOI:                                 |  | 基于证据理论的燃气轮机信息融合故障诊断方法研究_陈梅珊 | 
+   4093 attachment          v       p             DOI:                                 |  | 重型燃气轮机健康状态异常预警与诊断研究_杨博 | 
+   4095 attachment          v       p             DOI:                                 |  | 某型燃气轮机动态系统仿真与故障数据分析方法研究_徐传超 | 
+   4097 attachment          v       p             DOI:                                 |  | 燃气轮机叶片断裂故障诊断方法研究_党伟 | 
+
+########## [20] 时序大模型/基础模型  (10 条)
+   3877 conferencePape 2024 v       p6555-6565    DOI:10.1145/3637528.3671451          | Liang; Wen; Nie | Foundation Models for Time Series Analysis: A Tutorial and Survey | 
+   3881 journalArticle 2027 v137    p104601       DOI:10.1016/j.inffus.2026.104601     | Ye; Yu; Zhang | Empowering time series analysis with foundation models: A comprehensive survey | Information Fusion
+   3884 preprint       2025 v       p             DOI:10.48550/arXiv.2504.04011        | Kottapalli; Hubli; Chandrashekhara | Foundation Models for Time Series: A Survey | 
+   3887 preprint       2026 v       p             DOI:10.36227/techrxiv.176978429.9023 | Liu; Li; Huang | From Pre-training to Post-training: A Survey on Time Series Foundation Models | 
+   3889 document            v       p             DOI:                                 |  | 时序大模型原始论文 | 
+   4017 preprint       2023 v       p             DOI:                                 | Liu; Hu; Zhang | iTransformer: Inverted Transformers Are Effective for Time Series Forecasting | 
+   4018 preprint       2024 v       p             DOI:                                 | Ansari; Stella; Gasthaus | Chronos: Learning the Language of Time Series | 
+   4019 conferencePape 2023 v       p             DOI:                                 | Nie; Nguyen; Sinthong | A Time Series is Worth 64 Words: Long-term Forecasting with Transformers | 
+   4020 conferencePape 2023 v       p             DOI:                                 | Wu; Hu; Liu | TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis | 
+   4021 preprint       2024 v       p             DOI:                                 | Rasul; Ashok; Joseph | Moirai: A Time Series Foundation Model for Universal Forecasting | 
+
+########## [21] 燃气轮机健康管理/故障诊断  (9 条)
+   3891 journalArticle 2024 v37     p93-120       DOI:10.1016/j.cja.2023.09.024        | Liu; Chen; Xiong | Intelligent fault diagnosis methods toward gas turbine: A review | Chinese Journal of Aeronautics
+   3894 journalArticle 2025 v401    p126801       DOI:10.1016/j.apenergy.2025.126801   | Soleimani; Irani; Yadegar | Comprehensive review of gas turbine fault diagnostic strategies | Applied Energy
+   3897 journalArticle 2021 v14     p8468         DOI:10.3390/en14248468               | de Castro-Cros; Velasco; Angulo | Machine-Learning-Based Condition Assessment of Gas Turbines—A Review | Energies
+   3899 preprint       2019 v       p             DOI:10.48550/arXiv.1908.09238        | Yan; Yu | On Accurate and Reliable Anomaly Detection for Gas Turbine Combustors: A Deep Learning Approach | 
+   3903 journalArticle 2017 v198    p122-144      DOI:10.1016/j.apenergy.2017.04.048   | Tahan; Tsoutsanis; Muhammad | Performance-based health monitoring, diagnostics and prognostics for condition-based maintenance of gas turbines: A revi | Applied Energy
+   3906 journalArticle 2023 v23     p6660         DOI:10.3390/s23156660                | Ma; Zhu; Lu | Construction of Data-Driven Performance Digital Twin for a Real-World Gas Turbine Anomaly Detection Considering Uncertai | Sensors
+   4034 conferencePape 2008 v       p1-9          DOI:10.1109/PHM.2008.4711429         | Saxena; Goebel; Simon | Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation | 
+   4038 journalArticle 2021 v6      p5            DOI:10.3390/data6010005              | Arias Chao; Kulkarni; Goebel | Aircraft Engine Run-to-Failure Dataset under Real Flight Conditions for Prognostics and Diagnostics | Data
+   4040 journalArticle 2024 v16     p             DOI:10.36001/phmconf.2024.v16i1.4186 | Han; Liang; Vanem | Assessing Helicopter Turbine Engine Health: A Simple Yet Robust Probabilistic Approach | Annual Conference of the PHM Society
+
+########## [22] 时序异常检测综述与基准  (13 条)
+   3908 preprint       2024 v       p             DOI:10.48550/arXiv.2412.20512        | Boniol; Liu; Huang | Dive into Time-Series Anomaly Detection: A Decade Review | 
+   3911 journalArticle 2024 v37     p108231-10826 DOI:10.52202/079017-3437             | Liu; Paparrizos | The Elephant in the Room: Towards A Reliable Time-Series Anomaly Detection Benchmark | Advances in Neural Information Processing Sy
+   3913 conferencePape 2026 v       p1363–1366    DOI:10.1145/3773966.3777914          | Paparrizos; Boniol; Liu | A Comprehensive Guide to Time-Series Anomaly Detection | WSDM '26
+   3915 journalArticle 2025 v58     p400          DOI:10.1007/s10462-025-11401-9       | Yahya; Moya; Ventura | Deep learning for multivariate time series anomaly detection: an evaluation of reconstruction-based methods | Artificial Intelligence Review
+   3917 journalArticle 2024 v12     p3768-3789    DOI:10.1109/ACCESS.2023.3349132      | Yan; Abdulkadir; Luley | A Comprehensive Survey of Deep Transfer Learning for Anomaly Detection in Industrial Time Series: Methods, Applications, | IEEE Access
+   3921 journalArticle 2026 v59     p129          DOI:10.1007/s10462-026-11532-7       | Ares-Robledo; Rifà-Pous; Clarisó | Graph neural networks for anomaly detection: a systematic review of dynamic temporal approaches | Artificial Intelligence Review
+   4027 preprint       2016 v       p             DOI:                                 | Ulyanov; Vedaldi; Lempitsky | Instance Normalization: The Missing Ingredient for Fast Stylization | 
+   4028 conferencePape 2013 v       p1310-1318    DOI:                                 | Pascanu; Mikolov; Bengio | On the Difficulty of Training Recurrent Neural Networks | 
+   4032 preprint       2016 v       p             DOI:                                 | Malhotra; Ramakrishnan; Anand | LSTM-based Encoder-Decoder for Multi-sensor Anomaly Detection | 
+   4033 report         2015 v       p             DOI:                                 | An; Cho | Variational Autoencoder based Anomaly Detection using Reconstruction Probability | SNU Data Mining Center Technical Report
+   4051 journalArticle      v       p             DOI:                                 | Ester; Kriegel; Sander | A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise | 
+   4052 conferencePape 2000 v       p427–438      DOI:10.1145/342009.335437            | Ramaswamy; Rastogi; Shim | Efficient algorithms for mining outliers from large data sets | Association for Computing Machinery
+   4055 journalArticle 2001 v13     p1443-1471    DOI:10.1162/089976601750264965       | Schölkopf; Platt; Shawe-Taylor | Estimating the Support of a High-Dimensional Distribution | Neural Computation
+
+########## [13] 工况分段与条件建模  (7 条)
+   3768 journalArticle 2025 v12     p154-176      DOI:10.1007/s42524-025-4109-z        | Xu; Song; Wu | Change-point detection with deep learning: A review | Frontiers of Engineering Management
+   3772 journalArticle 2024 v133    p108217       DOI:10.1016/j.engappai.2024.108217   | Bao; Chen; Zhong | A self-supervised contrastive change point detection method for industrial time series | Engineering Applications of Artificial Intel
+   3775 preprint       2024 v       p             DOI:10.48550/arXiv.2407.05976        | Wadinger; Kvasnica; Kawahara | Change-Point Detection in Industrial Data Streams based on Online Dynamic Mode Decomposition with Control | 
+   3779 preprint       2024 v       p             DOI:10.48550/arXiv.2405.08349        | Alamir; Dion | Model-Free Unsupervised Anomaly Detection Framework in Multivariate Time-Series of Industrial Dynamical Systems | 
+   3783 journalArticle 2024 v308    p133011       DOI:10.1016/j.energy.2024.133011     | Liu; Hou; Sa | Gas turbine multi-working conditions identification and performance prediction based on deep learning and knowledge | Energy
+   4025 conferencePape 2018 v       p             DOI:                                 | Perez; Strub; de Vries | FiLM: Visual Reasoning with a General Conditioning Layer | 
+   4026 journalArticle 1954 v41     p100-115      DOI:                                 | Page | Continuous Inspection Schemes | Biometrika
+
+########## [15] 自监督表征与密度检测  (8 条)
+   3801 journalArticle 2022 v36     p8980-8987    DOI:10.1609/aaai.v36i8.20881         | Yue; Wang; Duan | TS2Vec: Towards Universal Representation of Time Series | Proceedings of the AAAI Conference on Artifi
+   3802 journalArticle      v       p             DOI:                                 | Dong; Wu; Zhang | SimMTM: A Simple Pre-Training Framework for Masked Time-Series Modeling | 
+   3804 preprint       2023 v       p             DOI:10.48550/ARXIV.2312.16424        | Lee; Park; Lee | Soft Contrastive Learning for Time Series | 
+   3807 conferencePape 2023 v       p459-469      DOI:10.1145/3580305.3599533          | Ekambaram; Jati; Nguyen | TSMixer: Lightweight MLP-Mixer Model for Multivariate Time Series Forecasting | KDD '23: The 29th ACM SIGKDD Conference on K
+   3809 preprint       2025 v       p             DOI:10.48550/ARXIV.2510.03911        | Lorik; Sarveswaran; Sundaramahalingam | THEMIS: Unlocking Pretrained Knowledge with Foundation Model Embeddings for Anomaly Detection in Time Series | 
+   4022 conferencePape 2014 v       p             DOI:                                 | Kingma; Welling | Auto-Encoding Variational Bayes | 
+   4061 conferencePape 2008 v       p413-422      DOI:10.1109/ICDM.2008.17             | Liu; Ting; Zhou | Isolation Forest | 2008 Eighth IEEE International Conference on
+   4062 journalArticle 2000 v29     p93–104       DOI:10.1145/335191.335388            | Breunig; Kriegel; Ng | LOF: identifying density-based local outliers | SIGMOD Rec.
+
+########## [17] 物理机理/数字孪生  (1 条)
+   3826 journalArticle 2023 v270    p126894       DOI:10.1016/j.energy.2023.126894     | Huang; Tao; Sun | A novel digital twin approach based on deep multimodal information fusion for aero-engine fault diagnosis | Energy
+
+########## [18] 工况/状态识别  (5 条)
+   3783 journalArticle 2024 v308    p133011       DOI:10.1016/j.energy.2024.133011     | Liu; Hou; Sa | Gas turbine multi-working conditions identification and performance prediction based on deep learning and knowledge | Energy
+   3849 journalArticle 2026 v342    p139701       DOI:10.1016/j.energy.2025.139701     | Chen; Hu; Chen | A novel dual-knowledge embedded graph convolutional network method combining knowledge quantification for gas turbine ga | Energy
+   3852 journalArticle 2026 v19     p1665         DOI:10.3390/en19071665               | Ma; Ding; Zhang | A Multi-Attention Gated Fusion and Physics-Informed Model for Steam Turbine Regulating-Stage Fault Detection | Energies
+   3855 journalArticle 2025 v69     p1401-1418    DOI:10.1007/s40194-024-01857-8       | Wang; Chen; Wang | Weld penetration state identification based on time series multi-source data fusion | Welding in the World
+   3857 journalArticle 2025 v5      p25-41        DOI:10.21595/marc.2025.24728         | Hasanlu; Danesh | Sensor data fusion and cutting tool status recognition by k-means clustering | Maintenance, Reliability and Condition Monit
+
+########## [19] 多源异构异常检测  (7 条)
+   3859 conferencePape 2026 v       p590–595      DOI:10.1145/3795154.3795248          | Cao | Intelligent Anomaly Detection with Attention-Based Fusion of Multi-Source Heterogeneous Data | ICCSMT '25
+   3861 journalArticle 2024 v24     p637          DOI:10.3390/s24020637                | Qu; Liu; Wu | MFGAN: Multimodal Fusion for Industrial Anomaly Detection Using Attention-Based Autoencoder and Generative Adversarial N | Sensors
+   3863 preprint       2026 v       p             DOI:10.48550/arXiv.2604.13928        | Krasnikov; Meitz; Bagheri | Unsupervised Anomaly Detection in Process-Complex Industrial Time Series: A Real-World Case Study | 
+   3867 journalArticle 2024 v       p             DOI:10.5281/zenodo.12665499          | Augusti; Albertini; Esmer | IMAD-DS: A Dataset for Industrial Multi-Sensor Anomaly Detection Under Domain Shift Conditions | Zenodo
+   3870 journalArticle 2026 v267    p111894       DOI:10.1016/j.ress.2025.111894       | Chen; Li; Xu | An anomaly detection method for gas turbines in power plants using conditional variational autoencoder optimized with se | Reliability Engineering & System Safety
+   3873 journalArticle 2025 v58     p400          DOI:10.1007/s10462-025-11401-9       | Yahya; Moya; Ventura | Deep learning for multivariate time series anomaly detection: an evaluation of reconstruction-based methods | Artificial Intelligence Review
+   3876 journalArticle 2013 v14     p28-44        DOI:10.1016/j.inffus.2011.08.001     | Khaleghi; Khamis; Karray | Multisensor data fusion: A review of the state-of-the-art | Information Fusion
+
+########## [12] TSFM与共形预测  (7 条)
+   3764 preprint       2026 v       p             DOI:10.48550/arXiv.2604.20122        | Gil; O'Donncha; Gifford | Adaptive Conformal Anomaly Detection with Time Series Foundation Models for Signal Monitoring | 
+   3830 journalArticle      v       p             DOI:                                 | Zhang; Zhou; Liu | Conformal Anomaly Detection in Event Sequences | 
+   3831 preprint       2023 v       p             DOI:10.48550/arXiv.2010.09107        | Xu; Xie | Conformal prediction for time series | 
+   3835 preprint       2023 v       p             DOI:10.48550/arXiv.2307.16895        | Angelopoulos; Candes; Tibshirani | Conformal PID Control for Time Series Prediction | 
+   3839 preprint       2025 v       p             DOI:10.48550/arXiv.2509.02844        | Sun; Yu | Conformal Prediction for Time-series Forecasting with Change Points | 
+   3842 bookSection    2026 v16087  p296-316      DOI:10.1007/978-3-032-05435-7_17     | Pearson; Zanello; Russo | CoCAI: Copula-based Conformal Anomaly Identification for Multivariate Time-Series | 
+   3846 preprint       2026 v       p             DOI:10.48550/arXiv.2505.01783        | Farzaneh; Simeone | Online Conformal Anomaly Detection with Prediction-Powered Data Acquisition | 
+
+########## [14] 跨测点图一致性  (5 条)
+   3786 journalArticle 2021 v35     p4027-4035    DOI:10.1609/aaai.v35i5.16523         | Deng; Hooi | Graph Neural Network-Based Anomaly Detection in Multivariate Time Series | Proceedings of the AAAI Conference on Artifi
+   3789 journalArticle 2022 v9      p9179-9189    DOI:10.1109/JIOT.2021.3100509        | Chen; Chen; Zhang | Learning Graph Structures With Transformer for Multivariate Time-Series Anomaly Detection in IoT | IEEE Internet of Things Journal
+   3791 journalArticle      v       p             DOI:                                 | Ray; Lakdawala; Goswami | Learning Probabalistic Graph Neural Networks for Multivariate Time Series Anomaly Detection | 
+   3794 journalArticle 2024 v679    p121062       DOI:10.1016/j.ins.2024.121062        | Jo; Lee | Edge conditional node update graph neural network for multivariate time series anomaly detection | Information Sciences
+   3795 journalArticle 2026 v59     p129          DOI:10.1007/s10462-026-11532-7       | Ares-Robledo; Rifà-Pous; Clarisó | Graph neural networks for anomaly detection: a systematic review of dynamic temporal approaches | Artificial Intelligence Review

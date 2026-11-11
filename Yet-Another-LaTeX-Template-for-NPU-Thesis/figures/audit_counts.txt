@@ -1,0 +1,8 @@
+ch1  sections= 5 subsec= 6 summary= 1 tables= 1 figs= 1 :: 绪论
+ch2  sections= 7 subsec=27 summary= 6 tables= 7 figs= 1 :: 时序大模型检测理论基础与燃机运行数据特性
+ch3  sections= 7 subsec=29 summary= 6 tables= 6 figs= 1 :: 基于时序大模型的燃机异常检测框架研究
+ch4  sections= 6 subsec=21 summary= 5 tables= 1 figs= 0 :: 多工况条件下的重构基准建模方法研究
+ch5  sections= 8 subsec=31 summary= 7 tables=13 figs= 4 :: 燃机运行异常检测方法的实验验证与分析
+ch6  sections= 2 subsec= 6 summary= 0 tables= 0 figs= 0 :: 总结与展望
+
+TOTAL section = 35 | subsection = 120 | summary = 25 | tables = 28 | figs = 7

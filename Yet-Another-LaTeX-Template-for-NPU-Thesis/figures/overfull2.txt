@@ -1,0 +1,23 @@
+D:\Personal\wxw\西北工业大学\学习\0-毕业论文\2-论文过程\Yet-Another-LaTeX-Template-for-NPU-Thesis\figures\locate_overfull2.py:25: SyntaxWarning: invalid escape sequence '\h'
+  print("\n===== Overfull \hbox 上下文 =====")
+===== 左/右越界检测（正文界 62~533pt） =====
+
+===== Overfull \hbox 上下文 =====
+-- Overfull \hbox (13.53278pt too wide) in paragraph at lines 206--206
+   前文: (fontspec)             <->"SimHei/OT:scr =0.167;mapping=tex-text;" LaTeX Font Info:    Calculating math siz
+-- Overfull \hbox (35.99998pt too wide) in alignment at lines 220--220
+   前文: 7;+smcp;mapping=tex-text;" [1] [2 ]
+-- Overfull \hbox (47.99954pt too wide) in alignment at lines 220--220
+   前文: Overfull \hbox (35.99998pt too wide) in  [][][] []
+-- Overfull \hbox (0.37978pt too wide) detected at line 3
+   前文: (hyperref)                \hskip 12.0pt (hyperref)                replaced by sp (./yanputhesis-sample.toc
+-- Overfull \hbox (5.24428pt too wide) detected at line 4
+   前文: Overfull \hbox (0.37978pt too wide) dete \TU/TimesNewRoman(0)/m/n/12.5 XII []
+-- Overfull \hbox (1.08168pt too wide) detected at line 5
+   前文: Overfull \hbox (5.24428pt too wide) dete \TU/TimesNewRoman(0)/m/n/12.5 XIV []
+-- Overfull \hbox (3.09442pt too wide) in paragraph at lines 1359--1368
+   前文: (fancyhdr)                \addtolength{\ [47 ]
+-- Overfull \hbox (16.87413pt too wide) in paragraph at lines 1969--1978
+   前文: (fancyhdr)                You might also (fancyhdr)                \addtolength{\ [68]
+-- Overfull \hbox (10.5092pt too wide) in paragraph at lines 2158--2158
+   前文: Underfull \hbox (badness 10000) in parag [] []

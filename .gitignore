@@ -1,0 +1,29 @@
+# 论文过程目录的版本控制忽略规则
+# 说明：目的是让仓库只承载论文正文、图表与说明文档，不重复第三方工具与编译副产品。
+
+# 第三方 skill 仓库副本（各自携带上游 .git，可从上游重新获取）
+/skills/
+
+# LaTeX 编译中间产物（每次编译都会重新生成）
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.out
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+*.blg
+*.bbl
+
+# 系统与编辑器杂项
+Thumbs.db
+desktop.ini
+.DS_Store

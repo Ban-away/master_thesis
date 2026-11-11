@@ -1,0 +1,14 @@
+blg_error=0
+blg_warning=0
+entries_used=96
+arxiv_note_hits=0
+  TSMixer -> 1
+  SimMTM -> 1
+  IMAD-DS -> 1
+  CoCAI -> 1
+  CORAL -> 1
+  PID -> 1
+  DeepAnT -> 1
+  LSTMs -> 1
+  IoT -> 1
+  MFGAN -> 1

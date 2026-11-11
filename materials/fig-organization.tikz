@@ -1,0 +1,67 @@
+% 图1-1 论文组织结构图（第1章 1.4 节使用）
+% 版心宽度 16cm（A4，左右边距 2.5cm），本图总宽 14.6cm、图体总高约 8.4cm。
+% 用法（在 yanputhesis 主文件的 1.4 节内）：
+% \begin{figure}[htbp]
+%   \centering
+%   \input{figures/fig-organization.tikz}
+%   \caption{论文组织结构}
+%   \label{fig:organization}
+% \end{figure}
+% 注意：节点文本不要依赖自动折行（pgf 折行与 xeCJK 会冲突），超长句请手动 \\ 分行；
+%       半角竖线 | 紧跟在控制序列之后也会被误读，请用顿号或 \textbar 替代。
+
+\usetikzlibrary{arrows.meta}
+
+\begin{tikzpicture}[
+  font=\small,
+  every node/.append style={align=center, inner sep=2pt},
+  box/.style={draw, rounded corners=2pt, minimum height=9mm, fill=blue!6},
+  boxg/.style={draw, rounded corners=2pt, minimum height=9mm, fill=green!6},
+  boxo/.style={draw, rounded corners=2pt, minimum height=9mm, fill=orange!6},
+  arrow/.style={->, >=stealth, draw=gray!55, semithick}
+]
+
+% 研究问题
+\node[box, fill=red!8, minimum width=146mm, text width=141mm] at (75mm,0) (problem) {
+  \textbf{问题}\quad 多工况分布异质、渐变退化隐蔽难检、异常样本稀缺
+};
+
+% 研究目标
+\node[boxg, minimum width=146mm, text width=141mm] at (75mm,-13mm) (goal) {
+  \textbf{目标}\quad 构建 \textbf{Chronos-FRD}，按工况重建基准，对渐变退化敏感
+};
+\draw[arrow] (problem) -- (goal);
+
+% 三列方法章（宽度统一 44mm）
+\node[box, minimum width=44mm, text width=41mm] at (25mm,-38mm) (ch2) {
+  \textbf{第2章}\\[0.8mm]理论基础与数据\\[0.8mm]\footnotesize
+  时序大模型结构\\变分推断基础\\燃机测点与工况
+};
+\node[boxg, minimum width=44mm, text width=41mm] at (75mm,-38mm) (ch3) {
+  \textbf{第3章}\\[0.8mm]异常检测框架\\[0.8mm]\footnotesize
+  恒等映射替代归一化\\变分隐空间重构\\分数构造与阈值
+};
+\node[boxo, minimum width=44mm, text width=41mm] at (125mm,-38mm) (ch4) {
+  \textbf{第4章}\\[0.8mm]工况重构基准\\[0.8mm]\footnotesize
+  四维工况条件\\FiLM 仿射调制\\640 参数注入
+};
+
+\draw[arrow] (goal.south) -- (ch2.north);
+\draw[arrow] (goal.south) -- (ch3.north);
+\draw[arrow] (goal.south) -- (ch4.north);
+
+% 验证章
+\node[box, fill=yellow!10, minimum width=146mm, text width=141mm] at (75mm,-61mm) (ch5) {
+  \textbf{第5章\ 实验验证}\quad 十二方法对比、消融与显著性、检测延迟、跨集泛化
+};
+\draw[arrow] (ch2.south) -- (ch5.north);
+\draw[arrow] (ch3.south) -- (ch5.north);
+\draw[arrow] (ch4.south) -- (ch5.north);
+
+% 总结章
+\node[box, fill=gray!12, minimum width=56mm, text width=52mm] at (75mm,-75mm) (ch6) {
+  \textbf{第6章}\quad 总结与展望
+};
+\draw[arrow] (ch5.south) -- (ch6.north);
+
+\end{tikzpicture}

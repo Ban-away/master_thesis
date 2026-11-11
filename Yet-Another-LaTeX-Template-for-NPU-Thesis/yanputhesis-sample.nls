@@ -1,0 +1,36 @@
+
+\begin{thenomenclature} 
+\nomgroup{A}
+  \item [{$\beta$}]\begingroup KL 项权重\nomeqref {0-0}\nompageref{XVII}
+  \item [{$\delta$}]\begingroup FiLM 平移参数\nomeqref {0-0}\nompageref{XVII}
+  \item [{$\epsilon$}]\begingroup 重参数化噪声\nomeqref {0-0}\nompageref{XVII}
+  \item [{$\gamma$}]\begingroup FiLM 缩放参数\nomeqref {0-0}\nompageref{XVII}
+  \item [{$\hat{x}$}]\begingroup 重构窗口张量\nomeqref {0-0}\nompageref{XVII}
+  \item [{$\mathcal{L}$}]\begingroup 训练目标函数\nomeqref {0-0}\nompageref{XVII}
+  \item [{$\mathrm{AUC}$}]\begingroup 受试者工作特征曲线下面积\nomeqref {0-0}\nompageref{XVII}
+  \item [{$\mu$}]\begingroup 隐变量均值\nomeqref {0-0}\nompageref{XVII}
+  \item [{$\mu_i(c)$}]\begingroup 通道 $i$ 在工况 $c$ 下的健康基线\nomeqref {0-0}\nompageref{XVII}
+  \item [{$\phi$}]\begingroup 编码器参数\nomeqref {0-0}\nompageref{XVII}
+  \item [{$\sigma$}]\begingroup 隐变量标准差\nomeqref {0-0}\nompageref{XVII}
+  \item [{$\tau$}]\begingroup 告警阈值\nomeqref {0-0}\nompageref{XVII}
+  \item [{$\theta$}]\begingroup 解码器参数\nomeqref {0-0}\nompageref{XVII}
+  \item [{$\varepsilon_i(t)$}]\begingroup 通道 $i$ 的随机噪声\nomeqref {0-0}\nompageref{XVII}
+  \item [{$B$}]\begingroup 批内窗口数\nomeqref {0-0}\nompageref{XVII}
+  \item [{$c$}]\begingroup 工况向量\nomeqref {0-0}\nompageref{XVII}
+  \item [{$D$}]\begingroup 传感通道数，本文取 14\nomeqref {0-0}\nompageref{XVII}
+  \item [{$d_i(t)$}]\begingroup 通道 $i$ 的退化水平漂移\nomeqref {0-0}\nompageref{XVII}
+  \item [{$D_M$}]\begingroup 编码器输出维度\nomeqref {0-0}\nompageref{XVII}
+  \item [{$D_{\mathrm{KL}}$}]\begingroup KL 散度\nomeqref {0-0}\nompageref{XVII}
+  \item [{$F_1$}]\begingroup 精确率与召回率的调和均值\nomeqref {0-0}\nompageref{XVII}
+  \item [{$k$}]\begingroup 连续确认窗口数\nomeqref {0-0}\nompageref{XVII}
+  \item [{$L$}]\begingroup 隐空间维度\nomeqref {0-0}\nompageref{XVII}
+  \item [{$p$}]\begingroup 分位水平\nomeqref {0-0}\nompageref{XVII}
+  \item [{$p(z)$}]\begingroup 隐变量先验分布\nomeqref {0-0}\nompageref{XVII}
+  \item [{$S$}]\begingroup 窗口滑移步长\nomeqref {0-0}\nompageref{XVII}
+  \item [{$s_w$}]\begingroup 窗口异常分数\nomeqref {0-0}\nompageref{XVII}
+  \item [{$s_{t,i}$}]\begingroup 时刻 $t$ 通道 $i$ 的重构误差\nomeqref {0-0}\nompageref{XVII}
+  \item [{$W$}]\begingroup 窗口长度（时间步）\nomeqref {0-0}\nompageref{XVII}
+  \item [{$x$}]\begingroup 输入窗口张量\nomeqref {0-0}\nompageref{XVII}
+  \item [{$z$}]\begingroup 隐变量\nomeqref {0-0}\nompageref{XVII}
+
+\end{thenomenclature}

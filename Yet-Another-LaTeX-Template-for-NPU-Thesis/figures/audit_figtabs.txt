@@ -1,0 +1,42 @@
+共 35 个 table/figure 环境
+
+table  line   410  tab:related-compare        refs=1 first@408  燃机异常检测的主要方法类别与局限
+figure line   448  fig:organization           refs=1 first@446  论文组织结构
+table  line   519  tab:metrics                refs=1 first@517  评价指标定义表
+figure line   575  fig:sensor-channels        refs=2 first@573  N-CMAPSS 数据集十四通道的物理类型构成
+table  line   637  tab:paradigm-compare       refs=1 first@635  三类预训练范式的对比
+table  line   722  tab:cond-forms             refs=1 first@720  条件化形式的作用方式与表达自由度
+table  line   785  tab:cmapss-subsets         refs=1 first@783  C-MAPSS 四个子集的构成
+table  line   811  tab:split-strategy         refs=1 first@809  三种数据划分方式对本任务的适配性
+table  line   834  tab:real-channels          refs=1 first@832  真实燃机平台量测通道的分类与纳入判断
+table  line   857  tab:datasets               refs=1 first@855  N-CMAPSS、C-MAPSS 与真实平台数据的用途
+table  line   933  tab:failure-mapping        refs=1 first@931  四类失效模式与设计需求的对应关系
+table  line   975  tab:design-mapping         refs=1 first@973  设计需求与框架组件的对应关系
+figure line   994  fig:framework-arch         refs=2 first@971  Chronos-FRD 检测框架总体架构
+table  line  1011  tab:tensor-shapes          refs=1 first@1009  框架各阶段的张量形状
+table  line  1073  tab:norm-options           refs=1 first@1071  面向渐变退化检测的归一化方案对比
+table  line  1148  tab:loss-compare           refs=1 first@1146  重构损失候选形式的性质比较
+table  line  1276  tab:overall-perf           refs=1 first@1274  Chronos-FRD 框架整体检测性能
+table  line  1353  tab:baseline-org           refs=1 first@1351  多工况重构基准的三条组织路线
+table  line  1554  tab:exp-config             refs=1 first@1552  关键实验配置汇总（C0 主配置）
+table  line  1577  tab:compute-cost           refs=1 first@1575  单配置的训练与推理资源开销
+table  line  1605  tab:ep-saturation          refs=1 first@1603  训练轮数对综合得分的影响（C0 其余配置固定）
+table  line  1624  tab:warmup                 refs=1 first@1622  学习率预热配置的对比
+figure line  1643  fig:training               refs=1 first@1641  训练轮数与学习率预热对综合得分的作用
+table  line  1654  tab:hparam-sens            refs=1 first@1652  关键超参数的单变量敏感性（同批次基准 0.892）
+table  line  1696  tab:method-compare         refs=2 first@1694  与典型检测方法的性能对比
+table  line  1723  tab:group-gap              refs=1 first@1721  三类基线的最优者与本文方法的差距
+figure line  1758  fig:method-compare         refs=1 first@1756  十一种方法的综合得分、$F_1$ 与 AUC(late) 对比
+table  line  1785  tab:ablation               refs=1 first@1783  消融实验与改进贡献分析
+figure line  1816  fig:ablation               refs=1 first@1814  消融配置的综合得分对比
+table  line  1839  tab:pretrain-paradigm      refs=1 first@1837  预训练范式对比（统一 C0 配置）
+table  line  1876  tab:cross-dataset          refs=1 first@1874  N-CMAPSS 补充子集上的检测性能（不含主集 DS02）
+figure line  1903  fig:subsets                refs=1 first@1901  八个 N-CMAPSS 子集的三项指标
+table  line  1914  tab:holdout                refs=2 first@1765  主集配置在未参与选择的机组上的表现
+table  line  1963  tab:detection-latency      refs=1 first@1961  不同连续告警条件下的平均告警提前量（C0 配置，$P_{99
+table  line  2006  tab:postprocessing         refs=1 first@2004  六类后处理与结构改进的系统验证结果
+
+未被引用的图表: []
+重复 label: []
+label 总数: 51
+被引用但无 label: []

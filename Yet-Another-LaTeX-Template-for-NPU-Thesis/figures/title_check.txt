@@ -1,0 +1,14 @@
+audibert2020 | DOI=10.1145/3394486.3403392
+  title=['USAD']
+  container=['Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery &amp; Data Mining']
+  year=[[2020, 8, 20]]
+  page=3395-3404
+  vol=None
+
+chandola2009 | DOI=10.1145/1541880.1541882
+  title=['Anomaly detection']
+  container=['ACM Computing Surveys']
+  year=[[2009, 7]]
+  page=1-58
+  vol=41
+

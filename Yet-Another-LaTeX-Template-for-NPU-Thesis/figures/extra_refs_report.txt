@@ -1,0 +1,56 @@
+OK   chandola2009 | 2009 | Anomaly detection | ACM Computing Surveys | v41 p1--58
+OK   ruff2021 | 2021 | A Unifying Review of Deep and Shallow Anomaly Detection | Proceedings of the IEEE | v109 p756--795
+OK   goldstein2016 | 2016 | A Comparative Evaluation of Unsupervised Anomaly Detection Algorithms  | PLOS ONE | v11 pe0152173
+OK   hodge2004 | 2004 | A Survey of Outlier Detection Methodologies | Artificial Intelligence Review | v22 p85--126
+OK   killick2012 | 2012 | Optimal Detection of Changepoints With a Linear Computational Cost | Journal of the American Statistical Asso | v107 p1590--1598
+OK   park2018 | 2018 | A Multimodal Anomaly Detector for Robot-Assisted Feeding Using an LSTM | IEEE Robotics and Automation Letters | v3 p1544--1551
+OK   su2019 | 2019 | Robust Anomaly Detection for Multivariate Time Series through Stochast | Proceedings of the 25th ACM SIGKDD Inter | v p2828--2837
+OK   audibert2020 | 2020 | USAD | Proceedings of the 26th ACM SIGKDD Inter | v p3395--3404
+OK   hundman2018 | 2018 | Detecting Spacecraft Anomalies Using LSTMs and Nonparametric Dynamic T | Proceedings of the 24th ACM SIGKDD Inter | v p387--395
+OK   ahmad2017 | 2017 | Unsupervised real-time anomaly detection for streaming data | Neurocomputing | v262 p134--147
+OK   zhang2019madgan | 2019 | A Deep Neural Network for Unsupervised Anomaly Detection and Diagnosis | Proceedings of the AAAI Conference on Ar | v33 p1409--1416
+OK   zhao2020mtadgat | 2020 | Multivariate Time-Series Anomaly Detection via Graph Attention Network | 2020 IEEE International Conference on Da | v p841--850
+OK   hochreiter1997 | 1997 | Long Short-Term Memory | Neural Computation | v9 p1735--1780
+OK   zhou2021informer | 2021 | Informer: Beyond Efficient Transformer for Long Sequence Time-Series F | Proceedings of the AAAI Conference on Ar | v35 p11106--11115
+OK   wu2018gn | 2018 | Group Normalization | Lecture Notes in Computer Science | v p3--19
+OK   jardine2006 | 2006 | A review on machinery diagnostics and prognostics implementing conditi | Mechanical Systems and Signal Processing | v20 p1483--1510
+OK   lei2020 | 2020 | Applications of machine learning to machine fault diagnosis: A review  | Mechanical Systems and Signal Processing | v138 p106587
+OK   fink2020 | 2020 | Potential, challenges and future directions for deep learning in progn | Engineering Applications of Artificial I | v92 p103678
+OK   sun2016coral | 2016 | Deep CORAL: Correlation Alignment for Deep Domain Adaptation | Lecture Notes in Computer Science | v p443--450
+OK   tzeng2017adda | 2017 | Adversarial Discriminative Domain Adaptation | 2017 IEEE Conference on Computer Vision  | v p2962--2971
+OK   saito2015 | 2015 | The Precision-Recall Plot Is More Informative than the ROC Plot When E | PLOS ONE | v10 pe0118432
+OK   davis2006 | 2006 | The relationship between Precision-Recall and ROC curves | Proceedings of the 23rd international co | v p233--240
+OK   dietterich1998 | 1998 | Approximate Statistical Tests for Comparing Supervised Classification  | Neural Computation | v10 p1895--1923
+OK   lecun2015 | 2015 | Deep learning | Nature | v521 p436--444
+OK   bengio2013 | 2013 | Representation Learning: A Review and New Perspectives | IEEE Transactions on Pattern Analysis an | v35 p1798--1828
+
+===== Zotero 候选 DOI 核验 =====
+OK   liang2024foundation | 2024 | foundation models for time series analysis: a tutorial and survey
+SKIP kottapalli2025foundation (no crossref DOI) item=3884
+OK   munir2019deepant | 2019 | deepant: a deep learning approach for unsupervised anomaly detection i
+OK   garg2022evaluation | 2022 | an evaluation of anomaly detection and diagnosis in multivariate time 
+SKIP yan2019combustor (no crossref DOI) item=3899
+OK   han2024helicopter | 2024 | assessing helicopter turbine engine health: a simple yet robust probab
+OK   paparrizos2026guide | 2026 | a comprehensive guide to time-series anomaly detection
+OK   yan2024transfer | 2024 | a comprehensive survey of deep transfer learning for anomaly detection
+OK   ares2026gnnreview | 2026 | graph neural networks for anomaly detection: a systematic review of dy
+SKIP pascanu2013difficulty (no crossref DOI) item=4028
+SKIP wadinger2024changepoint (no crossref DOI) item=3775
+SKIP alamir2024model (no crossref DOI) item=3779
+SKIP dong2023simmtm (no crossref DOI) item=3802
+SKIP lee2023soft (no crossref DOI) item=3804
+OK   ekambaram2023tsmixer | 2023 | tsmixer: lightweight mlp-mixer model for multivariate time series fore
+OK   ma2026steam | 2026 | a multi-attention gated fusion and physics-informed model for steam tu
+OK   wang2025weld | 2024 | weld penetration state identification based on time series multi-sourc
+OK   hasanlu2025sensor | 2025 | sensor data fusion and cutting tool status recognition by k-means clus
+OK   qu2024mfgan | 2024 | mfgan: multimodal fusion for industrial anomaly detection using attent
+OK   khaleghi2013multisensor | 2013 | multisensor data fusion: a review of the state-of-the-art
+OK   chen2022graphstructure | 2022 | learning graph structures with transformer for multivariate time-serie
+OK   jo2024edge | 2024 | edge conditional node update graph neural network for multivariate tim
+SKIP krasnikov2026unsupervised (no crossref DOI) item=3863
+SKIP augusti2024imad (no crossref DOI) item=3867
+OK   pearson2026cocai | 2025 | cocai: copula-based conformal anomaly identification for multivariate 
+SKIP angelopoulos2023conformal (no crossref DOI) item=3835
+SKIP zhang2024llmts (no crossref DOI) item=24
+OK   chen2023longsequence | 2023 | long sequence time-series forecasting with deep learning: a survey
+OK   zeng2023dlinear | 2023 | are transformers effective for time series forecasting?

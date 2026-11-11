@@ -1,0 +1,41 @@
+EMPTY-ish [chapter] line 290: \chapter{绪论}   body_chars=0
+EMPTY-ish [chapter] line 477: \chapter{时序大模型检测理论基础与燃机运行数据特性}   body_chars=0
+EMPTY-ish [section] line 484: \section{燃机运行异常检测任务定义与评价指标}   body_chars=0
+EMPTY-ish [chapter] line 879: \chapter{基于时序大模型的燃机异常检测框架研究}   body_chars=0
+EMPTY-ish [chapter] line 1313: \chapter{多工况条件下的重构基准建模方法研究}   body_chars=0
+EMPTY-ish [chapter] line 1516: \chapter{燃机运行异常检测方法的实验验证与分析}   body_chars=0
+EMPTY-ish [chapter] line 2043: \chapter{总结与展望}   body_chars=0
+EMPTY-ish [section] line 2046: \section{论文总结}   body_chars=0
+
+=== subsection 小结 清单 ===
+line 466 [section] \section{本章小结}
+line 554 [subsection] \subsection{本节小结}
+line 608 [subsection] \subsection{本节小结}
+line 655 [subsection] \subsection{本节小结}
+line 701 [subsection] \subsection{本节小结}
+line 762 [subsection] \subsection{本节小结}
+line 867 [subsection] \subsection{本节小结}
+line 871 [section] \section{本章小结}
+line 946 [subsection] \subsection{本节小结}
+line 1048 [subsection] \subsection{本节小结}
+line 1105 [subsection] \subsection{本节小结}
+line 1188 [subsection] \subsection{本节小结}
+line 1253 [subsection] \subsection{本节小结}
+line 1301 [subsection] \subsection{本节小结}
+line 1305 [section] \section{本章小结}
+line 1361 [subsection] \subsection{本节小结}
+line 1401 [subsection] \subsection{本节小结}
+line 1448 [subsection] \subsection{本节小结}
+line 1474 [subsection] \subsection{本节小结}
+line 1504 [section] \section{本章小结}
+line 1510 [subsection] \subsection{本节小结}
+line 1671 [subsection] \subsection{本节小结}
+line 1735 [subsection] \subsection{本节小结}
+line 1808 [subsection] \subsection{本节小结}
+line 1843 [subsection] \subsection{本节小结}
+line 1928 [subsection] \subsection{本节小结}
+line 1971 [subsection] \subsection{本节小结}
+line 2031 [subsection] \subsection{本节小结}
+line 2035 [section] \section{本章小结}
+
+总标题数=160

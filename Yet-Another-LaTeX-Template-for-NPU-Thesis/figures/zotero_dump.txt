@@ -1,0 +1,285 @@
+0001 | journalArticle   |  |                                    | GPT-2：Language Models are Unsupervised Multitask Learners | 
+0002 | journalArticle   |  |                                    | GPT-3：Language Models are Few-Shot Learners | 
+0003 | journalArticle   |  |                                    | Improving Language Understanding by Generative Pre-Training | 
+0004 | journalArticle   |  |                                    | A LOGICAL CALCULUS OF THE IDEAS IMMANENT IN NERVOUS ACTIVITY | 
+0005 | journalArticle   |  |                                    | Sequence to Sequence Learning with Neural Networks | 
+0006 | journalArticle   |  |                                    | 9.Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer | 
+0007 | journalArticle   |  |                                    | 8.Chain-of-Thought Prompting Elicits Reasoning in Large Language Models | 
+0008 | journalArticle   |  |                                    | 7.Multimodal Chain-of-Thought Reasoning in Language Models | 
+0009 | journalArticle   |  |                                    | 6.Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks | 
+0010 | journalArticle   |  |                                    | Pre-trained Models for Natural Language Processing: A Survey | 
+0011 | webpage          |  |                                    | Zotero | Your personal research assistant | 
+0012 | journalArticle   |  |                                    | +++++107.2. √ 基于熵的动态温度采样策略：EDT: Improving Large Language Models’ Generation by Entropy-based Dyn | 
+0013 | journalArticle   |  |                                    | ++++++跨层熵增强解码 (END)：Improve Decoding Factuality by Token-wise Cross Layer Entropy of Large Langu | 
+0014 | journalArticle   |  |                                    | （模型缺陷-高概率字符不贴近人类表达）NEURAL TEXT DEGENERATION WITH UNLIKELIHOOD TRAINING | 
+0015 | journalArticle   |  |                                    | Training Compute-Optimal Large Language Models | 
+0016 | journalArticle   |  |                                    | Distilling the Knowledge in a Neural Network | 
+0017 | journalArticle   |  |                                    | +++（思维链CoT）Chain-of-Thought Prompting Elicits Reasoning in Large Language Models | 
+0018 | journalArticle   |  |                                    | ++107.2.0.2. KL动态温度采样：KL-Divergence Guided Temperature Sampling | 
+0019 | journalArticle   |  |                                    | Cramming: Training a Language Model on a Single GPU in One Day | 
+0020 | journalArticle   |  |                                    | Constitutional AI: Harmlessness from AI Feedback | 
+0021 | journalArticle   |  |                                    | ※※InstructGPT：Training language models to follow instructions with human feedback | 
+0022 | journalArticle   |  |                                    | Chinchilla：Training Compute-Optimal Large Language Models | 
+0023 | journalArticle   |  |                                    | 107.0. √ 温度系数:（蒸馏）Distilling the Knowledge in a Neural Network | 
+0024 | journalArticle   |  |                                    | 102.11 √ CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data | 
+0025 | journalArticle   |  |                                    | 3. √ Attention Is All You Need | 
+0026 | journalArticle   |  |                                    | 0.2.1 √ 分层softmax、负采样：Distributed Representations of Words and Phrases and their Compositionalit | 
+0027 | journalArticle   |  |                                    | 0.1 √ A Neural Probabilistic Language Model | 
+0028 | journalArticle   |  |                                    | 107.6. 温度系数：Language Modeling with Gated Convolutional Networks | 
+0029 | journalArticle   |  |                                    | 5. Sequence to Sequence Learning with Neural Networks | 
+0030 | journalArticle   |  |                                    | A comparative study of Different Machine Learning Regressors For Stock Market Prediction | 
+0031 | journalArticle   |  |                                    | 102.10 Scaling-laws: Training Compute-Optimal Large Language Models | 
+0032 | journalArticle   |  |                                    | 102.9. FlashAttention: Fast and Memory-Eﬃcient Exact Attention with IO-Awareness | 
+0033 | journalArticle   |  |                                    | 102.7. SELF-ATTENTION DOES NOT NEED O(n2) MEMORY | 
+0034 | journalArticle   |  |                                    | 102.6. Training Compute-Optimal Large Language Models | 
+0035 | webpage          |  |                                    | 102.1. Advanced RAG 04: Re-ranking | 
+0036 | journalArticle   |  |                                    | 103.2. Fast Inference from Transformers via Speculative Decoding | 
+0037 | journalArticle   |  |                                    | 103.1. Accelerating Large Language Model Decoding with Speculative Sampling | 
+0038 | journalArticle   |  |                                    | 104. BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding | 
+0039 | journalArticle   |  |                                    | 103. GPT-1：Improving Language Understanding by Generative Pre-Training | 
+0040 | journalArticle   |  |                                    | LLaMA 2: Open Foundation and Fine-Tuned Chat Models | 
+0041 | journalArticle   |  |                                    | ++（语义密度不确定性量化）Semantic Density: Uncertainty Quantiﬁcation for Large Language Models through Conﬁ | 
+0042 | journalArticle   |  |                                    | Learning Probabalistic Graph Neural Networks for Multivariate Time Series Anomaly Detection | 
+0043 | journalArticle   |  |                                    | SimMTM: A Simple Pre-Training Framework for Masked Time-Series Modeling | 
+0044 | journalArticle   |  |                                    | Conformal Anomaly Detection in Event Sequences | 
+0045 | document         |  |                                    | 时序大模型原始论文 | 
+0046 | journalArticle   |  |                                    | A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise | 
+0047 | journalArticle   | 1954 |                                    | Continuous Inspection Schemes | Biometrika
+0048 | journalArticle   | 1985 | 10.1207/s15516709cog0901_7         | 107.0.0. 提出温度采样：A Learning Algorithm for Boltzmann Machines | Cognitive Science
+0049 | journalArticle   | 1986 |                                    | Learning representations by back-propagating errors | 
+0050 | conferencePaper  | 1996 |                                    | A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise | 
+0051 | bookSection      | 1996 | 10.5555/3001460.3001507            | A density-based algorithm for discovering clusters in large spatial databases with noise | 
+0052 | conferencePaper  | 2000 | 10.1145/335191.335419              | LOF: Identifying Density-Based Local Outliers | 
+0053 | conferencePaper  | 2000 | 10.1145/342009.335437              | Efficient Algorithms for Mining Outliers from Large Data Sets | 
+0054 | conferencePaper  | 2000 | 10.1145/342009.335437              | Efficient algorithms for mining outliers from large data sets | Association for Computing Machinery
+0055 | journalArticle   | 2000 | 10.1145/335191.335388              | LOF: identifying density-based local outliers | SIGMOD Rec.
+0056 | journalArticle   | 2001 | 10.1162/0899-7660(2001)013<1443:EO | Estimating the Support of a High-Dimensional Distribution | Neural Computation
+0057 | journalArticle   | 2001 | 10.1162/089976601750264965         | Estimating the Support of a High-Dimensional Distribution | Neural Computation
+0058 | conferencePaper  | 2008 | 10.1109/ICDM.2008.17               | Isolation Forest | 
+0059 | conferencePaper  | 2008 | 10.1109/PHM.2008.4711429           | Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation | 
+0060 | conferencePaper  | 2008 | 10.1109/ICDM.2008.17               | Isolation Forest | 2008 Eighth IEEE International Conferenc
+0061 | webpage          | 2013 |                                    | 0.2.0 √ Word2Vec：Efficient Estimation of Word Representations in Vector Space | 
+0062 | journalArticle   | 2013 | 10.1016/j.inffus.2011.08.001       | Multisensor data fusion: A review of the state-of-the-art | Information Fusion
+0063 | conferencePaper  | 2013 |                                    | On the Difficulty of Training Recurrent Neural Networks | 
+0064 | webpage          | 2014 |                                    | Explaining and Harnessing Adversarial Examples | 
+0065 | conferencePaper  | 2014 | 10.3115/v1/D14-1162                | 0.2.2 √/ Glove: Global Vectors for Word Representation | Proceedings of the 2014 Conference on Em
+0066 | conferencePaper  | 2014 | 10.3115/v1/D14-1179                | 0.0 √ Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translat | Proceedings of the 2014 Conference on Em
+0067 | conferencePaper  | 2014 |                                    | Auto-Encoding Variational Bayes | 
+0068 | conferencePaper  | 2015 | 10.18653/v1/D15-1036               | 0.2.4 Evaluation methods for unsupervised word embeddings | Proceedings of the 2015 Conference on Em
+0069 | journalArticle   | 2015 | 10.1162/tacl_a_00134               | 0.2.3 Improving Distributional Similarity with Lessons Learned from Word Embeddings | Transactions of the Association for Comp
+0070 | webpage          | 2015 |                                    | 1.1 √ Effective Approaches to Attention-based Neural Machine Translation | 
+0071 | journalArticle   | 2015 |                                    | 1.0 √ Neural Machine Translation by Jointly Learning to Align and Translate | 
+0072 | report           | 2015 |                                    | Variational Autoencoder based Anomaly Detection using Reconstruction Probability | SNU Data Mining Center Technical Report
+0073 | webpage          | 2016 |                                    | 0.2.8 ****Bag of Tricks for Efficient Text Classification | 
+0074 | webpage          | 2016 |                                    | 0.2.6** Linear Algebraic Structure of Word Senses, with Applications to Polysemy | 
+0075 | journalArticle   | 2016 | 10.1162/tacl_a_00106               | 0.2.5*** A Latent Variable Model Approach to PMI-based Word Embeddings | Transactions of the Association for Comp
+0076 | conferencePaper  | 2016 | 10.1109/CVPR.2016.90               | Deep Residual Learning for Image Recognition | 2016 IEEE Conference on Computer Vision 
+0077 | preprint         | 2016 | 10.48550/arXiv.1611.08562          | 0（多样化束搜索）A Simple, Fast Diverse Decoding Algorithm for Neural Generation | 
+0078 | webpage          | 2016 |                                    | 102.2 Layer Normalization | 
+0079 | conferencePaper  | 2016 | 10.18653/v1/P16-1154               | （CopyNet）Incorporating Copying Mechanism in Sequence-to-Sequence Learning | ACL 2016
+0080 | preprint         | 2016 | 10.48550/arXiv.1602.04938          | （线性近似的方法）"Why Should I Trust You?": Explaining the Predictions of Any Classifier | 
+0081 | preprint         | 2016 |                                    | Instance Normalization: The Missing Ingredient for Fast Stylization | 
+0082 | preprint         | 2016 |                                    | LSTM-based Encoder-Decoder for Multi-sensor Anomaly Detection | 
+0083 | preprint         | 2017 | 10.48550/arXiv.1705.04304          | A Deep Reinforced Model for Abstractive Summarization | 
+0084 | conferencePaper  | 2017 | 10.18653/v1/W17-4912               | 107.4. 温度系数：Controlling Linguistic Style Aspects in Neural Language Generation | Proceedings of the Workshop on Stylistic
+0085 | preprint         | 2017 | 10.48550/arXiv.1705.07874          | （基于扰动的方法）A Unified Approach to Interpreting Model Predictions | 
+0086 | preprint         | 2017 | 10.48550/arXiv.1703.01365          | （基于梯度的方法）Axiomatic Attribution for Deep Networks | 
+0087 | journalArticle   | 2017 | 10.1016/j.patcog.2016.11.008       | （基于梯度的方法）Explaining NonLinear Classification Decisions with Deep Taylor Decomposition | Pattern Recognition
+0088 | journalArticle   | 2017 | 10.1016/j.apenergy.2017.04.048     | Performance-based health monitoring, diagnostics and prognostics for condition-based maintenance | Applied Energy
+0089 | webpage          | 2018 |                                    | 0.2.7** On the Dimensionality of Word Embedding | 
+0090 | preprint         | 2018 | 10.48550/arXiv.1802.05365          | 0.2.3 ELMo（一词多义）: Deep contextualized word representations | 
+0091 | journalArticle   | 2018 | 10.1016/j.asoc.2018.05.012         | 107.7. 温度系数（强化学习）：Determining the optimal temperature parameter for Softmax function in reinforc | Applied Soft Computing
+0092 | conferencePaper  | 2018 | 10.18653/v1/N18-1202               | 106. ELMo：Deep Contextualized Word Representations | Proceedings of the 2018 Conference of th
+0093 | webpage          | 2018 |                                    | Deep contextualized word representations | 
+0094 | conferencePaper  | 2018 |                                    | FiLM: Visual Reasoning with a General Conditioning Layer | 
+0095 | journalArticle   | 2019 |                                    | ++107. √ 提出核采样：Top-P: The Curious Case of Neural Text Degeneration | 
+0096 | preprint         | 2019 | 10.48550/arXiv.1906.12068          | （机翻词汇多样性）Lost in Translation: Loss and Decay of Linguistic Richness in Machine Translation | 
+0097 | conferencePaper  | 2019 | 10.18653/v1/D19-1331               | On NMT Search Errors and Model Errors: Cat Got Your Tongue? | Proceedings of the 2019 Conference on Em
+0098 | conferencePaper  | 2019 | 10.18653/v1/D19-1015               | 107. 语义约束方法：DialogueGCN: A Graph Convolutional Neural Network for Emotion Recognition in Convers | Proceedings of the 2019 Conference on Em
+0099 | webpage          | 2019 |                                    | 102.3. RMSNorm：Root Mean Square Layer Normalization | 
+0100 | webpage          | 2019 |                                    | 105. BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translat | 
+0101 | preprint         | 2019 | 10.48550/arXiv.1905.05950          | （深层事实性）BERT Rediscovers the Classical NLP Pipeline | 
+0102 | preprint         | 2019 | 10.48550/arXiv.1908.04626          | （可视化贡献）Attention is not not Explanation | 
+0103 | preprint         | 2019 | 10.48550/arXiv.1902.10186          | （有效性）Attention is not Explanation | 
+0104 | preprint         | 2019 | 10.48550/arXiv.1908.09238          | On Accurate and Reliable Anomaly Detection for Gas Turbine Combustors: A Deep Learning Approach | 
+0105 | journalArticle   | 2019 | 10.1109/ACCESS.2018.2886457        | DeepAnT: A Deep Learning Approach for Unsupervised Anomaly Detection in Time Series | IEEE Access
+0106 | webpage          | 2020 | 10.1007/s11431-020-1647-3          | 10.Pre-trained Models for Natural Language Processing: A Survey | 
+0107 | journalArticle   | 2020 | 10.1162/tacl_a_00302               | （模型缺陷）A Knowledge-Enhanced Pretraining Model for Commonsense Story Generation | Transactions of the Association for Comp
+0108 | conferencePaper  | 2020 | 10.18653/v1/2020.acl-main.428      | （模型缺陷）Don’t Say That! Making Inconsistent Dialogue Unlikely with Unlikelihood Training | Proceedings of the 58th Annual Meeting o
+0109 | conferencePaper  | 2020 | 10.18653/v1/2020.emnlp-main.170    | -107 If beam search is the answer, what was the question? | Proceedings of the 2020 Conference on Em
+0110 | conferencePaper  | 2020 | 10.18653/v1/2020.findings-emnlp.22 | +107（重复与幻觉） How Decoding Strategies Affect the Verifiability of Generated Text | Findings of the Association for Computat
+0111 | webpage          | 2020 |                                    | 102.8. SwiGLU：GLU Variants Improve Transformer | 
+0112 | conferencePaper  | 2020 | 10.18653/v1/2020.acl-main.385      | +++（Attention Rollout）Quantifying Attention Flow in Transformers | Proceedings of the 58th Annual Meeting o
+0113 | preprint         | 2020 | 10.48550/arXiv.2010.13984          | （输入边缘化）Interpretation of NLP models through input marginalization | 
+0114 | webpage          | 2021 |                                    | Pretrained Transformers as Universal Computation Engines | 
+0115 | preprint         | 2021 | 10.48550/arXiv.2106.09685          | LoRA: Low-Rank Adaptation of Large Language Models | 
+0116 | preprint         | 2021 | 10.48550/arXiv.2107.09931          | -107 The Effectiveness of Intermediate-Task Training for Code-Switched Natural Language Understa | 
+0117 | preprint         | 2021 | 10.48550/arXiv.2108.00577          | 107. 语义约束方法：Logic-Consistency Text Generation from Semantic Parses | 
+0118 | webpage          | 2021 |                                    | 102.4. RoPE：RoFormer: Enhanced Transformer with Rotary Position Embedding | 
+0119 | preprint         | 2021 | 10.48550/arXiv.2103.11251          | （本质可解释模型）Interpretable Machine Learning: Fundamental Principles and 10 Grand Challenges | 
+0120 | preprint         | 2021 | 10.48550/arXiv.2103.14659          | （对齐偏差）Alignment of Language Agents | 
+0121 | journalArticle   | 2021 | 10.1609/aaai.v35i5.16523           | Graph Neural Network-Based Anomaly Detection in Multivariate Time Series | Proceedings of the AAAI Conference on Ar
+0122 | journalArticle   | 2021 | 10.3390/en14248468                 | Machine-Learning-Based Condition Assessment of Gas Turbines—A Review | Energies
+0123 | report           | 2021 |                                    | Aircraft Engine Run-to-Failure Dataset under Real Flight Conditions for Prognostics and Diagnost | NASA Ames Research Center, Moffett Field
+0124 | journalArticle   | 2021 | 10.3390/data6010005                | Aircraft Engine Run-to-Failure Dataset under Real Flight Conditions for Prognostics and Diagnost | Data
+0125 | webpage          | 2022 |                                    | TabLLM: Few-shot Classification of Tabular Data with Large Language Models | 
+0126 | webpage          | 2022 |                                    | PromptCast: A New Prompt-based Learning Paradigm for Time Series Forecasting | 
+0127 | preprint         | 2022 | 10.48550/arXiv.2207.05221          | +-（对答案自我评估）Language Models (Mostly) Know What They Know | 
+0128 | conferencePaper  | 2022 | 10.18653/v1/2022.inlg-main.25      | +107.2.0.1.1. 低温0可靠：Analogy Generation by Prompting Large Language Models: A Case Study of Instr | Proceedings of the 15th International Co
+0129 | preprint         | 2022 | 10.48550/arXiv.2211.00053          | （自我修正）Generating Sequences by Learning to Self-Correct | 
+0130 | preprint         | 2022 | 10.48550/arXiv.2107.09729          | 107 结合：What Do You Get When You Cross Beam Search with Nucleus Sampling? | 
+0131 | conferencePaper  | 2022 | 10.1145/3491102.3502030            | 107.2.0.1.2. 指出LLMs不确定性：CoAuthor: Designing a Human-AI Collaborative Writing Dataset for Explori | CHI '22: CHI Conference on Human Factors
+0132 | conferencePaper  | 2022 | 10.1109/CVPRW56347.2022.00524      | BigDetection: A Large-scale Benchmark for Improved Object Detector Pre-training | 2022 IEEE/CVF Conference on Computer Vis
+0133 | preprint         | 2022 | 10.48550/arXiv.2209.11895          | （归纳头）In-context Learning and Induction Heads | 
+0134 | preprint         | 2022 | 10.48550/arXiv.2211.00593          | （机制可解释性）Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 smal | 
+0135 | preprint         | 2022 | 10.48550/arXiv.2205.03401          | （事后解释幻觉）The Unreliability of Explanations in Few-shot Prompting for Textual Reasoning | 
+0136 | preprint         | 2022 | 10.48550/arXiv.2210.16978          | （提升文本分类性能）XMD: An End-to-End Framework for Interactive Explanation-Based Debugging of NLP Models | 
+0137 | journalArticle   | 2022 | 10.1109/JIOT.2021.3100509          | Learning Graph Structures With Transformer for Multivariate Time-Series Anomaly Detection in IoT | IEEE Internet of Things Journal
+0138 | journalArticle   | 2022 | 10.1609/aaai.v36i8.20881           | TS2Vec: Towards Universal Representation of Time Series | Proceedings of the AAAI Conference on Ar
+0139 | journalArticle   | 2022 | 10.1109/TNNLS.2021.3105827         | An Evaluation of Anomaly Detection and Diagnosis in Multivariate Time Series | IEEE Transactions on Neural Networks and
+0140 | journalArticle   | 2023 | 10.1016/j.phycom.2023.102064       | Swarmtrust: A swarm optimization-based approach to enhance trustworthiness in smart homes | Physical Communication
+0141 | webpage          | 2023 |                                    | Large Language Models are Few-Shot Health Learners | 
+0142 | webpage          | 2023 |                                    | Utilizing Language Models for Energy Load Forecasting | 
+0143 | journalArticle   | 2023 | 10.1016/j.inffus.2023.101819       | Long sequence time-series forecasting with deep learning: A survey | Information Fusion
+0144 | preprint         | 2023 | 10.48550/arXiv.2211.08412          | +（事实一致性）Evaluating the Factual Consistency of Large Language Models Through News Summarization | 
+0145 | conferencePaper  | 2023 | 10.18653/v1/2023.acl-long.34       | （多样性）Increasing Diversity While Maintaining Accuracy: Text Data Generation with Large Language M | 
+0146 | preprint         | 2023 | 10.48550/arXiv.2203.11171          | +++（自一致性）Self-Consistency Improves Chain of Thought Reasoning in Language Models | 
+0147 | preprint         | 2023 | 10.48550/arXiv.2305.18153          | ++（过度自信）Do Large Language Models Know What They Don't Know? | 
+0148 | preprint         | 2023 | 10.48550/arXiv.2303.17651          | （自我优化）Self-Refine: Iterative Refinement with Self-Feedback | 
+0149 | webpage          | 2023 |                                    | 102. √ LLaMA: Open and Efficient Foundation Language Models | 
+0150 | webpage          | 2023 |                                    | 101. √/ One Fits All:Power General Time Series Analysis by Pretrained LM | 
+0151 | journalArticle   | 2023 | 10.1609/aaai.v37i9.26317           | Are Transformers Effective for Time Series Forecasting? | Proceedings of the AAAI Conference on Ar
+0152 | conferencePaper  | 2023 | 10.1145/3580305.3599533            | TSMixer: Lightweight MLP-Mixer Model for Multivariate Time Series Forecasting | KDD '23: The 29th ACM SIGKDD Conference 
+0153 | preprint         | 2023 | 10.48550/arXiv.2210.15097          | +++++（对比解码）Contrastive Decoding: Open-ended Text Generation as Optimization | 
+0154 | preprint         | 2023 | 10.48550/arXiv.2303.08896          | (利用模型不确定性缓解幻觉)SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Generative Large | 
+0155 | preprint         | 2023 | 10.48550/arXiv.2311.03533          | （量化自然语言解释不确定性）Quantifying Uncertainty in Natural Language Explanations of Large Language Models | 
+0156 | preprint         | 2023 | 10.48550/arXiv.2307.08678          | （事后解释幻觉）Do Models Explain Themselves? Counterfactual Simulatability of Natural Language Explanat | 
+0157 | preprint         | 2023 | 10.48550/arXiv.2307.13702          | （思维链忠实度）Measuring Faithfulness in Chain-of-Thought Reasoning | 
+0158 | preprint         | 2023 | 10.48550/arXiv.2302.12813          | （决策加入检索）Check Your Facts and Try Again: Improving Large Language Models with External Knowledge  | 
+0159 | preprint         | 2023 | 10.48550/arXiv.2202.05262          | （定位事实知识）ocating and Editing Factual Associations in GPT | 
+0160 | preprint         | 2023 | 10.48550/arXiv.2210.01848          | （iPrompt）Explaining Patterns in Data with Language Models via Interpretable Autoprompting | 
+0161 | preprint         | 2023 | 10.48550/ARXIV.2312.16424          | Soft Contrastive Learning for Time Series | 
+0162 | conferencePaper  | 2023 | 10.1145/3580305.3599533            | TSMixer: Lightweight MLP-Mixer Model for Multivariate Time Series Forecasting | KDD '23: The 29th ACM SIGKDD Conference 
+0163 | journalArticle   | 2023 | 10.1016/j.energy.2023.126894       | A novel digital twin approach based on deep multimodal information fusion for aero-engine fault  | Energy
+0164 | preprint         | 2023 | 10.48550/arXiv.2010.09107          | Conformal prediction for time series | 
+0165 | preprint         | 2023 | 10.48550/arXiv.2307.16895          | Conformal PID Control for Time Series Prediction | 
+0166 | journalArticle   | 2023 | 10.3390/s23156660                  | Construction of Data-Driven Performance Digital Twin for a Real-World Gas Turbine Anomaly Detect | Sensors
+0167 | preprint         | 2023 |                                    | iTransformer: Inverted Transformers Are Effective for Time Series Forecasting | 
+0168 | conferencePaper  | 2023 |                                    | A Time Series is Worth 64 Words: Long-term Forecasting with Transformers | 
+0169 | conferencePaper  | 2023 |                                    | TimesNet: Temporal 2D-Variation Modeling for General Time Series Analysis | 
+0170 | conferencePaper  | 2024 |                                    | Large Language Models for Time Series: A Survey | 第33届国际人工智能联合会议
+0171 | webpage          | 2024 |                                    | Tapping the Potential of Large Language Models as Recommender Systems: A Comprehensive Framework | 
+0172 | webpage          | 2024 |                                    | AutoTimes: Autoregressive Time Series Forecasters via Large Language Models | 
+0173 | preprint         | 2024 | 10.48550/arXiv.2403.01548          | ++++（激活解码）In-Context Sharpness as Alerts: An Inner Representation Perspective for Hallucination  | 
+0174 | preprint         | 2024 | 10.48550/arXiv.2306.03341          | +++++ITI（特定注意力头-推理时干预）Inference-Time Intervention: Eliciting Truthful Answers from a Language Mo | 
+0175 | preprint         | 2024 | 10.48550/arXiv.2309.03883          | +++++++DoLa: Decoding by Contrasting Layers Improves Factuality in Large Language Models | 
+0176 | conferencePaper  | 2024 | 10.18653/v1/2024.naacl-short.69    | +++上下文感知解码（CAD）Trusting Your Evidence: Hallucinate Less with Context-aware Decoding | Proceedings of the 2024 Conference of th
+0177 | preprint         | 2024 | 10.48550/arXiv.2305.19187          | ++（不确定性量化）Generating with Confidence: Uncertainty Quantification for Black-box Large Language Mo | 
+0178 | conferencePaper  | 2024 | 10.18653/v1/2024.naacl-long.184    | ++107.2.0.1.3. 幻觉：区分认知不确定性与偶然不确定性：Uncertainty Quantification for In-Context Learning of Large La | NAACL-HLT 2024
+0179 | journalArticle   | 2024 | 10.1609/aaai.v38i1.27798           | ++107.2.0.3. 动态温度采样：Hot or Cold? Adaptive Temperature Sampling for Code Generation with Large La | Proceedings of the AAAI Conference on Ar
+0180 | conferencePaper  | 2024 | 10.1145/3638529.3654017            | -107.2.0.4. 温度采样策略在质量和多样性之间取平衡：LLMatic: Neural Architecture Search Via Large Language Models And | GECCO '24: Genetic and Evolutionary Comp
+0181 | preprint         | 2024 | 10.48550/arXiv.2410.20199          | ++++（LLMs 不确定性的综合框架）Rethinking the Uncertainty: A Critical Review and Analysis in the Era of Lar | 
+0182 | preprint         | 2024 | 10.48550/arXiv.2407.10457          | ++（LLM 输出一致性）The Good, The Bad, and The Greedy: Evaluation of LLMs Should Not Ignore Non-Determi | 
+0183 | preprint         | 2024 | 10.48550/arXiv.2407.14507          | +++（大模型内部一致性）Internal Consistency and Self-Feedback in Large Language Models: A Survey | 
+0184 | preprint         | 2024 | 10.48550/arXiv.2402.17811          | +++++（特定注意力头）TruthX: Alleviating Hallucinations by Editing Large Language Models in Truthful Spa | 
+0185 | webpage          | 2024 |                                    | 102.5. Toward Inference-optimal Mixture-of-Expert Large Language Models | 
+0186 | preprint         | 2024 | 10.48550/arXiv.2409.03752          | （注意力头综述）Attention Heads of Large Language Models: A Survey | 
+0187 | preprint         | 2024 | 10.48550/arXiv.2401.12794          | （不确定性测试）Benchmarking LLMs via Uncertainty Quantification | 
+0188 | preprint         | 2024 | 10.48550/arXiv.2404.15574          | +++（深层知识）Retrieval Head Mechanistically Explains Long-Context Factuality | 
+0189 | conferencePaper  | 2024 | 10.18653/v1/2024.blackboxnlp-1.15  | （Logit Attribution）An Adversarial Example for Direct Logit Attribution: Memory Management in GEL | Proceedings of the 7th BlackboxNLP Works
+0190 | conferencePaper  | 2024 | 10.18653/v1/2024.findings-emnlp.88 | （自适应对比搜索）Adaptive Contrastive Search: Uncertainty-Guided Decoding for Open-Ended Text Generation | Findings 2024
+0191 | preprint         | 2024 | 10.48550/arXiv.2402.06925          | （解码方法）A Thorough Examination of Decoding Methods in the Era of LLMs | 
+0192 | preprint         | 2024 | 10.48550/arXiv.2406.16838          | （解码优化）From Decoding to Meta-Generation: Inference-time Algorithms for Large Language Models | 
+0193 | preprint         | 2024 | 10.48550/arXiv.2312.15710          | ++++（诱导幻觉）Alleviating Hallucinations of Large Language Models through Induced Hallucinations | 
+0194 | preprint         | 2024 | 10.48550/arXiv.2311.01740          | ++(利用模型不确定性缓解幻觉)SAC3: Reliable Hallucination Detection in Black-Box Language Models via Semantic | 
+0195 | preprint         | 2024 | 10.48550/arXiv.2402.01761          | +++++（可解释性基础）Rethinking Interpretability in the Era of Large Language Models | 
+0196 | preprint         | 2024 | 10.48550/arXiv.2310.05797          | （事后归因）Are Large Language Models Post Hoc Explainers? | 
+0197 | preprint         | 2024 | 10.48550/arXiv.2310.05797          | （解释黑箱）In-Context Explainers: Harnessing LLMs for Explaining Black Box Models | 
+0198 | preprint         | 2024 | 10.48550/arXiv.2309.13340          | （自然语言解释）Towards LLM-guided Causal Explainability for Black-box Text Classifiers | 
+0199 | preprint         | 2024 | 10.48550/arXiv.2306.13063          | （表达不确定性）Can LLMs Express Their Uncertainty? An Empirical Evaluation of Confidence Elicitation in | 
+0200 | preprint         | 2024 | 10.48550/arXiv.2401.06730          | （不确定性表达）Relying on the Unreliable: The Impact of Language Models' Reluctance to Express Uncertai | 
+0201 | preprint         | 2024 | 10.48550/arXiv.2312.11681          | （提示链）Designing LLM Chains by Adapting Techniques from Crowdsourcing Workflows | 
+0202 | conferencePaper  | 2024 |                                    | Understanding and Mitigating Hallucination in Large Vision-Language Models via Modular Attributi | The Thirteenth International Conference 
+0203 | journalArticle   | 2024 | 10.1016/j.engappai.2024.108217     | A self-supervised contrastive change point detection method for industrial time series | Engineering Applications of Artificial I
+0204 | preprint         | 2024 | 10.48550/arXiv.2407.05976          | Change-Point Detection in Industrial Data Streams based on Online Dynamic Mode Decomposition wit | 
+0205 | preprint         | 2024 | 10.48550/arXiv.2405.08349          | Model-Free Unsupervised Anomaly Detection Framework in Multivariate Time-Series of Industrial Dy | 
+0206 | journalArticle   | 2024 | 10.1016/j.energy.2024.133011       | Gas turbine multi-working conditions identification and performance prediction based on deep lea | Energy
+0207 | journalArticle   | 2024 | 10.1016/j.ins.2024.121062          | Edge conditional node update graph neural network for multivariate time series anomaly detection | Information Sciences
+0208 | conferencePaper  | 2024 | 10.1109/AIxSET62544.2024.00007     | Anomaly Detection In Time Series Data Using Reinforcement Learning, Variational Autoencoder, and | 2024 Conference on AI, Science, Engineer
+0209 | journalArticle   | 2024 | 10.3390/s24020637                  | MFGAN: Multimodal Fusion for Industrial Anomaly Detection Using Attention-Based Autoencoder and  | Sensors
+0210 | journalArticle   | 2024 | 10.5281/zenodo.12665499            | IMAD-DS: A Dataset for Industrial Multi-Sensor Anomaly Detection Under Domain Shift Conditions | Zenodo
+0211 | conferencePaper  | 2024 | 10.1145/3637528.3671451            | Foundation Models for Time Series Analysis: A Tutorial and Survey | 
+0212 | journalArticle   | 2024 | 10.1016/j.cja.2023.09.024          | Intelligent fault diagnosis methods toward gas turbine: A review | Chinese Journal of Aeronautics
+0213 | preprint         | 2024 | 10.48550/arXiv.2412.20512          | Dive into Time-Series Anomaly Detection: A Decade Review | 
+0214 | journalArticle   | 2024 | 10.52202/079017-3437               | The Elephant in the Room: Towards A Reliable Time-Series Anomaly Detection Benchmark | Advances in Neural Information Processin
+0215 | journalArticle   | 2024 | 10.1109/ACCESS.2023.3349132        | A Comprehensive Survey of Deep Transfer Learning for Anomaly Detection in Industrial Time Series | IEEE Access
+0216 | preprint         | 2024 |                                    | Chronos: Learning the Language of Time Series | 
+0217 | preprint         | 2024 |                                    | Moirai: A Time Series Foundation Model for Universal Forecasting | 
+0218 | report           | 2024 |                                    | PHM North America 2024 Conference Data Challenge: Helicopter Turbine Engine Health Assessment | PHM Society Data Repository
+0219 | journalArticle   | 2024 | 10.36001/phmconf.2024.v16i1.4186   | Assessing Helicopter Turbine Engine Health: A Simple Yet Robust Probabilistic Approach | Annual Conference of the PHM Society
+0220 | preprint         | 2025 | 10.48550/arXiv.2408.17017          | +++RASC（动态自我一致性）Reasoning Aware Self-Consistency: Leveraging Reasoning Paths for Efficient LLM S | 
+0221 | preprint         | 2025 | 10.48550/arXiv.2503.13288          | +++（φ 解码）φ-Decoding: Adaptive Foresight Sampling for Balanced Inference-Time Exploration and Exp | 
+0222 | preprint         | 2025 | 10.48550/arXiv.2506.08980          | ++（自适应解码AdaDec）Towards Better Code Generation: Adaptive Decoding with Uncertainty Guidance | 
+0223 | preprint         | 2025 | 10.48550/arXiv.2310.01405          | 0与准确性相关的层（Repe）Representation Engineering: A Top-Down Approach to AI Transparency | 
+0224 | preprint         | 2025 | 10.48550/arXiv.2503.08057          | ++++107. 动态解码技术：Odysseus Navigates the Sirens' Song: Dynamic Focus Decoding for Factual and Dive | 
+0225 | preprint         | 2025 | 10.48550/arXiv.2202.00666          | ++（局部典型采样）Locally Typical Sampling | 
+0226 | preprint         | 2025 | 10.48550/arXiv.2410.11779          | --视觉107. 动态解码技术：MLLM can see? Dynamic Correction Decoding for Hallucination Mitigation | 
+0227 | preprint         | 2025 | 10.48550/ARXIV.2505.23854          | +++107.2.0.1.4. 幻觉：Revisiting Uncertainty Estimation and Calibration of Large Language Models | 
+0228 | journalArticle   | 2025 |                                    | +107.2.0.1.5. 幻觉：AN EMPIRICAL ANALYSIS OF UNCERTAINTY IN LARGE LANGUAGE MODEL EVALUATIONS | 
+0229 | preprint         | 2025 | 10.48550/ARXIV.2505.16418          | ++107.1. √ Top-P & 温度：Exploring the Relationship Between Diversity and Quality in Ad Text Genera | 
+0230 | preprint         | 2025 | 10.48550/arXiv.2408.04667          | +++（量化非确定性）Non-Determinism of "Deterministic" LLM Settings | 
+0231 | journalArticle   | 2025 | 10.1145/3697010                    | ++107.2.0.1. √ 固定温度采样（LLMs不确定性考证）：An Empirical Study of the Non-Determinism of ChatGPT in Code G | ACM Transactions on Software Engineering
+0232 | journalArticle   | 2025 | 10.1109/TKDE.2025.3526800          | Efficient Generalized Temporal Pattern Mining in Time Series Using Mutual Information | IEEE Transactions on Knowledge and Data 
+0233 | preprint         | 2025 | 10.48550/arXiv.2505.20045          | ++Uncertainty-Aware Attention Heads: Efficient Unsupervised Uncertainty Quantification for LLMs | 
+0234 | preprint         | 2025 | 10.48550/arXiv.2503.15850          | +++++（不确定性参考文献）Uncertainty Quantification and Confidence Calibration in Large Language Models: A | 
+0235 | preprint         | 2025 | 10.48550/arXiv.2506.17286          | （高效多头计算）GTA: Grouped-head latenT Attention | 
+0236 | conferencePaper  | 2025 | 10.18653/v1/2025.findings-acl.200  | ++++TokenShapley: Token Level Context Attribution with Shapley Value | Findings 2025
+0237 | preprint         | 2025 | 10.48550/arXiv.2505.23657          | ++(ActLCD)Active Layer-Contrastive Decoding Reduces Hallucination in Large Language Model Genera | 
+0238 | journalArticle   | 2025 | 10.1145/3703155                    | （幻觉综述）A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and  | ACM Transactions on Information Systems
+0239 | journalArticle   | 2025 | 10.3389/frai.2025.1609097          | （模型变异性）An overview of model uncertainty and variability in LLM-based sentiment analysis: challen | Frontiers in Artificial Intelligence
+0240 | conferencePaper  | 2025 | 10.18653/v1/2025.findings-acl.1352 | +++（不确定性感知对比解码）Uncertainty-Aware Contrastive Decoding | Findings 2025
+0241 | conferencePaper  | 2025 | 10.18653/v1/2025.findings-acl.447  | ++++（自适应分层对比解码）ALW: Adaptive Layer-Wise contrastive decoding enhancing reasoning ability in Larg | Findings 2025
+0242 | preprint         | 2025 | 10.48550/arXiv.2411.02433          | +++++（自对数演变解码）SLED: Self Logits Evolution Decoding for Improving Factuality in Large Language Mo | 
+0243 | preprint         | 2025 | 10.48550/arXiv.2510.12137          | （不确定性量化）Credal Transformer: A Principled Approach for Quantifying and Mitigating Hallucinations  | 
+0244 | conferencePaper  | 2025 | 10.18653/v1/2025.emnlp-main.346    | （稀疏自编码器）Route Sparse Autoencoder to Interpret Large Language Models | EMNLP 2025
+0245 | preprint         | 2025 | 10.48550/arXiv.2407.19200          | （-）On Behalf of the Stakeholders: Trends in NLP Model Interpretability in the Era of LLMs | 
+0246 | preprint         | 2025 | 10.48550/arXiv.2511.19265          | Unboxing the Black Box: Mechanistic Interpretability for Algorithmic Understanding of Neural Net | 
+0247 | preprint         | 2025 | 10.48550/arXiv.2505.23583          | Improving Time Series Forecasting via Instance-aware Post-hoc Revision | 
+0248 | preprint         | 2025 | 10.48550/arXiv.2411.12118          | （注意力原理）Mechanism and Emergence of Stacked Attention Heads in Multi-Layer Transformers | 
+0249 | journalArticle   | 2025 | 10.1038/s41746-025-01670-7         | A framework to assess clinical safety and hallucination rates of LLMs for medical text summarisa | npj Digital Medicine
+0250 | journalArticle   | 2025 |                                    | HalluLens: LLM Hallucination Benchmark | 
+0251 | conferencePaper  | 2025 | 10.1145/3717823.3718108            | On the Limits of Language Generation: Trade-Offs between Hallucination and Mode-Collapse | Association for Computing Machinery
+0252 | preprint         | 2025 | 10.48550/arXiv.2512.18623          | LLM-CAS: Dynamic Neuron Perturbation for Real-Time Hallucination Correction | 
+0253 | preprint         | 2025 | 10.48550/arXiv.2512.01797          | H-Neurons: On the Existence, Impact, and Origin of Hallucination-Associated Neurons in LLMs | 
+0254 | journalArticle   | 2025 | 10.63313/JCSFT.9019                | Architecting Trustworthy LLMs: A Unified TRUST Framework for Mitigating AI Hallucination | Journal of Computer Science and Frontier
+0255 | preprint         | 2025 | 10.48550/ARXIV.2510.24476          | Mitigating Hallucination in Large Language Models (LLMs): An Application-Oriented Survey on RAG, | 
+0256 | preprint         | 2025 | 10.48550/arXiv.2503.09516          | Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning | 
+0257 | preprint         | 2025 | 10.48550/ARXIV.2509.02547          | The Landscape of Agentic Reinforcement Learning for LLMs: A Survey | 
+0258 | journalArticle   | 2025 | 10.1007/s42524-025-4109-z          | Change-point detection with deep learning: A review | Frontiers of Engineering Management
+0259 | preprint         | 2025 | 10.48550/ARXIV.2510.03911          | THEMIS: Unlocking Pretrained Knowledge with Foundation Model Embeddings for Anomaly Detection in | 
+0260 | preprint         | 2025 | 10.48550/ARXIV.2508.18474          | DRTA: Dynamic Reward Scaling for Reinforcement Learning in Time Series Anomaly Detection | 
+0261 | preprint         | 2025 | 10.48550/ARXIV.2511.12351          | Dynamic Reward Scaling for Multivariate Time Series Anomaly Detection: A VAE-Enhanced Reinforcem | 
+0262 | preprint         | 2025 | 10.48550/arXiv.2510.13694          | Information-Theoretic Reward Modeling for Stable RLHF: Detecting and Mitigating Reward Hacking | 
+0263 | preprint         | 2025 | 10.48550/arXiv.2509.02844          | Conformal Prediction for Time-series Forecasting with Change Points | 
+0264 | journalArticle   | 2025 | 10.1007/s40194-024-01857-8         | Weld penetration state identification based on time series multi-source data fusion | Welding in the World
+0265 | journalArticle   | 2025 | 10.21595/marc.2025.24728           | Sensor data fusion and cutting tool status recognition by k-means clustering | Maintenance, Reliability and Condition M
+0266 | journalArticle   | 2025 | 10.1007/s10462-025-11401-9         | Deep learning for multivariate time series anomaly detection: an evaluation of reconstruction-ba | Artificial Intelligence Review
+0267 | preprint         | 2025 | 10.48550/arXiv.2504.04011          | Foundation Models for Time Series: A Survey | 
+0268 | journalArticle   | 2025 | 10.1016/j.apenergy.2025.126801     | Comprehensive review of gas turbine fault diagnostic strategies | Applied Energy
+0269 | journalArticle   | 2025 | 10.1007/s10462-025-11401-9         | Deep learning for multivariate time series anomaly detection: an evaluation of reconstruction-ba | Artificial Intelligence Review
+0270 | preprint         | 2025 | 10.48550/arXiv.2510.15821          | Chronos-2: From Univariate to Universal Forecasting | 
+0271 | preprint         | 2026 | 10.48550/arXiv.2604.27859          | Rethinking Agentic Reinforcement Learning In Large Language Models | 
+0272 | preprint         | 2026 | 10.48550/arXiv.2604.20122          | Adaptive Conformal Anomaly Detection with Time Series Foundation Models for Signal Monitoring | 
+0273 | journalArticle   | 2026 | 10.1007/s10462-026-11532-7         | Graph neural networks for anomaly detection: a systematic review of dynamic temporal approaches | Artificial Intelligence Review
+0274 | preprint         | 2026 | 10.48550/ARXIV.2601.02511          | LLM-Enhanced Reinforcement Learning for Time Series Anomaly Detection | 
+0275 | bookSection      | 2026 | 10.1007/978-3-032-05435-7_17       | CoCAI: Copula-based Conformal Anomaly Identification for Multivariate Time-Series | 
+0276 | preprint         | 2026 | 10.48550/arXiv.2505.01783          | Online Conformal Anomaly Detection with Prediction-Powered Data Acquisition | 
+0277 | journalArticle   | 2026 | 10.1016/j.energy.2025.139701       | A novel dual-knowledge embedded graph convolutional network method combining knowledge quantific | Energy
+0278 | journalArticle   | 2026 | 10.3390/en19071665                 | A Multi-Attention Gated Fusion and Physics-Informed Model for Steam Turbine Regulating-Stage Fau | Energies
+0279 | conferencePaper  | 2026 | 10.1145/3795154.3795248            | Intelligent Anomaly Detection with Attention-Based Fusion of Multi-Source Heterogeneous Data | ICCSMT '25
+0280 | preprint         | 2026 | 10.48550/arXiv.2604.13928          | Unsupervised Anomaly Detection in Process-Complex Industrial Time Series: A Real-World Case Stud | 
+0281 | journalArticle   | 2026 | 10.1016/j.ress.2025.111894         | An anomaly detection method for gas turbines in power plants using conditional variational autoe | Reliability Engineering & System Safety
+0282 | preprint         | 2026 | 10.36227/techrxiv.176978429.902358 | From Pre-training to Post-training: A Survey on Time Series Foundation Models | 
+0283 | conferencePaper  | 2026 | 10.1145/3773966.3777914            | A Comprehensive Guide to Time-Series Anomaly Detection | WSDM '26
+0284 | journalArticle   | 2026 | 10.1007/s10462-026-11532-7         | Graph neural networks for anomaly detection: a systematic review of dynamic temporal approaches | Artificial Intelligence Review
+0285 | journalArticle   | 2027 | 10.1016/j.inffus.2026.104601       | Empowering time series analysis with foundation models: A comprehensive survey | Information Fusion

@@ -1,0 +1,220 @@
+8}.
+
+\bibitem[Ye et~al.(2026)Ye, Yu, Zhang, Wang, Li, and Tsung]{ye2026survey}
+Ye J, Yu Y, Zhang W, et~al.
+\newblock Empowering time series analysis with foundation models: A
+  comprehensive survey\allowbreak[J].
+\newblock Information Fusion, 2026, 137: 104601.
+\newblock DOI: \doi{10.1016/j.inffus.2026.104601}.
+
+\bibitem[Liang et~al.(2024)Liang, Wen, Nie, Jiang, Jin, Song, Pan, and
+  Wen]{liang2024foundation}
+Liang Y, Wen H, Nie Y, et~al.
+\newblock Foundation models for time series analysis: A tutorial and
+  survey\allowbreak[C]. \allowbreak
+Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data
+  Mining.
+\newblock 2024: 6555-6565.
+\newblock DOI: \doi{10.1145/3637528.3671451}.
+
+\bibitem[Kottapalli et~al.(2025)Kottapalli, Hubli, Chandrashekhara, Jain,
+  Hubli, Botla, and Doddaiah]{kottapalli2025foundation}
+Kottapalli S~R~K, Hubli K, Chandrashekhara S, et~al.
+\newblock Foundation models for time series: A survey\allowbreak[Z].
+\newblock 2025.
+
+\bibitem[Chen et~al.(2023)Chen, Ma, Li, Wang, and Li]{chen2023longsequence}
+Chen Z, Ma M, Li T, et~al.
+\newblock Long sequence time-series forecasting with deep learning: A
+  survey\allowbreak[J].
+\newblock Information Fusion, 2023, 97: 101819.
+\newblock DOI: \doi{10.1016/j.inffus.2023.101819}.
+
+\bibitem[Zhang et~al.(2024)Zhang, Chowdhury, Gupta, and Shang]{zhang2024llmts}
+Zhang X, Chowdhury R~R, Gupta R~K, et~al.
+\newblock Large language models for time series: A survey\allowbreak[C].
+  \allowbreak
+Proceedings of the 33rd International Joint Conference on Artificial
+  Intelligence.
+\newblock 2024.
+
+\bibitem[Zeng et~al.(2023)Zeng, Chen, Zhang, and Xu]{zeng2023dlinear}
+Zeng A, Chen M, Zhang L, et~al.
+\newblock Are transformers effective for time series
+  forecasting?\allowbreak[J].
+\newblock Proceedings of the AAAI Conference on Artificial Intelligence, 2023,
+  37\allowbreak (9): 11121-11128.
+\newblock DOI: \doi{10.1609/aaai.v37i9.26317}.
+
+\bibitem[Ekambaram et~al.(2023)Ekambaram, Jati, Nguyen, Sinthong, and
+  Kalagnanam]{ekambaram2023tsmixer}
+Ekambaram V, Jati A, Nguyen N, et~al.
+\newblock Tsmixer: Lightweight mlp-mixer model for multivariate time series
+  forecasting\allowbreak[C]. \allowbreak
+KDD '23: The 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining.
+\newblock 2023: 459-469.
+\newblock DOI: \doi{10.1145/3580305.3599533}.
+
+\bibitem[Yue et~al.(2022)Yue, Wang, Duan, Yang, Huang, Tong, and
+  Xu]{yue2022ts2vec}
+Yue Z, Wang Y, Duan J, et~al.
+\newblock {TS2Vec}: Towards universal representation of time
+  series\allowbreak[C]. \allowbreak
+Proceedings of the AAAI Conference on Artificial Intelligence: volume~36.
+\newblock 2022: 8980-8987.
+\newblock DOI: \doi{10.1609/aaai.v36i8.20881}.
+
+\bibitem[Dong et~al.(2023)Dong, Wu, Zhang, Zhang, Wang, and
+  Long]{dong2023simmtm}
+Dong J, Wu H, Zhang H, et~al.
+\newblock Simmtm: A simple pre-training framework for masked time-series
+  modeling\allowbreak[C]. \allowbreak
+Advances in Neural Information Processing Systems 36.
+\newblock 2023.
+
+\bibitem[Lee et~al.(2023)Lee, Park, and Lee]{lee2023soft}
+Lee S, Park T, Lee K.
+\newblock Soft contrastive learning for time series\allowbreak[Z].
+\newblock 2023.
+
+\bibitem[Lorik~Yadav et~al.(2025)Lorik~Yadav, Sarveswaran, Sundaramahalingam,
+  and Venugopalan]{themis2025}
+Lorik~Yadav M, Sarveswaran K, Sundaramahalingam N, et~al.
+\newblock {THEMIS}: Unlocking pretrained knowledge with foundation model
+  embeddings for anomaly detection in time series\allowbreak[Z].
+\newblock 2025.
+
+\bibitem[Angelopoulos et~al.(2023)Angelopoulos, Candes, and
+  Tibshirani]{angelopoulos2023conformal}
+Angelopoulos A~N, Candes E~J, Tibshirani R~J.
+\newblock Conformal pid control for time series prediction\allowbreak[Z].
+\newblock 2023.
+
+\bibitem[Pearson et~al.(2026)Pearson, Zanello, Russo, Bortolussi, and
+  Cairoli]{pearson2026cocai}
+Pearson N~A, Zanello F, Russo D, et~al.
+\newblock Cocai: Copula-based conformal anomaly identification for multivariate
+  time-series\allowbreak[M]. \allowbreak
+Lecture Notes in Computer Science.
+\newblock 2026: 296-316.
+\newblock DOI: \doi{10.1007/978-3-032-05435-7_17}.
+
+\bibitem[Augusti et~al.(2024)Augusti, Albertini, Esmer, Sannino, and
+  Bernardini]{augusti2024imad}
+Augusti F, Albertini D, Esmer K, et~al.
+\newblock Imad-ds: A dataset for industrial multi-sensor anomaly detection
+  under domain shift conditions\allowbreak[EB].
+\newblock 2024.
+\newblock DOI: \doi{10.5281/zenodo.12665499}.
+
+\bibitem[Liu et~al.(2024{\natexlab{d}})Liu, Hou, Sa, Wang, Xin, and
+  Tan]{liuzhenyu2024}
+Liu Z, Hou M, Sa G, et~al.
+\newblock Gas turbine multi-working conditions identification and performance
+  prediction based on deep learning and knowledge\allowbreak[J].
+\newblock Energy, 2024{\natexlab{d}}, 308: 133011.
+\newblock DOI: \doi{10.1016/j.energy.2024.133011}.
+
+\bibitem[Perez et~al.(2018)Perez, Strub, de~Vries, Dumoulin, and
+  Courville]{perez2018film}
+Perez E, Strub F, de~Vries H, et~al.
+\newblock {FiLM}: Visual reasoning with a general conditioning
+  layer\allowbreak[C]. \allowbreak
+Proceedings of the AAAI Conference on Artificial Intelligence.
+\newblock 2018.
+
+\bibitem[Ulyanov et~al.(2016)Ulyanov, Vedaldi, and Lempitsky]{ulyanov2016}
+Ulyanov D, Vedaldi A, Lempitsky V.
+\newblock Instance normalization: The missing ingredient for fast
+  stylization\allowbreak[Z].
+\newblock 2016.
+
+\bibitem[Wu et~al.(2018)Wu and He]{wu2018gn}
+Wu Y, He K.
+\newblock Group normalization\allowbreak[M]. \allowbreak
+Lecture Notes in Computer Science.
+\newblock 2018: 3-19.
+\newblock DOI: \doi{10.1007/978-3-030-01261-8_1}.
+
+\bibitem[Kim et~al.(2022)Kim, Kim, Tae, Park, Choi, and Choo]{kim2022revin}
+Kim T, Kim J, Tae Y, et~al.
+\newblock Reversible instance normalization for accurate time-series
+  forecasting against distribution shift\allowbreak[C]. \allowbreak
+International Conference on Learning Representations.
+\newblock 2022.
+
+\bibitem[Sun et~al.(2016)Sun and Saenko]{sun2016coral}
+Sun B, Saenko K.
+\newblock Deep coral: Correlation alignment for deep domain
+  adaptation\allowbreak[M]. \allowbreak
+Lecture Notes in Computer Science.
+\newblock 2016: 443-450.
+\newblock DOI: \doi{10.1007/978-3-319-49409-8_35}.
+
+\bibitem[Tzeng et~al.(2017)Tzeng, Hoffman, Saenko, and Darrell]{tzeng2017adda}
+Tzeng E, Hoffman J, Saenko K, et~al.
+\newblock Adversarial discriminative domain adaptation\allowbreak[C].
+  \allowbreak
+2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR).
+\newblock 2017: 2962-2971.
+\newblock DOI: \doi{10.1109/CVPR.2017.316}.
+
+\bibitem[Chao et~al.(2021)Chao, Kulkarni, Goebel, and Fink]{ariaschao2021}
+Chao M~A, Kulkarni C, Goebel K, et~al.
+\newblock Aircraft engine run-to-failure dataset under real flight conditions
+  for prognostics and diagnostics\allowbreak[J].
+\newblock Data, 2021, 6\allowbreak (1): 5.
+
+\bibitem[Saxena et~al.(2008)Saxena, Goebel, Simon, and Eklund]{saxena2008}
+Saxena A, Goebel K, Simon D, et~al.
+\newblock Damage propagation modeling for aircraft engine run-to-failure
+  simulation\allowbreak[C]. \allowbreak
+Proceedings of the 2008 International Conference on Prognostics and Health
+  Management.
+\newblock 2008: 1-9.
+\newblock DOI: \doi{10.1109/PHM.2008.4711429}.
+
+\bibitem[Dietterich(1998)]{dietterich1998}
+Dietterich T~G.
+\newblock Approximate statistical tests for comparing supervised classification
+  learning algorithms\allowbreak[J].
+\newblock Neural Computation, 1998, 10\allowbreak (7): 1895-1923.
+\newblock DOI: \doi{10.1162/089976698300017197}.
+
+\bibitem[Hochreiter et~al.(1997)Hochreiter and Schmidhuber]{hochreiter1997}
+Hochreiter S, Schmidhuber J.
+\newblock Long short-term memory\allowbreak[J].
+\newblock Neural Computation, 1997, 9\allowbreak (8): 1735-1780.
+\newblock DOI: \doi{10.1162/neco.1997.9.8.1735}.
+
+\bibitem[Pascanu et~al.(2013)Pascanu, Mikolov, and
+  Bengio]{pascanu2013difficulty}
+Pascanu R, Mikolov T, Bengio Y.
+\newblock On the difficulty of training recurrent neural
+  networks\allowbreak[C]. \allowbreak
+Proceedings of the 30th International Conference on Machine Learning.
+\newblock 2013: 1310-1318.
+
+\bibitem[Zhou et~al.(2021)Zhou, Zhang, Peng, Zhang, Li, Xiong, and
+  Zhang]{zhou2021informer}
+Zhou H, Zhang S, Peng J, et~al.
+\newblock Informer: Beyond efficient transformer for long sequence time-series
+  forecasting\allowbreak[C]. \allowbreak
+Proceedings of the AAAI Conference on Artificial Intelligence.
+\newblock 2021: 11106-11115.
+\newblock DOI: \doi{10.1609/aaai.v35i12.17325}.
+
+\bibitem[LeCun et~al.(2015)LeCun, Bengio, and Hinton]{lecun2015}
+LeCun Y, Bengio Y, Hinton G.
+\newblock Deep learning\allowbreak[J].
+\newblock Nature, 2015, 521\allowbreak (7553): 436-444.
+\newblock DOI: \doi{10.1038/nature14539}.
+
+\bibitem[Bengio et~al.(2013)Bengio, Courville, and Vincent]{bengio2013}
+Bengio Y, Courville A, Vincent P.
+\newblock Representation learning: A review and new perspectives\allowbreak[J].
+\newblock IEEE Transactions on Pattern Analysis and Machine Intelligence, 2013,
+  35\allowbreak (8): 1798-1828.
+\newblock DOI: \doi{10.1109/TPAMI.2013.50}.
+
+\end{thebibliography}

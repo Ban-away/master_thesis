@@ -1,0 +1,54 @@
+liang2024foundation      | Foundation Models for Time Series Analysis: A Tutorial and Survey | Proceedings of the 30th ACM SIGKDD Conference on Knowledge Discovery and Data Mining
+kottapalli2025foundation | Foundation Models for Time Series: A Survey | 
+munir2019deepant         | {DeepAnT}: A Deep Learning Approach for Unsupervised Anomaly Detection in Time Series | IEEE Access
+garg2022evaluation       | An Evaluation of Anomaly Detection and Diagnosis in Multivariate Time Series | IEEE Transactions on Neural Networks and Learning Systems
+yan2019combustor         | On Accurate and Reliable Anomaly Detection for Gas Turbine Combustors: A Deep Learning Approach | 
+han2024helicopter        | Assessing Helicopter Turbine Engine Health: A Simple Yet Robust Probabilistic Approach | Proceedings of the Annual Conference of the PHM Society
+paparrizos2026guide      | A Comprehensive Guide to Time-Series Anomaly Detection | Proceedings of the ACM International Conference on Web Search and Data Mining
+yan2024transfer          | A Comprehensive Survey of Deep Transfer Learning for Anomaly Detection in Industrial Time Series: Methods, Applications, and Directions | IEEE Access
+ares2026gnnreview        | Graph neural networks for anomaly detection: a systematic review of dynamic temporal approaches | Artificial Intelligence Review
+pascanu2013difficulty    | On the Difficulty of Training Recurrent Neural Networks | Proceedings of the 30th International Conference on Machine Learning
+wadinger2024changepoint  | Change-Point Detection in Industrial Data Streams based on Online Dynamic Mode Decomposition with Control | 
+alamir2024model          | Model-Free Unsupervised Anomaly Detection Framework in Multivariate Time-Series of Industrial Dynamical Systems | 
+dong2023simmtm           | {{SimMTM}: A Simple Pre-Training Framework for Masked Time-Series Modeling} | Advances in Neural Information Processing Systems 36
+lee2023soft              | Soft Contrastive Learning for Time Series | 
+ekambaram2023tsmixer     | {{TSMixer}: Lightweight {MLP}-Mixer Model for Multivariate Time Series Forecasting} | KDD '23: The 29th ACM SIGKDD Conference on Knowledge Discovery and Data Mining
+ma2026steam              | A Multi-Attention Gated Fusion and Physics-Informed Model for Steam Turbine Regulating-Stage Fault Detection | Energies
+wang2025weld             | Weld penetration state identification based on time series multi-source data fusion | Welding in the World
+hasanlu2025sensor        | Sensor data fusion and cutting tool status recognition by k-means clustering | Maintenance, Reliability and Condition Monitoring
+qu2024mfgan              | {{MFGAN}: Multimodal Fusion for Industrial Anomaly Detection Using Attention-Based Autoencoder and Generative Adversarial Network} | Sensors
+khaleghi2013multisensor  | Multisensor data fusion: A review of the state-of-the-art | Information Fusion
+chen2022graphstructure   | Learning Graph Structures With Transformer for Multivariate Time-Series Anomaly Detection in {IoT} | IEEE Internet of Things Journal
+jo2024edge               | Edge conditional node update graph neural network for multivariate time series anomaly detection | Information Sciences
+krasnikov2026unsupervised | Unsupervised Anomaly Detection in Process-Complex Industrial Time Series: A Real-World Case Study | 
+augusti2024imad          | {{IMAD-DS}: A Dataset for Industrial Multi-Sensor Anomaly Detection Under Domain Shift Conditions} | 
+pearson2026cocai         | {{CoCAI}: Copula-based Conformal Anomaly Identification for Multivariate Time-Series} | Lecture Notes in Computer Science
+angelopoulos2023conformal | Conformal {PID} Control for Time Series Prediction | 
+zhang2024llmts           | Large Language Models for Time Series: A Survey | Proceedings of the 33rd International Joint Conference on Artificial Intelligence
+chen2023longsequence     | Long sequence time-series forecasting with deep learning: A survey | Information Fusion
+zeng2023dlinear          | Are Transformers Effective for Time Series Forecasting? | Proceedings of the AAAI Conference on Artificial Intelligence
+chandola2009             | Anomaly detection | ACM Computing Surveys
+ruff2021                 | A Unifying Review of Deep and Shallow Anomaly Detection | Proceedings of the IEEE
+goldstein2016            | A Comparative Evaluation of Unsupervised Anomaly Detection Algorithms for Multivariate Data | PLOS ONE
+hodge2004                | A Survey of Outlier Detection Methodologies | Artificial Intelligence Review
+killick2012              | Optimal Detection of Changepoints With a Linear Computational Cost | Journal of the American Statistical Association
+park2018                 | A Multimodal Anomaly Detector for Robot-Assisted Feeding Using an {LSTM}-Based Variational Autoencoder | IEEE Robotics and Automation Letters
+su2019                   | Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Neural Network | Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining
+audibert2020             | {USAD} | Proceedings of the 26th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining
+hundman2018              | Detecting Spacecraft Anomalies Using {LSTMs} and Nonparametric Dynamic Thresholding | Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery \& Data Mining
+ahmad2017                | Unsupervised real-time anomaly detection for streaming data | Neurocomputing
+zhang2019madgan          | A Deep Neural Network for Unsupervised Anomaly Detection and Diagnosis in Multivariate Time Series Data | Proceedings of the AAAI Conference on Artificial Intelligence
+zhao2020mtadgat          | Multivariate Time-Series Anomaly Detection via Graph Attention Network | 2020 IEEE International Conference on Data Mining (ICDM)
+hochreiter1997           | Long Short-Term Memory | Neural Computation
+zhou2021informer         | Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting | Proceedings of the AAAI Conference on Artificial Intelligence
+wu2018gn                 | Group Normalization | Lecture Notes in Computer Science
+jardine2006              | A review on machinery diagnostics and prognostics implementing condition-based maintenance | Mechanical Systems and Signal Processing
+lei2020                  | Applications of machine learning to machine fault diagnosis: A review and roadmap | Mechanical Systems and Signal Processing
+fink2020                 | Potential, challenges and future directions for deep learning in prognostics and health management applications | Engineering Applications of Artificial Intelligence
+sun2016coral             | Deep {CORAL}: Correlation Alignment for Deep Domain Adaptation | Lecture Notes in Computer Science
+tzeng2017adda            | Adversarial Discriminative Domain Adaptation | 2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)
+saito2015                | The Precision-Recall Plot Is More Informative than the {ROC} Plot When Evaluating Binary Classifiers on Imbalanced Datasets | PLOS ONE
+davis2006                | The relationship between Precision-Recall and {ROC} curves | Proceedings of the 23rd international conference on Machine learning - ICML '06
+dietterich1998           | Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms | Neural Computation
+lecun2015                | Deep learning | Nature
+bengio2013               | Representation Learning: A Review and New Perspectives | IEEE Transactions on Pattern Analysis and Machine Intelligence

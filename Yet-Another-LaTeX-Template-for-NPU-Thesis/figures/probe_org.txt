@@ -1,0 +1,29 @@
+main has 基石: False | idx: -1
+main has 理论基础与数据: False
+tikz exists: True
+tikz 基石: False
+---- tikz around 第2章 ----
+变退化隐蔽难检、异常样本稀缺
+};
+
+% 研究目标
+\node[boxg, minimum width=146mm, text width=141mm] at (75mm,-13mm) (goal) {
+  \textbf{目标}\quad 构建 \textbf{Chronos-FRD}，按工况重建基准，对渐变退化敏感
+};
+\draw[arrow] (problem) -- (goal);
+
+% 三列方法章（宽度统一 44mm）
+\node[box, minimum width=44mm, text width=41mm] at (25mm,-38mm) (ch2) {
+  \textbf{第2章}\\[0.8mm]理论基础与数据\\[0.8mm]\footnotesize
+  时序大模型结构\\变分推断基础\\燃机测点与工况
+};
+\node[boxg, minimum width=44mm, text width=41mm] at (75mm,-38mm) (ch3) {
+  \textbf{第3章}\\[0.8mm]异常检测框架\\[0.8mm]\footnotesize
+  恒等映射替代归一化\\变分隐空间重构\\分数构造与阈值
+};
+\node[boxo, minimum width=44mm, text width=41mm] at (125mm,-38mm) (ch4) {
+  \textbf{第4章}\\[0.8mm]工况重构基准\\[0.8mm]\footnotesize
+  四维工况条件\\FiLM 仿射调制\\640 参数注入
+};
+
+\draw[arr

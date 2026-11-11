@@ -1,0 +1,525 @@
+@article{tahan2017,
+  author  = {Tahan, Mohammadreza and Tsoutsanis, Elias and Muhammad, Masdi and Abdul Karim, Zainal Ambri},
+  title   = {Performance-based health monitoring, diagnostics and prognostics for condition-based maintenance of gas turbines: A review},
+  journal = {Applied Energy},
+  year    = {2017},
+  volume  = {198},
+  pages   = {122--144},
+  doi     = {10.1016/j.apenergy.2017.04.048}
+}
+
+@article{soleimani2025,
+  author  = {Soleimani, Mohammadjavad and Irani, Fatemeh Negar and Yadegar, Meysam and Meskin, Nader},
+  title   = {Comprehensive review of gas turbine fault diagnostic strategies},
+  journal = {Applied Energy},
+  year    = {2025},
+  volume  = {401},
+  pages   = {126801},
+  doi     = {10.1016/j.apenergy.2025.126801}
+}
+
+@article{liuxiaofeng2024,
+  author  = {Liu, Xiaofeng and Chen, Yingjie and Xiong, Liuqi and Wang, Jianhua and Luo, Chenshuang and Zhang, Liming and Wang, Kehuan},
+  title   = {Intelligent fault diagnosis methods toward gas turbine: A review},
+  journal = {Chinese Journal of Aeronautics},
+  year    = {2024},
+  volume  = {37},
+  number  = {4},
+  pages   = {93--120},
+  doi     = {10.1016/j.cja.2023.09.024}
+}
+
+@article{decastrocros2021,
+  author  = {de Castro-Cros, Mart{\'\i} and Velasco, Manel and Angulo, Cecilio},
+  title   = {Machine-learning-based condition assessment of gas turbines: A review},
+  journal = {Energies},
+  year    = {2021},
+  volume  = {14},
+  number  = {24},
+  pages   = {8468},
+  doi     = {10.3390/en14248468}
+}
+
+@article{chenjinwei2026,
+  author  = {Chen, Jinwei and Hu, Zhenchao and Chen, Yifan and Zhang, Huisheng},
+  title   = {A novel dual-knowledge embedded graph convolutional network method combining knowledge quantification for gas turbine gas path analysis},
+  journal = {Energy},
+  year    = {2026},
+  volume  = {342},
+  pages   = {139701},
+  doi     = {10.1016/j.energy.2025.139701}
+}
+
+@article{huang2023,
+  author  = {Huang, Yufeng and Tao, Jun and Sun, Gang and Wu, Tengyun and Yu, Liling and Zhao, Xinbin},
+  title   = {A novel digital twin approach based on deep multimodal information fusion for aero-engine fault diagnosis},
+  journal = {Energy},
+  year    = {2023},
+  volume  = {270},
+  pages   = {126894},
+  doi     = {10.1016/j.energy.2023.126894}
+}
+
+@article{page1954,
+  author  = {Page, E. S.},
+  title   = {Continuous inspection schemes},
+  journal = {Biometrika},
+  year    = {1954},
+  volume  = {41},
+  number  = {1/2},
+  pages   = {100--115}
+}
+
+@article{scholkopf2001,
+  author  = {Sch{\"o}lkopf, Bernhard and Platt, John C. and Shawe-Taylor, John and Smola, Alex J. and Williamson, Robert C.},
+  title   = {Estimating the support of a high-dimensional distribution},
+  journal = {Neural Computation},
+  year    = {2001},
+  volume  = {13},
+  number  = {7},
+  pages   = {1443--1471},
+  doi     = {10.1162/089976601750264543}
+}
+
+@inproceedings{breunig2000,
+  author    = {Breunig, Markus M. and Kriegel, Hans-Peter and Ng, Raymond T. and Sander, J{\"o}rg},
+  title     = {{LOF}: Identifying density-based local outliers},
+  booktitle = {Proceedings of the 2000 ACM SIGMOD International Conference on Management of Data},
+  year      = {2000},
+  pages     = {93--104},
+  doi       = {10.1145/335191.335388}
+}
+
+@inproceedings{ramaswamy2000,
+  author    = {Ramaswamy, Sridhar and Rastogi, Raghav and Shim, Kyuseok},
+  title     = {Efficient algorithms for mining outliers from large data sets},
+  booktitle = {Proceedings of the 2000 ACM SIGMOD International Conference on Management of Data},
+  year      = {2000},
+  pages     = {427--438},
+  doi       = {10.1145/342009.335437}
+}
+
+@inproceedings{liu2008iforest,
+  author    = {Liu, Fei Tony and Ting, Kai Ming and Zhou, Zhi-Hua},
+  title     = {Isolation forest},
+  booktitle = {Proceedings of the 8th IEEE International Conference on Data Mining},
+  year      = {2008},
+  pages     = {413--422},
+  doi       = {10.1109/ICDM.2008.17}
+}
+
+@inproceedings{ester1996,
+  author    = {Ester, Martin and Kriegel, Hans-Peter and Sander, J{\"o}rg and Xu, Xiaowei},
+  title     = {A density-based algorithm for discovering clusters in large spatial databases with noise},
+  booktitle = {Proceedings of the 2nd International Conference on Knowledge Discovery and Data Mining},
+  year      = {1996},
+  pages     = {226--231}
+}
+
+@article{xuru2025,
+  author  = {Xu, Ruiyu and Song, Zheren and Wu, Jianguo and Wang, Chao and Zhou, Shiyu},
+  title   = {Change-point detection with deep learning: A review},
+  journal = {Frontiers of Engineering Management},
+  year    = {2025},
+  volume  = {12},
+  number  = {1},
+  pages   = {154--176},
+  doi     = {10.1007/s42524-025-4109-z}
+}
+
+@article{bao2024,
+  author  = {Bao, Xiangyu and Chen, Liang and Zhong, Jingshu and Wu, Dianliang and Zheng, Yu},
+  title   = {A self-supervised contrastive change point detection method for industrial time series},
+  journal = {Engineering Applications of Artificial Intelligence},
+  year    = {2024},
+  volume  = {133},
+  pages   = {108217},
+  doi     = {10.1016/j.engappai.2024.108217}
+}
+
+@techreport{ancho2015,
+  author      = {An, Jinhwa and Cho, Sungzoon},
+  title       = {Variational autoencoder based anomaly detection using reconstruction probability},
+  institution = {Seoul National University},
+  address     = {Seoul},
+  year        = {2015},
+  type        = {Technical Report}
+}
+
+@inproceedings{kingma2014,
+  author    = {Kingma, Diederik P. and Welling, Max},
+  title     = {Auto-encoding variational {B}ayes},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2014}
+}
+
+@misc{malhotra2016,
+  author       = {Malhotra, Pankaj and Ramakrishnan, Anusha and Anand, Gaurangi and Vig, Lov and Agarwal, Puneet and Shroff, Ganesh},
+  title        = {{LSTM}-based encoder-decoder for multi-sensor anomaly detection},
+  howpublished = {arXiv:1607.00148},
+  year         = {2016}
+}
+
+@article{tuli2022,
+  author  = {Tuli, Shreshth and Casale, Giuliano and Jennings, Nicholas R.},
+  title   = {{TranAD}: Deep transformer networks for anomaly detection in multivariate time series data},
+  journal = {Proceedings of the VLDB Endowment},
+  year    = {2022},
+  volume  = {15},
+  number  = {6},
+  pages   = {1201--1214},
+  doi     = {10.14778/3514061.3514067}
+}
+
+@inproceedings{xu2022anomaly,
+  author    = {Xu, Jiehui and Wu, Haixu and Wang, Jianmin and Long, Mingsheng},
+  title     = {Anomaly {T}ransformer: Time series anomaly detection with association discrepancy},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2022}
+}
+
+@inproceedings{deng2021,
+  author    = {Deng, Ailin and Hooi, Bryan},
+  title     = {Graph neural network-based anomaly detection in multivariate time series},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2021},
+  volume    = {35},
+  number    = {5},
+  pages     = {4027--4035},
+  doi       = {10.1609/aaai.v35i5.16523}
+}
+
+@inproceedings{nie2023patchtst,
+  author    = {Nie, Yuqi and Nguyen, Nam H. and Sinthong, Phanwadee and Kalagnanam, Jayant},
+  title     = {A time series is worth 64 words: Long-term forecasting with transformers},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2023}
+}
+
+@inproceedings{wu2023timesnet,
+  author    = {Wu, Haixu and Hu, Tengge and Liu, Yong and Zhou, Hangrui and Wang, Jianmin and Long, Mingsheng},
+  title     = {{TimesNet}: Temporal {2D}-variation modeling for general time series analysis},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2023}
+}
+
+@inproceedings{liu2024itransformer,
+  author    = {Liu, Yong and Hu, Tengge and Zhang, Haoran and Wu, Haixu and Wang, Shiyu and Ma, Lintao and Long, Mingsheng},
+  title     = {{iTransformer}: Inverted transformers are effective for time series forecasting},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2024}
+}
+
+@article{yahya2025,
+  author  = {Yahya, Mohammed A. and Moya, Antonio R. and Ventura, Sebasti{\'a}n},
+  title   = {Deep learning for multivariate time series anomaly detection: An evaluation of reconstruction-based methods},
+  journal = {Artificial Intelligence Review},
+  year    = {2025},
+  volume  = {58},
+  number  = {12},
+  pages   = {400},
+  doi     = {10.1007/s10462-025-11401-9}
+}
+
+@misc{boniol2024,
+  author       = {Boniol, Paul and Liu, Qinghua and Huang, Mingyi and Palpanas, Themis and Paparrizos, John},
+  title        = {Dive into time-series anomaly detection: A decade review},
+  howpublished = {arXiv:2412.20512},
+  year         = {2024}
+}
+
+@inproceedings{liu2024benchmark,
+  author    = {Liu, Qinghua and Paparrizos, John},
+  title     = {The elephant in the room: Towards a reliable time-series anomaly detection benchmark},
+  booktitle = {Advances in Neural Information Processing Systems 37},
+  year      = {2024},
+  pages     = {108231--108261}
+}
+
+@article{chendongchao2026,
+  author  = {Chen, Dongchao and Li, Xiuxia and Xu, Jingquan and Wang, Zhong},
+  title   = {An anomaly detection method for gas turbines in power plants using conditional variational autoencoder optimized with self-attention},
+  journal = {Reliability Engineering \& System Safety},
+  year    = {2026},
+  volume  = {267},
+  pages   = {111894},
+  doi     = {10.1016/j.ress.2025.111894}
+}
+
+@article{ma2023,
+  author  = {Ma, Yangfeifei and Zhu, Xinyun and Lu, Jilong and Yang, Pan and Sun, Jianzhong},
+  title   = {Construction of data-driven performance digital twin for a real-world gas turbine anomaly detection considering uncertainty},
+  journal = {Sensors},
+  year    = {2023},
+  volume  = {23},
+  number  = {15},
+  pages   = {6660},
+  doi     = {10.3390/s23156660}
+}
+
+@misc{ansari2024chronos,
+  author       = {Ansari, Abdul Fatir and Stella, Lorenzo and Gasthaus, Jan and Campbell, Daan and Grilc, Milan and Margenic, Andres and Rangapuram, Syama Sundar and others},
+  title        = {{Chronos}: Learning the language of time series},
+  howpublished = {arXiv:2403.07815},
+  year         = {2024}
+}
+
+@misc{ansari2025chronos2,
+  author       = {Ansari, Abdul Fatir and Shchur, Oleksandr and K{\"u}ken, Jaris and Auer, Andreas and Han, Boran and Mercado, Pedro and Rangapuram, Syama Sundar and others},
+  title        = {{Chronos-2}: From univariate to universal forecasting},
+  howpublished = {arXiv:2510.15821},
+  year         = {2025}
+}
+
+@inproceedings{das2024timesfm,
+  author    = {Das, Abhimanyu and Kong, Weihao and Sen, Rajat and Zhou, Yichen},
+  title     = {A decoder-only foundation model for time-series forecasting},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning},
+  year      = {2024},
+  pages     = {10148--10167}
+}
+
+@misc{rasul2024moirai,
+  author       = {Rasul, Kashif and Ashok, Arjun and Joseph, Andrew Robert and Choi, Hoyong and Xin, Yong and Choi, Junegunn and Heng, Yinheng and Aittala, Tero and others},
+  title        = {{Moirai}: A time series foundation model for universal forecasting},
+  howpublished = {arXiv:2402.02592},
+  year         = {2024}
+}
+
+@inproceedings{goswami2024moment,
+  author    = {Goswami, Mononito and Szafer, Konrad and Choudhry, Arjun and Cai, Yifu and Li, Shuo and Dubrawski, Artur},
+  title     = {{MOMENT}: A family of open time-series foundation models},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning},
+  year      = {2024}
+}
+
+@article{ye2026survey,
+  author  = {Ye, Jiexia and Yu, Yongzi and Zhang, Weiqi and Wang, Le and Li, Jia and Tsung, Fugee},
+  title   = {Empowering time series analysis with foundation models: A comprehensive survey},
+  journal = {Information Fusion},
+  year    = {2026},
+  volume  = {137},
+  pages   = {104601},
+  doi     = {10.1016/j.inffus.2026.104601}
+}
+
+@inproceedings{yue2022ts2vec,
+  author    = {Yue, Zhihan and Wang, Yujing and Duan, Juanyong and Yang, Tianmeng and Huang, Congrui and Tong, Yunhai and Xu, Bixiong},
+  title     = {{TS2Vec}: Towards universal representation of time series},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2022},
+  volume    = {36},
+  number    = {8},
+  pages     = {8980--8987},
+  doi       = {10.1609/aaai.v36i8.20881}
+}
+
+@misc{themis2025,
+  author       = {Lorik Yadav, Mahesh and Sarveswaran, Kaushik and Sundaramahalingam, Nagaraj and Venugopalan, Aravindakumar},
+  title        = {{THEMIS}: Unlocking pretrained knowledge with foundation model embeddings for anomaly detection in time series},
+  howpublished = {arXiv:2510.03911},
+  year         = {2025}
+}
+
+@inproceedings{perez2018film,
+  author    = {Perez, Ethan and Strub, Florian and de Vries, Harm and Dumoulin, Vincent and Courville, Aaron},
+  title     = {{FiLM}: Visual reasoning with a general conditioning layer},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2018}
+}
+
+@misc{ulyanov2016,
+  author       = {Ulyanov, Dmitry and Vedaldi, Andrea and Lempitsky, Victor},
+  title        = {Instance normalization: The missing ingredient for fast stylization},
+  howpublished = {arXiv:1607.08022},
+  year         = {2016}
+}
+
+@inproceedings{kim2022revin,
+  author    = {Kim, Taesung and Kim, Jinhee and Tae, Yunwon and Park, Cheonbok and Choi, Jangho and Choo, Jaegul},
+  title     = {Reversible instance normalization for accurate time-series forecasting against distribution shift},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2022}
+}
+
+@article{liuzhenyu2024,
+  author  = {Liu, Zhenyu and Hou, Mingjie and Sa, Guodong and Wang, Yueyang and Xin, Xiaopeng and Tan, Jianrong},
+  title   = {Gas turbine multi-working conditions identification and performance prediction based on deep learning and knowledge},
+  journal = {Energy},
+  year    = {2024},
+  volume  = {308},
+  pages   = {133011},
+  doi     = {10.1016/j.energy.2024.133011}
+}
+
+@mastersthesis{gaoxiaolong2026,
+  author   = {高小龙},
+  title    = {基于时序大模型的发动机运行状态预测技术研究},
+  school   = {西北工业大学},
+  address  = {西安},
+  year     = {2026},
+  language = {zh}
+}
+
+@mastersthesis{caiding2015,
+  author   = {蔡鼎},
+  title    = {融合先验知识的燃气轮机欠定气路故障诊断方法研究},
+  school   = {哈尔滨工业大学},
+  address  = {哈尔滨},
+  year     = {2015},
+  language = {zh}
+}
+
+@mastersthesis{zhangpeng2024,
+  author   = {张鹏},
+  title    = {基于改进性能模型的燃气轮机气路故障诊断方法},
+  school   = {北京化工大学},
+  address  = {北京},
+  year     = {2024},
+  language = {zh}
+}
+
+@mastersthesis{xuchaochao2020,
+  author   = {徐传超},
+  title    = {某型燃气轮机动态系统仿真与故障数据分析方法研究},
+  school   = {中国科学院大学},
+  address  = {北京},
+  year     = {2020},
+  language = {zh}
+}
+
+@mastersthesis{jidawei2009,
+  author   = {冀大伟},
+  title    = {基于热力和振动参数相结合的联合循环机组故障诊断系统研制},
+  school   = {上海交通大学},
+  address  = {上海},
+  year     = {2009},
+  language = {zh}
+}
+
+@mastersthesis{chenmeishan2016,
+  author   = {陈梅珊},
+  title    = {基于证据理论的燃气轮机信息融合故障诊断方法研究},
+  school   = {上海交通大学},
+  address  = {上海},
+  year     = {2016},
+  language = {zh}
+}
+
+@mastersthesis{luyu2022,
+  author   = {卢禹},
+  title    = {基于本体理论的燃气轮机故障诊断研究},
+  school   = {华北电力大学},
+  address  = {北京},
+  year     = {2022},
+  language = {zh}
+}
+
+@mastersthesis{dangwei2020,
+  author   = {党伟},
+  title    = {燃气轮机叶片断裂故障诊断方法研究},
+  school   = {北京化工大学},
+  address  = {北京},
+  year     = {2020},
+  language = {zh}
+}
+
+@mastersthesis{qinyu2015,
+  author   = {秦宇},
+  title    = {船用燃气轮机燃油系统故障模拟及诊断研究},
+  school   = {哈尔滨工程大学},
+  address  = {哈尔滨},
+  year     = {2015},
+  language = {zh}
+}
+
+@mastersthesis{wanghao2016,
+  author   = {王浩},
+  title    = {重型燃气轮机健康状态评价及故障诊断研究},
+  school   = {华北电力大学},
+  address  = {北京},
+  year     = {2016},
+  language = {zh}
+}
+
+@mastersthesis{yangbo2020,
+  author   = {杨博},
+  title    = {重型燃气轮机健康状态异常预警与诊断研究},
+  school   = {华北电力大学},
+  address  = {北京},
+  year     = {2020},
+  language = {zh}
+}
+
+@mastersthesis{liujiao2014,
+  author   = {刘娇},
+  title    = {燃气轮机排温异常检测研究},
+  school   = {哈尔滨工业大学},
+  address  = {哈尔滨},
+  year     = {2014},
+  language = {zh}
+}
+
+@mastersthesis{jichuanwang2025,
+  author   = {纪传旺},
+  title    = {重型燃气轮机性能衰减状态识别与预警},
+  school   = {大连理工大学},
+  address  = {大连},
+  year     = {2025},
+  language = {zh}
+}
+
+@mastersthesis{qichao2025,
+  author   = {漆超},
+  title    = {数据驱动的重型燃机自适应智能运维研究},
+  school   = {大连理工大学},
+  address  = {大连},
+  year     = {2025},
+  language = {zh}
+}
+
+@mastersthesis{zhaofei2020,
+  author   = {赵飞},
+  title    = {基于深度学习模型的燃气轮机剩余寿命预测和异常检测方法研究},
+  school   = {上海交通大学},
+  address  = {上海},
+  year     = {2020},
+  language = {zh}
+}
+
+@mastersthesis{zhangkai2023,
+  author   = {张楷},
+  title    = {基于深度学习的重型燃气轮机故障诊断},
+  school   = {华北电力大学},
+  address  = {北京},
+  year     = {2023},
+  language = {zh}
+}
+
+@mastersthesis{wangjimin2025,
+  author   = {王济民},
+  title    = {基于数据驱动的燃气轮机故障诊断及状态预测方法研究},
+  school   = {华北电力大学},
+  address  = {北京},
+  year     = {2025},
+  language = {zh}
+}
+
+@inproceedings{saxena2008,
+  title={Damage propagation modeling for aircraft engine run-to-failure simulation},
+  author={Saxena, Ashwin and Goebel, Kai and Simon, Don and Eklund, Neil},
+  booktitle={Proceedings of the 2008 International Conference on Prognostics and Health Management},
+  pages={1--9},
+  year={2008},
+  doi={10.1109/PHM.2008.4711429}
+}
+
+@article{ariaschao2021,
+  title={Aircraft engine run-to-failure dataset under real flight conditions for prognostics and diagnostics},
+  author={Chao, Manuel Arias and Kulkarni, Chetan and Goebel, Kai and Fink, Olga},
+  journal={Data},
+  year={2021},
+  volume={6},
+  number={1},
+  pages={5}
+}
