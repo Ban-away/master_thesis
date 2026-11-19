@@ -211,7 +211,7 @@
 
     针对预训练模型直接用于检测时先验未能转化的问题，本文以微调、冻结与随机初始化三态对照定位到失效环节——编码器入口的逐窗实例归一化在编码前抹除了水平漂移，使检测能力接近随机水平。据此以训练集全局标准化与恒等映射改造输入表示，使退化水平信息从输入到判据全程可见；进而在输入侧改造的基础上以变分隐空间重构抬升确定性重构的性能上限，重构误差经通道维最大聚合与验证集 $P_{99}$ 分位阈值转换为告警判据，并以连续多窗越线机制抑制偶发误报，全程不依赖异常标注。针对多工况下统一基准失效的问题，本文把工况向量经线性映射生成缩放与平移参数，对隐空间实施特征线性调制，使各工况共享编码器而各具重构基准；调制参数仅约六百四十个，与主模型在统一目标下联合优化。上述组件按“骨干编码—条件化重构—检测决策”三层组织为可微结构。
 
-    在 N-CMAPSS 数据集上的实验表明：框架综合得分 0.9221，5 个随机种子的标准差 0.0083，95\% 置信区间为 $[0.9118,\,0.9324]$；晚段 AUC 0.983、PR-AUC 0.941，$F_1$ 落在 0.757 至 0.890 之间，误报率 7.2\% 至 13.0\%。在涵盖统计方法、传统机器学习与深度自编码的十二种基线中，最强者为同协议的 CNN-AE（0.8420），本文高出 0.0801，配对检验 $p=0.0172$，经 Holm 校正后仍显著。组件贡献由 C0 级对照给出：工况条件化使综合得分由统一基准的 0.8776 提升至 0.9221，差 0.0445（$p=0.001$，Holm 校正后 $p=0.003$），是唯一取得显著效应的组件；输入侧改造的必要性由失效路径给出——保留逐窗实例归一化时检测能力落在 0.47 至 0.51 的近随机区间。预训练来源的对照表明，预测式范式（0.9221）优于掩码重构范式（0.829 与 0.710），全解冻微调优于冻结与随机初始化：先验要转化为能力，既须选对范式，也须放开适配。泛化方面，从 N-CMAPSS 八个子集迁移到未参与配置选择的机组的 24 次运行均值为 0.872，无失效子集；C-MAPSS 四个子集分别为 0.890、0.754、0.739 与 0.660，得分随工况数与故障类型数下降，而非随机型变化；SKAB 与 UCI525 分别为 0.791 与 0.887。检测延迟方面，跨机组共用阈值会使健康段误报率升至 9\%--28\%，改以机组内自标定阈值后，一台机组在退化标记点前约 20 小时给出告警，其余确认时点落在标记点前后十小时量级。部署条件由此可刻画为三条：健康段样本量须达千窗量级、工况维度须覆盖实际运行区间、目标退化在分数尺度上须高于域偏移与噪声之和。向 C-MAPSS 的迁移未出现机制性失效，得分差异来自工况与故障复杂度——能力边界由数据条件刻画，而非由机型划定。
+    在 N-CMAPSS 数据集上的实验表明：框架综合得分 0.9221，5 个随机种子的标准差 0.0083，95\% 置信区间为 $[0.9118,\,0.9324]$；晚段 AUC 0.983、PR-AUC 0.941，$F_1$ 落在 0.757 至 0.890 之间，误报率 7.2\% 至 13.0\%。在涵盖统计方法、传统机器学习与深度自编码的十二种基线中，最强者为同协议的 CNN-AE（0.8420），本文高出 0.0801，配对检验 $p=0.0172$，经 Holm 校正后仍显著。组件贡献由 C0 级对照给出：工况条件化使综合得分由统一基准的 0.8776 提升至 0.9221，差 0.0445（$p=0.001$，Holm 校正后 $p=0.003$），是唯一取得显著效应的组件；输入侧改造的必要性由失效路径给出——保留逐窗实例归一化时检测能力落在 0.47 至 0.51 的近随机区间。预训练来源的对照表明，预测式范式（0.9221）优于掩码重构范式（0.829 与 0.710），全解冻微调优于冻结与随机初始化：先验要转化为能力，既须选对范式，也须放开适配。泛化方面，从 N-CMAPSS 八个子集迁移到未参与配置选择的机组的 24 次运行均值为 0.872，无失效子集；C-MAPSS 四个子集分别为 0.890、0.754、0.739 与 0.660，得分随工况数与故障类型数下降，而非随机型变化；SKAB 与 UCI525 分别为 0.791 与 0.887。检测延迟方面，跨机组共用阈值会使健康段误报率升至 9\%--28\%，改以机组内自标定阈值后，一台机组在退化标记点前约 20 小时给出告警，其余确认时点落在标记点前后十小时量级。部署条件由此可刻画为三条：健康段样本量须达千窗量级、工况维度须覆盖实际运行区间、目标退化在分数尺度上须高于域偏移与噪声之和。向 C-MAPSS 的迁移未出现机制性失效，得分差异来自工况与故障复杂度——能力边界由数据条件刻画，而非由机型划定。补充实验进一步覆盖控制响应与配对一致性：UCI-MGT 上 ARX 的受控关系异常中位 AUC 为 0.878，Independent 真实正常数据上的功率与温度合成异常 AUC 为 0.854--0.963，FDI DS04 的 obs--truth 配对 AUC 为 0.876，AeroEngine 原 E3 在 Noise0 上的 Window AUC 为 0.958。上述结果分别对应无标签动态响应、特权参考上界与仿真故障验证，不与真实故障检出率混同。
     \begin{keywords}                                        % 中文关键词开始
         燃气轮机 \sep 异常检测 \sep 时序基础模型 \sep 变分自编码器 \sep 特征线性调制 %
     \end{keywords}                                          % 中文关键词结束
@@ -222,7 +222,7 @@
 
     Comparisons among fine-tuning, freezing and random initialization locate the failure at the input side: per-window instance normalization removes level drift before encoding, leaving detection close to random. The input is therefore rebuilt with global standardization and an identity mapping. A variational latent-space reconstruction raises the deterministic ceiling once the input side is rebuilt; errors are aggregated by channel-wise max pooling and thresholded at a $P_{99}$ quantile from the validation set, with a consecutive-window rule against sporadic false alarms. The condition vector is mapped to scaling and shifting parameters that modulate the latent space in a feature-wise linear manner, so that conditions share one encoder yet keep their own baselines; only about 640 parameters are added and jointly optimized. These components form a three-layer differentiable structure: encoding, conditioned reconstruction and alarm decision.
 
-    On N-CMAPSS the framework reaches a composite score of 0.9221 with a standard deviation of 0.0083 over five seeds (95\% CI $[0.9118,\,0.9324]$), a late-stage AUC of 0.983, a PR-AUC of 0.941, $F_1$ between 0.757 and 0.890, and a false-alarm rate of 7.2--13.0\%. All twelve baselines are outperformed; the strongest is CNN-AE under the same protocol at 0.8420, 0.0801 below the proposed method ($p=0.0172$, still significant after Holm correction). Component contributions are established at the C0 level: condition conditioning raises the composite from 0.8776 (uniform baseline) to 0.9221, a gap of 0.0445 ($p=0.001$; $p=0.003$ after Holm), the only component with a significant effect, while the necessity of the input-side modification is shown by the failure path: retaining per-window instance normalization keeps detection between 0.47 and 0.51, close to chance. The forecasting paradigm (0.9221) also outperforms masked-reconstruction ones (0.829 and 0.710), and full fine-tuning outperforms both freezing and random initialization. Migration from the eight N-CMAPSS subsets to units excluded from configuration selection averages 0.872 over 24 runs with no failing subset; the four C-MAPSS subsets score 0.890, 0.754, 0.739 and 0.660, degrading with the number of operating conditions and fault types rather than with machine type; SKAB and UCI525 reach 0.791 and 0.887. On detection latency, a cross-unit threshold raises the healthy-segment crossing rate to 9--28\%; after per-unit self-calibration one unit alarms about 20 hours before the labelled onset, while the remaining ones confirm within roughly ten hours of it. Three deployment conditions follow: healthy segments on the order of a thousand windows, condition dimensions that cover the operating range, and degradation exceeding domain shift plus noise on the score scale. Migration to C-MAPSS shows no mechanistic failure, the difference attributable to condition and fault complexity, which places the capability boundary on data conditions rather than on machine type.
+    On N-CMAPSS the framework reaches a composite score of 0.9221 with a standard deviation of 0.0083 over five seeds (95\% CI $[0.9118,\,0.9324]$), a late-stage AUC of 0.983, a PR-AUC of 0.941, $F_1$ between 0.757 and 0.890, and a false-alarm rate of 7.2--13.0\%. All twelve baselines are outperformed; the strongest is CNN-AE under the same protocol at 0.8420, 0.0801 below the proposed method ($p=0.0172$, still significant after Holm correction). Component contributions are established at the C0 level: condition conditioning raises the composite from 0.8776 (uniform baseline) to 0.9221, a gap of 0.0445 ($p=0.001$; $p=0.003$ after Holm), the only component with a significant effect, while the necessity of the input-side modification is shown by the failure path: retaining per-window instance normalization keeps detection between 0.47 and 0.51, close to chance. The forecasting paradigm (0.9221) also outperforms masked-reconstruction ones (0.829 and 0.710), and full fine-tuning outperforms both freezing and random initialization. Migration from the eight N-CMAPSS subsets to units excluded from configuration selection averages 0.872 over 24 runs with no failing subset; the four C-MAPSS subsets score 0.890, 0.754, 0.739 and 0.660, degrading with the number of operating conditions and fault types rather than with machine type; SKAB and UCI525 reach 0.791 and 0.887. On detection latency, a cross-unit threshold raises the healthy-segment crossing rate to 9--28\%; after per-unit self-calibration one unit alarms about 20 hours before the labelled onset, while the remaining ones confirm within roughly ten hours of it. Three deployment conditions follow: healthy segments on the order of a thousand windows, condition dimensions that cover the operating range, and degradation exceeding domain shift plus noise on the score scale. Migration to C-MAPSS shows no mechanistic failure, the difference attributable to condition and fault complexity, which places the capability boundary on data conditions rather than on machine type. Additional experiments cover control response and paired consistency: ARX reaches a median AUC of 0.878 for controlled relationship anomalies on UCI-MGT, synthetic power and temperature anomalies on Independent normal data reach 0.854--0.963, FDI DS04 reaches 0.876 with obs--truth pairing, and the original AeroEngine E3 reaches 0.958 at window level under Noise0. These results concern unlabeled dynamic response, a privileged reference upper bound, and simulated faults respectively, and are not presented as real-fault detection rates.
     \begin{engkeywords}                                     % 英文关键词开始
         gas turbine \ensep anomaly detection \ensep time-series foundation model \ensep variational autoencoder \ensep feature-wise linear modulation %
     \end{engkeywords}                                       % 英文关键词结束
@@ -731,7 +731,7 @@ z' = z \odot (1+\gamma) + \delta
 
 \section{实验数据集}
 
-本文实验用两类公开数据。N-CMAPSS 数据集是方法研发的主战场，承担训练与验证；C-MAPSS 数据集作迁移性对照，承担跨数据集对照。两者的划分与窗口构造方式统一在本节给出。两类数据均由燃气涡轮动力装置产生，“量测随工况变化、退化以水平漂移累积”的结构与燃机一致，第~2.2~节所述的数据特性在实验上得到对应；对应能延伸到多远，在第~5.5.4~节按泛化范围另行界定。
+本文以 N-CMAPSS 为方法研发与主结果数据集，以 C-MAPSS 为迁移性对照。为检验方法是否只适用于仿真退化序列，另引入控制响应、独立燃机运行、动态系统辨识、SENSOR/MODEL 配对和结构化传感器故障数据。补充数据分别承担动态响应、真实正常段校准、特权参考上界与故障定位验证，不替代主数据集的机组不相交协议，也不把无标签数据解释为真实故障验证。
 
 \subsection{N-CMAPSS 数据集}
 
@@ -779,6 +779,13 @@ C-MAPSS 是 N-CMAPSS 的前身公开数据集，提供 FD001 至 FD004 四个子
 
 C-MAPSS 的数据规模小于 N-CMAPSS，单台机组的健康段样本有限，本文将其用于迁移性对照：考察训练窗口数量不足时检测方法的表现，验证得分差异归因于训练数据不足，而非模型不可迁移。这一对照的具体结果在第~5~章给出。
 
+\subsection{动态响应与配对一致性补充数据}
+
+补充数据的用途与主实验不同。UCI-MGT 记录真实微型燃机的控制电压与电功率，含矩形和连续两类完整控制—响应轨迹\cite{uci_mgt_2024}；Independent Gas Turbine 提供独立燃机的多参数运行记录，包含燃料、功率、气路温度、电气量和振动通道\cite{esan2019independent}。二者均无故障标签，本文只用其验证正常条件响应、序列内校准和受控关系异常。
+
+Park 等针对 GE 7FA 真实起动过程划分 OP0--OP7 八个操作过程，发现不同阶段的敏感参数和喷嘴故障可检测性不同\cite{park2022startup}。这一结果支持按阶段建立响应模型和校准阈值，但研究范围仍限于起动过程，不能替代完整周期验证。AeroEngine 数据提供 50 Hz 飞行轨迹与 SENSOR/MODEL 配对量，用于检查跨温度、跨发动机和噪声变化下的配对残差；FDI-Bench 的 DS03/DS04 提供结构化传感器 drift、step 及多故障标签，用于受影响变量定位。GT-SysID 的 33 条瞬态轨迹用于检验工况历史输入对动态辨识的贡献。UCI525 仅承担慢时标条件响应与跨年漂移补充。上述数据均不用于宣称真实完整启停周期或同步前后机匣振动验证。
+
+
 \subsection{数据划分与窗口构造}
 
 本文的划分与窗口构造协议如下。训练机组为 2、5、10、16、18 号机组，取各机组健康段（运行循环数小于 3）样本，按 8:2 划分为训练集与验证集；测试机组为 11、14、15、20 号机组，使用其全生命周期样本，覆盖健康、早期退化与晚期退化各个阶段。异常阈值只从验证集计算，测试集不参与阈值确定，保证评估无泄漏。窗口长度 $W$ 取 60，窗口步长取 60，即窗口无重叠；输入为窗口内十四路传感器与四维工况构成的多变量序列，传感器与工况按同一循环配对，保持两者的对应关系。检测性能以综合得分评估，其定义见第~2.1~节。
@@ -820,7 +827,7 @@ C-MAPSS 的数据规模小于 N-CMAPSS，单台机组的健康段样本有限，
 
 \section{本章小结}
 
-本章建立了全文方法设计的两条主线：任务定义与数据基础，理论依据与组件选择。第~2.1~节定义了燃机运行异常检测的任务形式与评价协议，给出窗口级与连续 $k$ 窗告警判定、综合得分五项指标，以及阈值仅在验证集确定的评估协议；第~2.2~节分析燃机运行数据的非平稳多分布特性与渐变退化的信号表现，指出退化以水平漂移为载体，进而提出健康基准随工况变化、水平信息须保留、异常样本稀缺三项要求；第~2.6~节确定 N-CMAPSS 主数据集与 C-MAPSS 对照数据集两类实验数据，以及按机组划分、训练验证测试严格分离的窗口构造协议。
+本章建立了全文方法设计的两条主线：任务定义与数据基础，理论依据与组件选择。第~2.1~节定义了燃机运行异常检测的任务形式与评价协议，给出窗口级与连续 $k$ 窗告警判定、综合得分五项指标，以及阈值仅在验证集确定的评估协议；第~2.2~节分析燃机运行数据的非平稳多分布特性与渐变退化的信号表现，指出退化以水平漂移为载体，进而提出健康基准随工况变化、水平信息须保留、异常样本稀缺三项要求；第~2.6~节确定主数据集、迁移数据集与动态响应和配对一致性补充数据，并说明按机组划分、训练验证测试严格分离的窗口构造协议。
 
 组件选择都能在对文章节中找到依据。第~2.3~节考察时序大模型的结构与预训练范式，实证表明预训练权重经微调后明显优于冻结与随机初始化，且预测式预训练优于掩码重构预训练，特征提取骨干因此定为 Chronos-2 编码器。第~2.4~节说明重构式异常检测与变分自编码器的原理，检测头取变分重构结构，以突破确定性重构的过拟合上限。第~2.5~节给出工况条件化调制机制的理论与消融证据，变分隐空间以乘法加法的组合形式接受工况调制。
 
@@ -925,7 +932,7 @@ C-MAPSS 的数据规模小于 N-CMAPSS，单台机组的健康段样本有限，
         保留水平信息 & 输入改造层 & 全局统计标准化、恒等归一化 & 3.3.3、5.3 \\
         基准随工况变化 & 条件化重构层 & FiLM 缩放与平移调制 & 4.5、5.3 \\
         判据需变分空间 & 条件化重构层 & 弱 KL 重参数化空间 & 3.4.4、5.3 \\
-        判据简单且可解释 & 检测决策层 & max 聚合、$P_{99}$ 阈值、连续 $k$ 窗确认 & 5.6、5.7 \\
+        判据简单且可解释 & 检测决策层 & max 聚合、$P_{99}$ 阈值、连续 $k$ 窗确认 & 5.7、5.8 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -1180,11 +1187,11 @@ s_{\mathrm{max}} = \max_{i} \left( \frac{1}{W} \sum_{t} s_{t,i} \right)
 
 \subsection{告警判定与检测延迟}
 
-单窗口越线即告警会产生大量瞬时误报，框架采用连续 $k$ 窗越线确认机制：当连续 $k$ 个窗口的异常分数均超过阈值时，判定异常发生，记录首个越线窗口的时刻作为告警时刻。$k$ 的取值在 1、3、5 中考察，$k$ 越大误报抑制越强、告警越滞后。检测延迟以告警时刻相对退化起点的时间差表示，若告警早于退化起点，该差值为负，其绝对值即提前量。在最终配置下四台测试机组均产生了告警，但如第~5.6~节所示，跨机组共用阈值时告警落在健康段而非退化段；$k$ 与误报抑制、告警时点之间的权衡在第~5.6~节详细分析。
+单窗口越线即告警会产生大量瞬时误报，框架采用连续 $k$ 窗越线确认机制：当连续 $k$ 个窗口的异常分数均超过阈值时，判定异常发生，记录首个越线窗口的时刻作为告警时刻。$k$ 的取值在 1、3、5 中考察，$k$ 越大误报抑制越强、告警越滞后。检测延迟以告警时刻相对退化起点的时间差表示，若告警早于退化起点，该差值为负，其绝对值即提前量。在最终配置下四台测试机组均产生了告警，但如第~5.7~节所示，跨机组共用阈值时告警落在健康段而非退化段；$k$ 与误报抑制、告警时点之间的权衡在第~5.7~节详细分析。
 
 连续确认的作用可用简单的概率模型刻画。若各窗口的越线事件相互独立、单窗误报率为 $p$，则连续 $k$ 窗全部越线的概率为 $p^{k}$：以 $p = 0.01$ 计，$k = 3$ 时为 $10^{-6}$，$k = 5$ 时为 $10^{-10}$，误报几乎被完全消除。
 
-窗口虽按步长 60 无重叠，同一退化过程在相邻窗口上的分数却高度相关，健康段的波动同样具有短期相关性，样本独立这一前提在实际数据中站不住。$k$ 增大带来的误报下降因此远小于幂次预测所预期的水平，它真正起的作用更接近要求异常在时间上持续存在。第~5.6~节的数据提供了间接证据：$k$ 由 1 增至 5 时，表~\ref{tab:detection-latency} 的平均间距由 148589 步缩短至 123884 步，降幅约 17\%；若 $k$ 只是在滤除独立抖动，间距应几乎不变。
+窗口虽按步长 60 无重叠，同一退化过程在相邻窗口上的分数却高度相关，健康段的波动同样具有短期相关性，样本独立这一前提在实际数据中站不住。$k$ 增大带来的误报下降因此远小于幂次预测所预期的水平，它真正起的作用更接近要求异常在时间上持续存在。第~5.7~节的数据提供了间接证据：$k$ 由 1 增至 5 时，表~\ref{tab:detection-latency} 的平均间距由 148589 步缩短至 123884 步，降幅约 17\%；若 $k$ 只是在滤除独立抖动，间距应几乎不变。
 
 由此，$k$ 的工程含义不是“误报率的幂次压缩”，而是“确认时长的设定”：$k$ 越大，要求退化信号持续越久，告警越可靠也越滞后。这一理解使 $k$ 的选择可以脱离统计假设，直接按运维对漏报与误报的相对代价确定。
 
@@ -1294,7 +1301,7 @@ s_{\mathrm{max}} = \max_{i} \left( \frac{1}{W} \sum_{t} s_{t,i} \right)
 
 重构基准要随工况变化，工况变量经线性映射生成缩放与平移参数，作用于隐空间表征，不同工况因此对应不同的重构基准；条件化参数与编码器、检测头在同一优化目标下联合训练。特征线性调制（FiLM）落实的正是这一思路，它要同时处理工况信息的进入形式、在重构流程中的作用环节、以及与原模型的联合学习方式。第~4.2~节给出工况嵌入与调制的具体形式，第~4.3~节说明联合优化方式，第~4.4~节分析条件化方式与模型容量的关系。
 
-本节的分析确立一个判断：多工况问题不能还原为阈值问题。阈值只能在误报与漏报之间移动工作点；工况引起的基准漂移成族、系统性地出现，必须在基准层面处理。本章方案的形态由此确定——以条件化重构为核心，而非以自适应阈值为核心。第~5.7~节对工况自适应阈值的系统验证给出了直接证据：分簇标定未获任何增益，反而在簇边界引入额外损失。
+本节的分析确立一个判断：多工况问题不能还原为阈值问题。阈值只能在误报与漏报之间移动工作点；工况引起的基准漂移成族、系统性地出现，必须在基准层面处理。本章方案的形态由此确定——以条件化重构为核心，而非以自适应阈值为核心。第~5.8~节对工况自适应阈值的系统验证给出了直接证据：分簇标定未获任何增益，反而在簇边界引入额外损失。
 
 \section{工况嵌入与特征线性调制}
 
@@ -1408,7 +1415,7 @@ z' = z \odot (1 + \gamma) + \delta
 
 两组对照给出两条结论。调制方式上乘法式优于加法式，原因是工况变化改变的不止均值，各通道的波动尺度也随之变动，仿射变换的两个自由度缺一不可；仅保留平移支路时综合得分降至 0.833。容量关系上，条件化的收益来自结构先验，与参数规模无关：640 个调制网络参数换来 0.0445 的提升，若将同等容量摊入主干由其自由学习，则难以在工况空间上稳定泛化。
 
-两条结论指向同一方法学判断：在多工况检测中，把物理规律写进网络结构，比单纯增加模型容量更有效。这一判断也解释了后文第~5.7~节判据层改进未获增益的结果——在决策层增加复杂度（加权、分簇阈值、注意力池化）无法弥补结构层面的缺失。
+两条结论指向同一方法学判断：在多工况检测中，把物理规律写进网络结构，比单纯增加模型容量更有效。这一判断也解释了后文第~5.8~节判据层改进未获增益的结果——在决策层增加复杂度（加权、分簇阈值、注意力池化）无法弥补结构层面的缺失。
 
 \section{工况条件化有效性验证}
 
@@ -1459,9 +1466,9 @@ z' = z \odot (1 + \gamma) + \delta
 
 AUC 不依赖阈值位置，衡量分数对退化样本与健康样本的排序能力，但对“何时开始报出告警”不敏感。$F_1$ 依赖阈值，衡量工作点上的精确率与召回平衡，对阈值移动高度敏感；准确率与误报率在健康样本占多数时容易被高值掩盖。排序能力与工作点含义须放在一起看，分数排序好而阈值不可用、工作点可用而排序偶然，这两种情形才能同时排除。本文因此同时报告 AUC、$F_1$ 与工作点指标，不单独依赖其中任何一项。
 
-AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样本一并计入，早期退化样本与健康段几乎不可分，这部分拉低了整体排序能力；晚段 AUC 只统计退化中后段，更接近工程上“能否在需要检修前报出”的诉求。两者的差距（本文配置为 0.904 与 0.983）本身也是信息：差距大，说明方法主要在退化后期才建立分辨力；差距小，说明早期即有分辨力。第~5.6~节对告警时点的报告与此互为补充。
+AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样本一并计入，早期退化样本与健康段几乎不可分，这部分拉低了整体排序能力；晚段 AUC 只统计退化中后段，更接近工程上“能否在需要检修前报出”的诉求。两者的差距（本文配置为 0.904 与 0.983）本身也是信息：差距大，说明方法主要在退化后期才建立分辨力；差距小，说明早期即有分辨力。第~5.7~节对告警时点的报告与此互为补充。
 
-综合得分取五项指标的等权合成，权重不做数据驱动的优化。理由在于：按测试集表现调权重，综合得分就会带上对测试集的过拟合，横向比较随之失去意义。等权合成放弃了对个别指标的强调，各方法因此能在同一把尺子下可比。消融实验中“综合得分下降但 $F_1$ 上升”这类方向不一致，正是等权口径下必须如实披露的现象，第~5.3~与~5.6~节均按此原则处理。
+综合得分取五项指标的等权合成，权重不做数据驱动的优化。理由在于：按测试集表现调权重，综合得分就会带上对测试集的过拟合，横向比较随之失去意义。等权合成放弃了对个别指标的强调，各方法因此能在同一把尺子下可比。消融实验中“综合得分下降但 $F_1$ 上升”这类方向不一致，正是等权口径下必须如实披露的现象，第~5.3~与~5.7~节均按此原则处理。
 
 \subsection{数据划分与评测对象}
 
@@ -1562,7 +1569,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
     {\footnotesize 注：与表~\ref{tab:ep-saturation} 同一批次，基准 0.901 只在批内可比。}
 \end{table}
 
-预热未生效，与调制网络的零初始化有关：FiLM 参数零初始使训练初期的调制退化为恒等变换，隐空间的初始状态本身就是稳定的通用基准，不存在需要预热抑制的早期震荡。在此基础上再压缩初期学习率，等于减少 300 轮预算内的有效更新步数，检测头未充分收敛。第~5.7~节六类改进未获增益，性质与此相同：稳定性问题已由结构设计解决，额外的训练技巧反而成为冗余。
+预热未生效，与调制网络的零初始化有关：FiLM 参数零初始使训练初期的调制退化为恒等变换，隐空间的初始状态本身就是稳定的通用基准，不存在需要预热抑制的早期震荡。在此基础上再压缩初期学习率，等于减少 300 轮预算内的有效更新步数，检测头未充分收敛。第~5.8~节六类改进未获增益，性质与此相同：稳定性问题已由结构设计解决，额外的训练技巧反而成为冗余。
 
 图~\ref{fig:training} 将两组曲线并列呈现。左侧的轮数曲线在 300 至 400 轮之间基本持平，500 轮时明显下落；右侧的预热曲线始终低于无预热基准，且预热轮数越长、得分越低。就本框架而言，决定性能的是“足够的更新步数”，“更保守的更新步长”并不带来增益。
 
@@ -1858,6 +1865,31 @@ HAI 三组工业控制数据的综合得分分别为 0.443、0.518 与 0.464，A
 
 验证的边界也须说清。N-CMAPSS 各子集的通道种类与工况结构相同，子集间迁移并未检验通道体系变化；C-MAPSS 的通道数少于 N-CMAPSS，跨机型评测通过通道适配处理，而适配依赖人工确定通道对应关系。SKAB、UCI525 与 HAI 的通道语义与燃机完全不同，其上的评测只说明表征可迁移，不说明无需通道适配。“跨机型可迁移”因此目前成立的两种情形是：同族数据，以及通道可对应的跨域数据；通道体系差异较大的平台需重新确认，这项条件列于第~6.2.2~节。
 
+\section{动态响应与配对一致性补充验证}
+
+前述主实验检验的是渐变退化重构。为区分模型容量增益与简单动态关系本身的可辨识性，本节补充控制响应、真实无标签运行数据、配对残差和结构化传感器故障实验。新结果只回答各数据能够支持的问题，不与主实验的综合得分直接拼接比较。
+
+图~\ref{fig:dynamic-response-validation} 给出了两条真实控制—响应轨迹及相应检测结果。UCI-MGT 的控制电压阶跃能够引起明显的功率动态响应；Independent 的功率与温度虽然包含较大运行波动，仍可在运行点过滤后建立条件模型。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig-dynamic-response-validation.png}
+  \caption{动态响应与受控关系异常补充验证。（a）UCI-MGT 的完整控制—功率轨迹；（b）Independent 的功率与温度响应；（c）UCI-MGT 上 ARX、NARX 与简化状态空间模型的受控异常 AUC；（d）Independent 真实正常数据上的合成异常 AUC。注入结果不代表真实故障检出率}
+  \label{fig:dynamic-response-validation}
+\end{figure}
+
+UCI-MGT 使用官方训练/测试划分，以 ARX 为主建立控制电压到电功率的动态模型。锚定自由递推后，异常分数按每条序列自身正常段标定。归纳校准的最高正常误报率达到 40.2\%，窗口 0.2 的序列内部署校准将其降至 1.76\%，说明阈值能否使用主要取决于校准信息是否对应当前序列。相同协议下，ARX 的中位 AUC 为 0.8783、PR-AUC 为 0.7675；NARX 和简化状态空间模型分别为 0.8072 与 0.7838，且最高误报率达到 88.70\% 与 65.66\%。Chronos-2 零样本条件预测没有超过 target-only，因此未据此启动微调。该结果并未否定 Chronos-FiLM 在主数据集上的作用，但说明在控制响应任务中，大模型不能替代动态结构和校准协议。
+
+Independent 的 Filtered 表包含 2946 行、45 个参数。剔除燃料流量或实际功率为零的记录后，使用 2694 个运行点，按行序进行顺序划分。线性条件响应模型在 Real power、T5 \#1 和排气温度 T7 上的测试 $R^2$ 分别为 0.9667、0.9132 与 0.7674；两个振动通道仅为 0.0716 与 0.0131，二次多项式还出现了明显外推。基于正常功率和温度轨迹的受控异常注入，三者的中位 AUC 分别为 0.9628、0.8728 与 0.8542，最高正常误报率约为 1.45\%。这些数值来自合成异常，说明模型能识别设定的响应关系改变，不能解释为现场真实故障检出率。
+
+配对一致性实验采用直接残差作为参考上界。FDI DS03 的 obs--truth 配对 AUC 为 0.7723，Top-1 定位准确率为 0.6015；DS04 的 AUC 为 0.8763，Top-1 为 0.8215，Top-3 为 0.9168，多故障定位覆盖率为 0.6923。这里的 truth 是数据发布方保留的健康参考值，不是现场可直接获得的输入，因此该结果只用于验证故障可检性和定位能力，部署模型仍需由其他观测量估计健康响应。P99 工作点下召回率仅为 2.6\% 与 8.6\%，也说明排序能力与实际告警工作点必须分开报告。
+
+AeroEngine 的原 E3 配对残差在 Noise0 上取得 Window AUC 0.9583、Flight AUC 1.000；Noise2 下降为 0.7508，Flight AUC 为 0.9375，窗口误报率为 18.06\%。以 EngineA 正常轨迹训练、EngineB 测试时，Window AUC 为 0.9933；EngineB 的 Noise3 结果为 0.8485，Flight AUC 均为 1.000。EngineA 本地缺少 Noise3 目录，因此没有对应的 EngineA Noise3 结果。配对残差对部件故障具有较强排序能力，但噪声和跨个体条件会改变其窗口工作点。
+
+GT-SysID 用于检验工况历史输入是否改善动态辨识。最初三条长轨迹的平均增益约为 4.3\%，扩展到其余 30 条轨迹后，平均增益为 36.1\%，相对 shuffle 为 35.9\%。增益并非普遍成立：FC\_8、FC\_9 与 FC\_lin\_1 为负，按目标和轨迹分解后才能看到差异。由此，动态历史输入应作为待验证的条件变量，而不能先验地认定为有效。
+
+本节补充结果与主实验形成互补。Chronos-FiLM 负责主数据集上的工况条件化重构；ARX 和直接配对残差则提供了更简单的参照。真实无标签数据用于正常响应与合成异常验证，仿真故障数据用于定量检测和定位，二者不再混用为同一种证据。
+
 \section{检测延迟与告警能力分析}
 
 检测延迟衡量框架在实际告警场景中的实用性：从退化起点到发出可靠告警需要多长时间。本节在主配置（C0）下评测四台测试机组的告警时序，并对两种阈值口径分别报告——跨机组共用的全局阈值，以及以各机组部署初期健康窗重新标定的机组内阈值。两者的差别不在数值大小，而在于哪一个能作为提前量的度量。
@@ -1933,7 +1965,7 @@ HAI 三组工业控制数据的综合得分分别为 0.443、0.518 与 0.464，A
 
 阈值并非越放宽越好，这一点在自标定窗口的长度上表现得很直接。把自标定窗口从 5\% 延长到 10\% 或 20\%，各机组的 $P_{99}$ 反而被自身离散度抬得更高：u20 从提前 20.2 小时退化为滞后 90 小时以上，u11 与 u15 的滞后扩大到 50 小时量级，u14 依旧不触发。可用的自标定区间很窄，说明各机组健康段的分数分布本身尚未稳定，这也是后文把阈值自适应列为未完成项的原因之一。
 
-据此，框架在该数据集上的实际能力应当表述为：能在退化起点前后十小时量级内确认退化，单台机组最高可提前约 20 小时；不具备数十小时的提前预警能力。这一判断与第~5.7~节的排序结果互为印证——全段 AUC 0.904 与晚段 AUC 0.983 相差 0.079，早期退化信号弱于可检测界限，任何以拉长提前量为目标的阈值调整都只是在移动告警时点，不会改变分辨力。
+据此，框架在该数据集上的实际能力应当表述为：能在退化起点前后十小时量级内确认退化，单台机组最高可提前约 20 小时；不具备数十小时的提前预警能力。这一判断与第~5.8~节的排序结果互为印证——全段 AUC 0.904 与晚段 AUC 0.983 相差 0.079，早期退化信号弱于可检测界限，任何以拉长提前量为目标的阈值调整都只是在移动告警时点，不会改变分辨力。
 
 \subsection{两种口径的对照与方法边界}
 
@@ -2009,7 +2041,7 @@ EWMA 漂移检测的 AUC(late) 约为 0.58，同样未能奏效。它假设退�
 
 晚段与全段指标的差距表现为 AUC(late) 0.983 与 AUC(full) 0.904 相差 0.079。差距源于全景指标把大量健康窗口计入负类，压低可分性，并非模型在早期完全失效；协议以晚段指标衡量退化期的判别能力，以全段指标维持对整段运行的约束，二者不可互相替代。稳定性与机组维度另有复核：5 个随机种子的综合得分 0.9221、标准差 0.0083、极差 0.0229，95\% 置信区间为 $[0.9118,\,0.9324]$；从八个子集迁移到未参与配置选择的机组 u16 与 u18，均值 0.872，未出现失效子集，说明配置选择既未对训练集过拟合，也未对特定机组过拟合。跨数据集的结果则给出另一条界线：C-MAPSS 的 FD001 为 0.890，FD002 与 FD003 降至 0.754 与 0.739，FD004 为 0.660，下降随工况数与故障类型数累积而非随机型变化，未见模型结构的迁移失效。
 
-阈值随运行时间漂移后的重标定节奏与告警抑制的长周期统计表现，需在长期连续运行的机组上观察，离线评测不覆盖这一维度。本章结论限定在既定协议与数据范围内，外推条件与后续路线在第~6~章讨论。
+补充实验进一步限定了这一结论的适用范围：ARX 在 UCI-MGT 上优于 NARX 与简化状态空间模型，Independent 上的功率和温度响应可支持受控异常识别，FDI 与 Aero 的配对残差提供了故障可检性的参考上界，GT-SysID 的动态增益则随轨迹和目标变化。阈值随运行时间漂移后的重标定节奏与告警抑制的长周期统计表现，仍需长期连续运行数据验证。本章结论限定在既定协议与数据范围内，外推条件与后续路线在第~6~章讨论。
 
 \chapter{总结与展望}
 \chaptermark{总结与展望}
@@ -2022,9 +2054,9 @@ EWMA 漂移检测的 AUC(late) 约为 0.58，同样未能奏效。它假设退�
 
 在方法层面，框架以预测式预训练的时序大模型（Chronos-2）为编码器，通过移除实例归一化保留退化水平信息，解决表征层面的水平盲区问题；引入变分自编码器对隐变量进行分布建模，以弱正则的 KL 项与重参数化随机性抑制确定性重构的过拟合；与输入侧改造、工况条件化协同，完整框架的 AUC(late) 达到 0.983，高于未做输入改造与条件化时确定性直接重构的约 0.86；将工况参数经线性映射生成 FiLM 调制系数，对隐变量进行通道级仿射调制，使不同工况共享重构基准的同时保持各自的分布特性。检测决策采用逐元素重构误差的 max 聚合与验证集 $P_{99}$ 阈值，在保持低误报的同时取得早于退化标记点的告警。
 
-验证层面，框架在主配置下综合得分 0.9221、AUC(late) 0.983、PR-AUC 0.941，高于包含统计方法、传统机器学习与深度学习方法的十二种基线。C0 级四臂对照确认了工况条件化的显著贡献，输入侧改造的必要性由失效路径给出；预训练分析验证了预测式范式与微调适配的必要性；N-CMAPSS 子集间迁移未出现失效子集；检测延迟的评测显示跨机组共用阈值不成立，机组内自标定后一台机组在退化起点前约 20 小时给出告警，其余确认时点落在起点前后十小时量级。第~5.7~节据此界定了方法的部署边界：稳态运行段的跨通道多变量检测可行，瞬态相位、长期部署与振动频域三类场景的推进方向在第~6.2.1~节展开。
+验证层面，框架在主配置下综合得分 0.9221、AUC(late) 0.983、PR-AUC 0.941，高于包含统计方法、传统机器学习与深度学习方法的十二种基线。C0 级四臂对照确认了工况条件化的显著贡献，输入侧改造的必要性由失效路径给出；预训练分析验证了预测式范式与微调适配的必要性；N-CMAPSS 子集间迁移未出现失效子集；检测延迟的评测显示跨机组共用阈值不成立，机组内自标定后一台机组在退化起点前约 20 小时给出告警，其余确认时点落在起点前后十小时量级。第~5.8~节据此界定了方法的部署边界：稳态运行段的跨通道多变量检测可行，瞬态相位、长期部署与振动频域三类场景的推进方向在第~6.2.1~节展开。
 
-总体而言，Chronos-FRD 验证了时序大模型预训练表征在工业异常检测场景中的价值，并给出该价值成立的条件。文中结论均对应可独立复核的实验项；对时序大模型在燃气轮机健康管理中的进一步应用，本文提供的是一组可检验的前提条件与可执行的部署路径。
+补充实验没有简单重复主实验的结论。UCI-MGT 上 ARX 优于 NARX 与简化状态空间模型，说明动态结构和序列内校准是控制响应建模的基础；Independent 的真实正常数据能够支持功率与温度的条件响应和合成异常识别，但当前变量集不足以支撑振动预测。FDI 与 AeroEngine 的配对残差证明了故障可检性和定位能力，GT-SysID 的多轨迹结果则表明动态历史增益依赖具体目标与激励方式。这些对照使 Chronos-FiLM 的优势和边界都有了参照，而不是仅由单一数据集上的高分支持。总体而言，Chronos-FRD 验证了时序大模型预训练表征在工业异常检测场景中的价值，并给出该价值成立的条件。文中结论均对应可独立复核的实验项；对时序大模型在燃气轮机健康管理中的进一步应用，本文提供的是一组可检验的前提条件与可执行的部署路径。
 
 \subsection{主要结论}
 
@@ -2060,7 +2092,7 @@ EWMA 漂移检测的 AUC(late) 约为 0.58，同样未能奏效。它假设退�
 
 \subsection{研究局限}
 
-实验以 N-CMAPSS 与 C-MAPSS 两套仿真数据为主，另以 SKAB、UCI525、Zenodo 与 HAI 做同协议的外部验证，尚未在真实机组上验证；仿真数据的退化过程由模型生成，其退化速率与真实燃机的差异可能影响告警时点的外推。跨机体验证止于 C-MAPSS 四个子集，对结构差异更大、通道体系需人工建立对应的机型仍缺少证据。阈值仍须按机组重新标定：本文以跨机组验证表明表征部分可直接复用，但阈值部分的自适应机制尚未建立，机组数量较多的部署场景中这会形成运维负担。这些条件构成当前工作的适用边界，后续研究可逐项扩展。
+实验以 N-CMAPSS 与 C-MAPSS 两套仿真数据为主，另以 UCI-MGT、Independent、AeroEngine、FDI-Bench、GT-SysID、SKAB、UCI525、Zenodo 与 HAI 做补充验证。UCI-MGT 与 Independent 属于真实运行数据，但没有逐点故障标签，本文只据此验证正常响应、漂移和受控合成异常；真实故障检出率仍由仿真标签数据支撑。当前结果没有覆盖真实机组完整起动、并网、停机、冷却及同步前后机匣振动，仿真退化速率与真实燃机的差异也可能影响告警时点外推。跨机体验证仍受通道对应关系约束，阈值需按机组或序列重新标定。上述条件构成当前结论的适用范围。
 
 另有两项条件需要一并说明。一是工况覆盖与健康样本量的耦合：跨数据集结果已经显示工况与故障的组合复杂度先于模型结构限制显现，FD002 至 FD004 的得分随两者叠加而下降；但在给定样本量下如何分配工况覆盖、以何种工况采样密度才足以支撑条件化基准，本文尚未给出可操作的判据。二是综合得分采用五项指标等权平均，本文以它作为配置选择与横向比较的统一尺度，未对权重做敏感性分析；若应用更看重误报率或告警提前量，等权平均可能掩盖指标之间的取舍，工程部署时需按场景重新定义评价口径。
 
