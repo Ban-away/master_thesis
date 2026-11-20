@@ -191,6 +191,7 @@
 \makeatletter
 \@openrighttrue                                   % 正文各部分首页为另页奇数页（指南3.5）
 \fancyfoot[C,C]{\sXiaowu{\thepage}}               % 页脚页码：Times New Roman 小五居中（指南3.2）
+\renewcommand{\tabularxcolumn}[1]{m{#1}}             % 表格X列竖向居中（指南3.5.3单元格居中）
 % 标题：黑体，一级三号/二级四号/三级小四，固定行距20pt（指南3.5.1）
 \titleformat{\chapter}[hang]{\normalfont\fontsize{16pt}{20pt}\selectfont\filcenter
     \sffamily\fHei}{\sffamily\fHei\fontsize{16pt}{20pt}\selectfont{\chaptertitlename}}{20pt}{\fontsize{16pt}{20pt}\selectfont}
@@ -397,7 +398,7 @@ z' = z \times (1 + \gamma(e)) + \delta(e)
     \centering
     \caption{燃机异常检测的主要方法类别与局限}
     \label{tab:related-compare}
-    \begin{tabular}{p{2.2cm}p{4.0cm}p{3.0cm}p{4.2cm}}
+    \begin{tabularx}{\textwidth}{CXXX}
         \toprule
         类别 & 代表方法 & 基准构造方式 & 主要局限 \\
         \midrule
@@ -408,7 +409,7 @@ z' = z \times (1 + \gamma(e)) + \delta(e)
         时序基础模型 & Chronos-2、Moirai、MOMENT & 预训练通用表征 & 直接迁移时水平信息被归一化抹除、基准不随工况 \\
         条件化建模 & FiLM、AdaIN、RevIN & 以条件调制特征或统计量 & 注入位置、参数规模与判据的耦合缺实证 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 \section{研究内容与目标}
@@ -551,7 +552,7 @@ S = \frac{1}{5}\left(\mathrm{AUC}_\mathrm{late} + \mathrm{AUC}_\mathrm{full} + F
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.66\textwidth]{figures/fig-engine-stations.png}
+  \includegraphics[width=9cm]{figures/fig-engine-stations.png}
   \caption{N-CMAPSS 数据集所依托的双转子涡扇发动机结构与主要测点位置（引自文献~\cite{ariaschao2021}）}
   \label{fig:engine-stations}
 \end{figure}
@@ -562,7 +563,7 @@ S = \frac{1}{5}\left(\mathrm{AUC}_\mathrm{late} + \mathrm{AUC}_\mathrm{full} + F
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\textwidth]{figures/fig-sensor-channels.png}
+  \includegraphics[width=13.5cm]{figures/fig-sensor-channels.png}
   \caption{N-CMAPSS 数据集十四通道的物理类型构成（四类通道均为布置在气路与转子上的物理测点，不含由测点换算得到的派生量）}
   \label{fig:sensor-channels}
 \end{figure}
@@ -573,7 +574,7 @@ S = \frac{1}{5}\left(\mathrm{AUC}_\mathrm{late} + \mathrm{AUC}_\mathrm{full} + F
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig-nc-redundancy.png}
+  \includegraphics[width=13.5cm]{figures/fig-nc-redundancy.png}
   \caption{通道与工况变量的相关性及通道间的共线结构（其中 (a) 为各通道与高度、马赫数、油门角、进口总温的 Pearson 相关系数；(b) 为通道两两相关系数的下三角矩阵，红框标出 $r\geq 0.999$ 的三对共线通道，上三角留空仅为避免重复；色标自 $-0.45$ 至 $1.0$，按实际取值截断）}
   \label{fig:nc-redundancy}
 \end{figure}
@@ -588,7 +589,7 @@ S = \frac{1}{5}\left(\mathrm{AUC}_\mathrm{late} + \mathrm{AUC}_\mathrm{full} + F
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig-nc-conditioning.png}
+  \includegraphics[width=13.5cm]{figures/fig-nc-conditioning.png}
   \caption{传感信号中工况与退化的量级对比（其中 (a) 为以高度、马赫数、油门角、进口总温对每个通道作最小二乘回归的 $R^{2}$，横轴自 0.965 起，仅为分辨 0.97 与 0.999 的差异；(b) 为固定巡航窗口内寿命早期与末期样本的均值差，除以该通道全域跨度；(c) 为同一窗口内 T50 的样本级分布，早期取 $RUL\geq 80$、末期取 $RUL\leq 20$，两组样本量分别为 4344 与 11642）}
   \label{fig:nc-conditioning}
 \end{figure}
@@ -601,7 +602,7 @@ S = \frac{1}{5}\left(\mathrm{AUC}_\mathrm{late} + \mathrm{AUC}_\mathrm{full} + F
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\textwidth]{figures/fig-degradation-chain.png}
+  \includegraphics[width=13.5cm]{figures/fig-degradation-chain.png}
   \caption{燃机典型退化形式的传导路径与通道响应}
   \label{fig:degradation-chain}
 \end{figure}
@@ -649,7 +650,7 @@ x_i(t) = \mu_i(c(t)) + d_i(t) + \varepsilon_i(t)
     \centering
     \caption{三类预训练范式的对比}
     \label{tab:paradigm-compare}
-    \begin{tabular}{p{2.0cm}p{2.4cm}p{3.2cm}p{2.4cm}p{1.6cm}p{1.6cm}}
+    \begin{tabularx}{\textwidth}{CCXXCC}
         \toprule
         范式 & 代表模型 & 优化目标 & 表征侧重 & 判据匹配 & 本文得分 \\
         \midrule
@@ -657,7 +658,7 @@ x_i(t) = \mu_i(c(t)) + d_i(t) + \varepsilon_i(t)
         掩码重构 & Moirai、\mbox{MOMENT} & 被掩码区间的重建 & 局部模式恢复 & 中 & 0.829、0.710 \\
         对比表征 & TS2Vec & 表示空间的判别性 & 实例间可分 & 未评估 & 未测 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 对比表征未纳入本文对照，接口与任务性质两方面都有障碍。TS2Vec 类模型输出固定维度的序列表示，本身不含解码器，用于重构式判据须另训重构头，届时性能会混入新增重构头的影响，难以归因。这类方法又以“实例可区分”为优化目标，而本任务的训练样本全属同一健康类，正负样本缺乏语义依据。阻碍主要在接口一侧；若要评估该路线，需先有独立的接口设计与正负样本定义。
@@ -728,7 +729,7 @@ D_{\mathrm{KL}} = \frac{1}{2}\sum_{j=1}^{L}\left(\mu_j^2 + \sigma_j^2 - \log\sig
     \centering
     \caption{条件化形式的作用方式与表达自由度}
     \label{tab:cond-forms}
-    \begin{tabular}{p{2.4cm}p{3.6cm}p{2.2cm}p{1.8cm}p{3.4cm}}
+    \begin{tabularx}{\textwidth}{CXCCX}
         \toprule
         形式 & 作用方式 & 表达自由度 & 参数量 & 与本文判据的匹配 \\
         \midrule
@@ -738,7 +739,7 @@ D_{\mathrm{KL}} = \frac{1}{2}\sum_{j=1}^{L}\left(\mu_j^2 + \sigma_j^2 - \log\sig
         仿射调制 & $\gamma \odot h + \delta$ & 平移与缩放两项 & $O(L)$ & 高：覆盖均值与尺度两类工况效应 \\
         实例级归一化 & 由条件预测层统计量 & 平移与缩放（层统计） & $O(L)$ & 差：抹除与条件无关的信号成分 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 条件信息进入特征通道后与传感量测混叠，解码器需同时重建“信号”与“条件”，二者的分离只能由模型自行学习，样本量有限时效率很低，拼接的代价正落在分离上。工况维度只有四维，在十四通道的表征中占比很小，训练中容易被忽略。
@@ -781,7 +782,7 @@ N-CMAPSS 由美国国家航空航天局基于 C-MAPSS 商用模块化航空推�
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig-nc-envelope.png}
+  \includegraphics[width=13.5cm]{figures/fig-nc-envelope.png}
   \caption{DS01 子集的飞行剖面与机组规模（其中 (a) 为六台机组全量样本按 25 行抽 1 行得到 196266 点的飞行包线，格内为样本数，色标取对数；(b) 为机组 \#2 第 3 循环的完整航段，全长 13229 秒；(c) 为高度分布按 1 kft 分箱；(d) 为六台机组的循环数与样本量）}
   \label{fig:nc-envelope}
 \end{figure}
@@ -792,7 +793,7 @@ N-CMAPSS 由美国国家航空航天局基于 C-MAPSS 商用模块化航空推�
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig-nc-degradation.png}
+  \includegraphics[width=13.5cm]{figures/fig-nc-degradation.png}
   \caption{退化轨迹与故障注入（其中 (a) 为六台机组的剩余寿命随绝对循环数递减的轨迹，括号内为各机组寿命循环数；(b) 为 DS01 与 DS02 首台机组被改写的健康参数轨迹；(c) 为十个健康参数在两个子集的峰值幅度（$\times10^{3}$），空格表示该子集未改写此通道；(d) 为六台机组高压涡轮效率修正量随循环的增长，空心点为首次达到峰值 35\% 的位置，该比例是给出可比起点的经验设定）}
   \label{fig:nc-degradation}
 \end{figure}
@@ -805,7 +806,7 @@ C-MAPSS 是 N-CMAPSS 的前身公开数据集，提供 FD001 至 FD004 四个子
     \centering
     \caption{C-MAPSS 四个子集的构成}
     \label{tab:cmapss-subsets}
-    \begin{tabular}{ccccc}
+    \begin{tabularx}{\textwidth}{CCCCC}
         \toprule
         子集 & 训练机组 & 测试机组 & 工况数 & 故障模式数 \\
         \midrule
@@ -814,7 +815,7 @@ C-MAPSS 是 N-CMAPSS 的前身公开数据集，提供 FD001 至 FD004 四个子
         FD003 & 100 & 100 & 1 & 2 \\
         FD004 & 248 & 249 & 6 & 2 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 本文的实验只涉及 FD001 与 FD004，二者分别位于“单工况单故障”与“多工况多故障”两个极端。如此选择的用意在于：方法若在单工况下失效而在多工况下有效，或反之，性能变化便来自工况结构而非数据规模。第~5.5.3~节的对照显示两者表现相近，在这两个子集上起决定作用的是训练样本量，不是工况数。
@@ -838,7 +839,7 @@ Park 等针对 GE 7FA 真实起动过程划分 OP0--OP7 八个操作过程，发
     \centering
     \caption{三种数据划分方式对本任务的适配性}
     \label{tab:split-strategy}
-    \begin{tabular}{p{2.8cm}p{3.2cm}p{3.4cm}p{4.8cm}}
+    \begin{tabularx}{\textwidth}{CXXX}
         \toprule
         划分方式 & 训练与测试的关系 & 评估回答的问题 & 本文适配性 \\
         \midrule
@@ -846,7 +847,7 @@ Park 等针对 GE 7FA 真实起动过程划分 OP0--OP7 八个操作过程，发
         时间前后划分 & 同机组早期训练、后期测试 & 对同机组未来时段的预测能力 & 部分适用，但退化段不可避免进入测试 \\
         机组划分 & 训练机组与测试机组不重叠 & 未见机组的泛化 & 本文采用，接近工程部署 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 随机划分在本文场景下不可用，症结在窗口自相关。步长为 60 的无重叠窗口消除了窗口内重叠，同一机组相邻窗口的工况与健康状态却高度连续，随机划分会把近乎相同的样本分到训练与测试两侧，评估结果被系统性高估。按时间划分避免了同段泄漏，但退化样本仍会进入测试：退化是时间上的单调过程，训练段越靠前，测试段越必然包含退化后期。按机组划分同时回避这两处问题——训练与测试机组不共享任何样本，测试机组包含从健康到失效的完整过程，评估既反映跨机组泛化，也覆盖退化全过程。第~5.5.2~节另设留出机组 u20，“配置选择”与“最终评估”由此进一步分开。
@@ -928,7 +929,7 @@ Park 等针对 GE 7FA 真实起动过程划分 OP0--OP7 八个操作过程，发
     \centering
     \caption{四类失效模式与设计需求的对应关系}
     \label{tab:failure-mapping}
-    \begin{tabular}{p{3.2cm}p{3.2cm}p{3.2cm}p{3.0cm}}
+    \begin{tabularx}{\textwidth}{CXXX}
         \toprule
         失效模式 & 主要表现 & 成因 & 设计需求与落实 \\
         \midrule
@@ -937,7 +938,7 @@ Park 等针对 GE 7FA 真实起动过程划分 OP0--OP7 八个操作过程，发
         预训练范式失配 & 掩码重构骨干 AUC(late) 0.856 至 0.968 & 表征缺演化结构 & 范式须匹配检测目标（3.2、5.4.1） \\
         确定性重构上限 & 未做输入改造与条件化时 AUC(late) 约 0.86 & 逐点误差目标倾向于记忆健康模式 & 判据需变分隐空间（3.4） \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 本节不从既有方法出发比较优劣，而从四种失效模式反推设计需求，使后续各组件都对应一项可追溯的失效机理。这套“失效—需求”的对应关系构成第~3~章的组织主线：3.2 节给出满足四项需求的总体架构，3.3 至 3.5 节分别落实输入侧改造、变分重构与决策规则，3.6 节以整体性能与一致性检查验证四项需求是否同时得到满足。
@@ -966,7 +967,7 @@ Park 等针对 GE 7FA 真实起动过程划分 OP0--OP7 八个操作过程，发
     \centering
     \caption{设计需求与框架组件的对应关系}
     \label{tab:design-mapping}
-    \begin{tabular}{p{3.2cm}p{2.6cm}p{4.2cm}p{2.4cm}}
+    \begin{tabularx}{\textwidth}{CCXC}
         \toprule
         设计需求 & 承担组件 & 具体手段 & 验证位置 \\
         \midrule
@@ -976,14 +977,14 @@ Park 等针对 GE 7FA 真实起动过程划分 OP0--OP7 八个操作过程，发
         判据需变分空间 & 条件化重构层 & 弱 KL 重参数化空间 & 3.4.4、5.3 \\
         判据简单且可解释 & 检测决策层 & max 聚合、$P_{99}$ 阈值、连续 $k$ 窗确认 & 5.7、5.8 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 该表同时作为第~3~章的组织索引：需求是否被回应，看组件是否存在；回应是否被验证，看对应章节是否给出证据。二者缺一，某项设计就只是声明而非结论。
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{figures/fig-framework-arch.png}
+  \includegraphics[width=13.5cm]{figures/fig-framework-arch.png}
   \caption{Chronos-FRD 检测框架总体架构}
   \label{fig:framework-arch}
 \end{figure}
@@ -1002,7 +1003,7 @@ Park 等针对 GE 7FA 真实起动过程划分 OP0--OP7 八个操作过程，发
     \centering
     \caption{框架各阶段的张量形状}
     \label{tab:tensor-shapes}
-    \begin{tabular}{lll}
+    \begin{tabularx}{\textwidth}{CCX}
         \toprule
         阶段 & 张量形状 & 说明 \\
         \midrule
@@ -1019,7 +1020,7 @@ Park 等针对 GE 7FA 真实起动过程划分 OP0--OP7 八个操作过程，发
         逐元素误差 & $(B, 14, W)$ & 通道与时刻的平方误差 \\
         窗口分数 & $(B)$ & 通道维最大、时间维平均 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 形状设计有两处值得说明。其一，池化发生在编码器输出而非输入，池化把十四路通道表征拼接为 $14 D_M$ 维向量，通道身份由位置编码承担；若在输入侧先做通道平均，通道间差异会在进入编码器之前被抹平，逐通道重构与 max 聚合都将失去作用对象。其二，调制参数与隐变量同处 $L$ 维，形状完全对齐，因而调制是逐维的、不需要额外的广播或重排，这也是选择隐空间而非表征空间施加调制的一个工程理由。
@@ -1062,7 +1063,7 @@ Park 等针对 GE 7FA 真实起动过程划分 OP0--OP7 八个操作过程，发
     \centering
     \caption{面向渐变退化检测的归一化方案对比}
     \label{tab:norm-options}
-    \begin{tabular}{p{3.3cm}p{4.5cm}p{2.2cm}p{4.2cm}}
+    \begin{tabularx}{\textwidth}{CXCX}
         \toprule
         方案 & 做法 & 水平信息 & 适用性 \\
         \midrule
@@ -1071,7 +1072,7 @@ Park 等针对 GE 7FA 真实起动过程划分 OP0--OP7 八个操作过程，发
         逐窗统计标准化 & 用当前窗口统计做标准化 & 被吸收 & 自适应但判据不可比 \\
         全局标准化加恒等映射 & 训练集统计 + 恒等替换 & 保留 & 本文方案 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 四类的差别不在归一化的数学形式，而在统计量的来源。第二类切断了依赖，却也丢掉了尺度统一的益处：各通道量纲相差数个数量级，优化会被大幅值通道主导，预训练权重的输入分布假设也不再成立。第三类看似“自适应”，实质与第一类同源——统计量取自本窗口，窗口内均值被减去，漂移仍被吸收。本文方案把两个条件同时满足：统计量来自训练集，与窗口内容无关；尺度统一由同一变换提供。水平可见与输入可比因此可以并存。
@@ -1135,7 +1136,7 @@ MSE 对大幅误差施加二次惩罚，模型因而优先拟合幅值较大、�
     \centering
     \caption{重构损失候选形式的性质比较}
     \label{tab:loss-compare}
-    \begin{tabular}{p{2.4cm}p{3.4cm}p{3.6cm}p{4.0cm}}
+    \begin{tabularx}{\textwidth}{CXCX}
         \toprule
         损失 & 误差惩罚 & 重构输出倾向 & 对渐变退化的适配 \\
         \midrule
@@ -1143,7 +1144,7 @@ MSE 对大幅误差施加二次惩罚，模型因而优先拟合幅值较大、�
         MAE & 线性 & 条件中位数 & 均匀反映各通道漂移 \\
         Huber & 小误差线性、大误差二次 & 介于两者之间 & 兼顾但对阈值敏感 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 Huber 损失的设计初衷是兼顾两种惩罚的优点，但其分界参数需要对误差尺度做先验设定，而本文各通道经标准化后的误差尺度随工况与机组变化，分界参数难以统一取值，实测得分低于 MAE。
@@ -1253,7 +1254,7 @@ s_{\mathrm{max}} = \max_{i} \left( \frac{1}{W} \sum_{t} s_{t,i} \right)
     \centering
     \caption{Chronos-FRD 框架整体检测性能（测试机组 $[11,14,15,20]$，5 个随机种子，max 聚合与验证集 $P_{99}$ 固定）}
     \label{tab:overall-perf}
-    \begin{tabular}{lc}
+    \begin{tabularx}{\textwidth}{CC}
         \toprule
         指标 & 5 种子 \\
         \midrule
@@ -1263,14 +1264,14 @@ s_{\mathrm{max}} = \max_{i} \left( \frac{1}{W} \sum_{t} s_{t,i} \right)
         $F_1$ & 0.757--0.890 \\
         误报率 & 7.2\%--13.0\% \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 主配置综合得分 0.9221、标准差 0.0083，95\% 置信区间为 $[0.9118, 0.9324]$；单种子最低 0.9087、最高 0.9316，极差 0.0229。PR-AUC 为 0.941、AUC(late) 为 0.983，表明退化信号能被稳定地排在正常窗口之前。$F_1$ 落在 0.757 至 0.890 之间、误报率落在 7.2\% 至 13.0\% 之间：排序能力在五个种子上几乎不动，工作点的精确率与召回平衡则随初始化有可见起伏，这也是表中后两项报区间而非均值的原因。五个种子的综合得分见图~\ref{fig:seed-stability}。
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\textwidth]{figures/fig-seed-stability.png}
+  \includegraphics[width=13.5cm]{figures/fig-seed-stability.png}
   \caption{五个随机种子的综合得分（横轴为运行序号，点线为均值 0.9221，阴影带为 $\pm$1 标准差 0.0083；纵轴自 0.897 起，位置编码不夸大小幅差异）}
   \label{fig:seed-stability}
 \end{figure}
@@ -1328,7 +1329,7 @@ s_{\mathrm{max}} = \max_{i} \left( \frac{1}{W} \sum_{t} s_{t,i} \right)
     \centering
     \caption{多工况重构基准的三条组织路线}
     \label{tab:baseline-org}
-    \begin{tabular}{p{2.8cm}p{3.0cm}p{2.1cm}p{2.8cm}p{3.1cm}}
+    \begin{tabularx}{\textwidth}{CXCXX}
         \toprule
         路线 & 基准组织方式 & 参数规模 & 过渡工况 & 与检测判据的关系 \\
         \midrule
@@ -1336,7 +1337,7 @@ s_{\mathrm{max}} = \max_{i} \left( \frac{1}{W} \sum_{t} s_{t,i} \right)
         输入拼接 & 工况变量并入输入向量 & 不增加 & 可处理 & 工况与退化在表示中耦合，难以分离 \\
         隐空间调制 & 共享模型，调制参数搬移基准 & 数百参数 & 可在工况空间连续插值 & 基准随工况平滑变化，判据全程一致 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 三条路线的差别集中在两处。参数与样本的匹配是第一处：分段独立模型在段内样本量有限时撑不起复杂模型，机组数量通常也不足以让每个工况都拿到上千条健康窗口；隐空间调制把工况差异压成数百个调制参数，共享的骨干与检测头仍由全部样本训练，样本利用效率更高。过渡工况的处理是第二处：真实运行中工况连续变化，分段路线必须决定边界样本归属，归错就会把健康窗口判成异常；连续调制不需要离散划分，工况向量在操作空间内插值即可得到对应的基准搬移。本文选第三条路线，依据正在于此。
@@ -1377,7 +1378,7 @@ z' = z \odot (1 + \gamma) + \delta
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig-film-structure.png}
+  \includegraphics[width=13.5cm]{figures/fig-film-structure.png}
   \caption{工况条件化调制的双支路结构与数据流向（工况向量 $c$ 经线性嵌入生成缩放参数 $\gamma$ 与平移参数 $\delta$，作用于重参数化之后的隐变量 $z$；调制参数共 $10L=640$ 个，$L=64$）}
   \label{fig:film-structure}
 \end{figure}
@@ -1526,7 +1527,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
     \centering
     \caption{关键实验配置汇总（C0 主配置）}
     \label{tab:exp-config}
-    \begin{tabular}{llll}
+    \begin{tabularx}{\textwidth}{CCCC}
         \toprule
         配置项 & 取值 & 配置项 & 取值 \\
         \midrule
@@ -1536,7 +1537,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
         编码器学习率 & $10^{-3}$ & 检测头学习率 & $5 \times 10^{-3}$（C0） \\
         梯度裁剪 & 1.0 & 训练轮数 & 300 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 所有对比方法在相同的数据划分、窗口化方式与评测协议下运行，差异仅限方法本身。
@@ -1549,7 +1550,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
     \centering
     \caption{单配置的训练与推理资源开销}
     \label{tab:compute-cost}
-    \begin{tabular}{lll}
+    \begin{tabularx}{\textwidth}{CCX}
         \toprule
         项目 & 数值 & 说明 \\
         \midrule
@@ -1560,7 +1561,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
         显存占用 & 约 4 GB & 批大小 64 \\
         训练窗口数 & 1715 & 训练机组健康段八比二划分 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 开销结构明显不对称：参数量的绝大部分集中在预训练编码器，训练与推理的成本也主要来自编码器前向；检测头仅约五十万参数，占总量不足百分之一，却承担变分建模、工况调制与重构输出三项职责。迁移成本由这一结构决定：更换检测头或调整隐空间维度只需重训轻量部分，编码器权重可以复用；更换骨干则需整体重训，耗时随骨干规模线性增长。
@@ -1577,7 +1578,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
     \centering
     \caption{训练轮数对综合得分的影响（C0 其余配置固定）}
     \label{tab:ep-saturation}
-    \begin{tabular}{cccc}
+    \begin{tabularx}{\textwidth}{CCCX}
         \toprule
         训练轮数 & 综合得分 & 相对 300 轮 & 现象 \\
         \midrule
@@ -1585,7 +1586,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
         400 & 0.898 & $-0.003$ & 均值接近，但存在种子崩溃（最低 0.648） \\
         500 & 0.833 & $-0.068$ & 过拟合，阈值右移 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \par\smallskip
     {\footnotesize 注：本表在较早的训练预算下完成，基准 0.901 与第~5.2~节主表的 0.9221 不同批，数值只在批内可比。}
 \end{table}
@@ -1598,7 +1599,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
     \centering
     \caption{学习率预热配置的对比}
     \label{tab:warmup}
-    \begin{tabular}{cccc}
+    \begin{tabularx}{\textwidth}{CCCX}
         \toprule
         预热轮数 & 综合得分 & 相对无预热 & 结论 \\
         \midrule
@@ -1606,7 +1607,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
         10 & 0.834 & $-0.067$ & 显著下降 \\
         50 & 0.846 & $-0.055$ & 显著下降 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \par\smallskip
     {\footnotesize 注：与表~\ref{tab:ep-saturation} 同一批次，基准 0.901 只在批内可比。}
 \end{table}
@@ -1617,7 +1618,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.94\textwidth]{figures/fig-training.png}
+  \includegraphics[width=13.5cm]{figures/fig-training.png}
   \caption{训练轮数与学习率预热对综合得分的作用（该批在较早的训练预算下完成，纵轴数值与第~5.2~节主表不同批，只作趋势比较）}
   \label{fig:training}
 \end{figure}
@@ -1630,7 +1631,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
     \centering
     \caption{关键超参数的单变量敏感性（同批次基准 0.892；该批以较早的训练预算完成，与第~5.2~节主表不同批次，数值只在批内可比）}
     \label{tab:hparam-sens}
-    \begin{tabular}{lcccl}
+    \begin{tabularx}{\textwidth}{CCCCX}
         \toprule
         调整项 & 取值 & 综合得分 & 相对基准 & 判读 \\
         \midrule
@@ -1643,7 +1644,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
         权重衰减 & 0.01 & 0.805 & $-0.087$ & 正则不足，过拟合 \\
         编码器学习率 & $5\times10^{-3}$ & 0.456 & 崩溃 & 先验被破坏 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 编码器学习率的敏感度最高：放大到 $5\times10^{-3}$ 时训练直接崩溃，综合得分跌到 0.456，预训练权重对大步长更新极为脆弱，微调必须以小学习率保护先验结构。正则强度紧随其后，权重衰减取 0.01 时过拟合到 0.805，取 0.1 时又略降到 0.879；三个测试量级中 $10^{-3}$ 最优，向两侧偏离都掉分。隐空间维度也有明显代价，128 维在该批的训练窗口规模上参数相对样本过多，KL 项约束不住全部维度，有效隐空间反而退化。
@@ -1658,7 +1659,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{figures/fig-threshold-joint.png}
+  \includegraphics[width=13.5cm]{figures/fig-threshold-joint.png}
   \caption{阈值百分位与窗口分数聚合方式的联合敏感性（完整配置，seed 42；四种聚合方式各为一条线，横轴为健康验证集分数所取的分位，圆圈标出各线在该指标下的最优点）。综合得分按五项等权计算，两个 AUC 分量不随阈值变化，曲线起伏来自 $F_1$、准确率与误报率}
   \label{fig:threshold-joint}
 \end{figure}
@@ -1679,7 +1680,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
     \centering
     \caption{与典型检测方法的性能对比（同一发动机不相交划分、同一窗口化与同一 $P_{99}$ 阈值规则）}
     \label{tab:method-compare}
-    \begin{tabular}{lccc}
+    \begin{tabularx}{\textwidth}{CCCC}
         \toprule
         方法 & 综合 & PR-AUC & 相对本文 \\
         \midrule
@@ -1697,7 +1698,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
         IQR & 0.4105 & 0.3002 & $-0.512$ \\
         Isolation Forest & 0.4086 & 0.2896 & $-0.514$ \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \par\smallskip
     {\footnotesize 注：本文与 CNN-AE 为 5 个随机种子的均值$\pm$标准差，MLP-AE、LSTM-AE 与 LSTM-VAE 为 3 个种子，传统方法为单次运行。PR-AUC 由各方法的原始窗口分数计算；深度基线的归档未保留该字段，故不报告。差值以本文均值 0.9221 为基准。}
 \end{table}
@@ -1712,7 +1713,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
     \centering
     \caption{三类基线的最优者与本文方法的差距}
     \label{tab:group-gap}
-    \begin{tabular}{lcccc}
+    \begin{tabularx}{\textwidth}{CCCCC}
         \toprule
         基线类别 & 该类最优者 & 综合得分 & 绝对差距 & 相对提升 \\
         \midrule
@@ -1720,7 +1721,7 @@ AUC 采用全段与后期双口径。全段 AUC 把退化起始点前后的样�
         深度重构模型 & CNN-AE & 0.8420 & 0.080 & 9.5\% \\
         时序基座模型 & Moirai & 0.829 & 0.093 & 11.2\% \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \par\smallskip
     {\footnotesize 注：基座模型的对照沿用第~5.4~节归档得分，其工作点与本表其余各行一致。}
 \end{table}
@@ -1752,7 +1753,7 @@ KNN 与 LOF 同属距离与密度判据，二者在本协议下的表现差别�
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{figures/fig-threshold-tradeoff.png}
+  \includegraphics[width=13.5cm]{figures/fig-threshold-tradeoff.png}
   \caption{阈值分位从 80 到 99.9 的指标权衡（阈值取验证集健康段分数的对应分位，共 24 个点；左：$F_1$、召回与误报率随分位的变化，并标出 $P_{99}$ 操作点；右：召回与误报率的散点及等 $F_1$ 曲线）}
   \label{fig:threshold-tradeoff}
 \end{figure}
@@ -1773,7 +1774,7 @@ KNN 与 LOF 同属距离与密度判据，二者在本协议下的表现差别�
     \centering
     \caption{组件级消融的得分量级（EP50、5000 窗口的低资源体制，固定 $P_{99}$ 工作点）}
     \label{tab:ablation}
-    \begin{tabular}{lccc}
+    \begin{tabularx}{\textwidth}{XCCX}
         \toprule
         消融配置 & 综合得分 & 与完整框架之差 & 判读 \\
         \midrule
@@ -1782,7 +1783,7 @@ KNN 与 LOF 同属距离与密度判据，二者在本协议下的表现差别�
         去除重构目标（noRecon） & 0.490 & $+0.008$ & 与基准不可分辨 \\
         去除变分正则（noVAE） & 0.484 & $+0.002$ & 与基准不可分辨 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \par\smallskip
     {\footnotesize 注：该批为压缩单次训练时间而采用 EP50 与 5000 个窗口，与第~5.1~节的 C0 配置（EP300、41956 个窗口、综合得分 0.9221）不属同一体制，数值只在批内可比，不用于组件贡献的排序。}
 \end{table}
@@ -1817,7 +1818,7 @@ KNN 与 LOF 同属距离与密度判据，二者在本协议下的表现差别�
     \centering
     \caption{预训练范式对比（统一 C0 配置与同一工作点）}
     \label{tab:pretrain-paradigm}
-    \begin{tabular}{llcc}
+    \begin{tabularx}{\textwidth}{CCCC}
         \toprule
         模型 & 预训练范式 & 综合 & AUC(late) \\
         \midrule
@@ -1825,7 +1826,7 @@ KNN 与 LOF 同属距离与密度判据，二者在本协议下的表现差别�
         Moirai & 掩码重构 & 0.829 & 0.968 \\
         MOMENT & 掩码重构 & 0.710 & 0.856 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \par\smallskip
     {\footnotesize 注：Chronos-2 为 5 个种子的均值$\pm$标准差；Moirai 与 MOMENT 的对照沿用其归档得分，工作点与本表一致但与本文主结果分属不同批次。}
 \end{table}
@@ -1862,7 +1863,7 @@ C-MAPSS 的四个子集、SKAB、UCI525、Zenodo 与 HAI 各自独立训练与�
     \centering
     \caption{跨机型与跨领域的检测性能（各数据集独立训练，先验固定工作点）}
     \label{tab:cross-dataset}
-    \begin{tabular}{llccc}
+    \begin{tabularx}{\textwidth}{CCCCC}
         \toprule
         数据集 & 子集/域 & 综合 & AUC & PR-AUC \\
         \midrule
@@ -1882,7 +1883,7 @@ C-MAPSS 的四个子集、SKAB、UCI525、Zenodo 与 HAI 各自独立训练与�
          & 21.03 & 0.518$\pm$0.004 & 0.802 & 0.363 \\
          & 22.04 & 0.464$\pm$0.002 & 0.709 & 0.240 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
     \par\smallskip
     {\footnotesize 注：C-MAPSS 与 SKAB 为 4 个种子，UCI525 与 Zenodo 为 3 个种子，HAI 为 2 个种子。本文主集一行取 $P_{99}$，其余各行取 $P_{95}$，据以比较时须计入工作点差异。UCI525 的任务是以 CO 浓度 $P_{95}$ 为弱标签的代理预警，CO 不作为输入。}
 \end{table}
@@ -1915,7 +1916,7 @@ HAI 三组工业控制数据的综合得分分别为 0.443、0.518 与 0.464，A
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{figures/fig-dynamic-response-validation.png}
+  \includegraphics[width=13.5cm]{figures/fig-dynamic-response-validation.png}
   \caption{动态响应与受控关系异常补充验证。（a）UCI-MGT 的完整控制—功率轨迹；（b）Independent 的功率与温度响应；（c）UCI-MGT 上 ARX、NARX 与简化状态空间模型的受控异常 AUC；（d）Independent 真实正常数据上的合成异常 AUC。注入结果不代表真实故障检出率}
   \label{fig:dynamic-response-validation}
 \end{figure}
@@ -1950,7 +1951,7 @@ GT-SysID 用于检验工况历史输入是否改善动态辨识。最初三条�
     \centering
     \caption{各测试机组在全局 $P_{99}$ 阈值下的告警时刻（时间步；C0 配置；$k$ 为连续确认窗口数；四台机组均在健康段触发告警，表列数值为告警时刻至退化标记点的间距，不构成提前量）}
     \label{tab:detection-latency}
-    \begin{tabular}{cccccc}
+    \begin{tabularx}{\textwidth}{CCCCCC}
         \toprule
         $k$ & u11 & u14 & u15 & u20 & 均值 \\
         \midrule
@@ -1958,7 +1959,7 @@ GT-SysID 用于检验工况历史输入是否改善动态辨识。最初三条�
         3 & 194565 & 66603 & 126013 & 172555 & 139934 \\
         5 & 137505 & 64743 & 126013 & 167275 & 123884 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 表中数值按线性读数会得到 123884 至 148589 步的“提前量”，但逐机组复算表明这一读法不能成立。把分数轨迹按机组切开、定位各自的连续三窗首告警窗口，四台机组的告警时刻分别落在寿命的 0.9\%、2.5\%、3.4\% 与 2.0\%，全部位于健康段前段，远早于各自的退化起点（30.2\%、45.0\%、32.4\%、24.4\%）。同期健康段的实际越线率为 9.06\%、27.91\%、13.23\% 与 11.06\%，是标称 1\% 的十倍以上。也就是说，表列数值是健康段误报时刻到退化起点的距离，而非退化被提前发现的时长；同一列内数值越大，只说明该机组的误报发生得越早。
@@ -1969,7 +1970,7 @@ GT-SysID 用于检验工况历史输入是否改善动态辨识。最初三条�
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.98\textwidth]{figures/fig-sensor-onset.png}
+  \includegraphics[width=13.5cm]{figures/fig-sensor-onset.png}
   \caption{u20 机组十四通道重构误差的演化与偏离起始次序（共 12801 个窗口，按寿命均分为 40 段；左：每段取该通道逐窗均方根误差的中位数，按各通道极差归一，白点为达到极差 50\% 的时刻；右：按偏离起始寿命排序，赭色表示寿命 50\% 之前即偏离、蓝灰表示此后才偏离）}
   \label{fig:sensor-onset}
 \end{figure}
@@ -1984,7 +1985,7 @@ GT-SysID 用于检验工况历史输入是否改善动态辨识。最初三条�
     \centering
     \caption{机组内自标定后的阈值与告警时点（自标定窗口取各机组前 5\% 寿命，$k=3$）}
     \label{tab:selfcal-latency}
-    \begin{tabular}{cccccc}
+    \begin{tabularx}{\textwidth}{CCCCCC}
         \toprule
         机组 & 退化起点（寿命） & 自标定阈值 & 健康段越线率 & 告警时点（寿命） & 相对退化起点 \\
         \midrule
@@ -1993,14 +1994,14 @@ GT-SysID 用于检验工况历史输入是否改善动态辨识。最初三条�
         u15 & 32.4\% & 0.0120 & 1.92\% & 40.9\% & 滞后 10.3 h \\
         u20 & 24.4\% & 0.0048 & 3.32\% & 15.0\% & 提前 20.2 h \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 自标定把健康段越线率从 9\%--28\% 压回 0.68\%--3.32\%，跨机组尺度不一致的问题基本消除。告警时点也随之移到退化起点附近：u20 在起点前约 20.2 小时告警，u11 与 u15 分别在起点后约 9.9 小时与 10.3 小时确认，u14 因其健康段自身分数离散度大、$P_{99}$ 被抬到 0.7999，退化段的分数增量始终不足以越过该门槛。
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.96\textwidth]{figures/fig-n01-evidence.png}
+  \includegraphics[width=13.5cm]{figures/fig-n01-evidence.png}
   \caption{四台测试机组的分数轨迹与两种阈值口径（纵轴为逐窗分数的对数，细线为逐窗值、粗线为 121 窗滚动中位数；灰点线为验证集标定的全局 $P_{99}$ 阈值，赭虚线为各机组前 5\% 健康窗自标定的 $P_{99}$，竖实线为退化起点，空心圆为连续 3 窗首告警时点；u14 的自标定阈值为 0.7999，全程未触发）}
   \label{fig:n01-evidence}
 \end{figure}
@@ -2033,7 +2034,7 @@ GT-SysID 用于检验工况历史输入是否改善动态辨识。最初三条�
     \centering
     \caption{判据层六类改进的得分变化}
     \label{tab:postprocessing}
-    \begin{tabular}{lp{4.2cm}cp{4.4cm}}
+    \begin{tabularx}{\textwidth}{CXCX}
         \toprule
         改进类别 & 具体方案 & 相对基准变化 & 结论 \\
         \midrule
@@ -2044,7 +2045,7 @@ GT-SysID 用于检验工况历史输入是否改善动态辨识。最初三条�
         EWMA 漂移检测 & 分数慢速 EWMA 作为退化起始信号 & AUC(late)$\approx$0.58 & 退化是状态变化非趋势变化 \\
         多信号融合 & 重构分数与漂移分数加权组合 & -0.06 至 -0.15 & 弱信号拖累强信号 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
 \end{table}
 
 六类改进的得分变化为：传感器加权（A1 逆误差加权与 A3 方差归一化）分别为 -0.048 与 -0.092；工况自适应阈值（K-means 五簇分簇标定）下降 0.002 与 0.071；时序注意力池化下降 0.024；机组自适应校准仅有 0.003 的边际提升；EWMA 漂移信号的 AUC(late) 仅 0.58，接近随机；多信号融合下降 0.06 至 0.15。
