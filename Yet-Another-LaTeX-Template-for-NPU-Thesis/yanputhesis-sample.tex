@@ -250,26 +250,24 @@
 }
 %%-----------------------------------------------------------------------------%
 \begin{abstract}                                            % 中文摘要开始
-    燃气轮机在高温、高压、高转速条件下长期运行，关键部件性能随运行时间累积而缓慢劣化，表现为传感通道的水平漂移，早期征兆微弱，健康基准本身又随工况显著变化。工程现场通常只有健康数据、缺少异常标注。本文以预训练时序大模型为基础提出 Chronos-FRD 检测框架，回答预训练先验怎样转化为检测能力、重构基准又怎样随工况变化这两个问题。
+    燃气轮机关键部件随运行时间累积而缓慢退化，早期漂移微弱且正常基准随工况变化。本文以预训练时序大模型为基础提出 Chronos-FRD 检测框架，研究预训练先验如何转化为检测能力以及重构基准如何随工况调整。
 
-    针对预训练模型直接用于检测时先验未能转化的问题，本文以微调、冻结与随机初始化三态对照定位到失效环节——编码器入口的逐窗实例归一化在编码前抹除了水平漂移，使检测能力接近随机水平。据此以训练集全局标准化与恒等映射改造输入表示，使退化水平信息从输入到判据全程可见；进而在输入侧改造的基础上以变分隐空间重构抬升确定性重构的性能上限，重构误差经通道维最大聚合与验证集 $P_{99}$ 分位阈值转换为告警判据，并以连续多窗越线机制抑制偶发误报，全程不依赖异常标注。针对多工况下统一基准失效的问题，本文把工况向量经线性映射生成缩放与平移参数，对隐空间实施特征线性调制，使各工况共享编码器而各具重构基准；调制参数仅约六百四十个，与主模型在统一目标下联合优化。上述组件按“骨干编码—条件化重构—检测决策”三层组织为可微结构。
+    针对实例归一化抹除水平漂移的问题，本文以训练集全局标准化和恒等映射保留退化信息，采用变分隐空间重构与通道最大聚合构造异常分数，并用连续多窗越线抑制偶发误报。工况向量经 FiLM 生成缩放和平移参数，调制隐空间，使各工况共享编码器而形成各自的重构基准，新增调制参数约 640 个。
 
-    在 N-CMAPSS 数据集上的实验表明：框架综合得分 0.9221，5 个随机种子的标准差 0.0083，95\% 置信区间为 $[0.9118,\,0.9324]$；晚段 AUC 0.983、PR-AUC 0.941，$F_1$ 落在 0.757 至 0.890 之间，误报率 7.2\% 至 13.0\%。在涵盖统计方法、传统机器学习与深度自编码的十二种基线中，最强者为同协议的 CNN-AE（0.8420），本文高出 0.0801，配对检验 $p=0.0172$，经 Holm 校正后仍显著。组件贡献由 C0 级对照给出：工况条件化使综合得分由统一基准的 0.8776 提升至 0.9221，差 0.0445（$p=0.001$，Holm 校正后 $p=0.003$），是唯一取得显著效应的组件；输入侧改造的必要性由失效路径给出——保留逐窗实例归一化时检测能力落在 0.47 至 0.51 的近随机区间。预训练来源的对照表明，预测式范式（0.9221）优于掩码重构范式（0.829 与 0.710），全解冻微调优于冻结与随机初始化：先验要转化为能力，既须选对范式，也须放开适配。泛化方面，从 N-CMAPSS 八个子集迁移到未参与配置选择的机组的 24 次运行均值为 0.872，无失效子集；C-MAPSS 四个子集分别为 0.890、0.754、0.739 与 0.660，得分随工况数与故障类型数下降，而非随机型变化；SKAB 与 UCI525 分别为 0.791 与 0.887。检测延迟方面，跨机组共用阈值会使健康段误报率升至 9\%--28\%，改以机组内自标定阈值后，一台机组在退化标记点前约 20 小时给出告警，其余确认时点落在标记点前后十小时量级。部署条件由此可刻画为三条：健康段样本量须达千窗量级、工况维度须覆盖实际运行区间、目标退化在分数尺度上须高于域偏移与噪声之和。向 C-MAPSS 的迁移未出现机制性失效，得分差异来自工况与故障复杂度——能力边界由数据条件刻画，而非由机型划定。补充实验进一步覆盖控制响应与配对一致性：UCI-MGT 上 ARX 的受控关系异常中位 AUC 为 0.878，Independent 真实正常数据上的功率与温度合成异常 AUC 为 0.854--0.963，FDI DS04 的 obs--truth 配对 AUC 为 0.876，AeroEngine 原 E3 在 Noise0 上的 Window AUC 为 0.958。上述结果分别对应无标签动态响应、特权参考上界与仿真故障验证，不与真实故障检出率混同。
-    \begin{keywords}                                        % 中文关键词开始
-        燃气轮机 \sep 异常检测 \sep 时序基础模型 \sep 变分自编码器 \sep 特征线性调制 %
-    \end{keywords}                                          % 中文关键词结束
-\end{abstract}                                              % 中文摘要结束
+    N-CMAPSS 主实验中，框架综合得分 0.9221，5 个随机种子的标准差为 0.0083，晚段 AUC 为 0.983、PR-AUC 为 0.941，优于 12 种基线中最强的 CNN-AE（0.8420）。工况条件化提升 0.0445，经 Holm 校正后 $p=0.003$；保留逐窗实例归一化时检测能力接近随机。迁移实验 24 次运行均值为 0.872，未出现失效子集。跨机组共用阈值使健康段误报率升至 9\%--28\%，机组内自标定后，一台机组在退化起点前约 20 小时告警，其余确认时点落在起点前后十小时量级。
+
+    补充实验覆盖控制响应与配对一致性：UCI-MGT 上 ARX 的受控关系异常中位 AUC 为 0.878，Independent 真实正常数据上的功率与温度合成异常 AUC 为 0.854--0.963，FDI DS04 的 obs--truth 配对 AUC 为 0.876，AeroEngine 原 E3 在 Noise0 上的 Window AUC 为 0.958。上述结果分别属于无标签动态响应、特权参考上界和仿真故障验证，不等同于真实故障检出率。方法适用于健康样本充足、工况覆盖实际运行区间且退化信号高于域偏移与噪声的场景，尚未验证完整启停过程和同步前后机匣振动。
+    \end{abstract}                                              % 中文摘要结束
 %%-----------------------------------------------------------------------------%
 \begin{engabstract}                                         % 英文摘要开始
-    \noindent Gas turbines run for long periods under high temperature, high pressure and high speed, and the performance of key components degrades slowly as operating time accumulates. The degradation shows up as a horizontal drift of sensing channels with faint early signatures, while the healthy baseline itself shifts markedly with operating conditions. In practice only healthy data are available, with no anomaly labels. This thesis therefore builds on pretrained time-series foundation models and proposes the Chronos-FRD detection framework, addressing two questions: how the pretrained prior is turned into detection capability, and how the reconstruction baseline follows the operating conditions.
+    \noindent Gas turbine components degrade gradually as operating time accumulates. Early drift is weak, while the healthy baseline varies with operating conditions. This thesis proposes the Chronos-FRD framework to examine how a pretrained prior can support detection and how the reconstruction baseline can follow those conditions.
 
-    Comparisons among fine-tuning, freezing and random initialization locate the failure at the input side: per-window instance normalization removes level drift before encoding, leaving detection close to random. The input is therefore rebuilt with global standardization and an identity mapping. A variational latent-space reconstruction raises the deterministic ceiling once the input side is rebuilt; errors are aggregated by channel-wise max pooling and thresholded at a $P_{99}$ quantile from the validation set, with a consecutive-window rule against sporadic false alarms. The condition vector is mapped to scaling and shifting parameters that modulate the latent space in a feature-wise linear manner, so that conditions share one encoder yet keep their own baselines; only about 640 parameters are added and jointly optimized. These components form a three-layer differentiable structure: encoding, conditioned reconstruction and alarm decision.
+    Per-window instance normalization removes level drift before encoding. The input is therefore rebuilt with global standardization and an identity mapping, while a variational latent-space reconstruction with channel-wise max pooling supplies anomaly scores. Consecutive-window confirmation suppresses sporadic alarms. A FiLM branch maps operating conditions to scaling and shifting parameters and modulates the latent space, so that each condition retains its own baseline with only about 640 additional parameters.
 
-    On N-CMAPSS the framework reaches a composite score of 0.9221 with a standard deviation of 0.0083 over five seeds (95\% CI $[0.9118,\,0.9324]$), a late-stage AUC of 0.983, a PR-AUC of 0.941, $F_1$ between 0.757 and 0.890, and a false-alarm rate of 7.2--13.0\%. All twelve baselines are outperformed; the strongest is CNN-AE under the same protocol at 0.8420, 0.0801 below the proposed method ($p=0.0172$, still significant after Holm correction). Component contributions are established at the C0 level: condition conditioning raises the composite from 0.8776 (uniform baseline) to 0.9221, a gap of 0.0445 ($p=0.001$; $p=0.003$ after Holm), the only component with a significant effect, while the necessity of the input-side modification is shown by the failure path: retaining per-window instance normalization keeps detection between 0.47 and 0.51, close to chance. The forecasting paradigm (0.9221) also outperforms masked-reconstruction ones (0.829 and 0.710), and full fine-tuning outperforms both freezing and random initialization. Migration from the eight N-CMAPSS subsets to units excluded from configuration selection averages 0.872 over 24 runs with no failing subset; the four C-MAPSS subsets score 0.890, 0.754, 0.739 and 0.660, degrading with the number of operating conditions and fault types rather than with machine type; SKAB and UCI525 reach 0.791 and 0.887. On detection latency, a cross-unit threshold raises the healthy-segment crossing rate to 9--28\%; after per-unit self-calibration one unit alarms about 20 hours before the labelled onset, while the remaining ones confirm within roughly ten hours of it. Three deployment conditions follow: healthy segments on the order of a thousand windows, condition dimensions that cover the operating range, and degradation exceeding domain shift plus noise on the score scale. Migration to C-MAPSS shows no mechanistic failure, the difference attributable to condition and fault complexity, which places the capability boundary on data conditions rather than on machine type. Additional experiments cover control response and paired consistency: ARX reaches a median AUC of 0.878 for controlled relationship anomalies on UCI-MGT, synthetic power and temperature anomalies on Independent normal data reach 0.854--0.963, FDI DS04 reaches 0.876 with obs--truth pairing, and the original AeroEngine E3 reaches 0.958 at window level under Noise0. These results concern unlabeled dynamic response, a privileged reference upper bound, and simulated faults respectively, and are not presented as real-fault detection rates.
-    \begin{engkeywords}                                     % 英文关键词开始
-        gas turbine \ensep anomaly detection \ensep time-series foundation model \ensep variational autoencoder \ensep feature-wise linear modulation %
-    \end{engkeywords}                                       % 英文关键词结束
-\end{engabstract}                                           % 英文摘要结束
+    On N-CMAPSS, the framework reaches a composite score of 0.9221 with a standard deviation of 0.0083 over five seeds, a late-stage AUC of 0.983 and a PR-AUC of 0.941, exceeding the strongest CNN-AE baseline at 0.8420. Condition modulation improves the score by 0.0445 ($p=0.003$ after Holm correction), while retaining per-window normalization leaves detection close to chance. The 24 migration runs average 0.872 without a failing subset. A shared cross-unit threshold raises the healthy-segment crossing rate to 9--28\%; after per-unit self-calibration, one unit alarms about 20 hours before the labelled onset, while the remaining confirmations occur within roughly ten hours of it.
+
+    Additional experiments cover control response and paired consistency: ARX reaches 0.878 on UCI-MGT, synthetic power and temperature anomalies on Independent reach 0.854--0.963, FDI DS04 reaches 0.876 with obs--truth pairing, and the original AeroEngine E3 reaches 0.958 under Noise0. These results concern unlabeled dynamic response, a privileged reference upper bound and simulated faults respectively, rather than real-fault detection rates. The method requires sufficient healthy samples, operating-condition coverage and degradation exceeding domain shift plus noise. Full start-stop cycles and synchronized casing vibration remain unverified.
+    \end{engabstract}                                           % 英文摘要结束
 %%-----------------------------------------------------------------------------%
 \tableofcontents                                            % 目录
 %%-----------------------------------------------------------------------------%
@@ -449,19 +447,12 @@ z' = z \times (1 + \gamma(e)) + \delta(e)
 
 \section{本章小结}
 
-本章围绕燃机运行异常状态检测这一问题，完成了背景梳理、现状评述与研究定位三项工作。
+本章围绕燃机运行异常检测，完成背景、现状与研究定位。燃机退化以同一工况下的水平漂移为主，固定阈值难以同时控制早期漏报与工况误报；时序基础模型虽能提供通用表征，但逐窗归一化会删除检测所需的水平信息，健康基准也必须随工况调整。由此，本文确定以预训练时序大模型为骨干、以输入表示改造恢复水平信息、以极小参数的条件化调制重建多工况重构基准的技术路线。
 
-背景层面，本章说明燃机关键部件的退化以渐变为主，其在传感量测上的表现是同一工况下均值水平的缓慢抬升；工程上现有的固定阈值报警难以兼顾渐变退化的灵敏度与工况切换引起的误报，异常检测因而成为 PHM 体系中最需要突破的前置环节。现状层面，本章按物理机理、统计与传统机器学习、深度学习、时序基础模型与多工况条件化五条脉络梳理已有研究，指出现有方法的共同局限在于把健康基准当作与工况无关的单一对象；时序基础模型虽提供了通用表征能力，但其为预测任务设计的逐窗归一化会删除检测所依赖的水平信息，缺少工况条件也使残差无法被正确解释。研究定位层面，本章提出以预训练时序大模型为骨干、以输入表示改造恢复水平信息、以极小参数的条件化调制重建多工况重构基准的总体思路，并把工作分解为失效机理分析、重构基准重建与系统验证三项内容。
+全文遵循三项评测约定：以阈值无关指标为主、阈值相关指标为辅，阈值仅从验证集健康段确定，训练、验证与测试按机组严格分离。它们分别约束分数解释、工作点选择和评估独立性，保证结果可复现、可复算。
 
-本章的评述同时确定了全文的方法论立场，这一立场由三条互相关联的约定构成。其一是指标约定：检测方法的比较应以阈值无关指标为主，以阈值相关指标为辅。原因在于阈值可在评测阶段被任意调整，若以阈值相关指标作为主要依据，方法之间的差异便可能来自阈值的选址而非方法本身的能力，比较随之失去意义；阈值无关指标只依赖分数的相对次序，因而能剥离这一自由度。其二是阈值约定：阈值只能从验证集的健康段确定，测试集的标签不参与任何形式的阈值选择。若允许在测试集上调整阈值，评测结果将包含信息泄漏，报告的指标不再代表方法在未知数据上的表现。其三是划分约定：训练、验证与测试必须按机组级严格分离，同一台机组的数据不得同时出现在两侧。
-
-三条约定的共同指向是让比较可复现、结论可复算。评测协议一旦允许阈值或划分上的自由度，同一方法在不同报告者手中便能得到不同结论，横向对比也无从成立。本文后续章节的指标定义、阈值标定流程与机组划分方式，均按这三条约定展开：第~2~章给出指标的形式化定义与验证集标定规则，第~5~章按同一规则实施评测并报告种子波动，二者共同保证第~5~章的所有结论都可以由原始分数与验证集健康段复算。
-
-全文六章逐层推进，构成一套完整的论证。第~1~章提出问题与方法论立场，第~2~章给出数据特性与理论基础，说明渐变退化在量测上以水平漂移为载体、而逐窗归一化在数学上必然删除这一信息；第~3~章解决“看得见”的输入侧问题并给出框架主体，第~4~章解决“分得清”的多工况基准问题；第~5~章在统一协议下完成横向对比、组件消融、泛化验证与边界刻画，第~6~章收束结论、创新点与展望。指标、阈值与划分三条约定的作用贯穿其中，分别决定各章报告哪些数字、这些数字如何产生、以及它们能否被复用。后续各章不再重复协议细节，只在需要处引用第~2~章的规则。
-
-\cleardoublepage
-
-\chapter{时序大模型检测理论基础与燃机运行数据特性}
+后续章节依次处理输入侧水平盲区、多工况重构基准、系统评测与适用边界，避免把方法容量误当作跨工况泛化能力。
+\cleardoublepage\chapter{时序大模型检测理论基础与燃机运行数据特性}
 \chaptermark{时序大模型检测理论基础与燃机运行数据特性}
 
 %% 本章承担两个铺垫任务：从数据侧证明渐变退化表现为水平漂移而非形态突变，
@@ -850,9 +841,7 @@ Park 等针对 GE 7FA 真实起动过程划分 OP0--OP7 八个操作过程，发
     \end{tabularx}
 \end{table}
 
-随机划分在本文场景下不可用，症结在窗口自相关。步长为 60 的无重叠窗口消除了窗口内重叠，同一机组相邻窗口的工况与健康状态却高度连续，随机划分会把近乎相同的样本分到训练与测试两侧，评估结果被系统性高估。按时间划分避免了同段泄漏，但退化样本仍会进入测试：退化是时间上的单调过程，训练段越靠前，测试段越必然包含退化后期。按机组划分同时回避这两处问题——训练与测试机组不共享任何样本，测试机组包含从健康到失效的完整过程，评估既反映跨机组泛化，也覆盖退化全过程。第~5.5.2~节另设留出机组 u20，“配置选择”与“最终评估”由此进一步分开。
-
-两类数据的用途汇总于表~\ref{tab:datasets}。
+随机划分在本文场景下不可用，症结在窗口自相关。步长为 60 的无重叠窗口消除了窗口内重叠，同一机组相邻窗口的工况与健康状态却高度连续，随机划分会把近乎相同的样本分到训练与测试两侧，评估结果被系统性高估。按时间划分避免了同段泄漏，但退化样本仍会进入测试：退化是时间上的单调过程，训练段越靠前，测试段越必然包含退化后期。按机组划分同时回避这两处问题——训练与测试机组不共享任何样本，测试机组包含从健康到失效的完整过程，评估既反映跨机组泛化，也覆盖退化全过程。第~5.5.2~节另设留出机组 u20，用于进一步区分配置选择与最终评估。N-CMAPSS 与 C-MAPSS 两类数据的用途见表~\ref{tab:datasets}。
 
 \begin{table}[htbp]
     \centering
@@ -1490,9 +1479,8 @@ z' = z \odot (1 + \gamma) + \delta
 
 \section{本章小结}
 
-本章处理多工况条件下重构基准的漂移问题。第~4.1~节表明，工况变化在量测上造成的偏移远超早期退化信号，统一重构基准在误报与漏报两个方向同时失效，其机理与第~3~章的水平盲区问题本质不同；据此确定以工况为显式条件的建模方向。条件化的落地分为三项设计：四维工况向量嵌入为条件表示、隐空间上的特征线性调制、调制参数与主模型的联合优化，并以调制网络零初始化与工况窗口配对保证训练初期为恒等变换。三项设计使重构基准成为工况的连续函数，有效性由第~4.5~节验证。
-
-\chapter{燃机运行异常检测方法的实验验证与分析}
+本章处理多工况下重构基准漂移的问题。工况变化造成的偏移远超早期退化信号，统一重构基准因此在误报与漏报两个方向失效。本文以四维工况向量嵌入为条件表示，在变分隐空间上进行特征线性调制，并与主模型联合优化，使重构基准随工况连续变化。调制网络零初始化与工况窗口配对保证训练初期退化为恒等变换，组件有效性由第~4.5~节验证。
+\chapter{燃机运行异常检测方法的实验验证与分析}\chapter{燃机运行异常检测方法的实验验证与分析}
 \chaptermark{燃机运行异常检测方法的实验验证与分析}
 
 %% 本章回答四个问题：比现有方法强多少、每一项改动是否必要、预训练到底贡献了什么、方法的能力边界在哪。
@@ -2100,14 +2088,9 @@ EWMA 漂移检测的 AUC(late) 约为 0.58，同样未能奏效。它假设退�
 
 \section{本章小结}
 
-本章在统一评测协议下对 Chronos-FRD 框架做了系统验证：先定义 C0 主配置与评测指标，再从方法对比、组件消融、预训练价值、跨数据集泛化与检测时效五个维度逐一验证，最后落到性能边界与适用条件。
+本章在统一评测协议下完成方法对比、组件消融、预训练价值、跨数据集泛化与检测时效验证。框架综合得分 0.9221，优于同协议 CNN-AE（0.8420）和 LOF（0.7809）；工况条件化提升 0.0445，且经 Holm 校正后显著。输入侧改造的必要性由失效路径给出，变分正则与重构目标主要影响性能上限。N-CMAPSS 子集间迁移无失效子集，跨机组共用阈值使健康段误报率达到 9\%--28\%，自标定后一台机组提前约 20 小时告警，其余在退化起点前后十小时量级确认。
 
-实验结果给出了一致的能力画像：与十二种基线横向对比，本文框架综合得分 0.9221，优于包括同协议 CNN-AE（0.8420）与 LOF（0.7809）在内的全部基线；组件贡献由 C0 级四臂对照给出——工况条件化是唯一取得显著效应的组件（差 0.0445，Holm 校正后 $p=0.003$），输入侧改造的必要性由失效路径给出，变分正则与重构目标的作用在于抬升上限；预训练分析表明预测式表征优于掩码重构式，权重须经微调适配才能发挥价值；N-CMAPSS 子集间迁移无失效子集；检测延迟方面，跨机组共用阈值会使健康段误报率达 9\%--28\%，改以机组内自标定阈值后，一台机组在退化起点前约 20 小时给出告警，其余确认时点落在起点前后十小时量级。框架的三项部署条件也在本章刻画完毕：健康段样本须达千窗量级，工况维度须覆盖实际运行区间，目标退化在分数尺度上须高于域偏移与噪声之和。
-
-晚段与全段指标的差距表现为 AUC(late) 0.983 与 AUC(full) 0.904 相差 0.079。差距源于全景指标把大量健康窗口计入负类，压低可分性，并非模型在早期完全失效；协议以晚段指标衡量退化期的判别能力，以全段指标维持对整段运行的约束，二者不可互相替代。稳定性与机组维度另有复核：5 个随机种子的综合得分 0.9221、标准差 0.0083、极差 0.0229，95\% 置信区间为 $[0.9118,\,0.9324]$；从八个子集迁移到未参与配置选择的机组 u16 与 u18，均值 0.872，未出现失效子集，说明配置选择既未对训练集过拟合，也未对特定机组过拟合。跨数据集的结果则给出另一条界线：C-MAPSS 的 FD001 为 0.890，FD002 与 FD003 降至 0.754 与 0.739，FD004 为 0.660，下降随工况数与故障类型数累积而非随机型变化，未见模型结构的迁移失效。
-
-补充实验进一步限定了这一结论的适用范围：ARX 在 UCI-MGT 上优于 NARX 与简化状态空间模型，Independent 上的功率和温度响应可支持受控异常识别，FDI 与 Aero 的配对残差提供了故障可检性的参考上界，GT-SysID 的动态增益则随轨迹和目标变化。阈值随运行时间漂移后的重标定节奏与告警抑制的长周期统计表现，仍需长期连续运行数据验证。本章结论限定在既定协议与数据范围内，外推条件与后续路线在第~6~章讨论。
-
+补充结果限定了这些结论的适用范围：ARX 在 UCI-MGT 上优于 NARX 与简化状态空间模型，Independent 的功率与温度响应可支持受控异常识别，FDI 与 Aero 的配对残差提供故障可检性的参考上界，GT-SysID 的动态增益随轨迹和目标变化。部署仍需满足健康样本充足、工况覆盖实际区间、退化信号高于域偏移与噪声之和，长期重标定节奏和告警抑制效果需另行验证。
 \chapter{总结与展望}
 \chaptermark{总结与展望}
 
@@ -2163,14 +2146,8 @@ EWMA 漂移检测的 AUC(late) 约为 0.58，同样未能奏效。它假设退�
 
 这些条件界定了本文结论的外推范围；在既定协议与既定数据内，四项主要结论均成立。
 
-\section{人工智能生成合成内容说明}
+此外，本文研究过程中使用人工智能工具辅助完成部分实验脚本编写、图表生成和文字修订。实验数据均来自公开数据集或明确标注的受控合成异常，结果由可复现脚本计算生成。人工智能未替代研究者的实验设计、数据核验与结论判断，作者对最终内容负责。
 
-本文研究过程中使用人工智能工具辅助完成部分实验脚本编写、图表生成和文字修订。实验数据均来自公开数据集或明确标注的受控合成异常，结果由可复现脚本计算生成。人工智能未替代研究者的实验设计、数据核验与结论判断，作者对最终内容负责。
-
-\cleardoublepage
-%%=============================================================================%
-%% 参考文献以及附录
-%%-----------------------------------------------------------------------------%
 \bibliographystyle{nputhesis}                               % GB/T 7714 格式（含//析出符与/OL载体标识）
 \bibliography{reference}                                    % 参考文献
 
