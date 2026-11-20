@@ -544,7 +544,7 @@
                 \renewcommand\arraystretch{1.2}             %
                 \begin{tabular}{|c|c|}\hline                %
                     {学 \hfill 校 \hfill 代 \hfill 码} & 10699     \\ \hline
-                    {分   \hfill    类    \hfill   号} & O242      \\ \hline
+                    {分   \hfill    类    \hfill   号} & TP183     \\ \hline
                     {密           \hfill           级} & 公开      \\ \hline
                     {学           \hfill           号} & \nwpu@uid \\ \hline
                 \end{tabular}                               %
@@ -794,7 +794,7 @@
     \renewcommand{\baselinestretch}{1.0}                    %
     \fontsize{12pt}{13pt}\selectfont                        %
     \setlength{\bibsep}{0.5ex}                              %
-    \sDefault \old@bibliography{#1} \cleardoublepage        % 参考文献 bib 文件
+    \sDefault \old@bibliography{#1}                             % 参考文献 bib 文件
 }                                                           %
 %%-----------------------------------------------------------------------------%
 \patchcmd{\hyper@makecurrent}{%                             % 附录章节引用补丁
