@@ -1933,6 +1933,17 @@ AeroEngine 的原 E3 配对残差在 Noise0 上取得 Window AUC 0.9583、Flight
 
 GT-SysID 用于检验工况历史输入是否改善动态辨识。最初三条长轨迹的平均增益约为 4.3\%，扩展到其余 30 条轨迹后，平均增益为 36.1\%，相对 shuffle 为 35.9\%。增益并非普遍成立：FC\_8、FC\_9 与 FC\_lin\_1 为负，按目标和轨迹分解后才能看到差异。由此，动态历史输入应作为待验证的条件变量，而不能先验地认定为有效。
 
+图~\ref{fig:fdi-aero-gt-supplement} 汇总了上述三组结果：FDI 的配对 AUC 与定位准确率、AeroEngine 配对残差随噪声与跨个体的变化、GT-SysID 分目标的动态历史增益。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=13.5cm]{figures/fig-fdi-aero-gt-supplement.png}
+  \caption{配对一致性、噪声鲁棒性与动态增益补充汇总。（a）FDI DS03/DS04 的 obs--truth 配对 AUC 与 Top-1/Top-3 定位准确率（特权参考上界）；（b）AeroEngine 原 E3 配对残差的窗口级与航班级 AUC 随噪声及跨个体的变化；（c）GT-SysID 其余 30 条轨迹分目标的动态历史平均 NRMSE 增益（相对无驱动输入）}
+  \label{fig:fdi-aero-gt-supplement}
+\end{figure}
+
+此外，RCSD 与 MAPNA 两个慢时标数据集用作长期条件响应补充：RCSD 温度与转速的多变量条件响应测试 $R^2$ 分别为 0.931 与 0.874，MAPNA 单变量 LPT 排温自回归测试 $R^2$ 为 0.955。二者仅佐证正常条件响应与长期漂移的建模可行性，不含故障标签，不构成故障检测证据。
+
 本节补充结果与主实验形成互补。Chronos-FiLM 负责主数据集上的工况条件化重构；ARX 和直接配对残差则提供了更简单的参照。真实无标签数据用于正常响应与合成异常验证，仿真故障数据用于定量检测和定位，二者不再混用为同一种证据。
 
 \section{检测延迟与告警能力分析}
