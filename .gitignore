@@ -53,3 +53,14 @@ skills/**/*.woff2
 skills/**/*.zip
 skills/**/*.pptx
 skills/**/*.mp4
+
+# skill 素材文件夹整体排除（含其中的 json/js 索引与打包产物）
+skills/**/assets/
+skills/**/exemplars/
+skills/**/source-assets/
+skills/**/source-variants/
+skills/**/fonts/
+skills/**/resources/
+skills/**/fragments/
+skills/vivid-illustration-skill/catalog/sources/
+skills/vivid-illustration-skill/catalog/cards/
