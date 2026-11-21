@@ -196,7 +196,7 @@
 % 标题：黑体，一级三号/二级四号/三级小四，固定行距20pt（指南3.5.1）
 \titleformat{\chapter}[hang]{\normalfont\fontsize{16pt}{20pt}\selectfont\filcenter
     \sffamily\fHei}{\sffamily\fHei\fontsize{16pt}{20pt}\selectfont{\chaptertitlename}}{20pt}{\fontsize{16pt}{20pt}\selectfont}
-\titlespacing{\chapter}{0pt}{10pt}{14pt}           % 按指南：段前0.5行，段后0行
+\titlespacing{\chapter}{0pt}{-2pt}{14pt}          % 章顶标题用模板紧凑段前(-2pt)，避免与页眉间距叠加；段后14pt(后空行)
 \titleformat{\section}[hang]{\sffamily\fHei\fontsize{14pt}{20pt}\selectfont}{%
     \sffamily\fHei\fontsize{14pt}{20pt}\selectfont\thesection}{0.5em}{}{}
 \titlespacing{\section}{0pt}{10pt}{0pt}           % 段前0.5行，段后0行
