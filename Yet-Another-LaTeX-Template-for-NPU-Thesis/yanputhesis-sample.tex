@@ -193,6 +193,19 @@
 \@openrighttrue                                   % 正文各部分首页为另页奇数页（指南3.5）
 \fancyfoot[C,C]{\sXiaowu{\thepage}}               % 页脚页码：Times New Roman 小五居中（指南3.2）
 \renewcommand{\tabularxcolumn}[1]{m{#1}}             % 表格X列竖向居中（指南3.5.3单元格居中）
+% 公式上下间距：模板\AtBeginDocument设0pt会被amsmath在\selectfont时重置，
+% 故在正文字号命令\sDefault选字号后全局重设，消除单行公式上方约20pt的叠加间隙。
+\renewcommand{\sDefault}{\fontsize{12pt}{20pt}\selectfont
+  \global\setlength{\abovedisplayskip}{0pt}%
+  \global\setlength{\belowdisplayskip}{0pt}%
+  \global\setlength{\abovedisplayshortskip}{0pt}%
+  \global\setlength{\belowdisplayshortskip}{0pt}}
+% 图表与正文间距：按指南3.5.3“段前0.5行”取10pt，避免默认intextsep/textfloatsep与题注skip叠加。
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\captionsetup[table]{aboveskip=0pt, belowskip=0pt}
+
 % 标题：黑体，一级三号/二级四号/三级小四，固定行距20pt（指南3.5.1）
 \titleformat{\chapter}[hang]{\normalfont\fontsize{16pt}{20pt}\selectfont\filcenter
     \sffamily\fHei}{\sffamily\fHei\fontsize{16pt}{20pt}\selectfont{\chaptertitlename}}{20pt}{\fontsize{16pt}{20pt}\selectfont}
