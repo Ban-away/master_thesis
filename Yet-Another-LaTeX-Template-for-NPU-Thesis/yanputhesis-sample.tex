@@ -401,7 +401,7 @@ Liu 等与 de Castro-Cros 等的综述也指出，智能诊断方法在信号处
 第三条是条件化调制。其代表是特征线性调制（Feature-wise Linear Modulation，FiLM），由 Perez 等在视觉推理任务中提出，用条件信号生成逐通道的缩放因子与偏移因子，对中间特征做仿射变换\cite{perez2018film}。设条件嵌入为 $e$，调制后的特征为
 
 \begin{equation}
-z' = z \times (1 + \gamma(e)) + \delta(e)
+z' = z \odot (1 + \gamma(e)) + \delta(e)
 \end{equation}
 
 其中 $\gamma$ 与 $\delta$ 由 $e$ 经线性变换得到。这一形式的参数量仅为通道数的两倍，对参数规模较大的骨干可忽略不计，且不改变输入格式，条件信息在特征层面注入而非在输入层面拼接。与之同族的有条件批归一化与自适应实例归一化，后者以风格图像的统计量替代条件信号，广泛用于风格迁移\cite{ulyanov2016}；归一化族中的组归一化以通道分组替代批统计量，在批规模受限时更为稳定\cite{wu2018gn}。在时序领域，Kim 等提出的可逆实例归一化以逐实例的均值与标准差做归一化并在输出端还原，用以对抗分布偏移\cite{kim2022revin}，这一工作从反面说明了实例统计量本身承载着重要信息。若把条件化理解为分布对齐，则相关度对齐与对抗式域适应分别从二阶统计量与判别边界给出了实现，其思路与本节所述的特征级调制互补\cite{sun2016coral,tzeng2017adda}。
@@ -1156,14 +1156,14 @@ Huber 损失的设计初衷是兼顾两种惩罚的优点，但其分界参数�
 检测头的训练目标由重构损失与 KL 正则两项构成：
 
 \begin{equation}
-\mathcal{L} = \mathcal{L}_{\mathrm{MAE}}(x, \hat{x}) + \beta \cdot \mathrm{KL}\left(q_\phi(z|x) \| p(z)\right)
+\mathcal{L} = \mathcal{L}_{\mathrm{MAE}}(x, \hat{x}) + \beta \cdot D_{\mathrm{KL}}\left(q_\phi(z|x) \| p(z)\right)
 \label{eq:vae-loss}
 \end{equation}
 
-其中 $\mathrm{KL}$ 项取标准正态先验下的解析形式：
+其中 $D_{\mathrm{KL}}$ 项取标准正态先验下的解析形式：
 
 \begin{equation}
-\mathrm{KL} = -\frac{1}{2} \sum_{i} \left(1 + \log\sigma_i^2 - \mu_i^2 - \sigma_i^2\right)
+D_{\mathrm{KL}} = -\frac{1}{2} \sum_{i} \left(1 + \log\sigma_i^2 - \mu_i^2 - \sigma_i^2\right)
 \label{eq:kl}
 \end{equation}
 
@@ -1218,11 +1218,11 @@ s_{\mathrm{max}} = \max_{i} \left( \frac{1}{W} \sum_{t} s_{t,i} \right)
 框架在验证集上对分数类型与阈值百分位进行联合选择。由于四种分数的一致性约 96\%，将分数类型固定为最大值分数，仅对六个阈值百分位进行选择，候选组合为六组。每组组合在验证集上计算五项指标并求综合得分：
 
 \begin{equation}
-\mathrm{Score} = \frac{\mathrm{F1} + \mathrm{PR\mbox{-}AUC} + \mathrm{AUC} + \mathrm{Precision} + (1 - \mathrm{FPR})}{5}
+\mathrm{Score} = \frac{\mathrm{F1} + \text{PR-AUC} + \mathrm{AUC} + \mathrm{Precision} + (1 - \mathrm{FPR})}{5}
 \label{eq:composite-score}
 \end{equation}
 
-其中 $\mathrm{F1}$ 为精确率与召回率的调和均值，$\mathrm{PR\mbox{-}AUC}$ 为精确率—召回率曲线下面积，$\mathrm{AUC}$ 为受试者工作特征曲线下面积，$\mathrm{Precision}$ 为工作点上的精确率，$\mathrm{FPR}$ 为误报率。五项指标分别覆盖工作点的检出平衡、少数类排序能力、整体排序能力、告警纯度与误报代价。指标取舍有两处：健康窗口在测试段占绝大多数，准确率会被高值掩盖、难以区分方法之间的优劣，故以 PR-AUC 与工作点精确率代替；漏报率与召回率完全共线，一并舍去，避免指标冗余对选择结果的偏置。
+其中 $\mathrm{F1}$ 为精确率与召回率的调和均值，$\text{PR-AUC}$ 为精确率—召回率曲线下面积，$\mathrm{AUC}$ 为受试者工作特征曲线下面积，$\mathrm{Precision}$ 为工作点上的精确率，$\mathrm{FPR}$ 为误报率。五项指标分别覆盖工作点的检出平衡、少数类排序能力、整体排序能力、告警纯度与误报代价。指标取舍有两处：健康窗口在测试段占绝大多数，准确率会被高值掩盖、难以区分方法之间的优劣，故以 PR-AUC 与工作点精确率代替；漏报率与召回率完全共线，一并舍去，避免指标冗余对选择结果的偏置。
 
 本文以先验固定规则作为主结果口径：聚合方式取通道维最大值，阈值取验证集健康分数的 $P_{99}$，两者在评测前确定，不在测试数据上做任何选择。早期版本曾在验证集上对聚合方式与阈值百分位做联合选优，这一做法虽未触及测试集，但为本文方法给出的可用工作点远多于基线，横向比较时相当于额外的自由度。终稿据此统一为固定规则，主方法与全部基线在同一“无选择自由度”条件下比较。$P_{99}$ 的选取理由在下一段说明。
 
@@ -1395,7 +1395,7 @@ z' = z \odot (1 + \gamma) + \delta
 检测头的训练目标与第~3.4~节一致，仍为重构损失与 KL 正则的加权和。区别在于，重构输出经由调制后的隐变量生成，因此隐式地依赖工况向量：训练目标为
 
 \begin{equation}
-\mathcal{L}(x, c) = \mathcal{L}_{\mathrm{MAE}}\left(x, \hat{x}(z'(c))\right) + \beta \cdot \mathrm{KL}\left(q_\phi(z|x) \| p(z)\right)
+\mathcal{L}(x, c) = \mathcal{L}_{\mathrm{MAE}}\left(x, \hat{x}(z'(c))\right) + \beta \cdot D_{\mathrm{KL}}\left(q_\phi(z|x) \| p(z)\right)
 \label{eq:cond-loss}
 \end{equation}
 
