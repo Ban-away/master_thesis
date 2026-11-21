@@ -33,3 +33,23 @@ desktop.ini
 *.bak_*
 *.prev_tmp
 *.bak_seedcal
+
+# Python 虚拟环境（可由 requirements 重建，含平台相关二进制）
+skills/vivid-venv/
+
+# skill 素材库与二进制资产（体积大，只保留文本本体）
+skills/**/*.svg
+skills/**/*.png
+skills/**/*.webp
+skills/**/*.jpg
+skills/**/*.jpeg
+skills/**/*.gif
+skills/**/*.ico
+skills/**/*.pdf
+skills/**/*.ttf
+skills/**/*.otf
+skills/**/*.woff
+skills/**/*.woff2
+skills/**/*.zip
+skills/**/*.pptx
+skills/**/*.mp4
