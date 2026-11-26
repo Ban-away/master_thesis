@@ -16,9 +16,73 @@
         "editor.suggestSelection": "recentlyUsedByPrefix",
         "editor.defaultFormatter": "James-Yu.latex-workshop",
 		"files.trimTrailingWhitespace": true,
-		"latex-workshop.synctex.afterBuild.enabled": true,
-		"latex-workshop.chktex.enabled": true,
-		"latex-workshop.view.pdf.viewer": "tab",
+        "latex-workshop.synctex.afterBuild.enabled": true,
+        "latex-workshop.chktex.enabled": true,
+        "latex-workshop.view.pdf.viewer": "tab",
+        "editor.unicodeHighlight.ambiguousCharacters": false,
+        "latex-workshop.latex.recipe.default": "latexmk (xelatex)",
+        "latex-workshop.latex.recipes": [
+            {
+                "name": "latexmk",
+                "tools": ["latexmk"]
+            },
+            {
+                "name": "latexmk (xelatex)",
+                "tools": ["latexmk-xelatex"]
+            },
+            {
+                "name": "xelatex -> bibtex -> xelatex*2",
+                "tools": ["xelatex", "bibtex", "xelatex", "xelatex"]
+            },
+            {
+                "name": "xelatex",
+                "tools": ["xelatex"]
+            }
+        ],
+        "latex-workshop.latex.tools": [
+            {
+                "name": "latexmk",
+                "command": "latexmk",
+                "args": [
+                    "-xelatex",
+                    "-synctex=1",
+                    "-interaction=nonstopmode",
+                    "-file-line-error",
+                    "-shell-escape",
+                    "-outdir=%OUTDIR%",
+                    "-auxdir=%OUTDIR%",
+                    "%DOC%"
+                ]
+            },
+            {
+                "name": "latexmk-xelatex",
+                "command": "latexmk",
+                "args": [
+                    "-xelatex",
+                    "-synctex=1",
+                    "-interaction=nonstopmode",
+                    "-file-line-error",
+                    "-shell-escape",
+                    "%DOC%"
+                ]
+            },
+            {
+                "name": "xelatex",
+                "command": "xelatex",
+                "args": [
+                    "-synctex=1",
+                    "-interaction=nonstopmode",
+                    "-file-line-error",
+                    "-shell-escape",
+                    "%DOC%"
+                ]
+            },
+            {
+                "name": "bibtex",
+                "command": "bibtex",
+                "args": ["%DOCFILE%"]
+            }
+        ],
 		"latex-workshop.intellisense.package.enabled": true,
 		"latex-workshop.latex.clean.subfolder.enabled": true,
 		"latex-workshop.latex.autoClean.run":"onFailed",
