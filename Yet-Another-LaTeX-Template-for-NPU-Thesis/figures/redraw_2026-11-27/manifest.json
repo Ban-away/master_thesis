@@ -1,0 +1,10 @@
+{
+  "figures": [
+    "fig-film-structure",
+    "fig-threshold-tradeoff",
+    "fig-c12-arch",
+    "fig-film-gain",
+    "fig-dynamic-response-validation"
+  ],
+  "note": "解释性文字移至正文/图注；数值口径未改。"
+}

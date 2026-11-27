@@ -1,0 +1,97 @@
+{
+  "fig-c12-arch.pdf": {
+    "pages": 1,
+    "width_mm": 135.0,
+    "height_mm": 55.0,
+    "raster_images": 0,
+    "fonts": [
+      {
+        "name": "DFIMHP+MicrosoftYaHei",
+        "type": "Type0",
+        "embedded": true
+      }
+    ]
+  },
+  "fig-dynamic-response-validation.pdf": {
+    "pages": 1,
+    "width_mm": 135.0,
+    "height_mm": 112.0,
+    "raster_images": 0,
+    "fonts": [
+      {
+        "name": "DFIMHP+MicrosoftYaHei",
+        "type": "Type0",
+        "embedded": true
+      }
+    ]
+  },
+  "fig-film-gain.pdf": {
+    "pages": 1,
+    "width_mm": 135.0,
+    "height_mm": 55.0,
+    "raster_images": 0,
+    "fonts": [
+      {
+        "name": "DFIMHP+MicrosoftYaHei",
+        "type": "Type0",
+        "embedded": true
+      }
+    ]
+  },
+  "fig-film-structure.pdf": {
+    "pages": 1,
+    "width_mm": 135.0,
+    "height_mm": 70.0,
+    "raster_images": 0,
+    "fonts": [
+      {
+        "name": "DFIMHP+MicrosoftYaHei",
+        "type": "Type0",
+        "embedded": true
+      },
+      {
+        "name": "GCWXDV+DejaVuSans-Oblique",
+        "type": "Type0",
+        "embedded": true
+      },
+      {
+        "name": "BMQQDV+DejaVuSans",
+        "type": "Type0",
+        "embedded": true
+      },
+      {
+        "name": "FTXWZA+STIXGeneral-Italic",
+        "type": "Type0",
+        "embedded": true
+      },
+      {
+        "name": "CGMMQU+Cmsy10",
+        "type": "Type0",
+        "embedded": true
+      }
+    ]
+  },
+  "fig-threshold-tradeoff.pdf": {
+    "pages": 1,
+    "width_mm": 135.0,
+    "height_mm": 64.0,
+    "raster_images": 1,
+    "fonts": [
+      {
+        "name": "DFIMHP+MicrosoftYaHei",
+        "type": "Type0",
+        "embedded": true
+      },
+      {
+        "name": "GCWXDV+DejaVuSans-Oblique",
+        "type": "Type0",
+        "embedded": true
+      },
+      {
+        "name": "BMQQDV+DejaVuSans",
+        "type": "Type0",
+        "embedded": true
+      }
+    ]
+  }
+}

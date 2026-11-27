@@ -35,7 +35,7 @@
 % 三列方法章（宽度统一 44mm）
 \node[box, minimum width=44mm, text width=41mm] at (25mm,-38mm) (ch2) {
   \textbf{第2章}\\[0.8mm]理论基础与数据\\[0.8mm]\footnotesize
-  时序大模型结构\\变分推断基础\\燃机测点与工况
+  时序基础模型结构\\变分推断基础\\燃机测点与工况
 };
 \node[boxg, minimum width=44mm, text width=41mm] at (75mm,-38mm) (ch3) {
   \textbf{第3章}\\[0.8mm]异常检测框架\\[0.8mm]\footnotesize
@@ -52,7 +52,7 @@
 
 % 验证章
 \node[box, fill=yellow!10, minimum width=146mm, text width=141mm] at (75mm,-61mm) (ch5) {
-  \textbf{第5章\ 实验验证}\quad 十一方法对比、消融与显著性、检测延迟、跨集泛化
+  \textbf{第5章\ 实验验证}\quad 十二基线对比、消融与显著性、检测延迟、跨集泛化
 };
 \draw[arrow] (ch2.south) -- (ch5.north);
 \draw[arrow] (ch3.south) -- (ch5.north);
