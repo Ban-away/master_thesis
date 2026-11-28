@@ -43,18 +43,21 @@ ax = fig.add_axes([0.13, 0.18, 0.82, 0.70])
 lr = [1e-3, 5e-4, 1e-4]; xlab = ["1e-3", "5e-4", "1e-4"]
 ft = [0.912, 0.899, 0.889]; rd = [0.626, 0.515, 0.887]; rd_n = [2, 1, 3]
 xs = np.arange(3)
-ax.plot(xs, ft, "o-", color=C_FT, ms=8, lw=1.8, label="微调（3/3 收敛）", mfc="white", mew=1.6)
-ax.plot(xs, rd, "^:", color=C_RD, ms=8, lw=1.6, label="从头", mfc="white", mew=1.4)
+ax.plot(xs, ft, "o-", color=C_FT, ms=8, lw=1.8, label="微调", mfc="white", mew=1.6)
+ax.plot(xs, rd, "^:", color=C_RD, ms=8, lw=1.6, label="随机", mfc="white", mew=1.4)
 fz_ref = 0.8885
-ax.axhline(fz_ref, color=C_FZ, ls="--", lw=1.7, label="冻结（编码器固定，恒定）")
-ax.text(2.02, fz_ref + 0.006, "冻结 0.889", ha="right", fontsize=9.4, color=C_FZ)
+ax.axhline(fz_ref, color=C_FZ, ls="--", lw=1.7, label="冻结")
+ax.text(0.0, fz_ref - 0.025, "冻结 0.889", ha="center", va="top", fontsize=9.4, color=C_FZ)
 for x, y, n in zip(xs, rd, rd_n):
     ax.text(x, y-0.022, "%.3f (%d/3)"%(y, n), ha="center", fontsize=9.4, color=C_RD)
 for x, y in zip(xs, ft):
     ax.text(x, y+0.008, "%.3f"%y, ha="center", fontsize=9.6, color=C_FT)
 ax.set_xticks(xs); ax.set_xticklabels(xlab, fontsize=10.8)
 ax.set_xlabel("编码器学习率", fontsize=11.6); ax.set_ylabel("综合得分 paper5（EP100）", fontsize=11.6)
-ax.set_ylim(0.45, 0.96); ax.legend(fontsize=10.6, frameon=False, loc="lower right")
+ax.set_ylim(0.45, 0.96)
+fig.legend(handles=[ax.lines[0], ax.lines[2], ax.lines[1]],
+           loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.99),
+           fontsize=10.6, frameon=False, handlelength=2.2, columnspacing=2.0)
 style(ax)
 fig.savefig(os.path.join(FIGDIR, "fig-lr-robustness.png"), dpi=DPI, facecolor="white", bbox_inches="tight", pad_inches=0.06)
 print("lr-robustness saved")

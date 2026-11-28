@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """新增数据效率与学习率鲁棒性图：统一字体、配色和13.5 cm矢量图幅。"""
 from pathlib import Path
+import os
 import sys
 import numpy as np
 import matplotlib.pyplot as plt
@@ -11,8 +12,8 @@ STYLE = HERE.parent / "style_unified_2026-11-28"
 sys.path.insert(0, str(STYLE))
 from thesis_figure_style import MM, INK, TEAL, OCHRE, RED, LIGHT, PAPER, use_style
 
-OUT = HERE / "output"
-OUT.mkdir(exist_ok=True)
+OUT = Path(os.environ.get("THESIS_FIGURE_DIR", str(HERE / "output")))
+OUT.mkdir(parents=True, exist_ok=True)
 use_style(9.2)
 
 
@@ -67,8 +68,11 @@ xs = np.arange(3)
 ft = [0.912, 0.899, 0.889]
 rd = [0.626, 0.515, 0.887]
 rd_n = [2, 1, 3]
-ax.plot(xs, ft, "o-", color=TEAL, ms=5.0, lw=1.5, label="微调（3/3 收敛）", mfc="white", mew=1.2)
+ax.plot(xs, ft, "o-", color=TEAL, ms=5.0, lw=1.5, label="微调", mfc="white", mew=1.2)
 ax.plot(xs, rd, "^:", color=RED, ms=5.0, lw=1.35, label="随机", mfc="white", mew=1.1)
+fz_ref = 0.8885
+ax.axhline(fz_ref, color=OCHRE, ls="--", lw=1.35, label="冻结")
+ax.text(0.0, fz_ref - 0.025, "冻结 0.889", ha="center", va="top", fontsize=8.5, color=OCHRE)
 for x, y in zip(xs, ft):
     ax.text(x, y + 0.011, f"{y:.3f}", ha="center", va="bottom", fontsize=8.8, color=TEAL)
 for x, y, n in zip(xs, rd, rd_n):
@@ -80,7 +84,8 @@ ax.set_ylim(0.44, 0.975)
 ax.set_xlabel("编码器学习率")
 ax.set_ylabel("综合得分（paper5，EP100）")
 finish_axes(ax)
-fig.legend(loc="upper center", ncol=2, bbox_to_anchor=(0.5, 0.99),
+fig.legend(handles=[ax.lines[0], ax.lines[2], ax.lines[1]],
+           loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.99),
            handlelength=2.2, columnspacing=2.0)
 fig.subplots_adjust(left=0.15, right=0.98, bottom=0.19, top=0.79)
 save(fig, "fig-lr-robustness")

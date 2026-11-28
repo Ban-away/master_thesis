@@ -55,7 +55,7 @@ def main():
     # 写作指南通栏图规格：13.5 cm × 9.0 cm，图内文字五号。
     fig = plt.figure(figsize=(FIG_WIDTH_CM / 2.54, FIG_HEIGHT_CM / 2.54), dpi=DPI)
     fig.patch.set_facecolor("white")
-    ax = fig.add_axes([0.13, 0.15, 0.82, 0.79])
+    ax = fig.add_axes([0.13, 0.15, 0.82, 0.72])
 
     xs = np.arange(3)
     ft = [0.8940, 0.8539, 0.8520]
@@ -65,12 +65,12 @@ def main():
     fz = [0.8938, 0.8885, 0.8961]
     fz_n = [3, 3, 3]
 
-    ax.plot(xs, ft, "o-", color=C_FT, ms=8, lw=1.8,
-            label="微调", mfc="white", mew=1.6, zorder=4)
-    ax.plot(xs, rd, "^:", color=C_RD, ms=8, lw=1.6,
-            label="从头", mfc="white", mew=1.4, zorder=3)
-    ax.plot(xs, fz, "s--", color=C_FZ, ms=7, lw=1.6,
-            label="冻结", mfc="white", mew=1.4, zorder=3)
+    line_ft, = ax.plot(xs, ft, "o-", color=C_FT, ms=8, lw=1.8,
+                       label="微调", mfc="white", mew=1.6, zorder=4)
+    line_rd, = ax.plot(xs, rd, "^:", color=C_RD, ms=8, lw=1.6,
+                       label="随机", mfc="white", mew=1.4, zorder=3)
+    line_fz, = ax.plot(xs, fz, "s--", color=C_FZ, ms=7, lw=1.6,
+                       label="冻结", mfc="white", mew=1.4, zorder=3)
 
     # 第一档微调与冻结数值几乎相同，分成上下两层；从头置于点下方。
     # 第二档微调置于左下、从头置于右侧，避免三组文字堆叠或压线。
@@ -95,8 +95,10 @@ def main():
     ax.set_xlim(-0.28, 2.28)
     ax.set_ylim(0.74, 0.965)
     ax.set_yticks([0.75, 0.80, 0.85, 0.90, 0.95])
-    ax.legend(fontsize=FONT_SIZE, frameon=False, loc="lower left",
-              handlelength=2.3, labelspacing=0.55, borderaxespad=0.5)
+    fig.legend(handles=[line_ft, line_fz, line_rd],
+               loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.985),
+               fontsize=FONT_SIZE, frameon=False, handlelength=2.2,
+               columnspacing=2.0)
     style(ax)
 
     # 保存前检查数值标注之间是否存在重叠，避免回归。
