@@ -44,7 +44,10 @@ lr = [1e-3, 5e-4, 1e-4]; xlab = ["1e-3", "5e-4", "1e-4"]
 ft = [0.912, 0.899, 0.889]; rd = [0.626, 0.515, 0.887]; rd_n = [2, 1, 3]
 xs = np.arange(3)
 ax.plot(xs, ft, "o-", color=C_FT, ms=8, lw=1.8, label="微调（3/3 收敛）", mfc="white", mew=1.6)
-ax.plot(xs, rd, "^:", color=C_RD, ms=8, lw=1.6, label="随机", mfc="white", mew=1.4)
+ax.plot(xs, rd, "^:", color=C_RD, ms=8, lw=1.6, label="从头", mfc="white", mew=1.4)
+fz_ref = 0.8885
+ax.axhline(fz_ref, color=C_FZ, ls="--", lw=1.7, label="冻结（编码器固定，恒定）")
+ax.text(2.02, fz_ref + 0.006, "冻结 0.889", ha="right", fontsize=9.4, color=C_FZ)
 for x, y, n in zip(xs, rd, rd_n):
     ax.text(x, y-0.022, "%.3f (%d/3)"%(y, n), ha="center", fontsize=9.4, color=C_RD)
 for x, y in zip(xs, ft):
