@@ -55,6 +55,11 @@
 - 宽度 **≤13.5cm**（`\includegraphics[width=13.5cm]`），同类图尺寸一致；图题在图下居中。
 - 结果图用 matplotlib 生成，脚本存 `figures\`，数据取自权威实验数据目录。
 
+### 2.7 图表与正文间距（防大空洞，强制）
+- 全部表/图用 `float` 宏包 **`[H]` 就地放置**，并全局 **`\raggedbottom`**；上下隙=`\intextsep`/`\textfloatsep`/`\floatsep`=10pt，表题注 `aboveskip=0/belowskip=0`。
+- **大空洞的根因是 `\flushbottom` 垂直拉伸 + 浮动体推页**，仅调间距长度无效；必须 `[H]`+`\raggedbottom` 组合。
+- 不得改回 `[htbp]`/`[t]`、不得删除 `\raggedbottom`，否则重现 60–200pt 空洞。新增图表一律 `[H]`。
+
 ### 2.7 参考文献
 - 按 **GB/T 7714**（`nputhesis.bst`）：电子文献 `[EB/OL]`+发表/引用日期，会议析出 `[C]//`，数据集 `[DS/OL]`。
 - 新增引用须核实来源真实可访问；著录项（作者/题名/刊名/年卷期页/DOI）与权威元数据一致。
