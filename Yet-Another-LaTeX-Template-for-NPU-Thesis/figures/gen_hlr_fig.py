@@ -14,12 +14,17 @@ FIGDIR = Path(os.environ.get(
 ))
 FIGDIR.mkdir(parents=True, exist_ok=True)
 DPI = 330
+FIG_WIDTH_CM = 13.5
+FIG_HEIGHT_CM = 9.0
+FONT_SIZE = 10.5  # 五号；论文插入宽度与画布宽度一致，不发生二次缩放。
 C_FT, C_FZ, C_RD = "#1f4b52", "#c08a3e", "#9a4a4a"
 
 plt.rcParams.update({
-    "font.family": ["SimHei", "DejaVu Sans"],
+    # 西文与数字使用 Times New Roman，缺失的中文字形回退到宋体。
+    "font.family": ["Times New Roman", "SimSun"],
+    "font.size": FONT_SIZE,
     "axes.unicode_minus": False,
-    "mathtext.fontset": "dejavusans",
+    "mathtext.fontset": "stix",
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
 })
@@ -34,7 +39,7 @@ def style(ax):
     ax.grid(axis="y", color="#eaeaea", lw=0.6, zorder=0)
     ax.set_axisbelow(True)
     ax.tick_params(axis="both", length=3.5, width=0.7,
-                   color="#8a8a8a", pad=4, labelsize=10.4)
+                   color="#8a8a8a", pad=4, labelsize=FONT_SIZE)
 
 
 def add_label(ax, x, y, n, color, offset, ha="center", va="bottom"):
@@ -42,15 +47,15 @@ def add_label(ax, x, y, n, color, offset, ha="center", va="bottom"):
     return ax.annotate(
         f"{y:.3f}（{n}/3）", (x, y), xytext=offset,
         textcoords="offset points", ha=ha, va=va,
-        fontsize=9.4, color=color, annotation_clip=False,
+        fontsize=FONT_SIZE, color=color, annotation_clip=False,
     )
 
 
 def main():
-    # 与图 5-6 保持同一图幅、字体、配色、脊柱和网格规范。
-    fig = plt.figure(figsize=(13.5 / 2.54, 7.8 / 2.54), dpi=DPI)
+    # 写作指南通栏图规格：13.5 cm × 9.0 cm，图内文字五号。
+    fig = plt.figure(figsize=(FIG_WIDTH_CM / 2.54, FIG_HEIGHT_CM / 2.54), dpi=DPI)
     fig.patch.set_facecolor("white")
-    ax = fig.add_axes([0.13, 0.17, 0.82, 0.72])
+    ax = fig.add_axes([0.13, 0.15, 0.82, 0.79])
 
     xs = np.arange(3)
     ft = [0.8940, 0.8539, 0.8520]
@@ -84,13 +89,13 @@ def main():
         labels.append(add_label(ax, x, y, n, C_FZ, offset))
 
     ax.set_xticks(xs)
-    ax.set_xticklabels([r"$10^{-3}$", r"$5\times10^{-3}$", r"$10^{-2}$"], fontsize=10.8)
-    ax.set_xlabel("检测头学习率", fontsize=11.6, labelpad=7)
-    ax.set_ylabel("综合得分（EP100）", fontsize=11.6, labelpad=7)
+    ax.set_xticklabels([r"$10^{-3}$", r"$5\times10^{-3}$", r"$10^{-2}$"], fontsize=FONT_SIZE)
+    ax.set_xlabel("检测头学习率", fontsize=FONT_SIZE, labelpad=7)
+    ax.set_ylabel("综合得分（EP100）", fontsize=FONT_SIZE, labelpad=7)
     ax.set_xlim(-0.28, 2.28)
     ax.set_ylim(0.74, 0.965)
     ax.set_yticks([0.75, 0.80, 0.85, 0.90, 0.95])
-    ax.legend(fontsize=10.6, frameon=False, loc="lower left",
+    ax.legend(fontsize=FONT_SIZE, frameon=False, loc="lower left",
               handlelength=2.3, labelspacing=0.55, borderaxespad=0.5)
     style(ax)
 
@@ -106,8 +111,8 @@ def main():
 
     for suffix in ("pdf", "png"):
         target = FIGDIR / f"fig-hlr-threestate.{suffix}"
-        fig.savefig(target, dpi=DPI, facecolor="white",
-                    bbox_inches="tight", pad_inches=0.06)
+        # 不使用 tight 裁剪，确保 PDF/PNG 的实际画布严格为 13.5 cm × 9.0 cm。
+        fig.savefig(target, dpi=DPI, facecolor="white")
         print(f"saved {target}")
     plt.close(fig)
 
