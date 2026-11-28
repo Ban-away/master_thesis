@@ -2,6 +2,7 @@
 """图 5-7：三态检测头学习率鲁棒性；保持实验数据不变，消除标注重叠。"""
 import os
 from pathlib import Path
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -13,33 +14,26 @@ FIGDIR = Path(os.environ.get(
     r"D:\Personal\wxw\西北工业大学\学习\0-毕业论文\2-论文过程\Yet-Another-LaTeX-Template-for-NPU-Thesis\figures",
 ))
 FIGDIR.mkdir(parents=True, exist_ok=True)
-DPI = 330
+DPI = 400
 FIG_WIDTH_CM = 13.5
 FIG_HEIGHT_CM = 9.0
-FONT_SIZE = 10.5  # 五号；论文插入宽度与画布宽度一致，不发生二次缩放。
-C_FT, C_FZ, C_RD = "#1f4b52", "#c08a3e", "#9a4a4a"
+BASE_SIZE = 9.2
+ANNOTATION_SIZE = 8.8
 
-plt.rcParams.update({
-    # 西文与数字使用 Times New Roman，缺失的中文字形回退到宋体。
-    "font.family": ["Times New Roman", "SimSun"],
-    "font.size": FONT_SIZE,
-    "axes.unicode_minus": False,
-    "mathtext.fontset": "stix",
-    "pdf.fonttype": 42,
-    "ps.fonttype": 42,
-})
+STYLE_DIR = Path(__file__).resolve().parent / "style_unified_2026-11-28"
+sys.path.insert(0, str(STYLE_DIR))
+from thesis_figure_style import TEAL, OCHRE, RED, LIGHT, PAPER, use_style
+
+C_FT, C_FZ, C_RD = TEAL, OCHRE, RED
 
 
 def style(ax):
+    """与图 5-5 的 finish_axes 使用相同网格、刻度和脊柱。"""
+    ax.grid(axis="y", color=LIGHT, lw=0.55, linestyle=":", zorder=0)
+    ax.set_axisbelow(True)
+    ax.tick_params(axis="both", length=3, width=0.6, pad=3)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
-    for side in ("left", "bottom"):
-        ax.spines[side].set_color("#8a8a8a")
-        ax.spines[side].set_linewidth(0.7)
-    ax.grid(axis="y", color="#eaeaea", lw=0.6, zorder=0)
-    ax.set_axisbelow(True)
-    ax.tick_params(axis="both", length=3.5, width=0.7,
-                   color="#8a8a8a", pad=4, labelsize=FONT_SIZE)
 
 
 def add_label(ax, x, y, n, color, offset, ha="center", va="bottom"):
@@ -47,14 +41,16 @@ def add_label(ax, x, y, n, color, offset, ha="center", va="bottom"):
     return ax.annotate(
         f"{y:.3f}（{n}/3）", (x, y), xytext=offset,
         textcoords="offset points", ha=ha, va=va,
-        fontsize=FONT_SIZE, color=color, annotation_clip=False,
+        fontsize=ANNOTATION_SIZE, color=color, annotation_clip=False,
     )
 
 
 def main():
-    # 写作指南通栏图规格：13.5 cm × 9.0 cm，图内文字五号。
+    # 直接复用图 5-5 的共享样式：微软雅黑、坐标 9.2 pt、刻度 8.5 pt、图例 8.4 pt。
+    use_style(BASE_SIZE)
+    # 保留已确认的 13.5 cm × 9.0 cm 图幅，仅统一图内样式。
     fig = plt.figure(figsize=(FIG_WIDTH_CM / 2.54, FIG_HEIGHT_CM / 2.54), dpi=DPI)
-    fig.patch.set_facecolor("white")
+    fig.patch.set_facecolor(PAPER)
     ax = fig.add_axes([0.13, 0.15, 0.82, 0.72])
 
     xs = np.arange(3)
@@ -65,12 +61,12 @@ def main():
     fz = [0.8938, 0.8885, 0.8961]
     fz_n = [3, 3, 3]
 
-    line_ft, = ax.plot(xs, ft, "o-", color=C_FT, ms=8, lw=1.8,
-                       label="微调", mfc="white", mew=1.6, zorder=4)
-    line_rd, = ax.plot(xs, rd, "^:", color=C_RD, ms=8, lw=1.6,
-                       label="随机", mfc="white", mew=1.4, zorder=3)
-    line_fz, = ax.plot(xs, fz, "s--", color=C_FZ, ms=7, lw=1.6,
-                       label="冻结", mfc="white", mew=1.4, zorder=3)
+    line_ft, = ax.plot(xs, ft, "o-", color=C_FT, ms=5.0, lw=1.5,
+                       label="微调", mfc="white", mew=1.2, zorder=4)
+    line_rd, = ax.plot(xs, rd, "^:", color=C_RD, ms=5.0, lw=1.35,
+                       label="随机", mfc="white", mew=1.1, zorder=3)
+    line_fz, = ax.plot(xs, fz, "s--", color=C_FZ, ms=4.7, lw=1.35,
+                       label="冻结", mfc="white", mew=1.1, zorder=3)
 
     # 第一档微调与冻结数值几乎相同，分成上下两层；从头置于点下方。
     # 第二档微调置于左下、从头置于右侧，避免三组文字堆叠或压线。
@@ -89,16 +85,15 @@ def main():
         labels.append(add_label(ax, x, y, n, C_FZ, offset))
 
     ax.set_xticks(xs)
-    ax.set_xticklabels([r"$10^{-3}$", r"$5\times10^{-3}$", r"$10^{-2}$"], fontsize=FONT_SIZE)
-    ax.set_xlabel("检测头学习率", fontsize=FONT_SIZE, labelpad=7)
-    ax.set_ylabel("综合得分（EP100）", fontsize=FONT_SIZE, labelpad=7)
+    ax.set_xticklabels([r"$10^{-3}$", r"$5\times10^{-3}$", r"$10^{-2}$"])
+    ax.set_xlabel("检测头学习率")
+    ax.set_ylabel("综合得分（EP100）")
     ax.set_xlim(-0.28, 2.28)
     ax.set_ylim(0.74, 0.965)
     ax.set_yticks([0.75, 0.80, 0.85, 0.90, 0.95])
     fig.legend(handles=[line_ft, line_fz, line_rd],
                loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.985),
-               fontsize=FONT_SIZE, frameon=False, handlelength=2.2,
-               columnspacing=2.0)
+               handlelength=2.2, columnspacing=2.0)
     style(ax)
 
     # 保存前检查数值标注之间是否存在重叠，避免回归。
