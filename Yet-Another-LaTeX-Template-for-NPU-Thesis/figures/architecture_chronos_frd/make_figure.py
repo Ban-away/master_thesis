@@ -2,7 +2,8 @@
 """图3-1续修：修复“重构误差打分”框并移除旧白色补丁。
 
 直接以论文当前使用的 source.pdf 为基线，删除旧补丁内容层，
-仅覆盖该框内部并重排文字；其余模块、公式、连线和字体均保留原矢量对象。
+仅移除框内旧标题文字并重排；不重绘底色或边框，不添加任何遮盖色块。
+其余模块、公式、连线和字体均保留原矢量对象。
 运行：python make_figure.py；依赖 PyMuPDF。
 可通过 FIGURE_OUTPUT_DIR 环境变量将候选输出写到其他目录。
 """
@@ -43,10 +44,15 @@ def main():
         raise RuntimeError("The trailing content layer is not the expected white patch")
     page.set_contents(contents[0])
 
-    # 原框为 (14,80)-(78,106)。仅覆盖边框以内的文字区域，保留圆角框线。
-    page.draw_rect(
-        pymupdf.Rect(15.0, 81.0, 77.0, 104.0),
-        color=None, fill=(250 / 255, 240 / 255, 238 / 255), overlay=True,
+    # 原框为 (14,80)-(78,106)。仅删除旧标题文字，不重绘底色、边框或箭头。
+    # fill=False 配合 graphics=NONE，确保不会产生新的白色遮挡矩形。
+    page.add_redact_annot(
+        pymupdf.Rect(15.0, 81.0, 77.0, 94.0), fill=False, cross_out=False,
+    )
+    page.apply_redactions(
+        images=pymupdf.PDF_REDACT_IMAGE_NONE,
+        graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
+        text=pymupdf.PDF_REDACT_TEXT_REMOVE,
     )
     centered_text(
         page, 46.0, 90.5, "重构误差打分",
@@ -61,11 +67,6 @@ def main():
         (46.0 - formula_width / 2, 101.2), formula,
         fontname="tiro", fontsize=formula_size,
         color=(34 / 255, 38 / 255, 42 / 255), overlay=True,
-    )
-
-    page.draw_line(
-        (16.0, 106.0), (76.0, 106.0),
-        color=(168 / 255, 56 / 255, 44 / 255), width=0.8, overlay=True,
     )
 
     pdf_path = OUT / "fig-framework-arch.pdf"
