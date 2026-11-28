@@ -493,18 +493,18 @@ Liu 等与 de Castro-Cros 等的综述也指出，智能诊断方法在信号处
     \centering
     \caption{评价指标定义表}
     \label{tab:metrics}
-    \begin{tabularx}{\textwidth}{CCCC}
+    \begin{tabularx}{\textwidth}{>{\hsize=0.80\hsize}C>{\hsize=0.55\hsize}C>{\hsize=1.25\hsize}L>{\hsize=1.40\hsize}L}
         \toprule
         指标 & 符号 & 定义 & 适用边界 \\
         \midrule
-        晚段曲线下面积 & AUC(late) & 健康样本与退化晚段样本的排序正确率 & 反映晚段检出能力，对早期退化不敏感 \\
+        晚段曲线下面积 & AUC(late) & 健康样本与退化晚段样本的排序正确率 & 反映晚段检出能力，\newline 对早期退化不敏感 \\
         全段曲线下面积 & AUC(full) & 健康样本与全部退化段样本的排序正确率 & 覆盖退化全程，与晚段的差距反映早期检测薄弱 \\
-        F1 分数 & $F_1$ & 精确率与召回率的调和均值 & 阈值相关，需在固定阈值下计算 \\
+        F1 分数 & $F_1$ & 精确率与召回率的调和均值 & 阈值相关，\newline 需在固定阈值下计算 \\
         精确率 & $P$ & 告警窗口中真实退化窗口所占比例 & 阈值相关，衡量告警可信度 \\
         召回率 & $R$ & 退化窗口中被检出窗口所占比例 & 阈值相关，衡量退化覆盖程度 \\
         误报率 & FPR & 健康段窗口中被误判为异常的比例 & 阈值相关，工程上最受关注 \\
         漏报率 & FNR & 退化段窗口中被漏检的比例 & 阈值相关，与召回率互补 \\
-        准确率 & acc & 全部窗口中正确分类的比例 & 类别不平衡时数值失真，仅作参考 \\
+        准确率 & acc & 全部窗口中正确分类的比例 & 类别不平衡时数值失真，\newline 仅作参考 \\
         综合得分 & $\mathrm{Score}$ & 五项指标的等权平均 & 用于配置选择与模型比较 \\
         检测延迟 & $\Delta$ & 首次告警时刻与退化起始时刻的时间步差 & 依赖真实起始标注 \\
         \bottomrule
@@ -1268,13 +1268,13 @@ s_{\mathrm{max}} = \max_{i} \left( \frac{1}{W} \sum_{t} s_{t,i} \right)
     \centering
     \caption{多工况重构基准的三条组织路线}
     \label{tab:baseline-org}
-    \begin{tabularx}{\textwidth}{>{\hsize=0.80\hsize}C>{\hsize=0.90\hsize}L>{\hsize=0.60\hsize}C>{\hsize=0.85\hsize}L>{\hsize=1.85\hsize}L}
+    \begin{tabularx}{\textwidth}{>{\hsize=0.80\hsize}C>{\hsize=1.25\hsize}L>{\hsize=0.60\hsize}C>{\hsize=0.85\hsize}L>{\hsize=1.50\hsize}L}
         \toprule
         路线 & 基准组织方式 & 参数规模 & 过渡工况 & 与检测判据的关系 \\
         \midrule
-        分段独立模型 & 各工况独立训练与边界估计 & 线性增长 & 被丢弃或模糊 & 判据分段标定，跨段不可比 \\
-        输入拼接 & 工况变量并入输入向量 & 不增加 & 可处理 & 工况与退化在表示中耦合，难以分离 \\
-        隐空间调制 & 共享模型，\newline 调制参数\newline 搬移基准 & 数百参数 & 可在工况空间连续插值 & 基准随工况平滑变化，判据全程一致 \\
+        分段独立模型 & \makecell[l]{各工况独立训练\\与边界估计} & 线性增长 & 被丢弃或模糊 & \makecell[l]{判据分段标定，\\跨段不可比} \\
+        输入拼接 & \makecell[l]{工况变量并入\\输入向量} & 不增加 & 可处理 & \makecell[l]{工况与退化在表示中耦合，\\难以分离} \\
+        隐空间调制 & \makecell[l]{共享模型，\\调制参数搬移基准} & 数百参数 & 可在工况空间连续插值 & \makecell[l]{基准随工况平滑变化，\\判据全程一致} \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -1931,7 +1931,7 @@ C-MAPSS 的四个子集、SKAB、UCI525、Zenodo 与 HAI 各自独立训练与�
         \toprule
         数据集 & 子集/域 & 综合 & AUC & PR-AUC \\
         \midrule
-        本文（N-CMAPSS\newline DS02） & 主集 & 0.9221$\pm$0.0083 & 0.983 & 0.941 \\
+        本文\newline（N-CMAPSS DS02） & 主集 & 0.9221$\pm$0.0083 & 0.983 & 0.941 \\
         \midrule
         C-MAPSS & FD001 & 0.890$\pm$0.013 & 0.939 & 0.881 \\
          & FD002 & 0.754$\pm$0.009 & 0.830 & 0.707 \\

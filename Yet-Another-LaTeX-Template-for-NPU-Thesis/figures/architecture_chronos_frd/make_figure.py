@@ -1,17 +1,19 @@
 # -*- coding: utf-8 -*-
-"""图3-1续修：修复“重构误差打分”框的内部文字边距。
+"""图3-1续修：修复“重构误差打分”框并移除旧白色补丁。
 
-直接以论文当前使用的 source.pdf 为基线，只覆盖该框内部并重排文字；
-其余模块、公式、连线和字体均保留原矢量对象。
+直接以论文当前使用的 source.pdf 为基线，删除旧补丁内容层，
+仅覆盖该框内部并重排文字；其余模块、公式、连线和字体均保留原矢量对象。
 运行：python make_figure.py；依赖 PyMuPDF。
+可通过 FIGURE_OUTPUT_DIR 环境变量将候选输出写到其他目录。
 """
 from pathlib import Path
+import os
 import pymupdf
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "source.pdf"
-OUT = HERE / "output"
-OUT.mkdir(exist_ok=True)
+OUT = Path(os.environ.get("FIGURE_OUTPUT_DIR", str(HERE.parent))).resolve()
+OUT.mkdir(parents=True, exist_ok=True)
 
 
 def centered_text(page, center_x, baseline_y, text, font_path, font_name,
@@ -30,6 +32,16 @@ def main():
     if len(doc) != 1:
         raise RuntimeError("Expected one-page vector source")
     page = doc[0]
+
+    # 基线末尾的内容层是早期覆盖修补：一块超出右侧框线的白底和旧公式。
+    # 精确识别并移除该层，避免白块残留；主图形内容层保持不变。
+    contents = page.get_contents()
+    if len(contents) != 2:
+        raise RuntimeError(f"Unexpected source content layers: {contents}")
+    patch_stream = doc.xref_stream(contents[1])
+    if b"1 1 1 RG 1 1 1 rg B" not in patch_stream or b"Times-Roman" not in patch_stream:
+        raise RuntimeError("The trailing content layer is not the expected white patch")
+    page.set_contents(contents[0])
 
     # 原框为 (14,80)-(78,106)。仅覆盖边框以内的文字区域，保留圆角框线。
     page.draw_rect(
@@ -59,6 +71,7 @@ def main():
     pdf_path = OUT / "fig-framework-arch.pdf"
     if pdf_path.exists():
         pdf_path.unlink()
+    doc.subset_fonts()
     doc.save(pdf_path, garbage=4, deflate=True)
     pix = page.get_pixmap(matrix=pymupdf.Matrix(4, 4), alpha=False)
     pix.save(OUT / "fig-framework-arch.png")
