@@ -1,14 +1,12 @@
 # -*- coding: utf-8 -*-
 """按2025指南最终图幅重生成四张N-CMAPSS图；数据与图形内容不变，仅提高有效字号。"""
 from pathlib import Path
-import sys
+import shutil
 import pymupdf
 import matplotlib.pyplot as plt
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parent / "style_unified_2026-11-28"
-sys.path.insert(0, str(SOURCE))
 import source_nc_plots_guide as nc
 
 OUT = HERE / "output"
@@ -64,10 +62,15 @@ def crop_nc(source_stem, target_stem):
     print("cropped", target_stem, (left, top, right, bottom))
 
 
+# nc01 已在绘图源码中去除总标题和底部说明，直接发布完整矢量画布，
+# 不再使用像素行位置推算 PDF 裁剪框，避免下缘残字。
+for ext in ("pdf", "png"):
+    shutil.copyfile(OUT / f"nc01_飞行包线与航段.{ext}",
+                    OUT / f"fig-nc-envelope.{ext}")
+
 for source, target in (
     ("nc05_通道冗余结构", "fig-nc-redundancy"),
     ("nc03_工况主导度", "fig-nc-conditioning"),
-    ("nc01_飞行包线与航段", "fig-nc-envelope"),
     ("nc02_退化与故障注入", "fig-nc-degradation"),
 ):
     crop_nc(source, target)

@@ -17,7 +17,10 @@ for fp in (r"C:\Windows\Fonts\msyh.ttc", r"C:\Windows\Fonts\simhei.ttf"):
 
 D = r"D:\Development\paper\data\main\N-CMAPSS\data_set"
 WORK = r"D:\Development\paper\data\main\N-CMAPSS\data_set\redesign"
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
+OUT = os.environ.get(
+    "NC_FIGURE_OUTPUT_DIR",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "output"),
+)
 os.makedirs(OUT, exist_ok=True)
 
 MM = 1 / 25.4
@@ -206,13 +209,8 @@ def fig_nc01():
     axd.tick_params(axis="y", length=0)
     tag(axd, "(d) 六台机组的寿命与样本量", pad=4)
 
-    fig.text(0.012, 0.972, "N-CMAPSS 单机组数据画像：飞行条件决定信号形态",
-             ha="left", va="top", fontsize=mpl.rcParams["font.size"] + 1.2, color=INK)
-    fig.text(0.012, 0.028,
-             "数据：N-CMAPSS_DS01-005.h5 实读（A 的机组/循环、W 工况、Y 剩余寿命）。"
-             "包线为全量 4.91 M 样本中每 25 点抽 1 的 196 266 点的六边形分箱（58 列，格内为样本数），"
-             "色标取 log10，空格为无样本；(c) 与 (a) 用同一抽样。",
-             fontsize=mpl.rcParams["font.size"] - 2.3, color=SUB)
+    # 顶部总标题与底部数据说明均由正文和题注承担，不写入论文插图。
+    # 四个子图及全部坐标文字直接输出，不再事后裁切 PDF。
     save(fig, "nc01_飞行包线与航段.png")
     plt.close(fig)
 
