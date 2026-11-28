@@ -205,6 +205,7 @@
   \global\setlength{\abovedisplayshortskip}{-10pt}%
   \global\setlength{\belowdisplayshortskip}{8pt}}
 % 图表与正文间距：按指南3.5.3“段前0.5行”取10pt，避免默认intextsep/textfloatsep与题注skip叠加。
+\raggedbottom
 \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 \setlength{\floatsep}{10pt plus 2pt minus 2pt}
 \setlength{\intextsep}{10pt plus 2pt minus 2pt}
@@ -1825,7 +1826,7 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
 
 数据效率与学习率鲁棒性的完整网格分别见表~\ref{tab:data-efficiency} 与表~\ref{tab:lr-robustness}，趋势曲线见图~\ref{fig:data-efficiency} 与图~\ref{fig:lr-robustness}。
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{数据效率：不同训练窗预算下三态的综合得分（paper5\_full，括号内为收敛种子数/总数）}
     \label{tab:data-efficiency}
@@ -1842,7 +1843,7 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
     {\footnotesize 注：均值按收敛种子计；随机臂低预算下大量发散（300 窗仅 1/5 收敛），微调最省数据且最稳。早段 AUC（退化前半段对健康段）：微调 0.728/0.747、冻结 0.668/0.692、随机 0.491/0.498（300/600 窗），微调早段判别力最强。}
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{学习率鲁棒性：编码器学习率扫描下微调与随机的综合得分（EP100 预算，paper5，$n=3$）}
     \label{tab:lr-robustness}
@@ -1859,14 +1860,14 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
     {\footnotesize 注：EP100 消融预算，paper5 口径组内可比；微调三档学习率均 3/3 收敛、宽学习率稳定，随机高学习率发散、须降至 $10^{-4}$ 才稳定并接近微调。}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=13.5cm]{figures/guide_2025_2026-11-28/output/fig-data-efficiency.pdf}
     \caption{数据效率曲线：三态综合得分随训练窗预算的变化（微调最省数据且最稳，随机低预算大量发散）}
     \label{fig:data-efficiency}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=13.5cm]{figures/guide_2025_2026-11-28/output/fig-lr-robustness.pdf}
     \caption{学习率鲁棒性曲线：微调宽学习率稳定（3/3 收敛），随机高学习率发散、须降至 $10^{-4}$（括号内为收敛种子数）}
