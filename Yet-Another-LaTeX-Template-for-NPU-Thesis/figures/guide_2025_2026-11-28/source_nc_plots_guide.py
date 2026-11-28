@@ -119,10 +119,10 @@ def fig_nc01():
     W, nrows = cycle_trace("N-CMAPSS_DS01-005.h5", 2.0, 3.0)
     STEP = 4
 
-    fig = plt.figure(figsize=(182 * MM, 120 * MM))
+    fig = plt.figure(figsize=(182 * MM, 138 * MM))
     gs = GridSpec(2, 2, figure=fig, width_ratios=[1.22, 1], height_ratios=[1, 1],
-                  left=0.075, right=0.960, top=0.862, bottom=0.165,
-                  wspace=0.27, hspace=0.46)
+                  left=0.075, right=0.950, top=0.855, bottom=0.170,
+                  wspace=0.40, hspace=0.68)
 
     # (a) 飞行包线
     axa = fig.add_subplot(gs[0, 0])
@@ -175,7 +175,7 @@ def fig_nc01():
     h2, l2 = axb2.get_legend_handles_labels()
     axb.legend(h1 + h2, l1 + l2, loc="upper left", fontsize=mpl.rcParams["font.size"] - 2.4,
                handlelength=1.4, labelspacing=0.2, borderaxespad=0.5)
-    tag(axb, "(b) 一个循环内的工况记录（机组#2 第 3 循环，%d 秒）" % nrows, pad=4)
+    tag(axb, "(b) 单循环工况记录（机组 #2，第 3 循环）", pad=4)
 
     # (c) 高度分布
     axc = fig.add_subplot(gs[1, 0])
@@ -199,12 +199,12 @@ def fig_nc01():
                  fontsize=mpl.rcParams["font.size"] - 1.8, color=INK)
     axd.set_yticks(y)
     axd.set_yticklabels(["#%d" % u for u in units])
-    axd.set_xlim(0, 148)
+    axd.set_xlim(0, 170)
     axd.set_xlabel("寿命长度 / 循环数")
     axd.set_ylim(-0.6, len(units) - 0.4)
     despine(axd, bottom=False)
     axd.tick_params(axis="y", length=0)
-    tag(axd, "(d) 六台机组的寿命与样本量（共 %.1f M 样本）" % (rows.sum() / 1e6), pad=4)
+    tag(axd, "(d) 六台机组的寿命与样本量", pad=4)
 
     fig.text(0.012, 0.972, "N-CMAPSS 单机组数据画像：飞行条件决定信号形态",
              ha="left", va="top", fontsize=mpl.rcParams["font.size"] + 1.2, color=INK)
@@ -222,13 +222,13 @@ def fig_nc02():
     d1 = load_agg("DS01-005")
     d2 = load_agg("DS02-006")
 
-    fig = plt.figure(figsize=(182 * MM, 114 * MM))
-    gs = GridSpec(2, 3, figure=fig, width_ratios=[1.02, 1, 1.16], height_ratios=[1, 1],
-                  left=0.075, right=0.968, top=0.855, bottom=0.185,
-                  wspace=0.46, hspace=0.50)
+    fig = plt.figure(figsize=(182 * MM, 132 * MM))
+    gs = GridSpec(2, 2, figure=fig, width_ratios=[1, 1.12], height_ratios=[1, 1],
+                  left=0.085, right=0.970, top=0.850, bottom=0.165,
+                  wspace=0.38, hspace=0.64)
 
     # (a) RUL 轨迹：以寿命进度为横轴
-    axa = fig.add_subplot(gs[:, 0])
+    axa = fig.add_subplot(gs[0, 0])
     units = np.unique(d1["unit"])
     for i, u in enumerate(units):
         m = d1["unit"] == u
@@ -236,7 +236,7 @@ def fig_nc02():
         rul = d1["rul"][m]
         o = np.argsort(cyc)
         axa.plot(cyc[o], rul[o], color=UNIT_COLORS[i], lw=1.1, alpha=0.95,
-                 label="#%d（%d 循环）" % (u, int(cyc.max())))
+                 label="#%d（%d）" % (u, int(cyc.max())))
         axa.plot([cyc.max()], [rul[o][-1]], "o", ms=2.8, mfc=PAPER,
                  mec=UNIT_COLORS[i], mew=0.9)
     axa.set_xlabel("循环数 cycle")
@@ -244,9 +244,9 @@ def fig_nc02():
     axa.set_xlim(0, 104)
     axa.set_ylim(-3, 108)
     despine(axa)
-    axa.legend(loc="upper right", ncol=1, fontsize=mpl.rcParams["font.size"] - 2.4,
-               handlelength=1.2, labelspacing=0.22, borderaxespad=0.4,
-               columnspacing=0.9, handletextpad=0.5)
+    axa.legend(loc="upper right", ncol=2, fontsize=mpl.rcParams["font.size"] - 2.8,
+               handlelength=1.1, labelspacing=0.20, borderaxespad=0.35,
+               columnspacing=0.65, handletextpad=0.4)
     tag(axa, "(a) 六台机组的退化轨迹", pad=4)
 
     # (b) 故障注入通道：DS01 仅 HPT 效率，DS02 为 HPT+LPT 复合
@@ -274,7 +274,7 @@ def fig_nc02():
     tag(axb, "(b) 故障注入通道（首台机组）", pad=4)
 
     # (c) 10 个健康参数 × 2 子集的峰值幅度（矩阵）
-    axc = fig.add_subplot(gs[0, 2])
+    axc = fig.add_subplot(gs[1, 0])
     tn = d1["tn"]
     M = np.zeros((2, len(tn)))
     for i, d in enumerate([d1, d2]):
@@ -310,7 +310,7 @@ def fig_nc02():
     tag(axc, "(c) 健康参数峰值 ×10³", pad=4)
 
     # (d) 退化起点：每台机 |HPT_eff| 超过阈值的最早循环
-    axd = fig.add_subplot(gs[1, 1:])
+    axd = fig.add_subplot(gs[1, 1])
     j = tn.index("HPT_eff_mod")
     for i, u in enumerate(units):
         m = d1["unit"] == u
@@ -328,7 +328,7 @@ def fig_nc02():
     axd.set_ylabel("|HPT 效率修正| ×10³")
     axd.set_xlim(0, 104)
     despine(axd)
-    tag(axd, "(d) 六台机组的退化起点（空心点为首次达到峰值 35%）", pad=4)
+    tag(axd, "(d) 六台机组的退化起点", pad=4)
 
     fig.text(0.012, 0.972, "退化结构与故障注入：不同子集改写不同的健康参数",
              ha="left", va="top", fontsize=mpl.rcParams["font.size"] + 1.2, color=INK)

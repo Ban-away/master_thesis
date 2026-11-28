@@ -21,7 +21,7 @@ formal = json.loads(Path(
 ).read_text(encoding="utf-8"))
 
 use_style(9.0)
-fig, axes = plt.subplots(1, 3, figsize=(160 * MM, 64 * MM), constrained_layout=True)
+fig, axes = plt.subplots(1, 3, figsize=(160 * MM, 70 * MM), constrained_layout=True)
 
 # (a) FDI 观测—真值配对
 ax = axes[0]
@@ -38,8 +38,8 @@ for off, vals, color, lab in (
     bars = ax.bar(x + off, vals, w, color=color, label=lab)
     containers.append(bars)
 ax.set_xticks(x, ds)
-ax.set_ylim(0, 1.17)
-staggered_bar_labels(ax, containers, fontsize=7.1, min_gap_fraction=0.05)
+ax.set_ylim(0, 1.34)
+staggered_bar_labels(ax, containers, fontsize=7.1, min_gap_fraction=0.035)
 ax.set_ylabel("指标值")
 ax.set_title("(a) FDI 观测—真值配对", loc="left", pad=5)
 ax.legend(fontsize=7.2, loc="upper left", ncols=3, handlelength=1.2,
@@ -62,8 +62,8 @@ b1 = ax.bar(x - w / 2, win, w, color=TEAL, label="窗口 AUC")
 b2 = ax.bar(x + w / 2, fli, w, color=OCHRE, label="飞行级 AUC")
 ax.set_xticks(x, conds)
 ax.tick_params(axis="x", labelsize=7.3)
-ax.set_ylim(0, 1.22)
-staggered_bar_labels(ax, [b1, b2], fontsize=6.9, min_gap_fraction=0.055)
+ax.set_ylim(0, 1.34)
+staggered_bar_labels(ax, [b1, b2], fontsize=6.9, min_gap_fraction=0.035)
 ax.set_ylabel("AUC")
 ax.set_title("(b) AeroEngine 残差鲁棒性", loc="left", pad=5)
 ax.legend(fontsize=7.2, loc="upper left", ncols=2, handlelength=1.2,

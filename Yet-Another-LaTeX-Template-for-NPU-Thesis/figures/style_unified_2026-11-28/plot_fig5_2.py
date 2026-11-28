@@ -41,7 +41,7 @@ fig, axes = plt.subplots(2, 2, figsize=(7.05, 4.15), dpi=320)
 fig.patch.set_facecolor("white")
 axes = axes.ravel()
 
-for ax, (key, title) in zip(axes, PANELS):
+for index, (ax, (key, title)) in enumerate(zip(axes, PANELS)):
     for agg, label, color, mk, lw, ls in AGGS:
         ys = [all_scores["%s_P%d" % (agg, p)][key] for p in PCTS]
         ax.plot(PCTS, ys, ls, color=color, lw=lw, marker=mk,
@@ -56,7 +56,7 @@ for ax, (key, title) in zip(axes, PANELS):
     ax.set_xticklabels(["P%d" % p for p in PCTS], fontsize=8.3)
     ax.tick_params(axis="y", labelsize=8.1, length=2.6, width=0.6)
     ax.set_xlabel("健康验证集阈值百分位", fontsize=9.0, labelpad=3)
-    ax.text(0.0, 1.015, title, transform=ax.transAxes,
+    ax.text(0.0, 1.015, f"({chr(97 + index)}) {title}", transform=ax.transAxes,
             fontsize=9.5, ha="left", va="bottom")
     ax.grid(True, axis="y", color="#e6e6e6", lw=0.6, zorder=0)
     for s in ("top", "right"):

@@ -64,3 +64,16 @@ skills/**/resources/
 skills/**/fragments/
 skills/vivid-illustration-skill/catalog/sources/
 skills/vivid-illustration-skill/catalog/cards/
+
+# 图件整理过程：依赖、通用工具副本、备份与页面预览不进入论文仓库
+_review_png/
+Yet-Another-LaTeX-Template-for-NPU-Thesis/figures/_review_png/
+Yet-Another-LaTeX-Template-for-NPU-Thesis/figures/layout_refinement_2026-11-28/
+Yet-Another-LaTeX-Template-for-NPU-Thesis/figures/vectorize_2026-11-28/
+Yet-Another-LaTeX-Template-for-NPU-Thesis/figures/clarity_2026-11-28/
+Yet-Another-LaTeX-Template-for-NPU-Thesis/figures/**/preview/
+Yet-Another-LaTeX-Template-for-NPU-Thesis/figures/**/backup_before_apply/
+Yet-Another-LaTeX-Template-for-NPU-Thesis/figures/style_unified_2026-11-28/output/
+Yet-Another-LaTeX-Template-for-NPU-Thesis/figures/architecture_chronos_frd/output/
+Yet-Another-LaTeX-Template-for-NPU-Thesis/figures/guide_2025_2026-11-28/output/*.png
+Yet-Another-LaTeX-Template-for-NPU-Thesis/figures/guide_2025_2026-11-28/output/*.svg

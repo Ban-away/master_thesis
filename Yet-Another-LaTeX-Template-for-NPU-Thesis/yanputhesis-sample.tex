@@ -194,6 +194,9 @@
 \@openrighttrue                                   % 正文各部分首页为另页奇数页（指南3.5）
 \fancyfoot[C,C]{\sXiaowu{\thepage}}               % 页脚页码：Times New Roman 小五居中（指南3.2）
 \renewcommand{\tabularxcolumn}[1]{m{#1}}             % 表格X列竖向居中（指南3.5.3单元格居中）
+% 表格不拉伸 CJK 字间胶：长说明自然左对齐，短文本保持居中，不影响正文。
+\AtBeginEnvironment{tabular}{\xeCJKsetup{CJKglue={\hskip 0pt}}}
+\AtBeginEnvironment{tabularx}{\xeCJKsetup{CJKglue={\hskip 0pt}}}
 % 公式间距：指南3.5.3未规定公式行距(20pt固定行距仅针对3.5.2内文)。
 % 正文\baselineskip=20pt被公式继承导致上隙偏大，用负\abovedisplayskip补偿，使公式上下隙接近正常行距。
 \renewcommand{\sDefault}{\fontsize{12pt}{20pt}\selectfont
@@ -399,7 +402,7 @@ Liu 等与 de Castro-Cros 等的综述也指出，智能诊断方法在信号处
     \centering
     \caption{燃机异常检测的主要方法类别与局限}
     \label{tab:related-compare}
-    \begin{tabularx}{\textwidth}{CXXX}
+    \begin{tabularx}{\textwidth}{>{\hsize=0.85\hsize}C>{\hsize=0.95\hsize}L>{\hsize=1.15\hsize}L>{\hsize=1.05\hsize}L}
         \toprule
         类别 & 代表方法 & 基准构造方式 & 主要局限 \\
         \midrule
@@ -637,7 +640,7 @@ x_i(t) = \mu_i(c(t)) + d_i(t) + \eta_i(t)
     \centering
     \caption{两类预训练范式的对比}
     \label{tab:paradigm-compare}
-    \begin{tabularx}{\textwidth}{CCXXCC}
+    \begin{tabularx}{\textwidth}{CCLLCC}
         \toprule
         范式 & 代表模型 & 优化目标 & 表征侧重 & 判据匹配 & 本文得分 \\
         \midrule
@@ -712,7 +715,7 @@ D_{\mathrm{KL}} = \frac{1}{2}\sum_{j=1}^{L}\left(\mu_j^2 + \sigma_j^2 - \log\sig
     \centering
     \caption{条件化形式的作用方式与表达自由度}
     \label{tab:cond-forms}
-    \begin{tabularx}{\textwidth}{CXCCX}
+    \begin{tabularx}{\textwidth}{>{\hsize=0.95\hsize}C>{\hsize=0.95\hsize}L>{\hsize=0.95\hsize}C>{\hsize=0.85\hsize}C>{\hsize=1.30\hsize}L}
         \toprule
         形式 & 作用方式 & 表达自由度 & 参数量 & 与本文判据的匹配 \\
         \midrule
@@ -809,7 +812,7 @@ Park 等针对 GE 7FA 真实起动过程划分 OP0--OP7 八个操作过程，发
     \centering
     \caption{三种数据划分方式对本任务的适配性}
     \label{tab:split-strategy}
-    \begin{tabularx}{\textwidth}{CXXX}
+    \begin{tabularx}{\textwidth}{>{\hsize=0.80\hsize}C>{\hsize=0.90\hsize}L>{\hsize=0.95\hsize}L>{\hsize=1.35\hsize}L}
         \toprule
         划分方式 & 训练与测试的关系 & 评估回答的问题 & 本文适配性 \\
         \midrule
@@ -888,14 +891,14 @@ N-CMAPSS 与 C-MAPSS 两类数据的用途见表~\ref{tab:datasets}。
     \centering
     \caption{四类失效模式与设计需求的对应关系}
     \label{tab:failure-mapping}
-    \begin{tabularx}{\textwidth}{CXXX}
+    \begin{tabularx}{\textwidth}{>{\hsize=0.95\hsize}C>{\hsize=1.35\hsize}L>{\hsize=0.75\hsize}L>{\hsize=0.95\hsize}L}
         \toprule
         失效模式 & 主要表现 & 成因 & 设计需求与落实 \\
         \midrule
         冻结编码器适配受限 & EP50 消融中冻结/随机仅 0.405/0.433；一致 C0 下微调 0.9221>冻结 0.8421>随机 0.6750 & 编码器固定、无法随任务适配 & 骨干须任务适配（3.2、5.4.2） \\
         水平信息盲区 & 微调后仍然偏离退化方向 & 逐窗实例归一化抹除水平漂移 & 输入须保留水平信息（3.3） \\
         预训练范式失配 & 掩码重构骨干 AUC(late) 0.856 至 0.968 & 表征缺演化结构 & 范式须匹配检测目标（3.2、5.4.1） \\
-        确定性重构上限 & 未做输入改造与条件化时 AUC(late) 约 0.84 & 逐点误差目标倾向于记忆健康模式 & 判据需变分隐空间（3.4） \\
+        确定性重构上限 & 未做输入改造与条件化时 AUC(late) 约 0.84 & 逐点误差目标\newline 倾向于记忆\newline 健康模式 & 判据需变分隐空间（3.4） \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -921,7 +924,7 @@ N-CMAPSS 与 C-MAPSS 两类数据的用途见表~\ref{tab:datasets}。
     \centering
     \caption{设计需求与框架组件的对应关系}
     \label{tab:design-mapping}
-    \begin{tabularx}{\textwidth}{CCXC}
+    \begin{tabularx}{\textwidth}{CCLC}
         \toprule
         设计需求 & 承担组件 & 具体手段 & 验证位置 \\
         \midrule
@@ -957,7 +960,7 @@ N-CMAPSS 与 C-MAPSS 两类数据的用途见表~\ref{tab:datasets}。
     \centering
     \caption{框架各阶段的张量形状}
     \label{tab:tensor-shapes}
-    \begin{tabularx}{\textwidth}{CCX}
+    \begin{tabularx}{\textwidth}{CCL}
         \toprule
         阶段 & 张量形状 & 说明 \\
         \midrule
@@ -1016,11 +1019,11 @@ N-CMAPSS 与 C-MAPSS 两类数据的用途见表~\ref{tab:datasets}。
     \centering
     \caption{面向渐变退化检测的归一化方案对比}
     \label{tab:norm-options}
-    \begin{tabularx}{\textwidth}{CXCX}
+    \begin{tabularx}{\textwidth}{>{\hsize=1.20\hsize}C>{\hsize=1.15\hsize}L>{\hsize=0.65\hsize}C>{\hsize=1.00\hsize}L}
         \toprule
         方案 & 做法 & 水平信息 & 适用性 \\
         \midrule
-        保留实例归一化 & 沿用预训练设置，逐窗减均值除标准差 & 被抹除 & 与预训练一致，但失效 \\
+        保留实例归一化 & 沿用预训练设置，逐窗减均值除标准差 & 被抹除 & 与预训练一致，\newline 但失效 \\
         完全去掉归一化 & 删去归一化层 & 保留 & 尺度失控，通道间幅值差异主导学习 \\
         逐窗统计标准化 & 用当前窗口统计做标准化 & 被吸收 & 自适应但判据不可比 \\
         全局标准化加恒等映射 & 训练集统计 + 恒等替换 & 保留 & 本文方案 \\
@@ -1088,7 +1091,7 @@ MSE 对大幅误差施加二次惩罚，模型因而优先拟合幅值较大、�
     \centering
     \caption{重构损失候选形式的性质比较}
     \label{tab:loss-compare}
-    \begin{tabularx}{\textwidth}{CXCX}
+    \begin{tabularx}{\textwidth}{>{\hsize=0.60\hsize}C>{\hsize=1.30\hsize}L>{\hsize=0.85\hsize}C>{\hsize=1.25\hsize}L}
         \toprule
         损失 & 误差惩罚 & 重构输出倾向 & 对渐变退化的适配 \\
         \midrule
@@ -1265,13 +1268,13 @@ s_{\mathrm{max}} = \max_{i} \left( \frac{1}{W} \sum_{t} s_{t,i} \right)
     \centering
     \caption{多工况重构基准的三条组织路线}
     \label{tab:baseline-org}
-    \begin{tabularx}{\textwidth}{CXCXX}
+    \begin{tabularx}{\textwidth}{>{\hsize=0.80\hsize}C>{\hsize=0.90\hsize}L>{\hsize=0.60\hsize}C>{\hsize=0.85\hsize}L>{\hsize=1.85\hsize}L}
         \toprule
         路线 & 基准组织方式 & 参数规模 & 过渡工况 & 与检测判据的关系 \\
         \midrule
         分段独立模型 & 各工况独立训练与边界估计 & 线性增长 & 被丢弃或模糊 & 判据分段标定，跨段不可比 \\
         输入拼接 & 工况变量并入输入向量 & 不增加 & 可处理 & 工况与退化在表示中耦合，难以分离 \\
-        隐空间调制 & 共享模型，调制参数搬移基准 & 数百参数 & 可在工况空间连续插值 & 基准随工况平滑变化，判据全程一致 \\
+        隐空间调制 & 共享模型，\newline 调制参数\newline 搬移基准 & 数百参数 & 可在工况空间连续插值 & 基准随工况平滑变化，判据全程一致 \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -1314,7 +1317,7 @@ z' = z \odot (1 + \gamma) + \delta
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=13.5cm]{figures/fig-film-structure.pdf}
+  \includegraphics[width=11.8cm]{figures/fig-film-structure.pdf}
   \caption{工况条件化调制的双支路结构与数据流向（本文主实验取 $d_c=4$）}
   \label{fig:film-structure}
 \end{figure}
@@ -1479,7 +1482,7 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
     \centering
     \caption{单配置的训练与推理资源开销}
     \label{tab:compute-cost}
-    \begin{tabularx}{\textwidth}{CCX}
+    \begin{tabularx}{\textwidth}{CCL}
         \toprule
         项目 & 数值 & 说明 \\
         \midrule
@@ -1506,7 +1509,7 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
     \centering
     \caption{训练轮数对综合得分的影响（C0 其余配置固定）}
     \label{tab:ep-saturation}
-    \begin{tabularx}{\textwidth}{CCCX}
+    \begin{tabularx}{\textwidth}{CCCL}
         \toprule
         训练轮数 & 综合得分 & 相对 300 轮 & 现象 \\
         \midrule
@@ -1526,7 +1529,7 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
     \centering
     \caption{学习率预热配置的对比}
     \label{tab:warmup}
-    \begin{tabularx}{\textwidth}{CCCX}
+    \begin{tabularx}{\textwidth}{CCCL}
         \toprule
         预热轮数 & 综合得分 & 相对无预热 & 结论 \\
         \midrule
@@ -1559,7 +1562,7 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
     \centering
     \caption{关键超参数的单变量敏感性（基准 0.892，数值仅在本组内可比）}
     \label{tab:hparam-sens}
-    \begin{tabularx}{\textwidth}{CCCCX}
+    \begin{tabularx}{\textwidth}{>{\hsize=0.90\hsize}C>{\hsize=0.85\hsize}C>{\hsize=0.75\hsize}C>{\hsize=0.85\hsize}C>{\hsize=1.65\hsize}L}
         \toprule
         调整项 & 取值 & 综合得分 & 相对基准 & 判读 \\
         \midrule
@@ -1702,9 +1705,9 @@ KNN 与 LOF 同属距离与密度判据，二者在本协议下的表现差别�
     \centering
     \caption{组件级消融的得分量级（EP50、5000 窗口，固定 $P_{99}$ 工作点）}
     \label{tab:ablation}
-    \begin{tabularx}{\textwidth}{XCCX}
+    \begin{tabularx}{\textwidth}{>{\hsize=1.85\hsize}C>{\hsize=0.55\hsize}C>{\hsize=0.70\hsize}C>{\hsize=0.90\hsize}L}
         \toprule
-        消融配置 & 综合得分 & 与完整框架之差 & 判读 \\
+        消融配置 & 综合得分 & 与完整框架\newline 之差 & 判读 \\
         \midrule
         完整框架（full） & 0.482 & --- & 基准 \\
         保留实例归一化（restoreIN） & 0.555 & $+0.073$ & 低资源批未收敛，不作排序依据 \\
@@ -1741,7 +1744,7 @@ KNN 与 LOF 同属距离与密度判据，二者在本协议下的表现差别�
     \centering
     \caption{重构目标与预测目标的架构对照（C0 配置，5 个随机种子，max 聚合与验证集 $P_{99}$）}
     \label{tab:c12-arch}
-    \begin{tabularx}{\textwidth}{XCCC}
+    \begin{tabularx}{\textwidth}{>{\hsize=1.55\hsize}C>{\hsize=0.60\hsize}C>{\hsize=0.925\hsize}C>{\hsize=0.925\hsize}C}
         \toprule
         架构 & 检测目标 & AUC(late) & 正常误报率 \\
         \midrule
@@ -1803,7 +1806,7 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
     \centering
     \caption{C0 配置下权重状态三态对照（综合得分，固定 $P_{99}$）}
     \label{tab:pretrain-weight}
-    \begin{tabularx}{\textwidth}{XCCC}
+    \begin{tabularx}{\textwidth}{LCCC}
         \toprule
         权重状态 & 综合得分 & AUC(late) & 种子数 \\
         \midrule
@@ -1826,7 +1829,7 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
     \centering
     \caption{数据效率：不同训练窗预算下三态的综合得分（paper5\_full，括号内为收敛种子数/总数）}
     \label{tab:data-efficiency}
-    \begin{tabularx}{\textwidth}{XCCC}
+    \begin{tabularx}{\textwidth}{LCCC}
         \toprule
         训练窗 & 微调 & 冻结 & 随机 \\
         \midrule
@@ -1843,7 +1846,7 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
     \centering
     \caption{学习率鲁棒性：编码器学习率扫描下微调与随机的综合得分（EP100 预算，paper5，$n=3$）}
     \label{tab:lr-robustness}
-    \begin{tabularx}{\textwidth}{XCCC}
+    \begin{tabularx}{\textwidth}{LCCC}
         \toprule
         编码器学习率 & 微调 & 随机 & 随机发散 \\
         \midrule
@@ -1881,7 +1884,7 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
     \centering
     \caption{工况条件化（FiLM）增益的跨数据集对照（D$-$A，综合得分，配对 $t$ 检验，固定 $P_{99}$ 工作点）}
     \label{tab:film-gain}
-    \begin{tabularx}{\textwidth}{XCCCC}
+    \begin{tabularx}{\textwidth}{LCCCC}
         \toprule
         数据集 & 任务 & D$-$A & $n$ & $p$ \\
         \midrule
@@ -1924,11 +1927,11 @@ C-MAPSS 的四个子集、SKAB、UCI525、Zenodo 与 HAI 各自独立训练与�
     \centering
     \caption{跨机型与跨领域的检测性能（各数据集独立训练，先验固定工作点）}
     \label{tab:cross-dataset}
-    \begin{tabularx}{\textwidth}{CCCCC}
+    \begin{tabularx}{\textwidth}{>{\hsize=1.65\hsize}C>{\hsize=0.65\hsize}C>{\hsize=1.25\hsize}C>{\hsize=0.70\hsize}C>{\hsize=0.75\hsize}C}
         \toprule
         数据集 & 子集/域 & 综合 & AUC & PR-AUC \\
         \midrule
-        本文（N-CMAPSS DS02） & 主集 & 0.9221$\pm$0.0083 & 0.983 & 0.941 \\
+        本文（N-CMAPSS\newline DS02） & 主集 & 0.9221$\pm$0.0083 & 0.983 & 0.941 \\
         \midrule
         C-MAPSS & FD001 & 0.890$\pm$0.013 & 0.939 & 0.881 \\
          & FD002 & 0.754$\pm$0.009 & 0.830 & 0.707 \\
@@ -2139,7 +2142,7 @@ RCSD 与 MAPNA 两个慢时标数据集用于长期条件响应，RCSD 温度与
     \centering
     \caption{判据层六类改进的得分变化}
     \label{tab:postprocessing}
-    \begin{tabularx}{\textwidth}{CXCX}
+    \begin{tabularx}{\textwidth}{>{\hsize=0.85\hsize}C>{\hsize=1.10\hsize}L>{\hsize=0.80\hsize}C>{\hsize=1.25\hsize}L}
         \toprule
         改进类别 & 具体方案 & 相对基准变化 & 结论 \\
         \midrule
