@@ -430,7 +430,7 @@ Liu 等与 de Castro-Cros 等的综述也指出，智能诊断方法在信号处
 
 \begin{figure}[H]
   \centering
-  \input{figures/fig-organization.tikz}
+  \resizebox{13.5cm}{!}{\input{figures/fig-organization.tikz}}
   \caption{论文组织结构}
   \label{fig:organization}
 \end{figure}
@@ -541,7 +541,7 @@ S = \frac{1}{5}\left(F_1 + \text{PR-AUC} + \mathrm{AUC}_\mathrm{late} + \mathrm{
 \begin{figure}[H]
   \centering
   \includegraphics[width=9cm]{figures/fig-engine-stations.png}
-  \caption{N-CMAPSS 数据集所依托的双转子涡扇发动机结构与主要测点位置（据文献~\cite{ariaschao2021}绘制）}
+  \caption{N-CMAPSS 数据集所依托的双转子涡扇发动机结构与主要测点位置\textsuperscript{\cite{ariaschao2021}}}
   \label{fig:engine-stations}
 \end{figure}
 
@@ -551,7 +551,7 @@ S = \frac{1}{5}\left(F_1 + \text{PR-AUC} + \mathrm{AUC}_\mathrm{late} + \mathrm{
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=16cm]{figures/fig-sensor-channels.pdf}
+  \includegraphics[width=13.5cm]{figures/fig-sensor-channels.pdf}
   \caption{N-CMAPSS 数据集十四通道的物理类型构成（四类通道均为布置在气路与转子上的物理测点，不含由测点换算得到的派生量）}
   \label{fig:sensor-channels}
 \end{figure}
@@ -562,7 +562,7 @@ S = \frac{1}{5}\left(F_1 + \text{PR-AUC} + \mathrm{AUC}_\mathrm{late} + \mathrm{
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=16cm]{figures/fig-nc-redundancy.pdf}
+  \includegraphics[width=13.5cm]{figures/guide_2025_2026-11-28/output/fig-nc-redundancy.pdf}
   \caption{通道与工况变量的相关性及通道间的共线结构（其中 (a) 为各通道与高度、马赫数、油门角、进口总温的 Pearson 相关系数；(b) 为通道两两相关系数的下三角矩阵，红框标出 $r\geq 0.999$ 的三对共线通道（P15/P21、Ps30/P40、T30/Nc），上三角留空仅为避免重复；色标自 $-0.45$ 至 $1.0$，按实际取值截断）}
   \label{fig:nc-redundancy}
 \end{figure}
@@ -577,7 +577,7 @@ S = \frac{1}{5}\left(F_1 + \text{PR-AUC} + \mathrm{AUC}_\mathrm{late} + \mathrm{
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=16cm]{figures/fig-nc-conditioning.pdf}
+  \includegraphics[width=13.5cm]{figures/guide_2025_2026-11-28/output/fig-nc-conditioning.pdf}
   \caption{传感信号中工况与退化的量级对比（其中 (a) 为以高度、马赫数、油门角、进口总温对每个通道作最小二乘回归的 $R^{2}$，横轴自 0.965 起，仅为分辨 0.97 与 0.999 的差异；(b) 为固定巡航窗口内寿命早期与末期样本的均值差，除以该通道全域跨度；(c) 为同一窗口内 T50 的样本级分布，早期取 $RUL\geq 80$、末期取 $RUL\leq 20$，两组样本量分别为 4344 与 11642）}
   \label{fig:nc-conditioning}
 \end{figure}
@@ -590,7 +590,7 @@ S = \frac{1}{5}\left(F_1 + \text{PR-AUC} + \mathrm{AUC}_\mathrm{late} + \mathrm{
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=16cm]{figures/fig-degradation-chain.pdf}
+  \includegraphics[width=13.5cm]{figures/fig-degradation-chain.pdf}
   \caption{燃机典型退化形式的传导路径与通道响应}
   \label{fig:degradation-chain}
 \end{figure}
@@ -751,7 +751,7 @@ N-CMAPSS 由美国国家航空航天局基于 C-MAPSS 商用模块化航空推�
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=16cm]{figures/fig-nc-envelope.pdf}
+  \includegraphics[width=13.5cm]{figures/guide_2025_2026-11-28/output/fig-nc-envelope.pdf}
   \caption{DS01 子集的飞行剖面与机组规模（其中 (a) 为六台机组全量样本按 25 行抽 1 行得到 196266 点的飞行包线，格内为样本数，色标取对数；(b) 为机组 \#2 第 3 循环的完整航段，全长 13229 秒；(c) 为高度分布按 1 kft 分箱；(d) 为六台机组的循环数与样本量）}
   \label{fig:nc-envelope}
 \end{figure}
@@ -762,7 +762,7 @@ N-CMAPSS 由美国国家航空航天局基于 C-MAPSS 商用模块化航空推�
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=16cm]{figures/fig-nc-degradation.pdf}
+  \includegraphics[width=13.5cm]{figures/guide_2025_2026-11-28/output/fig-nc-degradation.pdf}
   \caption{退化轨迹与故障注入（其中 (a) 为六台机组的剩余寿命随绝对循环数递减的轨迹，括号内为各机组寿命循环数；(b) 为 DS01 与 DS02 首台机组被改写的健康参数轨迹；(c) 为十个健康参数在两个子集的峰值幅度（$\times10^{3}$），空格表示该子集未改写此通道；(d) 为六台机组高压涡轮效率修正量随循环的增长，空心点为首次达到峰值 35\% 的位置，该比例是给出可比起点的经验设定）}
   \label{fig:nc-degradation}
 \end{figure}
@@ -1545,7 +1545,7 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=16cm]{figures/fig-training.pdf}
+  \includegraphics[width=13.5cm]{figures/fig-training.pdf}
   \caption{训练轮数与学习率预热对综合得分的作用（纵轴数值用于组内趋势比较）}
   \label{fig:training}
 \end{figure}
@@ -1587,7 +1587,7 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=16cm]{figures/fig-threshold-joint.pdf}
+  \includegraphics[width=13.5cm]{figures/fig-threshold-joint.pdf}
   \caption{阈值百分位与窗口分数聚合方式的联合敏感性（完整配置，seed 42；四种聚合方式各为一条线，横轴为健康验证集分数所取的分位，圆圈标出各线在该指标下的最优点）。综合得分按五项等权计算，两个 AUC 分量不随阈值变化，曲线起伏来自 $F_1$、精确率与误报率}
   \label{fig:threshold-joint}
 \end{figure}
@@ -1858,14 +1858,14 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=13.5cm]{figures/fig-data-efficiency.png}
+    \includegraphics[width=13.5cm]{figures/guide_2025_2026-11-28/output/fig-data-efficiency.pdf}
     \caption{数据效率曲线：三态综合得分随训练窗预算的变化（微调最省数据且最稳，随机低预算大量发散）}
     \label{fig:data-efficiency}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=13.5cm]{figures/fig-lr-robustness.png}
+    \includegraphics[width=13.5cm]{figures/guide_2025_2026-11-28/output/fig-lr-robustness.pdf}
     \caption{学习率鲁棒性曲线：微调宽学习率稳定（3/3 收敛），随机高学习率发散、须降至 $10^{-4}$（括号内为收敛种子数）}
     \label{fig:lr-robustness}
 \end{figure}
@@ -2001,7 +2001,7 @@ UCI-MGT 使用官方训练/测试划分，以 ARX 为主建立控制电压到电
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=16cm]{figures/fig-chronos-film-ablation.pdf}
+  \includegraphics[width=13.5cm]{figures/fig-chronos-film-ablation.pdf}
   \caption{Chronos-FiLM 消融与校准对照。（a）UCI-MGT 与 Independent 上 FiLM、无 FiLM 和 ARX 的中位 AUC；（b）三种模型的最高正常误报率；（c）UCI-MGT 归纳校准与不同序列内部署校准窗口下的最高正常误报率。Independent 结果为 42、123、456 三组种子的汇总}
   \label{fig:chronos-film-ablation}
 \end{figure}
@@ -2022,7 +2022,7 @@ GT-SysID 用于检验工况历史输入是否改善动态辨识。在三条长�
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=16cm]{figures/fig-fdi-aero-gt-supplement.pdf}
+  \includegraphics[width=13.5cm]{figures/fig-fdi-aero-gt-supplement.pdf}
   \caption{配对一致性、噪声鲁棒性与动态增益汇总。（a）FDI DS03/DS04 的 obs--truth 配对 AUC 与 Top-1/Top-3 定位准确率（特权参考上界）；（b）AeroEngine 原 E3 配对残差的窗口级与航班级 AUC 随噪声及跨个体的变化；（c）GT-SysID 其余 30 条轨迹分目标的动态历史平均 NRMSE 增益（相对无驱动输入）}
   \label{fig:fdi-aero-gt-supplement}
 \end{figure}
@@ -2077,7 +2077,7 @@ RCSD 与 MAPNA 两个慢时标数据集用于长期条件响应，RCSD 温度与
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=16cm]{figures/fig-sensor-onset.pdf}
+  \includegraphics[width=13.5cm]{figures/fig-sensor-onset.pdf}
   \caption{u20 机组十四通道重构误差的演化与偏离起始次序（共 12801 个窗口，按寿命均分为 40 段；左：每段取该通道逐窗均方根误差的中位数，按各通道极差归一，白点为达到极差 50\% 的时刻；右：按偏离起始寿命排序，赭色表示寿命 50\% 之前即偏离、蓝灰表示此后才偏离）}
   \label{fig:sensor-onset}
 \end{figure}
@@ -2108,7 +2108,7 @@ RCSD 与 MAPNA 两个慢时标数据集用于长期条件响应，RCSD 温度与
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=16cm]{figures/fig-n01-evidence.pdf}
+  \includegraphics[width=13.5cm]{figures/fig-n01-evidence.pdf}
   \caption{四台测试机组的分数轨迹与两种阈值口径（纵轴为逐窗分数的对数，细线为逐窗值、粗线为 121 窗滚动中位数；灰点线为验证集标定的全局 $P_{99}$ 阈值，赭虚线为各机组前 5\% 健康窗自标定的 $P_{99}$，竖实线为退化起点，空心圆为连续 3 窗首告警时点；u14 的自标定阈值为 0.7999，全程未触发）}
   \label{fig:n01-evidence}
 \end{figure}

@@ -1,0 +1,338 @@
+{
+  "pdf_pages_before": 123,
+  "pdf_pages_after": 123,
+  "includegraphics_before": 21,
+  "includegraphics_after": 21,
+  "captions_unchanged": true,
+  "labels_unchanged": true,
+  "fig_2_1_include": "figures/fig-engine-stations.png",
+  "all_21_captions_located": true,
+  "locations": {
+    "2-1": [
+      36
+    ],
+    "2-2": [
+      37
+    ],
+    "2-3": [
+      38
+    ],
+    "2-4": [
+      39
+    ],
+    "2-5": [
+      40
+    ],
+    "2-6": [
+      47
+    ],
+    "2-7": [
+      48
+    ],
+    "3-1": [
+      55
+    ],
+    "3-2": [
+      64
+    ],
+    "4-1": [
+      67
+    ],
+    "5-1": [
+      76
+    ],
+    "5-2": [
+      77
+    ],
+    "5-3": [
+      81
+    ],
+    "5-4": [
+      83,
+      84
+    ],
+    "5-5": [
+      86,
+      87
+    ],
+    "5-6": [
+      91
+    ],
+    "5-7": [
+      92
+    ],
+    "5-8": [
+      93
+    ],
+    "5-9": [
+      93
+    ],
+    "5-10": [
+      95
+    ],
+    "5-11": [
+      96
+    ]
+  },
+  "undefined_references": false,
+  "source_checks": [
+    {
+      "figure": "2-1",
+      "include": "figures/fig-engine-stations.png",
+      "exists": true,
+      "pages": [
+        36
+      ],
+      "pixels": [
+        2125,
+        1303
+      ],
+      "original_unmodified": true
+    },
+    {
+      "figure": "2-2",
+      "include": "figures/fig-sensor-channels.pdf",
+      "exists": true,
+      "pages": [
+        37
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "2-3",
+      "include": "figures/fig-nc-redundancy.pdf",
+      "exists": true,
+      "pages": [
+        38
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "2-4",
+      "include": "figures/fig-nc-conditioning.pdf",
+      "exists": true,
+      "pages": [
+        39
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "2-5",
+      "include": "figures/fig-degradation-chain.pdf",
+      "exists": true,
+      "pages": [
+        40
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "2-6",
+      "include": "figures/fig-nc-envelope.pdf",
+      "exists": true,
+      "pages": [
+        47
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "2-7",
+      "include": "figures/fig-nc-degradation.pdf",
+      "exists": true,
+      "pages": [
+        48
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "3-1",
+      "include": "figures/fig-framework-arch.pdf",
+      "exists": true,
+      "pages": [
+        55
+      ],
+      "type3": 1,
+      "font_types": [
+        "Type0",
+        "Type1",
+        "Type3"
+      ]
+    },
+    {
+      "figure": "3-2",
+      "include": "figures/fig-seed-stability.pdf",
+      "exists": true,
+      "pages": [
+        64
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "4-1",
+      "include": "figures/fig-film-structure.pdf",
+      "exists": true,
+      "pages": [
+        67
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "5-1",
+      "include": "figures/fig-training.pdf",
+      "exists": true,
+      "pages": [
+        76
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "5-2",
+      "include": "figures/fig-threshold-joint.pdf",
+      "exists": true,
+      "pages": [
+        77
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "5-3",
+      "include": "figures/fig-threshold-tradeoff.pdf",
+      "exists": true,
+      "pages": [
+        81
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "5-4",
+      "include": "figures/fig-c12-arch.pdf",
+      "exists": true,
+      "pages": [
+        83,
+        84
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "5-5",
+      "include": "figures/fig-film-gain.pdf",
+      "exists": true,
+      "pages": [
+        86,
+        87
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "5-6",
+      "include": "figures/fig-dynamic-response-validation.pdf",
+      "exists": true,
+      "pages": [
+        91
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "5-7",
+      "include": "figures/fig-chronos-film-ablation.pdf",
+      "exists": true,
+      "pages": [
+        92
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "5-8",
+      "include": "figures/fig-fdi-aero-gt-supplement.pdf",
+      "exists": true,
+      "pages": [
+        93
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "5-9",
+      "include": "figures/fig-3w-transition.pdf",
+      "exists": true,
+      "pages": [
+        93
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "5-10",
+      "include": "figures/fig-sensor-onset.pdf",
+      "exists": true,
+      "pages": [
+        95
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    },
+    {
+      "figure": "5-11",
+      "include": "figures/fig-n01-evidence.pdf",
+      "exists": true,
+      "pages": [
+        96
+      ],
+      "type3": 0,
+      "font_types": [
+        "Type0"
+      ]
+    }
+  ],
+  "all_source_pdfs_type3_free": false
+}

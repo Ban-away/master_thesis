@@ -1,0 +1,684 @@
+[
+  {
+    "figure": "2-1",
+    "label": "fig:engine-stations",
+    "file": "figures/fig-engine-stations.pdf",
+    "width": "width=9cm",
+    "caption": "N-CMAPSS 数据集所依托的双转子涡扇发动机结构与主要测点位置（据文献~\\cite{ariaschao2021}绘制）",
+    "pdf_bytes": 11444,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      150.0,
+      92.0
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 16,
+    "fonts": 1,
+    "text_chars": 110,
+    "png_pixels": [
+      2125,
+      1303
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type0"
+    ],
+    "fonts_embedded": true,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "2-2",
+    "label": "fig:sensor-channels",
+    "file": "figures/fig-sensor-channels.pdf",
+    "width": "width=13.5cm",
+    "caption": "N-CMAPSS 数据集十四通道的物理类型构成（四类通道均为布置在气路与转子上的物理测点，不含由测点换算得到的派生量）",
+    "pdf_bytes": 40312,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      154.94,
+      55.37
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 9,
+    "fonts": 2,
+    "text_chars": 158,
+    "png_pixels": [
+      1753,
+      532
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type3",
+      "Type3"
+    ],
+    "fonts_embedded": false,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "2-3",
+    "label": "fig:nc-redundancy",
+    "file": "figures/fig-nc-redundancy.pdf",
+    "width": "width=13.5cm",
+    "caption": "通道与工况变量的相关性及通道间的共线结构（其中 (a) 为各通道与高度、马赫数、油门角、进口总温的 Pearson 相关系数；(b) 为通道两两相关系数的下三角矩阵，红框标出 $r\\geq 0.999$ 的三对共线通道（P15/P21、Ps30/P40、T30/Nc），上三角留空仅为避免重复；色标自 $-0.45$ 至 $1.0$，按实际取值截断）",
+    "pdf_bytes": 64383,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      169.48,
+      95.54
+    ],
+    "images": 3,
+    "image_pixels": [
+      [
+        529,
+        1016
+      ],
+      [
+        1152,
+        1016
+      ],
+      [
+        51,
+        1016
+      ]
+    ],
+    "drawings": 65,
+    "fonts": 3,
+    "text_chars": 584,
+    "png_pixels": [
+      2172,
+      1203
+    ],
+    "kind": "mixed",
+    "font_types": [
+      "Type3",
+      "Type3",
+      "Type3"
+    ],
+    "fonts_embedded": false,
+    "image_conservative_dpi": [
+      100,
+      217,
+      10
+    ]
+  },
+  {
+    "figure": "2-4",
+    "label": "fig:nc-conditioning",
+    "file": "figures/fig-nc-conditioning.pdf",
+    "width": "width=13.5cm",
+    "caption": "传感信号中工况与退化的量级对比（其中 (a) 为以高度、马赫数、油门角、进口总温对每个通道作最小二乘回归的 $R^{2}$，横轴自 0.965 起，仅为分辨 0.97 与 0.999 的差异；(b) 为固定巡航窗口内寿命早期与末期样本的均值差，除以该通道全域跨度；(c) 为同一窗口内 T50 的样本级分布，早期取 $RUL\\geq 80$、末期取 $RUL\\leq 20$，两组样本量分别为 4344 与 11642）",
+    "pdf_bytes": 83230,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      172.35,
+      104.86
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 67,
+    "fonts": 3,
+    "text_chars": 524,
+    "png_pixels": [
+      2208,
+      1321
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type3",
+      "Type3",
+      "Type3"
+    ],
+    "fonts_embedded": false,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "2-5",
+    "label": "fig:degradation-chain",
+    "file": "figures/fig-degradation-chain.pdf",
+    "width": "width=13.5cm",
+    "caption": "燃机典型退化形式的传导路径与通道响应",
+    "pdf_bytes": 77738,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      167.64,
+      85.09
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 29,
+    "fonts": 4,
+    "text_chars": 207,
+    "png_pixels": [
+      1824,
+      790
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type3",
+      "Type3",
+      "Type3",
+      "Type3"
+    ],
+    "fonts_embedded": false,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "2-6",
+    "label": "fig:nc-envelope",
+    "file": "figures/fig-nc-envelope.pdf",
+    "width": "width=13.5cm",
+    "caption": "DS01 子集的飞行剖面与机组规模（其中 (a) 为六台机组全量样本按 25 行抽 1 行得到 196266 点的飞行包线，格内为样本数，色标取对数；(b) 为机组 \\#2 第 3 循环的完整航段，全长 13229 秒；(c) 为高度分布按 1 kft 分箱；(d) 为六台机组的循环数与样本量）",
+    "pdf_bytes": 86332,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      186.84,
+      102.2
+    ],
+    "images": 1,
+    "image_pixels": [
+      [
+        22,
+        429
+      ]
+    ],
+    "drawings": 907,
+    "fonts": 2,
+    "text_chars": 539,
+    "png_pixels": [
+      2395,
+      1287
+    ],
+    "kind": "mixed",
+    "font_types": [
+      "Type3",
+      "Type3"
+    ],
+    "fonts_embedded": false,
+    "image_conservative_dpi": [
+      4
+    ]
+  },
+  {
+    "figure": "2-7",
+    "label": "fig:nc-degradation",
+    "file": "figures/fig-nc-degradation.pdf",
+    "width": "width=13.5cm",
+    "caption": "退化轨迹与故障注入（其中 (a) 为六台机组的剩余寿命随绝对循环数递减的轨迹，括号内为各机组寿命循环数；(b) 为 DS01 与 DS02 首台机组被改写的健康参数轨迹；(c) 为十个健康参数在两个子集的峰值幅度（$\\times10^{3}$），空格表示该子集未改写此通道；(d) 为六台机组高压涡轮效率修正量随循环的增长，空心点为首次达到峰值 35\\% 的位置，该比例是给出可比起点的经验设定）",
+    "pdf_bytes": 74298,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      173.04,
+      96.95
+    ],
+    "images": 1,
+    "image_pixels": [
+      [
+        603,
+        385
+      ]
+    ],
+    "drawings": 93,
+    "fonts": 3,
+    "text_chars": 528,
+    "png_pixels": [
+      2217,
+      1221
+    ],
+    "kind": "mixed",
+    "font_types": [
+      "Type3",
+      "Type3",
+      "Type3"
+    ],
+    "fonts_embedded": false,
+    "image_conservative_dpi": [
+      113
+    ]
+  },
+  {
+    "figure": "3-1",
+    "label": "fig:framework-arch",
+    "file": "figures/fig-framework-arch.pdf",
+    "width": "width=13.5cm",
+    "caption": "Chronos-FRD 检测框架总体架构",
+    "pdf_bytes": 144872,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      112.86,
+      105.83
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 162,
+    "fonts": 8,
+    "text_chars": 340,
+    "png_pixels": [
+      4080,
+      1848
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type0",
+      "Type0",
+      "Type3",
+      "Type0",
+      "Type0",
+      "Type1",
+      "Type0",
+      "Type0"
+    ],
+    "fonts_embedded": false,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "3-2",
+    "label": "fig:seed-stability",
+    "file": "figures/fig-seed-stability.pdf",
+    "width": "width=13.5cm",
+    "caption": "五个随机种子的综合得分（横轴为运行序号，点线为均值 0.9221，阴影带为 $\\pm$1 标准差 0.0083；纵轴自 0.897 起以显示种子间波动，绝对差异见数值标注）",
+    "pdf_bytes": 16505,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      130.07,
+      49.14
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 34,
+    "fonts": 3,
+    "text_chars": 100,
+    "png_pixels": [
+      1690,
+      638
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type3",
+      "Type3",
+      "Type3"
+    ],
+    "fonts_embedded": false,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "4-1",
+    "label": "fig:film-structure",
+    "file": "figures/fig-film-structure.pdf",
+    "width": "width=13.5cm",
+    "caption": "工况条件化调制的双支路结构与数据流向（本文主实验取 $d_c=4$）",
+    "pdf_bytes": 46424,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      128.0,
+      46.0
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 17,
+    "fonts": 8,
+    "text_chars": 104,
+    "png_pixels": [
+      1814,
+      651
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type0",
+      "Type0",
+      "Type0",
+      "Type0",
+      "Type0",
+      "Type0",
+      "Type0",
+      "Type0"
+    ],
+    "fonts_embedded": true,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "5-1",
+    "label": "fig:training",
+    "file": "figures/fig-training.pdf",
+    "width": "width=13.5cm",
+    "caption": "训练轮数与学习率预热对综合得分的作用（纵轴数值用于组内趋势比较）",
+    "pdf_bytes": 22784,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      175.55,
+      66.8
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 57,
+    "fonts": 2,
+    "text_chars": 172,
+    "png_pixels": [
+      2075,
+      789
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type3",
+      "Type3"
+    ],
+    "fonts_embedded": false,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "5-2",
+    "label": "fig:threshold-joint",
+    "file": "figures/fig-threshold-joint.pdf",
+    "width": "width=13.5cm",
+    "caption": "阈值百分位与窗口分数聚合方式的联合敏感性（完整配置，seed 42；四种聚合方式各为一条线，横轴为健康验证集分数所取的分位，圆圈标出各线在该指标下的最优点）。综合得分按五项等权计算，两个 AUC 分量不随阈值变化，曲线起伏来自 $F_1$、精确率与误报率",
+    "pdf_bytes": 41928,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      173.44,
+      105.84
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 205,
+    "fonts": 5,
+    "text_chars": 276,
+    "png_pixels": [
+      2185,
+      1333
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type3",
+      "Type3",
+      "Type3",
+      "Type3",
+      "Type3"
+    ],
+    "fonts_embedded": false,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "5-3",
+    "label": "fig:threshold-tradeoff",
+    "file": "figures/fig-threshold-tradeoff.pdf",
+    "width": "width=13.5cm",
+    "caption": "阈值分位对检测指标的影响及召回—误报权衡",
+    "pdf_bytes": 29305,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      135.0,
+      64.0
+    ],
+    "images": 1,
+    "image_pixels": [
+      [
+        7,
+        185
+      ]
+    ],
+    "drawings": 94,
+    "fonts": 3,
+    "text_chars": 180,
+    "png_pixels": [
+      2433,
+      924
+    ],
+    "kind": "mixed",
+    "font_types": [
+      "Type0",
+      "Type0",
+      "Type0"
+    ],
+    "fonts_embedded": true,
+    "image_conservative_dpi": [
+      1
+    ]
+  },
+  {
+    "figure": "5-4",
+    "label": "fig:c12-arch",
+    "file": "figures/fig-c12-arch.pdf",
+    "width": "width=13.5cm",
+    "caption": "重构目标与预测目标的架构对照（C0 配置，5 个随机种子，均值$\\pm$标准差）",
+    "pdf_bytes": 17047,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      135.0,
+      55.0
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 67,
+    "fonts": 1,
+    "text_chars": 170,
+    "png_pixels": [
+      3036,
+      1072
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type0"
+    ],
+    "fonts_embedded": true,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "5-5",
+    "label": "fig:film-gain",
+    "file": "figures/fig-film-gain.pdf",
+    "width": "width=13.5cm",
+    "caption": "工况条件化增益（D$-$A）的跨数据集对照（配对均值$\\pm$标准差）",
+    "pdf_bytes": 14926,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      135.0,
+      55.0
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 35,
+    "fonts": 1,
+    "text_chars": 119,
+    "png_pixels": [
+      1800,
+      640
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type0"
+    ],
+    "fonts_embedded": true,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "5-6",
+    "label": "fig:dynamic-response-validation",
+    "file": "figures/fig-dynamic-response-validation.pdf",
+    "width": "width=13.5cm",
+    "caption": "动态响应与受控关系异常验证。（a）UCI-MGT 的完整控制—功率轨迹；（b）Independent 的功率与温度响应；（c）UCI-MGT 上 ARX、NARX 与简化状态空间模型的受控异常 AUC；（d）Independent 真实正常数据上的合成异常 AUC。",
+    "pdf_bytes": 74775,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      135.0,
+      112.0
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 88,
+    "fonts": 1,
+    "text_chars": 311,
+    "png_pixels": [
+      2995,
+      1895
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type0"
+    ],
+    "fonts_embedded": true,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "5-7",
+    "label": "fig:chronos-film-ablation",
+    "file": "figures/fig-chronos-film-ablation.pdf",
+    "width": "width=13.5cm",
+    "caption": "Chronos-FiLM 消融与校准对照。（a）UCI-MGT 与 Independent 上 FiLM、无 FiLM 和 ARX 的中位 AUC；（b）三种模型的最高正常误报率；（c）UCI-MGT 归纳校准与不同序列内部署校准窗口下的最高正常误报率。Independent 结果为 42、123、456 三组种子的汇总",
+    "pdf_bytes": 30908,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      345.86,
+      109.64
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 102,
+    "fonts": 2,
+    "text_chars": 450,
+    "png_pixels": [
+      3000,
+      950
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type3",
+      "Type3"
+    ],
+    "fonts_embedded": false,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "5-8",
+    "label": "fig:fdi-aero-gt-supplement",
+    "file": "figures/fig-fdi-aero-gt-supplement.pdf",
+    "width": "width=13.5cm",
+    "caption": "配对一致性、噪声鲁棒性与动态增益汇总。（a）FDI DS03/DS04 的 obs--truth 配对 AUC 与 Top-1/Top-3 定位准确率（特权参考上界）；（b）AeroEngine 原 E3 配对残差的窗口级与航班级 AUC 随噪声及跨个体的变化；（c）GT-SysID 其余 30 条轨迹分目标的动态历史平均 NRMSE 增益（相对无驱动输入）",
+    "pdf_bytes": 31526,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      323.0,
+      99.48
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 95,
+    "fonts": 3,
+    "text_chars": 472,
+    "png_pixels": [
+      2800,
+      860
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type3",
+      "Type3",
+      "Type3"
+    ],
+    "fonts_embedded": false,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "5-9",
+    "label": "fig:3w-transition",
+    "file": "figures/fig-3w-transition.pdf",
+    "width": "width=13.5cm",
+    "caption": "3W 跨领域过渡态对照（正常包络带基线，非燃机）。（a）按真实相位分层的包络偏离 AUC：过渡态 0.787 高于稳态 0.585；（b）超包络通道比例均值：过渡态高于正常与稳态",
+    "pdf_bytes": 34106,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      130.22,
+      43.5
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 37,
+    "fonts": 4,
+    "text_chars": 183,
+    "png_pixels": [
+      3076,
+      1026
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type3",
+      "Type3",
+      "Type3",
+      "Type3"
+    ],
+    "fonts_embedded": false,
+    "image_conservative_dpi": []
+  },
+  {
+    "figure": "5-10",
+    "label": "fig:sensor-onset",
+    "file": "figures/fig-sensor-onset.pdf",
+    "width": "width=13.5cm",
+    "caption": "u20 机组十四通道重构误差的演化与偏离起始次序（共 12801 个窗口，按寿命均分为 40 段；左：每段取该通道逐窗均方根误差的中位数，按各通道极差归一，白点为达到极差 50\\% 的时刻；右：按偏离起始寿命排序，赭色表示寿命 50\\% 之前即偏离、蓝灰表示此后才偏离）",
+    "pdf_bytes": 50889,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      166.55,
+      86.72
+    ],
+    "images": 2,
+    "image_pixels": [
+      [
+        1129,
+        710
+      ],
+      [
+        711,
+        17
+      ]
+    ],
+    "drawings": 103,
+    "fonts": 2,
+    "text_chars": 308,
+    "png_pixels": [
+      2081,
+      1088
+    ],
+    "kind": "mixed",
+    "font_types": [
+      "Type0",
+      "Type0"
+    ],
+    "fonts_embedded": true,
+    "image_conservative_dpi": [
+      212,
+      134
+    ]
+  },
+  {
+    "figure": "5-11",
+    "label": "fig:n01-evidence",
+    "file": "figures/fig-n01-evidence.pdf",
+    "width": "width=13.5cm",
+    "caption": "四台测试机组的分数轨迹与两种阈值口径（纵轴为逐窗分数的对数，细线为逐窗值、粗线为 121 窗滚动中位数；灰点线为验证集标定的全局 $P_{99}$ 阈值，赭虚线为各机组前 5\\% 健康窗自标定的 $P_{99}$，竖实线为退化起点，空心圆为连续 3 窗首告警时点；u14 的自标定阈值为 0.7999，全程未触发）",
+    "pdf_bytes": 274977,
+    "pdf_pages": 1,
+    "pdf_mm": [
+      177.8,
+      167.64
+    ],
+    "images": 0,
+    "image_pixels": [],
+    "drawings": 129,
+    "fonts": 4,
+    "text_chars": 355,
+    "png_pixels": [
+      2100,
+      1980
+    ],
+    "kind": "vector",
+    "font_types": [
+      "Type3",
+      "Type3",
+      "Type3",
+      "Type3"
+    ],
+    "fonts_embedded": false,
+    "image_conservative_dpi": []
+  }
+]

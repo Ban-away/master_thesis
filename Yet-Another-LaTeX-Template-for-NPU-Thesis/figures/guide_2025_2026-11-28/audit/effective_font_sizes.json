@@ -1,0 +1,2820 @@
+[
+  {
+    "label": "fig:engine-stations",
+    "file": "figures/fig-engine-stations.png",
+    "current_width_cm": 9.0,
+    "target_width_cm": 9.0,
+    "caption": "N-CMAPSS 数据集所依托的双转子涡扇发动机结构与主要测点位置\\textsuperscript{\\cite{ariaschao2021}}",
+    "raster": true
+  },
+  {
+    "label": "fig:sensor-channels",
+    "file": "figures/fig-sensor-channels.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "N-CMAPSS 数据集十四通道的物理类型构成（四类通道均为布置在气路与转子上的物理测点，不含由测点换算得到的派生量）",
+    "native_mm": [
+      151.89,
+      52.32
+    ],
+    "target_scale": 0.8888,
+    "span_count": 16,
+    "effective_min": 6.399,
+    "effective_p10": 6.399,
+    "effective_median": 6.755,
+    "effective_max": 8.177,
+    "below_5_5": [],
+    "below_6_0": [],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:nc-redundancy",
+    "file": "figures/guide_2025_2026-11-28/output/fig-nc-redundancy.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "通道与工况变量的相关性及通道间的共线结构（其中 (a) 为各通道与高度、马赫数、油门角、进口总温的 Pearson 相关系数；(b) 为通道两两相关系数的下三角矩阵，红框标出 $r\\geq 0.999$ 的三对共线通道（P15/P21、Ps30/P40、T30/Nc），上三角留空仅为避免重复；色标自 $-0.45$ 至 $1.0$，按实际取值截断）",
+    "native_mm": [
+      177.24,
+      95.77
+    ],
+    "target_scale": 0.7617,
+    "span_count": 111,
+    "effective_min": 5.789,
+    "effective_p10": 5.789,
+    "effective_median": 5.789,
+    "effective_max": 6.55,
+    "below_5_5": [],
+    "below_6_0": [
+      {
+        "text": "-0.64",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          30.27,
+          18.71,
+          48.76,
+          28.75
+        ]
+      },
+      {
+        "text": "-0.50",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          60.02,
+          18.71,
+          78.5,
+          28.75
+        ]
+      },
+      {
+        "text": "+0.26",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          88.58,
+          18.71,
+          109.41,
+          28.75
+        ]
+      },
+      {
+        "text": "+0.68",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          118.33,
+          18.71,
+          139.16,
+          28.75
+        ]
+      },
+      {
+        "text": "-0.21",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          30.27,
+          35.04,
+          48.76,
+          45.08
+        ]
+      },
+      {
+        "text": "-0.11",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          60.02,
+          35.04,
+          78.5,
+          45.08
+        ]
+      },
+      {
+        "text": "+0.69",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          88.58,
+          35.04,
+          109.41,
+          45.08
+        ]
+      },
+      {
+        "text": "+0.25",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          118.33,
+          35.04,
+          139.16,
+          45.08
+        ]
+      },
+      {
+        "text": "+0.01",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          29.09,
+          51.36,
+          49.92,
+          61.4
+        ]
+      },
+      {
+        "text": "+0.09",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          58.84,
+          51.36,
+          79.67,
+          61.4
+        ]
+      },
+      {
+        "text": "+0.83",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          88.58,
+          51.36,
+          109.41,
+          61.4
+        ]
+      },
+      {
+        "text": "+0.03",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          118.33,
+          51.36,
+          139.16,
+          61.4
+        ]
+      },
+      {
+        "text": "-0.52",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          30.27,
+          67.69,
+          48.76,
+          77.73
+        ]
+      },
+      {
+        "text": "-0.44",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          60.02,
+          67.69,
+          78.5,
+          77.73
+        ]
+      },
+      {
+        "text": "+0.41",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          88.58,
+          67.69,
+          109.41,
+          77.73
+        ]
+      },
+      {
+        "text": "+0.54",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          118.33,
+          67.69,
+          139.16,
+          77.73
+        ]
+      },
+      {
+        "text": "-0.95",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          30.27,
+          84.02,
+          48.76,
+          94.06
+        ]
+      },
+      {
+        "text": "-0.86",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          60.02,
+          84.02,
+          78.5,
+          94.06
+        ]
+      },
+      {
+        "text": "-0.30",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          89.76,
+          84.02,
+          108.25,
+          94.06
+        ]
+      },
+      {
+        "text": "+0.96",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          118.33,
+          84.02,
+          139.16,
+          94.06
+        ]
+      },
+      {
+        "text": "-0.99",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          30.27,
+          100.35,
+          48.76,
+          110.39
+        ]
+      },
+      {
+        "text": "-0.92",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          60.02,
+          100.35,
+          78.5,
+          110.39
+        ]
+      },
+      {
+        "text": "-0.54",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          89.76,
+          100.35,
+          108.25,
+          110.39
+        ]
+      },
+      {
+        "text": "+0.99",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          118.33,
+          100.35,
+          139.16,
+          110.39
+        ]
+      },
+      {
+        "text": "-0.95",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          30.27,
+          116.67,
+          48.76,
+          126.71
+        ]
+      },
+      {
+        "text": "-0.86",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          60.02,
+          116.67,
+          78.5,
+          126.71
+        ]
+      },
+      {
+        "text": "-0.30",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          89.76,
+          116.67,
+          108.25,
+          126.71
+        ]
+      },
+      {
+        "text": "+0.96",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          118.33,
+          116.67,
+          139.16,
+          126.71
+        ]
+      },
+      {
+        "text": "-0.89",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          30.27,
+          133.0,
+          48.76,
+          143.04
+        ]
+      },
+      {
+        "text": "-0.78",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          60.02,
+          133.0,
+          78.5,
+          143.04
+        ]
+      },
+      {
+        "text": "-0.13",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          89.76,
+          133.0,
+          108.25,
+          143.04
+        ]
+      },
+      {
+        "text": "+0.90",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          118.33,
+          133.0,
+          139.16,
+          143.04
+        ]
+      },
+      {
+        "text": "-0.63",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          30.27,
+          149.33,
+          48.76,
+          159.37
+        ]
+      },
+      {
+        "text": "-0.52",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          60.02,
+          149.33,
+          78.5,
+          159.37
+        ]
+      },
+      {
+        "text": "+0.28",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          88.58,
+          149.33,
+          109.41,
+          159.37
+        ]
+      },
+      {
+        "text": "+0.65",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          118.33,
+          149.33,
+          139.16,
+          159.37
+        ]
+      },
+      {
+        "text": "-0.63",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          30.27,
+          165.66,
+          48.76,
+          175.7
+        ]
+      },
+      {
+        "text": "-0.53",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          60.02,
+          165.66,
+          78.5,
+          175.7
+        ]
+      },
+      {
+        "text": "+0.28",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          88.58,
+          165.66,
+          109.41,
+          175.7
+        ]
+      },
+      {
+        "text": "+0.66",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          118.33,
+          165.66,
+          139.16,
+          175.7
+        ]
+      },
+      {
+        "text": "-0.98",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          30.27,
+          181.98,
+          48.76,
+          192.02
+        ]
+      },
+      {
+        "text": "-0.92",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          60.02,
+          181.98,
+          78.5,
+          192.02
+        ]
+      },
+      {
+        "text": "-0.39",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          89.76,
+          181.98,
+          108.25,
+          192.02
+        ]
+      },
+      {
+        "text": "+0.96",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          118.33,
+          181.98,
+          139.16,
+          192.02
+        ]
+      },
+      {
+        "text": "+0.39",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          29.09,
+          198.31,
+          49.92,
+          208.35
+        ]
+      },
+      {
+        "text": "+0.45",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          58.84,
+          198.31,
+          79.67,
+          208.35
+        ]
+      },
+      {
+        "text": "+0.98",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          88.58,
+          198.31,
+          109.41,
+          208.35
+        ]
+      },
+      {
+        "text": "-0.35",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          119.51,
+          198.31,
+          137.99,
+          208.35
+        ]
+      },
+      {
+        "text": "-0.18",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          30.27,
+          214.64,
+          48.76,
+          224.68
+        ]
+      },
+      {
+        "text": "-0.08",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          60.02,
+          214.64,
+          78.5,
+          224.68
+        ]
+      },
+      {
+        "text": "+0.71",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          88.58,
+          214.64,
+          109.41,
+          224.68
+        ]
+      },
+      {
+        "text": "+0.22",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          118.33,
+          214.64,
+          139.16,
+          224.68
+        ]
+      },
+      {
+        "text": "-0.49",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          30.27,
+          230.97,
+          48.76,
+          241.01
+        ]
+      },
+      {
+        "text": "-0.38",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          60.02,
+          230.97,
+          78.5,
+          241.01
+        ]
+      },
+      {
+        "text": "+0.44",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          88.58,
+          230.97,
+          109.41,
+          241.01
+        ]
+      },
+      {
+        "text": "+0.51",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          118.33,
+          230.97,
+          139.16,
+          241.01
+        ]
+      },
+      {
+        "text": "T24",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          198.11,
+          248.53,
+          208.15,
+          261.79
+        ]
+      },
+      {
+        "text": "T30",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          216.62,
+          248.53,
+          226.66,
+          261.79
+        ]
+      },
+      {
+        "text": "T48",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          235.13,
+          248.53,
+          245.17,
+          261.79
+        ]
+      },
+      {
+        "text": "T50",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          253.64,
+          248.53,
+          263.68,
+          261.79
+        ]
+      },
+      {
+        "text": "P15",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          272.15,
+          248.53,
+          282.19,
+          262.08
+        ]
+      },
+      {
+        "text": "P2",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          290.66,
+          248.51,
+          300.7,
+          257.62
+        ]
+      },
+      {
+        "text": "P21",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          309.17,
+          248.53,
+          319.21,
+          262.08
+        ]
+      },
+      {
+        "text": "P24",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          327.68,
+          248.53,
+          337.72,
+          262.08
+        ]
+      },
+      {
+        "text": "Ps30",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          346.19,
+          248.54,
+          356.23,
+          265.62
+        ]
+      },
+      {
+        "text": "P40",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          364.7,
+          248.53,
+          374.74,
+          262.08
+        ]
+      },
+      {
+        "text": "P50",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          383.22,
+          248.53,
+          393.25,
+          262.08
+        ]
+      },
+      {
+        "text": "Nf",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          401.73,
+          248.5,
+          411.77,
+          257.32
+        ]
+      },
+      {
+        "text": "Nc",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          420.24,
+          248.52,
+          430.28,
+          258.51
+        ]
+      },
+      {
+        "text": "Wf",
+        "effective_pt": 5.789,
+        "native_pt": 7.6,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          438.75,
+          248.51,
+          448.79,
+          258.88
+        ]
+      }
+    ],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:nc-conditioning",
+    "file": "figures/guide_2025_2026-11-28/output/fig-nc-conditioning.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "传感信号中工况与退化的量级对比（其中 (a) 为以高度、马赫数、油门角、进口总温对每个通道作最小二乘回归的 $R^{2}$，横轴自 0.965 起，仅为分辨 0.97 与 0.999 的差异；(b) 为固定巡航窗口内寿命早期与末期样本的均值差，除以该通道全域跨度；(c) 为同一窗口内 T50 的样本级分布，早期取 $RUL\\geq 80$、末期取 $RUL\\leq 20$，两组样本量分别为 4344 与 11642）",
+    "native_mm": [
+      180.1,
+      105.19
+    ],
+    "target_scale": 0.7496,
+    "span_count": 67,
+    "effective_min": 5.847,
+    "effective_p10": 5.847,
+    "effective_median": 5.847,
+    "effective_max": 8.021,
+    "below_5_5": [],
+    "below_6_0": [
+      {
+        "text": "Wf",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          29.85,
+          112.43,
+          40.5,
+          122.74
+        ]
+      },
+      {
+        "text": "Ps30",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          22.99,
+          104.89,
+          40.52,
+          115.19
+        ]
+      },
+      {
+        "text": "P40",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          26.58,
+          97.34,
+          40.5,
+          107.65
+        ]
+      },
+      {
+        "text": "T50",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          26.9,
+          89.8,
+          40.51,
+          100.1
+        ]
+      },
+      {
+        "text": "P50",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          26.58,
+          82.26,
+          40.5,
+          92.56
+        ]
+      },
+      {
+        "text": "Nf",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          31.44,
+          74.71,
+          40.49,
+          85.02
+        ]
+      },
+      {
+        "text": "P24",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          26.58,
+          67.17,
+          40.5,
+          77.47
+        ]
+      },
+      {
+        "text": "T48",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          26.9,
+          59.62,
+          40.51,
+          69.93
+        ]
+      },
+      {
+        "text": "P15",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          26.58,
+          52.08,
+          40.5,
+          62.38
+        ]
+      },
+      {
+        "text": "P21",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          26.58,
+          44.54,
+          40.5,
+          54.84
+        ]
+      },
+      {
+        "text": "P2",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          31.13,
+          36.99,
+          40.47,
+          47.3
+        ]
+      },
+      {
+        "text": "Nc",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          30.24,
+          29.45,
+          40.49,
+          39.75
+        ]
+      },
+      {
+        "text": "T30",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          26.9,
+          21.9,
+          40.51,
+          32.21
+        ]
+      },
+      {
+        "text": "0.973",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          91.56,
+          111.44,
+          111.73,
+          121.74
+        ]
+      },
+      {
+        "text": "0.981",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          136.1,
+          103.9,
+          156.26,
+          114.2
+        ]
+      },
+      {
+        "text": "0.982",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          136.95,
+          96.35,
+          157.11,
+          106.66
+        ]
+      },
+      {
+        "text": "0.987",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          165.19,
+          88.81,
+          185.36,
+          99.11
+        ]
+      },
+      {
+        "text": "0.990",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          183.77,
+          81.26,
+          203.94,
+          91.57
+        ]
+      },
+      {
+        "text": "0.991",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          185.21,
+          73.72,
+          205.37,
+          84.02
+        ]
+      },
+      {
+        "text": "0.991",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          186.07,
+          66.18,
+          206.23,
+          76.48
+        ]
+      },
+      {
+        "text": "0.992",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          192.94,
+          58.63,
+          213.11,
+          68.94
+        ]
+      },
+      {
+        "text": "0.993",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          194.44,
+          51.09,
+          214.6,
+          61.39
+        ]
+      },
+      {
+        "text": "0.993",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          194.44,
+          43.54,
+          214.6,
+          53.85
+        ]
+      },
+      {
+        "text": "0.993",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          196.91,
+          36.0,
+          217.08,
+          46.3
+        ]
+      },
+      {
+        "text": "0.994",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          203.79,
+          28.46,
+          223.95,
+          38.76
+        ]
+      },
+      {
+        "text": "0.997",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          216.19,
+          20.91,
+          236.35,
+          31.22
+        ]
+      },
+      {
+        "text": "1.21%",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          339.96,
+          111.44,
+          362.49,
+          121.74
+        ]
+      },
+      {
+        "text": "0.72%",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          316.0,
+          103.9,
+          338.53,
+          114.2
+        ]
+      },
+      {
+        "text": "0.68%",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          314.37,
+          96.35,
+          336.9,
+          106.66
+        ]
+      },
+      {
+        "text": "3.43%",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          448.25,
+          88.81,
+          470.78,
+          99.11
+        ]
+      },
+      {
+        "text": "0.90%",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          324.69,
+          81.26,
+          347.22,
+          91.57
+        ]
+      },
+      {
+        "text": "0.63%",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          311.9,
+          73.72,
+          334.43,
+          84.02
+        ]
+      },
+      {
+        "text": "1.35%",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          346.69,
+          66.18,
+          369.22,
+          76.48
+        ]
+      },
+      {
+        "text": "2.99%",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          426.96,
+          58.63,
+          449.49,
+          68.94
+        ]
+      },
+      {
+        "text": "1.28%",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          343.65,
+          51.09,
+          366.18,
+          61.39
+        ]
+      },
+      {
+        "text": "1.28%",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          343.65,
+          43.54,
+          366.18,
+          53.85
+        ]
+      },
+      {
+        "text": "1.20%",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          339.52,
+          36.0,
+          362.05,
+          46.3
+        ]
+      },
+      {
+        "text": "0.05%",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          283.41,
+          28.46,
+          305.95,
+          38.76
+        ]
+      },
+      {
+        "text": "0.57%",
+        "effective_pt": 5.847,
+        "native_pt": 7.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          308.64,
+          20.91,
+          331.18,
+          31.22
+        ]
+      }
+    ],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:degradation-chain",
+    "file": "figures/fig-degradation-chain.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "燃机典型退化形式的传导路径与通道响应",
+    "native_mm": [
+      164.59,
+      82.04
+    ],
+    "target_scale": 0.8202,
+    "span_count": 36,
+    "effective_min": 5.282,
+    "effective_p10": 6.867,
+    "effective_median": 7.546,
+    "effective_max": 8.202,
+    "below_5_5": [
+      {
+        "text": "50",
+        "effective_pt": 5.282,
+        "native_pt": 6.44,
+        "font": "DejaVuSans",
+        "bbox": [
+          396.57,
+          62.94,
+          404.78,
+          70.44
+        ]
+      },
+      {
+        "text": "50",
+        "effective_pt": 5.282,
+        "native_pt": 6.44,
+        "font": "DejaVuSans",
+        "bbox": [
+          353.83,
+          102.67,
+          362.05,
+          110.18
+        ]
+      },
+      {
+        "text": "50",
+        "effective_pt": 5.282,
+        "native_pt": 6.44,
+        "font": "DejaVuSans",
+        "bbox": [
+          358.33,
+          142.28,
+          366.55,
+          149.79
+        ]
+      }
+    ],
+    "below_6_0": [
+      {
+        "text": "50",
+        "effective_pt": 5.282,
+        "native_pt": 6.44,
+        "font": "DejaVuSans",
+        "bbox": [
+          396.57,
+          62.94,
+          404.78,
+          70.44
+        ]
+      },
+      {
+        "text": "50",
+        "effective_pt": 5.282,
+        "native_pt": 6.44,
+        "font": "DejaVuSans",
+        "bbox": [
+          353.83,
+          102.67,
+          362.05,
+          110.18
+        ]
+      },
+      {
+        "text": "50",
+        "effective_pt": 5.282,
+        "native_pt": 6.44,
+        "font": "DejaVuSans",
+        "bbox": [
+          358.33,
+          142.28,
+          366.55,
+          149.79
+        ]
+      }
+    ],
+    "fonts": [
+      "DejaVuSans",
+      "DejaVuSans-Oblique",
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:nc-envelope",
+    "file": "figures/guide_2025_2026-11-28/output/fig-nc-envelope.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "DS01 子集的飞行剖面与机组规模（其中 (a) 为六台机组全量样本按 25 行抽 1 行得到 196266 点的飞行包线，格内为样本数，色标取对数；(b) 为机组 \\#2 第 3 循环的完整航段，全长 13229 秒；(c) 为高度分布按 1 kft 分箱；(d) 为六台机组的循环数与样本量）",
+    "native_mm": [
+      229.17,
+      102.63
+    ],
+    "target_scale": 0.5891,
+    "span_count": 75,
+    "effective_min": 4.041,
+    "effective_p10": 5.596,
+    "effective_median": 6.951,
+    "effective_max": 7.128,
+    "below_5_5": [
+      {
+        "text": "0",
+        "effective_pt": 4.041,
+        "native_pt": 6.86,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          290.59,
+          103.83,
+          294.61,
+          112.89
+        ]
+      },
+      {
+        "text": "1",
+        "effective_pt": 4.041,
+        "native_pt": 6.86,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          290.59,
+          77.39,
+          294.61,
+          86.46
+        ]
+      },
+      {
+        "text": "2",
+        "effective_pt": 4.041,
+        "native_pt": 6.86,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          290.59,
+          50.89,
+          294.61,
+          59.95
+        ]
+      },
+      {
+        "text": "3",
+        "effective_pt": 4.041,
+        "native_pt": 6.86,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          290.59,
+          24.42,
+          294.61,
+          33.48
+        ]
+      }
+    ],
+    "below_6_0": [
+      {
+        "text": "10",
+        "effective_pt": 5.773,
+        "native_pt": 9.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          279.06,
+          104.5,
+          290.52,
+          117.45
+        ]
+      },
+      {
+        "text": "0",
+        "effective_pt": 4.041,
+        "native_pt": 6.86,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          290.59,
+          103.83,
+          294.61,
+          112.89
+        ]
+      },
+      {
+        "text": "10",
+        "effective_pt": 5.773,
+        "native_pt": 9.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          279.06,
+          78.06,
+          290.52,
+          91.01
+        ]
+      },
+      {
+        "text": "1",
+        "effective_pt": 4.041,
+        "native_pt": 6.86,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          290.59,
+          77.39,
+          294.61,
+          86.46
+        ]
+      },
+      {
+        "text": "10",
+        "effective_pt": 5.773,
+        "native_pt": 9.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          279.06,
+          51.56,
+          290.52,
+          64.51
+        ]
+      },
+      {
+        "text": "2",
+        "effective_pt": 4.041,
+        "native_pt": 6.86,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          290.59,
+          50.89,
+          294.61,
+          59.95
+        ]
+      },
+      {
+        "text": "10",
+        "effective_pt": 5.773,
+        "native_pt": 9.8,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          279.06,
+          25.09,
+          290.52,
+          38.04
+        ]
+      },
+      {
+        "text": "3",
+        "effective_pt": 4.041,
+        "native_pt": 6.86,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          290.59,
+          24.42,
+          294.61,
+          33.48
+        ]
+      },
+      {
+        "text": "高度 alt / kft",
+        "effective_pt": 5.537,
+        "native_pt": 9.4,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          361.92,
+          20.77,
+          416.34,
+          33.19
+        ]
+      },
+      {
+        "text": "马赫数 Mach",
+        "effective_pt": 5.537,
+        "native_pt": 9.4,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          361.92,
+          32.07,
+          417.79,
+          44.49
+        ]
+      },
+      {
+        "text": "100 循环 ｜ 0.43 M 样本",
+        "effective_pt": 5.891,
+        "native_pt": 10.0,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          456.69,
+          235.15,
+          568.83,
+          248.36
+        ]
+      },
+      {
+        "text": "75 循环 ｜ 1.05 M 样本",
+        "effective_pt": 5.891,
+        "native_pt": 10.0,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          426.08,
+          219.61,
+          532.36,
+          232.82
+        ]
+      },
+      {
+        "text": "100 循环 ｜ 0.89 M 样本",
+        "effective_pt": 5.891,
+        "native_pt": 10.0,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          456.69,
+          204.06,
+          568.83,
+          217.27
+        ]
+      },
+      {
+        "text": "95 循环 ｜ 0.41 M 样本",
+        "effective_pt": 5.891,
+        "native_pt": 10.0,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          450.57,
+          188.52,
+          556.85,
+          201.73
+        ]
+      },
+      {
+        "text": "89 循环 ｜ 1.28 M 样本",
+        "effective_pt": 5.891,
+        "native_pt": 10.0,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          443.22,
+          172.97,
+          549.5,
+          186.18
+        ]
+      },
+      {
+        "text": "94 循环 ｜ 0.84 M 样本",
+        "effective_pt": 5.891,
+        "native_pt": 10.0,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          449.34,
+          157.43,
+          555.62,
+          170.64
+        ]
+      },
+      {
+        "text": "据",
+        "effective_pt": 5.596,
+        "native_pt": 9.5,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          34.41,
+          288.71,
+          43.91,
+          301.26
+        ]
+      },
+      {
+        "text": "实读",
+        "effective_pt": 5.596,
+        "native_pt": 9.5,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          169.79,
+          288.71,
+          188.79,
+          301.26
+        ]
+      },
+      {
+        "text": "的机组",
+        "effective_pt": 5.596,
+        "native_pt": 9.5,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          207.79,
+          288.71,
+          236.29,
+          301.26
+        ]
+      },
+      {
+        "text": "剩余",
+        "effective_pt": 5.596,
+        "native_pt": 9.5,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          318.38,
+          288.71,
+          337.38,
+          301.26
+        ]
+      },
+      {
+        "text": "命",
+        "effective_pt": 5.596,
+        "native_pt": 9.5,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          346.88,
+          288.71,
+          356.38,
+          301.26
+        ]
+      },
+      {
+        "text": "包",
+        "effective_pt": 5.596,
+        "native_pt": 9.5,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          375.38,
+          288.71,
+          384.88,
+          301.26
+        ]
+      },
+      {
+        "text": "本",
+        "effective_pt": 5.596,
+        "native_pt": 9.5,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          469.09,
+          288.71,
+          478.59,
+          301.26
+        ]
+      },
+      {
+        "text": "每",
+        "effective_pt": 5.596,
+        "native_pt": 9.5,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          488.09,
+          288.71,
+          497.59,
+          301.26
+        ]
+      },
+      {
+        "text": "点",
+        "effective_pt": 5.596,
+        "native_pt": 9.5,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          514.35,
+          288.71,
+          523.85,
+          301.26
+        ]
+      },
+      {
+        "text": "的",
+        "effective_pt": 5.596,
+        "native_pt": 9.5,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          544.54,
+          288.71,
+          554.04,
+          301.26
+        ]
+      },
+      {
+        "text": "点的六边形分",
+        "effective_pt": 5.596,
+        "native_pt": 9.5,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          595.88,
+          288.71,
+          652.88,
+          301.26
+        ]
+      }
+    ],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:nc-degradation",
+    "file": "figures/guide_2025_2026-11-28/output/fig-nc-degradation.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "退化轨迹与故障注入（其中 (a) 为六台机组的剩余寿命随绝对循环数递减的轨迹，括号内为各机组寿命循环数；(b) 为 DS01 与 DS02 首台机组被改写的健康参数轨迹；(c) 为十个健康参数在两个子集的峰值幅度（$\\times10^{3}$），空格表示该子集未改写此通道；(d) 为六台机组高压涡轮效率修正量随循环的增长，空心点为首次达到峰值 35\\% 的位置，该比例是给出可比起点的经验设定）",
+    "native_mm": [
+      178.24,
+      97.52
+    ],
+    "target_scale": 0.7574,
+    "span_count": 77,
+    "effective_min": 6.816,
+    "effective_p10": 6.816,
+    "effective_median": 7.044,
+    "effective_max": 9.013,
+    "below_5_5": [],
+    "below_6_0": [],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:framework-arch",
+    "file": "figures/fig-framework-arch.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "Chronos-FRD 检测框架总体架构",
+    "native_mm": [
+      112.86,
+      105.83
+    ],
+    "target_scale": 1.1962,
+    "span_count": 68,
+    "effective_min": 7.41,
+    "effective_p10": 7.886,
+    "effective_median": 8.37,
+    "effective_max": 11.959,
+    "below_5_5": [],
+    "below_6_0": [],
+    "fonts": [
+      "CambriaMath",
+      "MicrosoftYaHei",
+      "MicrosoftYaHei-Bold",
+      "STIXTwoMath-Regular",
+      "Times-Roman",
+      "Tinos",
+      "Type3 (8 0 R)"
+    ]
+  },
+  {
+    "label": "fig:seed-stability",
+    "file": "figures/fig-seed-stability.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "五个随机种子的综合得分（横轴为运行序号，点线为均值 0.9221，阴影带为 $\\pm$1 标准差 0.0083；纵轴自 0.897 起以显示种子间波动，绝对差异见数值标注）",
+    "native_mm": [
+      127.78,
+      48.43
+    ],
+    "target_scale": 1.0565,
+    "span_count": 19,
+    "effective_min": 8.663,
+    "effective_p10": 8.663,
+    "effective_median": 8.769,
+    "effective_max": 9.508,
+    "below_5_5": [],
+    "below_6_0": [],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:film-structure",
+    "file": "figures/fig-film-structure.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "工况条件化调制的双支路结构与数据流向（本文主实验取 $d_c=4$）",
+    "native_mm": [
+      128.0,
+      46.0
+    ],
+    "target_scale": 1.0547,
+    "span_count": 45,
+    "effective_min": 4.961,
+    "effective_p10": 6.497,
+    "effective_median": 9.809,
+    "effective_max": 10.758,
+    "below_5_5": [
+      {
+        "text": "c",
+        "effective_pt": 4.961,
+        "native_pt": 4.704,
+        "font": "DejaVuSans-Oblique",
+        "bbox": [
+          87.91,
+          104.94,
+          90.5,
+          110.42
+        ]
+      }
+    ],
+    "below_6_0": [
+      {
+        "text": "c",
+        "effective_pt": 4.961,
+        "native_pt": 4.704,
+        "font": "DejaVuSans-Oblique",
+        "bbox": [
+          87.91,
+          104.94,
+          90.5,
+          110.42
+        ]
+      }
+    ],
+    "fonts": [
+      "Cmsy10",
+      "DejaVuSans",
+      "DejaVuSans-Oblique",
+      "MicrosoftYaHei",
+      "STIXGeneral-Italic"
+    ]
+  },
+  {
+    "label": "fig:training",
+    "file": "figures/fig-training.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "训练轮数与学习率预热对综合得分的作用（纵轴数值用于组内趋势比较）",
+    "native_mm": [
+      172.6,
+      63.68
+    ],
+    "target_scale": 0.7822,
+    "span_count": 31,
+    "effective_min": 6.257,
+    "effective_p10": 6.257,
+    "effective_median": 6.492,
+    "effective_max": 7.039,
+    "below_5_5": [],
+    "below_6_0": [],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:threshold-joint",
+    "file": "figures/fig-threshold-joint.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "阈值百分位与窗口分数聚合方式的联合敏感性（完整配置，seed 42；四种聚合方式各为一条线，横轴为健康验证集分数所取的分位，圆圈标出各线在该指标下的最优点）。综合得分按五项等权计算，两个 AUC 分量不随阈值变化，曲线起伏来自 $F_1$、精确率与误报率",
+    "native_mm": [
+      173.49,
+      105.69
+    ],
+    "target_scale": 0.7781,
+    "span_count": 54,
+    "effective_min": 5.175,
+    "effective_p10": 6.303,
+    "effective_median": 6.459,
+    "effective_max": 7.392,
+    "below_5_5": [
+      {
+        "text": "1",
+        "effective_pt": 5.175,
+        "native_pt": 6.65,
+        "font": "DejaVuSans",
+        "bbox": [
+          280.71,
+          27.09,
+          284.94,
+          34.83
+        ]
+      }
+    ],
+    "below_6_0": [
+      {
+        "text": "1",
+        "effective_pt": 5.175,
+        "native_pt": 6.65,
+        "font": "DejaVuSans",
+        "bbox": [
+          280.71,
+          27.09,
+          284.94,
+          34.83
+        ]
+      }
+    ],
+    "fonts": [
+      "DejaVuSans",
+      "DejaVuSans-Oblique",
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:threshold-tradeoff",
+    "file": "figures/fig-threshold-tradeoff.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "阈值分位对检测指标的影响及召回—误报权衡",
+    "native_mm": [
+      135.0,
+      64.0
+    ],
+    "target_scale": 1.0,
+    "span_count": 44,
+    "effective_min": 5.74,
+    "effective_p10": 7.4,
+    "effective_median": 8.3,
+    "effective_max": 9.5,
+    "below_5_5": [],
+    "below_6_0": [
+      {
+        "text": "1",
+        "effective_pt": 5.74,
+        "native_pt": 5.74,
+        "font": "DejaVuSans",
+        "bbox": [
+          68.04,
+          125.3,
+          71.69,
+          131.99
+        ]
+      },
+      {
+        "text": "1",
+        "effective_pt": 5.74,
+        "native_pt": 5.74,
+        "font": "DejaVuSans",
+        "bbox": [
+          321.83,
+          136.41,
+          325.48,
+          143.09
+        ]
+      }
+    ],
+    "fonts": [
+      "DejaVuSans",
+      "DejaVuSans-Oblique",
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:c12-arch",
+    "file": "figures/fig-c12-arch.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "重构目标与预测目标的架构对照（C0 配置，5 个随机种子，均值$\\pm$标准差）",
+    "native_mm": [
+      135.0,
+      55.0
+    ],
+    "target_scale": 1.0,
+    "span_count": 26,
+    "effective_min": 8.0,
+    "effective_p10": 8.0,
+    "effective_median": 8.3,
+    "effective_max": 9.5,
+    "below_5_5": [],
+    "below_6_0": [],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:data-efficiency",
+    "file": "figures/guide_2025_2026-11-28/output/fig-data-efficiency.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "数据效率曲线：三态综合得分随训练窗预算的变化（微调最省数据且最稳，随机低预算大量发散）",
+    "native_mm": [
+      135.0,
+      70.0
+    ],
+    "target_scale": 1.0,
+    "span_count": 15,
+    "effective_min": 8.4,
+    "effective_p10": 8.4,
+    "effective_median": 8.5,
+    "effective_max": 9.2,
+    "below_5_5": [],
+    "below_6_0": [],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:lr-robustness",
+    "file": "figures/guide_2025_2026-11-28/output/fig-lr-robustness.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "学习率鲁棒性曲线：微调宽学习率稳定（3/3 收敛），随机高学习率发散、须降至 $10^{-4}$（括号内为收敛种子数）",
+    "native_mm": [
+      135.0,
+      70.0
+    ],
+    "target_scale": 1.0,
+    "span_count": 21,
+    "effective_min": 5.95,
+    "effective_p10": 5.95,
+    "effective_median": 8.5,
+    "effective_max": 9.2,
+    "below_5_5": [],
+    "below_6_0": [
+      {
+        "text": "−3",
+        "effective_pt": 5.95,
+        "native_pt": 5.95,
+        "font": "DejaVuSans",
+        "bbox": [
+          86.94,
+          164.64,
+          95.71,
+          171.58
+        ]
+      },
+      {
+        "text": "−4",
+        "effective_pt": 5.95,
+        "native_pt": 5.95,
+        "font": "DejaVuSans",
+        "bbox": [
+          224.96,
+          164.56,
+          233.73,
+          171.49
+        ]
+      },
+      {
+        "text": "−4",
+        "effective_pt": 5.95,
+        "native_pt": 5.95,
+        "font": "DejaVuSans",
+        "bbox": [
+          347.29,
+          164.56,
+          356.06,
+          171.49
+        ]
+      }
+    ],
+    "fonts": [
+      "DejaVuSans",
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:film-gain",
+    "file": "figures/fig-film-gain.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "工况条件化增益（D$-$A）的跨数据集对照（配对均值$\\pm$标准差）",
+    "native_mm": [
+      135.0,
+      55.0
+    ],
+    "target_scale": 1.0,
+    "span_count": 14,
+    "effective_min": 8.3,
+    "effective_p10": 8.3,
+    "effective_median": 8.3,
+    "effective_max": 9.0,
+    "below_5_5": [],
+    "below_6_0": [],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:dynamic-response-validation",
+    "file": "figures/fig-dynamic-response-validation.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "动态响应与受控关系异常验证。（a）UCI-MGT 的完整控制—功率轨迹；（b）Independent 的功率与温度响应；（c）UCI-MGT 上 ARX、NARX 与简化状态空间模型的受控异常 AUC；（d）Independent 真实正常数据上的合成异常 AUC。",
+    "native_mm": [
+      135.0,
+      112.0
+    ],
+    "target_scale": 1.0,
+    "span_count": 58,
+    "effective_min": 7.5,
+    "effective_p10": 8.2,
+    "effective_median": 8.3,
+    "effective_max": 9.5,
+    "below_5_5": [],
+    "below_6_0": [],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:chronos-film-ablation",
+    "file": "figures/fig-chronos-film-ablation.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "Chronos-FiLM 消融与校准对照。（a）UCI-MGT 与 Independent 上 FiLM、无 FiLM 和 ARX 的中位 AUC；（b）三种模型的最高正常误报率；（c）UCI-MGT 归纳校准与不同序列内部署校准窗口下的最高正常误报率。Independent 结果为 42、123、456 三组种子的汇总",
+    "native_mm": [
+      161.98,
+      61.42
+    ],
+    "target_scale": 0.8334,
+    "span_count": 54,
+    "effective_min": 6.084,
+    "effective_p10": 6.084,
+    "effective_median": 6.918,
+    "effective_max": 7.918,
+    "below_5_5": [],
+    "below_6_0": [],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:fdi-aero-gt-supplement",
+    "file": "figures/fig-fdi-aero-gt-supplement.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "配对一致性、噪声鲁棒性与动态增益汇总。（a）FDI DS03/DS04 的 obs--truth 配对 AUC 与 Top-1/Top-3 定位准确率（特权参考上界）；（b）AeroEngine 原 E3 配对残差的窗口级与航班级 AUC 随噪声及跨个体的变化；（c）GT-SysID 其余 30 条轨迹分目标的动态历史平均 NRMSE 增益（相对无驱动输入）",
+    "native_mm": [
+      162.5,
+      63.92
+    ],
+    "target_scale": 0.8308,
+    "span_count": 59,
+    "effective_min": 5.732,
+    "effective_p10": 5.732,
+    "effective_median": 6.896,
+    "effective_max": 7.892,
+    "below_5_5": [],
+    "below_6_0": [
+      {
+        "text": "0.601",
+        "effective_pt": 5.899,
+        "native_pt": 7.1,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          51.57,
+          73.27,
+          69.92,
+          82.65
+        ]
+      },
+      {
+        "text": "0.729",
+        "effective_pt": 5.899,
+        "native_pt": 7.1,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          65.84,
+          58.05,
+          84.2,
+          67.43
+        ]
+      },
+      {
+        "text": "0.772",
+        "effective_pt": 5.899,
+        "native_pt": 7.1,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          37.29,
+          51.06,
+          55.65,
+          60.44
+        ]
+      },
+      {
+        "text": "0.822",
+        "effective_pt": 5.899,
+        "native_pt": 7.1,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          106.47,
+          47.0,
+          124.82,
+          56.38
+        ]
+      },
+      {
+        "text": "0.876",
+        "effective_pt": 5.899,
+        "native_pt": 7.1,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          92.19,
+          40.01,
+          110.55,
+          49.39
+        ]
+      },
+      {
+        "text": "0.917",
+        "effective_pt": 5.899,
+        "native_pt": 7.1,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          120.74,
+          33.03,
+          139.09,
+          42.41
+        ]
+      },
+      {
+        "text": "AUC",
+        "effective_pt": 5.982,
+        "native_pt": 7.2,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          52.47,
+          17.89,
+          67.64,
+          27.4
+        ]
+      },
+      {
+        "text": "Top-1",
+        "effective_pt": 5.982,
+        "native_pt": 7.2,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          87.87,
+          17.89,
+          107.71,
+          27.4
+        ]
+      },
+      {
+        "text": "Top-3",
+        "effective_pt": 5.982,
+        "native_pt": 7.2,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          128.06,
+          17.89,
+          147.9,
+          27.4
+        ]
+      },
+      {
+        "text": "0.958",
+        "effective_pt": 5.732,
+        "native_pt": 6.9,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          190.93,
+          35.57,
+          208.77,
+          44.68
+        ]
+      },
+      {
+        "text": "1.000",
+        "effective_pt": 5.732,
+        "native_pt": 6.9,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          200.39,
+          27.88,
+          218.23,
+          37.0
+        ]
+      },
+      {
+        "text": "0.751",
+        "effective_pt": 5.732,
+        "native_pt": 6.9,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          217.2,
+          59.33,
+          235.04,
+          68.44
+        ]
+      },
+      {
+        "text": "0.938",
+        "effective_pt": 5.732,
+        "native_pt": 6.9,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          226.66,
+          37.95,
+          244.5,
+          47.06
+        ]
+      },
+      {
+        "text": "0.993",
+        "effective_pt": 5.732,
+        "native_pt": 6.9,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          243.47,
+          31.56,
+          261.31,
+          40.67
+        ]
+      },
+      {
+        "text": "1.000",
+        "effective_pt": 5.732,
+        "native_pt": 6.9,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          252.93,
+          23.88,
+          270.77,
+          32.99
+        ]
+      },
+      {
+        "text": "0.849",
+        "effective_pt": 5.732,
+        "native_pt": 6.9,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          269.74,
+          48.14,
+          287.58,
+          57.26
+        ]
+      },
+      {
+        "text": "1.000",
+        "effective_pt": 5.732,
+        "native_pt": 6.9,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          279.2,
+          30.79,
+          297.03,
+          39.91
+        ]
+      },
+      {
+        "text": "窗口 AUC",
+        "effective_pt": 5.982,
+        "native_pt": 7.2,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          208.21,
+          17.89,
+          239.91,
+          27.4
+        ]
+      },
+      {
+        "text": "飞行级 AUC",
+        "effective_pt": 5.982,
+        "native_pt": 7.2,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          261.68,
+          17.89,
+          300.59,
+          27.4
+        ]
+      },
+      {
+        "text": "0.311",
+        "effective_pt": 5.899,
+        "native_pt": 7.1,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          344.61,
+          41.44,
+          362.97,
+          50.82
+        ]
+      },
+      {
+        "text": "0.308",
+        "effective_pt": 5.899,
+        "native_pt": 7.1,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          366.04,
+          42.37,
+          384.4,
+          51.75
+        ]
+      },
+      {
+        "text": "0.344",
+        "effective_pt": 5.899,
+        "native_pt": 7.1,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          387.47,
+          30.18,
+          405.83,
+          39.56
+        ]
+      },
+      {
+        "text": "0.329",
+        "effective_pt": 5.899,
+        "native_pt": 7.1,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          408.9,
+          35.21,
+          427.26,
+          44.59
+        ]
+      },
+      {
+        "text": "0.223",
+        "effective_pt": 5.899,
+        "native_pt": 7.1,
+        "font": "MicrosoftYaHei",
+        "bbox": [
+          430.33,
+          70.61,
+          448.69,
+          79.99
+        ]
+      }
+    ],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:3w-transition",
+    "file": "figures/fig-3w-transition.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "3W 跨领域过渡态对照（正常包络带基线，非燃机）。（a）按真实相位分层的包络偏离 AUC：过渡态 0.787 高于稳态 0.585；（b）超包络通道比例均值：过渡态高于正常与稳态",
+    "native_mm": [
+      130.14,
+      44.96
+    ],
+    "target_scale": 1.0374,
+    "span_count": 26,
+    "effective_min": 8.091,
+    "effective_p10": 8.381,
+    "effective_median": 8.61,
+    "effective_max": 9.855,
+    "below_5_5": [],
+    "below_6_0": [],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:sensor-onset",
+    "file": "figures/fig-sensor-onset.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "u20 机组十四通道重构误差的演化与偏离起始次序（共 12801 个窗口，按寿命均分为 40 段；左：每段取该通道逐窗均方根误差的中位数，按各通道极差归一，白点为达到极差 50\\% 的时刻；右：按偏离起始寿命排序，赭色表示寿命 50\\% 之前即偏离、蓝灰表示此后才偏离）",
+    "native_mm": [
+      169.03,
+      87.96
+    ],
+    "target_scale": 0.7987,
+    "span_count": 65,
+    "effective_min": 6.23,
+    "effective_p10": 6.23,
+    "effective_median": 6.869,
+    "effective_max": 7.827,
+    "below_5_5": [],
+    "below_6_0": [],
+    "fonts": [
+      "MicrosoftYaHei"
+    ]
+  },
+  {
+    "label": "fig:n01-evidence",
+    "file": "figures/fig-n01-evidence.pdf",
+    "current_width_cm": 13.5,
+    "target_width_cm": 13.5,
+    "caption": "四台测试机组的分数轨迹与两种阈值口径（纵轴为逐窗分数的对数，细线为逐窗值、粗线为 121 窗滚动中位数；灰点线为验证集标定的全局 $P_{99}$ 阈值，赭虚线为各机组前 5\\% 健康窗自标定的 $P_{99}$，竖实线为退化起点，空心圆为连续 3 窗首告警时点；u14 的自标定阈值为 0.7999，全程未触发）",
+    "native_mm": [
+      177.8,
+      167.64
+    ],
+    "target_scale": 0.7593,
+    "span_count": 70,
+    "effective_min": 4.677,
+    "effective_p10": 6.53,
+    "effective_median": 6.53,
+    "effective_max": 7.061,
+    "below_5_5": [
+      {
+        "text": "10",
+        "effective_pt": 4.837,
+        "native_pt": 6.37,
+        "font": "DejaVuSans",
+        "bbox": [
+          16.23,
+          50.88,
+          23.65,
+          59.0
+        ]
+      },
+      {
+        "text": "10",
+        "effective_pt": 4.837,
+        "native_pt": 6.37,
+        "font": "DejaVuSans",
+        "bbox": [
+          16.23,
+          153.01,
+          23.65,
+          161.12
+        ]
+      },
+      {
+        "text": "10",
+        "effective_pt": 4.837,
+        "native_pt": 6.37,
+        "font": "DejaVuSans",
+        "bbox": [
+          16.23,
+          255.13,
+          23.65,
+          263.25
+        ]
+      },
+      {
+        "text": "10",
+        "effective_pt": 4.837,
+        "native_pt": 6.37,
+        "font": "DejaVuSans",
+        "bbox": [
+          16.23,
+          357.26,
+          23.65,
+          365.37
+        ]
+      },
+      {
+        "text": "99",
+        "effective_pt": 4.677,
+        "native_pt": 6.16,
+        "font": "DejaVuSans",
+        "bbox": [
+          224.48,
+          449.75,
+          232.3,
+          456.92
+        ]
+      },
+      {
+        "text": "99",
+        "effective_pt": 4.677,
+        "native_pt": 6.16,
+        "font": "DejaVuSans",
+        "bbox": [
+          338.83,
+          464.15,
+          346.64,
+          471.32
+        ]
+      }
+    ],
+    "below_6_0": [
+      {
+        "text": "10",
+        "effective_pt": 4.837,
+        "native_pt": 6.37,
+        "font": "DejaVuSans",
+        "bbox": [
+          16.23,
+          50.88,
+          23.65,
+          59.0
+        ]
+      },
+      {
+        "text": "10",
+        "effective_pt": 4.837,
+        "native_pt": 6.37,
+        "font": "DejaVuSans",
+        "bbox": [
+          16.23,
+          153.01,
+          23.65,
+          161.12
+        ]
+      },
+      {
+        "text": "10",
+        "effective_pt": 4.837,
+        "native_pt": 6.37,
+        "font": "DejaVuSans",
+        "bbox": [
+          16.23,
+          255.13,
+          23.65,
+          263.25
+        ]
+      },
+      {
+        "text": "10",
+        "effective_pt": 4.837,
+        "native_pt": 6.37,
+        "font": "DejaVuSans",
+        "bbox": [
+          16.23,
+          357.26,
+          23.65,
+          365.37
+        ]
+      },
+      {
+        "text": "99",
+        "effective_pt": 4.677,
+        "native_pt": 6.16,
+        "font": "DejaVuSans",
+        "bbox": [
+          224.48,
+          449.75,
+          232.3,
+          456.92
+        ]
+      },
+      {
+        "text": "99",
+        "effective_pt": 4.677,
+        "native_pt": 6.16,
+        "font": "DejaVuSans",
+        "bbox": [
+          338.83,
+          464.15,
+          346.64,
+          471.32
+        ]
+      }
+    ],
+    "fonts": [
+      "DejaVuSans",
+      "DejaVuSans-Oblique",
+      "MicrosoftYaHei"
+    ]
+  }
+]

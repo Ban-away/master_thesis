@@ -1,0 +1,301 @@
+[
+  {
+    "figure": "2-2",
+    "stem": "fig-sensor-channels",
+    "old_type3": 2,
+    "new_type3": 0,
+    "new_font_types": [
+      "Type0"
+    ],
+    "old_text_chars": 119,
+    "new_text_chars": 119,
+    "text_similarity": 1.0,
+    "old_mm": [
+      154.94,
+      55.37
+    ],
+    "new_mm": [
+      154.94,
+      55.37
+    ],
+    "new_images": 0,
+    "new_pdf_bytes": 14230,
+    "passed": true
+  },
+  {
+    "figure": "2-3",
+    "stem": "fig-nc-redundancy",
+    "old_type3": 3,
+    "new_type3": 0,
+    "new_font_types": [
+      "Type0"
+    ],
+    "old_text_chars": 467,
+    "new_text_chars": 476,
+    "text_similarity": 0.990456,
+    "old_mm": [
+      169.48,
+      95.54
+    ],
+    "new_mm": [
+      173.93,
+      95.44
+    ],
+    "new_images": 3,
+    "new_pdf_bytes": 79202,
+    "passed": true
+  },
+  {
+    "figure": "2-4",
+    "stem": "fig-nc-conditioning",
+    "old_type3": 3,
+    "new_type3": 0,
+    "new_font_types": [
+      "Type0"
+    ],
+    "old_text_chars": 428,
+    "new_text_chars": 427,
+    "text_similarity": 0.987135,
+    "old_mm": [
+      172.35,
+      104.86
+    ],
+    "new_mm": [
+      177.15,
+      104.77
+    ],
+    "new_images": 0,
+    "new_pdf_bytes": 94707,
+    "passed": true
+  },
+  {
+    "figure": "2-5",
+    "stem": "fig-degradation-chain",
+    "old_type3": 4,
+    "new_type3": 0,
+    "new_font_types": [
+      "Type0"
+    ],
+    "old_text_chars": 180,
+    "new_text_chars": 180,
+    "text_similarity": 1.0,
+    "old_mm": [
+      167.64,
+      85.09
+    ],
+    "new_mm": [
+      167.64,
+      85.09
+    ],
+    "new_images": 0,
+    "new_pdf_bytes": 31337,
+    "passed": true
+  },
+  {
+    "figure": "2-6",
+    "stem": "fig-nc-envelope",
+    "old_type3": 2,
+    "new_type3": 0,
+    "new_font_types": [
+      "Type0"
+    ],
+    "old_text_chars": 398,
+    "new_text_chars": 402,
+    "text_similarity": 0.995,
+    "old_mm": [
+      186.84,
+      102.2
+    ],
+    "new_mm": [
+      191.74,
+      102.11
+    ],
+    "new_images": 1,
+    "new_pdf_bytes": 101753,
+    "passed": true
+  },
+  {
+    "figure": "2-7",
+    "stem": "fig-nc-degradation",
+    "old_type3": 3,
+    "new_type3": 0,
+    "new_font_types": [
+      "Type0"
+    ],
+    "old_text_chars": 415,
+    "new_text_chars": 418,
+    "text_similarity": 0.996399,
+    "old_mm": [
+      173.04,
+      96.95
+    ],
+    "new_mm": [
+      177.99,
+      96.94
+    ],
+    "new_images": 1,
+    "new_pdf_bytes": 88892,
+    "passed": true
+  },
+  {
+    "figure": "3-2",
+    "stem": "fig-seed-stability",
+    "old_type3": 3,
+    "new_type3": 0,
+    "new_font_types": [
+      "Type0"
+    ],
+    "old_text_chars": 77,
+    "new_text_chars": 77,
+    "text_similarity": 1.0,
+    "old_mm": [
+      130.07,
+      49.14
+    ],
+    "new_mm": [
+      129.86,
+      48.77
+    ],
+    "new_images": 0,
+    "new_pdf_bytes": 11615,
+    "passed": true
+  },
+  {
+    "figure": "5-1",
+    "stem": "fig-training",
+    "old_type3": 2,
+    "new_type3": 0,
+    "new_font_types": [
+      "Type0"
+    ],
+    "old_text_chars": 139,
+    "new_text_chars": 139,
+    "text_similarity": 1.0,
+    "old_mm": [
+      175.55,
+      66.8
+    ],
+    "new_mm": [
+      175.62,
+      66.63
+    ],
+    "new_images": 0,
+    "new_pdf_bytes": 9618,
+    "passed": true
+  },
+  {
+    "figure": "5-2",
+    "stem": "fig-threshold-joint",
+    "old_type3": 5,
+    "new_type3": 0,
+    "new_font_types": [
+      "Type0"
+    ],
+    "old_text_chars": 220,
+    "new_text_chars": 220,
+    "text_similarity": 1.0,
+    "old_mm": [
+      173.44,
+      105.84
+    ],
+    "new_mm": [
+      174.24,
+      105.99
+    ],
+    "new_images": 0,
+    "new_pdf_bytes": 32705,
+    "passed": true
+  },
+  {
+    "figure": "5-7",
+    "stem": "fig-chronos-film-ablation",
+    "old_type3": 2,
+    "new_type3": 0,
+    "new_font_types": [
+      "Type0"
+    ],
+    "old_text_chars": 366,
+    "new_text_chars": 366,
+    "text_similarity": 1.0,
+    "old_mm": [
+      345.86,
+      109.64
+    ],
+    "new_mm": [
+      345.86,
+      109.64
+    ],
+    "new_images": 0,
+    "new_pdf_bytes": 18710,
+    "passed": true
+  },
+  {
+    "figure": "5-8",
+    "stem": "fig-fdi-aero-gt-supplement",
+    "old_type3": 3,
+    "new_type3": 0,
+    "new_font_types": [
+      "Type0"
+    ],
+    "old_text_chars": 390,
+    "new_text_chars": 390,
+    "text_similarity": 1.0,
+    "old_mm": [
+      323.0,
+      99.48
+    ],
+    "new_mm": [
+      323.0,
+      99.48
+    ],
+    "new_images": 0,
+    "new_pdf_bytes": 18865,
+    "passed": true
+  },
+  {
+    "figure": "5-9",
+    "stem": "fig-3w-transition",
+    "old_type3": 4,
+    "new_type3": 0,
+    "new_font_types": [
+      "Type0"
+    ],
+    "old_text_chars": 154,
+    "new_text_chars": 154,
+    "text_similarity": 1.0,
+    "old_mm": [
+      130.22,
+      43.5
+    ],
+    "new_mm": [
+      130.89,
+      44.11
+    ],
+    "new_images": 0,
+    "new_pdf_bytes": 34833,
+    "passed": true
+  },
+  {
+    "figure": "5-11",
+    "stem": "fig-n01-evidence",
+    "old_type3": 4,
+    "new_type3": 0,
+    "new_font_types": [
+      "Type0"
+    ],
+    "old_text_chars": 261,
+    "new_text_chars": 261,
+    "text_similarity": 1.0,
+    "old_mm": [
+      177.8,
+      167.64
+    ],
+    "new_mm": [
+      177.8,
+      167.64
+    ],
+    "new_images": 0,
+    "new_pdf_bytes": 251943,
+    "passed": true
+  }
+]
