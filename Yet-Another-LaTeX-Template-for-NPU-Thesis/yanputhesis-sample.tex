@@ -567,7 +567,7 @@ S = \frac{1}{5}\left(F_1 + \text{PR-AUC} + \mathrm{AUC}_\mathrm{late} + \mathrm{
 \begin{figure}[H]
   \centering
   \includegraphics[width=13.5cm]{figures/guide_2025_2026-11-28/output/fig-nc-redundancy.pdf}
-  \caption{通道与工况变量的相关性及通道间的共线结构（其中 (a) 为各通道与高度、马赫数、油门角、进口总温的 Pearson 相关系数；(b) 为通道两两相关系数的下三角矩阵，红框标出 $r\geq 0.999$ 的三对共线通道（P15/P21、Ps30/P40、T30/Nc），上三角留空仅为避免重复；色标自 $-0.45$ 至 $1.0$，按实际取值截断）}
+  \caption{通道与工况变量的相关性及通道间的共线结构（其中 (a) 为各通道与高度、马赫数、油门角、进口总温的 Pearson 相关系数；(b) 为通道两两相关系数的下三角矩阵，红框标出 $r\geq 0.999$ 的三对共线通道（P15/P21、Ps30/P40、T30/Nc），上三角留空；色标自 $-0.45$ 至 $1.0$，按实际取值截断）}
   \label{fig:nc-redundancy}
 \end{figure}
 
@@ -1508,7 +1508,7 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
 
 \begin{table}[H]
     \centering
-    \caption{训练轮数对综合得分的影响（C0 其余配置固定）}
+    \caption{训练轮数对综合得分的影响（其余配置固定，训练预算与主配置不同）}
     \label{tab:ep-saturation}
     \begin{tabularx}{\textwidth}{CCCL}
         \toprule
@@ -1828,7 +1828,7 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
 
 \begin{table}[H]
     \centering
-    \caption{数据效率：不同训练窗预算下三态的综合得分（paper5\_full，括号内为收敛种子数/总数）}
+    \caption{数据效率：不同训练窗预算下三态的综合得分（paper5，括号内为收敛种子数/总数）}
     \label{tab:data-efficiency}
     \begin{tabularx}{\textwidth}{LCCC}
         \toprule
@@ -1863,14 +1863,14 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
 \begin{figure}[H]
     \centering
     \includegraphics[width=13.5cm]{figures/guide_2025_2026-11-28/output/fig-data-efficiency.pdf}
-    \caption{数据效率曲线：三态综合得分随训练窗预算的变化（微调最省数据且最稳，随机低预算大量发散）}
+    \caption{数据效率曲线：三态综合得分随训练窗预算的变化（括号内为收敛种子数/总数）}
     \label{fig:data-efficiency}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=13.5cm]{figures/guide_2025_2026-11-28/output/fig-lr-robustness.pdf}
-    \caption{学习率鲁棒性曲线：微调宽学习率稳定（3/3 收敛），随机高学习率发散、须降至 $10^{-4}$（括号内为收敛种子数）}
+    \caption{学习率鲁棒性曲线：微调与随机初始化的综合得分随编码器学习率的变化（括号内为收敛种子数）}
     \label{fig:lr-robustness}
 \end{figure}
 
@@ -2060,7 +2060,7 @@ RCSD 与 MAPNA 两个慢时标数据集用于长期条件响应，RCSD 温度与
 
 \begin{table}[H]
     \centering
-    \caption{各测试机组在全局 $P_{99}$ 阈值下的告警提前量（时间步；C0 配置；$k$ 为连续确认窗口数；提前量为退化标记点与首告警时刻之差，四台机组均在健康段触发告警，数值不构成有效检测提前量）}
+    \caption{各测试机组在全局 $P_{99}$ 阈值下的首告警时点（时间步，相对寿命起点；C0 配置；$k$ 为连续确认窗口数；四台机组均在健康段触发告警，故该时点不构成相对退化起点的有效提前量）}
     \label{tab:detection-latency}
     \begin{tabularx}{\textwidth}{CCCCCC}
         \toprule
