@@ -279,12 +279,12 @@
 
     方法适用需满足三项条件：健康段样本达千窗量级、工况维度覆盖实际运行区间、退化信号在分数尺度上高于域偏移与噪声之和。控制响应与配对一致性实验以 ARX 等简单模型为参照，以配对真值残差为故障可检性参考上界，进一步界定能力边界。综上，预训练时序模型经输入保留、变分重构与工况条件化三项改造后，能在仅用健康数据下稳定检测燃机退化，其中输入侧改造可迁移至其他采用实例归一化的预训练骨干。
     \begin{keywords}
-        燃气轮机 \sep 异常检测 \sep 时序基础模型 \sep 变分自编码器 \sep 特征线性调制
+        燃气轮机 \sep 异常检测 \sep 时序大模型 \sep 变分自编码器 \sep 特征线性调制
     \end{keywords}
 \end{abstract}                                              % 中文摘要结束
 %%-----------------------------------------------------------------------------%
 \begin{engabstract}
-    \noindent Gas turbine components degrade gradually as operating time accumulates. Early signatures are weak, the healthy baseline varies with operating conditions, and field data usually contain only healthy samples with scarce anomaly labels; together these make early degradation detection particularly difficult. Pretrained time-series foundation models acquire general dynamic priors from massive cross-domain sequences, offering a new avenue for this problem. Yet whether such priors can be turned into detection capability, and how the reconstruction baseline can follow operating conditions, remain unclear. This thesis proposes the Chronos-FRD framework around these two questions.
+    Gas turbine components degrade gradually as operating time accumulates. Early signatures are weak, the healthy baseline varies with operating conditions, and field data usually contain only healthy samples with scarce anomaly labels; together these make early degradation detection particularly difficult. Pretrained time-series foundation models acquire general dynamic priors from massive cross-domain sequences, offering a new avenue for this problem. Yet whether such priors can be turned into detection capability, and how the reconstruction baseline can follow operating conditions, remain unclear. This thesis proposes the Chronos-FRD framework around these two questions.
 
     The framework design follows from locating the failure mechanism. Comparisons among fine-tuning, freezing and random initialization show that directly transferring the pretrained prior leaves detection close to random, because the per-window instance normalization at the encoder entry removes the level drift that carries degradation before encoding. To address this mechanism, global standardization and an identity mapping reshape the input so that level information persists throughout the input, representation and decision. A variational latent-space reconstruction then constrains the overfitting tendency of deterministic reconstruction, and a linear map generates scaling and shifting parameters from the condition vector to apply feature-wise linear modulation to the latent space, so that all conditions share one encoder while retaining separate baselines. The three modifications correspond to level-information preservation, reconstruction-criterion constraint and multi-condition baseline alignment; the modulation branch adds about 640 parameters optimized jointly with the main model, and the whole procedure requires no anomaly labels.
 
@@ -313,7 +313,7 @@
 
 燃机渐变退化若未及时识别，会在累积中演化为输出功率下降、热耗上升、排放超标，直至非计划停机，严重时甚至引发叶片断裂、转子抱死等灾难性事故。承担调峰任务的机组一旦非计划停机，除损失发电收益外，还会削弱电网的备用容量。为降低非计划停机风险，机组需要及时检修，但检修费用与备件成本在全生命周期成本中占比较高，检修并非越早、越频繁越好。定期检修按日历时间或运行小时安排，难以与机组的真实健康状态相匹配。检修过早，部件的剩余寿命尚未得到充分利用，会造成备件与维修资源浪费；检修过晚，退化可能在两次检修之间持续发展，未能及时干预便会留下故障风险。为兼顾故障风险与检修成本，检修安排需要由固定周期转向依据机组实际健康状态的视情运维，其技术支撑体系称为预测与健康管理（Prognostics and Health Management, PHM）。状态监测获取原始量测，异常检测判断机组是否偏离健康状态，故障诊断定位失效部件与失效模式，剩余寿命预测估计可用时间，维修决策依此安排计划。异常检测处在链条最前端，偏离健康状态若未被稳定识别，后续诊断与预测就没有输入，维修决策也拿不到可用的时间窗口，其灵敏度与稳健性在很大程度上决定整套 PHM 体系能否工程化应用。
 
-燃机状态监测的硬件与数据基础已相对成熟。主流燃机原始设备制造商依托分布于在役机组的远程监测中心，通过云边协同的方式完成高频采集、边缘推理与集中分析，向用户提供性能监测与故障预警服务。国内电力企业与科研机构也相继建设了面向燃机的智慧运维平台，机组台账、运行数据、报警记录与检修记录纳入统一管理，启动、并网与停机等关键事件由机器初判与人工确认相结合的方式标记。平台积累的量测覆盖气路温度与压力、转子转速、功率、滑油温度与振动等类别，通道数从数十路到数百路不等，属于典型的多源异构量测集合。告警环节却仍主要依赖按测点类型预先给定的固定量程与报警上下限，测点越过设定边界即触发报警。这种做法对突发性故障有效，对缓慢发展的渐变退化往往失效，阈值放宽，退化长期不被发现；阈值收紧，工况切换引起的正常波动又大量误报，运维人员只能在两者之间反复权衡。
+燃机状态监测的硬件与数据基础已相对成熟。主流燃机原始设备制造商依托分布于在役机组的远程监测中心，通过云边协同的方式完成高频采集、边缘推理与集中分析，向用户提供性能监测与故障预警服务。国内电力企业与科研机构也相继建设了面向燃机的智慧运维平台，机组台账、运行数据、报警记录与检修记录纳入统一管理，启动、并网与停机等关键事件由机器初判与人工确认相结合的方式标记。平台积累的量测覆盖气路温度与压力、转子转速、功率、滑油温度与振动等类别，通道数从数十路到数百路不等，属于典型的多源异构量测集合。告警环节却仍主要依赖按测点类型预先给定的固定量程与报警上下限，测点越过设定边界即触发报警。这种做法对突发性故障有效，对缓慢发展的渐变退化往往失效。阈值放宽，退化长期不被发现；阈值收紧，工况切换引起的正常波动又大量误报。固定边界难以同时压低漏报与误报，运维人员只能在两种代价之间取舍。
 
 把渐变退化从运行数据中稳定识别出来，在工程上主要面临三方面困难。早期退化引起的信号变化十分微弱。燃机在起动、慢车、同慢与带载等不同过程中的量级差异很大，仅进口总温、滑油供油与总回油温度、前后轴承腔回油温度等测点，在工况切换时的变化即可达数十摄氏度，而同一工况下由积垢或磨损引起的偏移往往只有几摄氏度。若不做工况区分而直接比较，退化引起的水平偏移会被工况引起的量级变化完全掩盖；若以整段数据的均值与标准差构造统计边界，正常波动区间又会宽到足以覆盖早期退化。多工况与多机组之间存在分布异质性，同一台机组在不同负荷、不同环境温度下的正常取值区间并不相同，不同机组之间又因机型、安装条件与传感器标定的差异而各有基线。以公开数据中的多机组样本为例，同型机组的同类测点在相同工况下的正常区间亦随安装与标定差异而不同，跨机组直接套用统计边界会同时抬高误报与漏报。工程上的常规处理是对多工况混合数据按工况分段，再分段估计统计边界，这一做法能够缓解工况混叠，但依赖工况划分的准确性，处于过渡过程或落在分段边界附近的样本难以归属，样本被切分后各段可用数据也明显减少。异常样本稀缺同样制约方法选择，真实机组极少发生严重故障，带有明确退化起始时刻标注的样本更为稀少，故障样本往往只能通过仿真、试验台或少量历史事故获得，与真实运行数据的分布存在差异。以有监督方式训练检测模型因此缺少数据基础，检测方法必须主要依靠健康数据完成建模。
 
@@ -321,7 +321,7 @@
 
 三代方法的共同瓶颈在于健康基准的构造。燃机的健康基准不是单一静态对象，而是随工况连续变化的一族分布，即同一健康部件在不同负荷与环境温度下，量测分布本就不同。用单一基准覆盖全部工况，会在工况切换时产生系统性重构误差。这种误差与退化早期造成的误差都可能使异常分数升高并持续越限，仅凭分数曲线难以判断偏离的来源。检测方法要突破这一瓶颈，需要具备按工况重建基准的能力，仅在既有基准上调整阈值是不够的。
 
-另一条技术路线依托时序基础模型，也称时序大模型。其基本思路是在海量、跨领域、跨采样的时序语料上完成预训练，学习与具体任务无关的时序动态模式，从而在零样本或少样本条件下具备预测与表征能力。Chronos 与 Chronos-2 以量化 token 与自回归解码实现通用预测；TimesFM 以仅解码器结构、Moirai 以统一接口，分别适配不同的预测长度与变量数；MOMENT 以掩码重构目标构建开放模型族\cite{ansari2024chronos,ansari2025chronos2,das2024timesfm,woo2024moirai,goswami2024moment}。对异常检测而言，这类模型的价值在于编码器已编码了正常时序的演化规律，理论上可在健康数据有限的条件下替代从零训练的表征网络。时序基础模型在航空发动机运行状态预测上已验证具备对发动机动态过程的建模能力，其预测的目标是未来取值，判断当前状态是否异常并不在其列。
+另一条技术路线依托时序大模型（Time Series Foundation Model, TSFM），又称时序基础模型，是面向时序数据的预训练基础模型，具备跨机组、跨任务迁移能力。其基本思路是在海量、跨领域、跨采样的时序语料上完成预训练，学习与具体任务无关的时序动态模式，从而在零样本或少样本条件下具备预测与表征能力。Chronos 与 Chronos-2 以量化 token 与自回归解码实现通用预测；TimesFM 以仅解码器结构、Moirai 以统一接口，分别适配不同的预测长度与变量数；MOMENT 以掩码重构目标构建开放模型族\cite{ansari2024chronos,ansari2025chronos2,das2024timesfm,woo2024moirai,goswami2024moment}。对异常检测而言，这类模型的价值在于编码器已编码了正常时序的演化规律，理论上可在健康数据有限的条件下替代从零训练的表征网络。时序基础模型在航空发动机运行状态预测上已验证具备对发动机动态过程的建模能力，其预测的目标是未来取值，判断当前状态是否异常并不在其列。
 
 把预训练时序模型直接用于渐变退化检测，存在三方面不适应。输入归一化的目标与检测任务错位，预测任务要求模型不受序列量纲与绝对水平的影响，因此在输入侧普遍采用逐窗实例归一化，把每个窗口减去自身均值、除以自身标准差。这一操作对预测是有益的，它使模型专注于形态；但对检测是有害的，因为渐变退化恰恰体现在窗口内的均值水平上，归一化在编码器入口就把这一信息与工况变化一并删除。检测范式也与预训练目标错位，预训练目标是预测后续取值，检测需要判断当前窗口是否偏离健康流形。若直接把预测误差作为异常分数，误差中会混入预测难度，工况剧烈变化处的预测误差天然偏大，平稳运行处的退化反而误差偏小，异常分数因而与工况强相关。预训练模型还存在工况条件缺位，它以单条序列为输入，并不知道当前窗口处于何种工况，同一残差在不同工况下的物理含义不同，缺少工况条件的检测器无法对残差做出正确解释。
 
@@ -2317,47 +2317,237 @@ EWMA 漂移检测的 AUC(late) 约为 0.58，同样未能奏效。它假设退�
 %% 附录：缩写表与符号表
 %%-----------------------------------------------------------------------------%
 \appendix
-%%-----------------------------------------------------------------------------%
-%% 符号表条目
-%%-----------------------------------------------------------------------------%
-\nomenclature{$B$}{批内窗口数}
-\nomenclature{$W$}{窗口长度（时间步）}
-\nomenclature{$D$}{传感通道数，本文取 14}
-\nomenclature{$L$}{隐空间维度}
-\nomenclature{$D_M$}{编码器输出维度}
-\nomenclature{$c$}{工况向量}
-\nomenclature{$x$}{输入窗口张量}
-\nomenclature{$\hat{x}$}{重构窗口张量}
-\nomenclature{$\theta$}{解码器参数}
-\nomenclature{$\phi$}{编码器参数}
-\nomenclature{$q_\phi(z|x)$}{隐变量后验分布}
-\nomenclature{$p(z)$}{隐变量先验分布}
-\nomenclature{$\mu$}{隐变量均值}
-\nomenclature{$\sigma$}{隐变量标准差}
-\nomenclature{$z$}{隐变量}
-\nomenclature{$\varepsilon$}{重参数化噪声}
-\nomenclature{$\beta$}{KL 项权重}
-\nomenclature{$\mathcal{L}$}{训练目标函数}
-\nomenclature{$D_{\mathrm{KL}}$}{KL 散度}
-\nomenclature{$\gamma$}{FiLM 缩放参数}
-\nomenclature{$\delta$}{FiLM 平移参数}
-\nomenclature{$d_i(t)$}{通道 $i$ 的退化水平漂移}
-\nomenclature{$\mu_i(c)$}{通道 $i$ 在工况 $c$ 下的健康基线}
-\nomenclature{$\eta_i(t)$}{通道 $i$ 的随机噪声}
-\nomenclature{$s_{t,i}$}{时刻 $t$ 通道 $i$ 的重构误差}
-\nomenclature{$S$}{窗口滑移步长}
-\nomenclature{$s_w$}{窗口异常分数}
-\nomenclature{$\tau$}{告警阈值}
-\nomenclature{$k$}{连续确认窗口数}
-\nomenclature{$\mathrm{AUC}$}{受试者工作特征曲线下面积}
-\nomenclature{$F_1$}{精确率与召回率的调和均值}
-%%-----------------------------------------------------------------------------%
-\glsaddall                                          % 将全部缩写条目加入索引
-\printglossary[type=\acronymtype,title=缩写表,nonumberlist]
-\printnomenclature
 %%=============================================================================%
-%% 文档附页部分（致谢、参加科研情况、知识产权与原创性声明）
+%% 附录A 算法补充说明
 %%-----------------------------------------------------------------------------%
+\chapter{算法补充说明}
+
+\section{关键符号含义汇总}
+本文涉及的关键符号及其含义汇总于表~\ref{tab:symbols}。
+\begin{table}[H]
+    \centering
+    \caption{关键符号含义汇总}
+    \label{tab:symbols}
+    \begin{tabularx}{\textwidth}{lLl}
+        \toprule
+        符号 & 含义 & 取值/维度 \\
+        \midrule
+        $W$ & 窗口长度（时间步） & 60 \\
+        $S$ & 窗口滑移步长 & 60 \\
+        $B$ & 批内窗口数 & 64 \\
+        $D$ & 传感通道数 & 14 \\
+        $L$ & 隐空间维度 & 64 \\
+        $D_M$ & 编码器输出维度 & 768 \\
+        $c$ & 工况向量 & $\mathbb{R}^4$ \\
+        $x,\hat{x}$ & 输入/重构窗口张量 & $\mathbb{R}^{D\times W}$ \\
+        $\phi,\theta$ & 编码器/解码器参数 & --- \\
+        $z,\mu,\sigma$ & 隐变量及其均值/标准差 & $\mathbb{R}^{L}$ \\
+        $\varepsilon$ & 重参数化噪声 & $\mathcal{N}(0,I)$ \\
+        $\beta$ & KL 项权重 & $10^{-3}$ \\
+        $\gamma,\delta$ & FiLM 缩放/平移参数 & $\mathbb{R}^{L}$ \\
+        $d_i(t)$ & 通道 $i$ 退化水平漂移 & 标量 \\
+        $\mu_i(c)$ & 通道 $i$ 工况 $c$ 健康基线 & 标量 \\
+        $s_{t,i}$ & 时刻 $t$ 通道 $i$ 重构误差 & 标量 \\
+        $s_w$ & 窗口异常分数 & 标量 \\
+        $\tau$ & 告警阈值（验证 $P_{99}$） & 标量 \\
+        $k$ & 连续确认窗口数 & 3 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{算法实现细节}
+\subsection{输入表示改造（IdentityNorm）}
+预训练编码器入口的逐窗实例归一化对每个窗口独立计算均值方差并标准化，会抹除承载退化的水平漂移。本文将其替换为恒等映射，并以训练集全局统计量 $(\mu_{\mathrm{train}},\sigma_{\mathrm{train}})$ 做标准化：
+\begin{equation}
+    x' = \frac{x - \mu_{\mathrm{train}}}{\sigma_{\mathrm{train}}},
+\end{equation}
+使退化水平信息贯穿输入、表征与判据。全局统计量仅由训练集健康数据估计，测试阶段固定不变。
+
+\subsection{变分隐空间重构}
+编码器输出经池化得到隐表示，VAE 头输出均值 $\mu$ 与对数方差 $\log\sigma^2$，按重参数化采样：
+\begin{equation}
+    z = \mu + \sigma \odot \varepsilon,\quad \varepsilon\sim\mathcal{N}(0,I).
+\end{equation}
+训练目标为重构损失与 KL 正则之和：
+\begin{equation}
+    \mathcal{L} = \lVert x - \hat{x}\rVert_1 + \beta\, D_{\mathrm{KL}}\big(q_\phi(z|x)\,\Vert\,p(z)\big),
+\end{equation}
+其中 $\beta=10^{-3}$，KL 项约束隐空间结构、缓解确定性重构的过拟合倾向。
+
+\subsection{工况特征线性调制（FiLM）}
+工况向量 $c$ 经线性映射生成逐通道缩放与平移参数，对隐空间调制：
+\begin{equation}
+    \gamma = W_\gamma c + b_\gamma,\quad \delta = W_\delta c + b_\delta,\quad h' = \gamma \odot h + \delta.
+\end{equation}
+各工况共享编码器而各具重构基准，新增调制参数约 640 个，与主模型联合优化。
+
+\section{实验配置超参表}
+主配置 C0 的超参数汇总于表~\ref{tab:hyperparam}，全部对照实验除被考察维度外均与此一致。
+\begin{table}[H]
+    \centering
+    \caption{主配置 C0 超参数}
+    \label{tab:hyperparam}
+    \begin{tabularx}{\textwidth}{lLl}
+        \toprule
+        超参数 & 含义 & 取值 \\
+        \midrule
+        $W$ / $S$ & 窗口长度 / 滑移步长 & 60 / 60 \\
+        EP & 训练轮数 & 300 \\
+        BS & 批大小 & 64 \\
+        $L$ & 隐空间维度 & 64 \\
+        $\beta$ & KL 权重 & $10^{-3}$ \\
+        WD & 权重衰减 & $10^{-3}$ \\
+        LR\_ENC / LR\_HEAD & 编码器/头学习率 & $10^{-3}$ / $5\times10^{-3}$ \\
+        GRAD\_CLIP & 梯度裁剪 & 1.0 \\
+        损失 / DROP & 重构损失 / dropout & MAE / 0.2 \\
+        聚合 / 阈值 & 分数聚合 / 告警阈值 & max / 验证 $P_{99}$ \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+%%=============================================================================%
+%% 附录B 实验信息补充
+%%-----------------------------------------------------------------------------%
+\chapter{实验信息补充}
+本附录补充正文因篇幅限制未完整展示的实验数据，全部结果与正文同口径（综合分 $\mathrm{paper5\_full}=(F_1+\text{PR-AUC}_{\mathrm{full}}+\mathrm{AUC}_{\mathrm{late}}+\text{Precision}+(1-\mathrm{FPR}))/5$）。
+
+\section{三态对照逐种子完整结果}
+微调、冻结、随机初始化三态在标准 C0 下的逐种子综合分见表~\ref{tab:threestate-seeds}。微调五种子全收敛；冻结与随机在标准 C0 下存在运行间不稳定，仅列稳定收敛种子。
+\begin{table}[H]
+    \centering
+    \caption{三态对照逐种子综合分（标准 C0，DS02）}
+    \label{tab:threestate-seeds}
+    \begin{tabularx}{\textwidth}{lCCCCC}
+        \toprule
+        臂 & s42 & s123 & s456 & s789 & s2024 \\
+        \midrule
+        微调 & 0.9272 & 0.9087 & 0.9167 & 0.9316 & 0.9263 \\
+        冻结 & 不稳 & 不稳 & 0.9034 & 0.8925 & 0.7304 \\
+        随机 & 0.6021 & 发散 & 0.7651 & 0.6579 & 发散 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+微调均值 $0.9221\pm0.0083$（5/5 收敛）；冻结稳定种子均值 0.8421（3/5）；随机稳定种子均值 0.6750（3/5）。微调显著优于随机（Welch $p=0.035$），方向性优于冻结（$p=0.29$，冻结方差大）。
+
+\section{数据效率完整结果}
+不同训练窗预算下三态的综合分与早段 AUC 见表~\ref{tab:dataeff-full}（五种子，括号内为收敛数）。
+\begin{table}[H]
+    \centering
+    \caption{数据效率：训练窗预算 $\times$ 三态（综合分，收敛数/5）}
+    \label{tab:dataeff-full}
+    \begin{tabularx}{\textwidth}{lCCC}
+        \toprule
+        训练窗 & 微调 & 冻结 & 随机 \\
+        \midrule
+        300 & 0.877 (4/5) & 0.852 (5/5) & 0.717 (1/5) \\
+        600 & 0.899 (5/5) & 0.862 (5/5) & 0.653 (2/5) \\
+        1715 & 0.922 (5/5) & 0.842 (3/5) & 0.675 (3/5) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+早段检测 AUC（早段退化 vs 健康）：w300 微调 0.728 / 冻结 0.668 / 随机 0.491；w600 微调 0.747 / 冻结 0.692 / 随机 0.498。各预算微调$>$冻结$>$随机，微调最省数据、早段判别力最强、低资源下最稳定。
+
+\section{学习率鲁棒性完整结果}
+编码器学习率扫描（EP100，三种子）见表~\ref{tab:lr-full}。
+\begin{table}[H]
+    \centering
+    \caption{学习率鲁棒性（综合分，收敛数/3）}
+    \label{tab:lr-full}
+    \begin{tabularx}{\textwidth}{lCCC}
+        \toprule
+        编码器 LR & 微调 & 随机 & 随机发散 \\
+        \midrule
+        $10^{-3}$ & 0.912 (3/3) & 0.626 (2/3) & 1/3 \\
+        $5\times10^{-4}$ & 0.899 (3/3) & 0.515 (1/3) & 2/3 \\
+        $10^{-4}$ & 0.889 (3/3) & 0.887 (3/3) & 0/3 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+微调 9/9 零发散、宽学习率稳定；随机高学习率发散，须降至 $10^{-4}$ 才稳定。
+
+\section{跨域迁移完整结果}
+预训练与随机初始化在跨子集迁移下的结果见表~\ref{tab:transfer-full}（三种子）。
+\begin{table}[H]
+    \centering
+    \caption{跨域迁移（综合分，收敛数/3）}
+    \label{tab:transfer-full}
+    \begin{tabularx}{\textwidth}{lCCCC}
+        \toprule
+        迁移 & 预训练 & 随机 & $\Delta$ & 随机发散 \\
+        \midrule
+        DS01$\to$DS02 & 0.886 (3/3) & 0.832 (2/3) & $+0.054$ & 1/3 \\
+        DS03$\to$DS02 & 0.915 (3/3) & 0.837 (3/3) & $+0.078$ & 0/3 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+预训练迁移性能更高、早段检测更强（DS01 早段 AUC 0.827 vs 0.771；DS03 0.837 vs 0.758）、更稳定。
+
+\section{FiLM 跨数据集验证完整结果}
+开/关 FiLM 配对对照（head-clip 稳定化）见表~\ref{tab:film-full}。
+\begin{table}[H]
+    \centering
+    \caption{FiLM 跨数据集配对增益（D$-$A）}
+    \label{tab:film-full}
+    \begin{tabularx}{\textwidth}{lCCCCC}
+        \toprule
+        数据集 & 任务 & D$-$A 均值$\pm$std & n & $p$ & 收敛 \\
+        \midrule
+        DS02 & 退化 & $+0.0445$ & 5 & 0.001 & 5/5 \\
+        DS04 & 退化 & $+0.0642\pm0.0120$ & 5 & 0.00028 & 5/5 \\
+        DS07 & 退化 & $+0.0666\pm0.0122$ & 4 & 0.00165 & 4/5 \\
+        FDI-DS04 & 传感器故障 & $+0.0159\pm0.0076$ & 5 & 0.00954 & 5/5 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+三个退化数据集 FiLM 增益均显著（$p<0.002$）方向一致；增益任务相关（退化大、传感器故障小）。
+
+\section{工况维数消融完整结果}
+FiLM 增益随工况向量维数变化见表~\ref{tab:cdim-full}（A 臂基准 0.8776）。
+\begin{table}[H]
+    \centering
+    \caption{工况维数消融（DS02）}
+    \label{tab:cdim-full}
+    \begin{tabularx}{\textwidth}{lCCC}
+        \toprule
+        工况维数 & D 均值 & n & D$-$A \\
+        \midrule
+        1 维 (alt) & 0.9059 & 3 & $+0.0283$ \\
+        2 维 (alt+Mach) & 0.9185 & 2 & $+0.0409$ \\
+        4 维 (全) & 0.9221 & 5 & $+0.0445$ \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+FiLM 增益随工况信息充分性递增。head-clip 口径对照：DS02 D 臂 nohc 0.9272 vs hc 0.9235（差 0.0037），稳定化不改变结论。
+
+\section{跨数据集全阈值结果}
+跨数据集在不同阈值分位下的综合分（多种子均值）见表~\ref{tab:crossds-thr}，正文仅报告固定 $P_{95}$ 主值。
+\begin{table}[H]
+    \centering
+    \caption{跨数据集全阈值综合分（均值）}
+    \label{tab:crossds-thr}
+    \begin{tabularx}{\textwidth}{lCCCCcc}
+        \toprule
+        数据集 & P80 & P90 & P95 & P99 & $F_1$ & FPR \\
+        \midrule
+        fd001 & 0.832 & 0.869 & 0.890 & 0.885 & 0.708 & 0.011 \\
+        fd002 & 0.683 & 0.724 & 0.754 & 0.792 & 0.597 & 0.069 \\
+        fd003 & 0.672 & 0.745 & 0.739 & 0.678 & 0.595 & 0.069 \\
+        fd004 & 0.617 & 0.645 & 0.660 & 0.673 & 0.383 & 0.040 \\
+        skab & 0.667 & 0.745 & 0.791 & 0.833 & 0.756 & 0.330 \\
+        uci525_noco & 0.819 & 0.874 & 0.887 & 0.880 & 0.803 & 0.096 \\
+        zenodo_t1 & 0.679 & 0.679 & 0.679 & 0.679 & 0.909 & 0.750 \\
+        hai_2204 & 0.373 & 0.430 & 0.464 & 0.549 & 0.232 & 0.050 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+注：FD001 单工况单故障最易（0.890），工况/故障复杂度增加性能下降（FD004 0.660）；SKAB 突发故障排序好但工作点误报偏高（FPR 0.330）；Zenodo/HAI 漂移/攻击场景供泛化边界分析。
+
+%%-----------------------------------------------------------------------------%
+%% 缩写表
+%%-----------------------------------------------------------------------------%
+\glsaddall
+\printglossary[type=\acronymtype,title=缩写表,nonumberlist]
+
 \backmatter                                                 % 文档附页部分
 %%-----------------------------------------------------------------------------%
 \begin{acknowledgements}                                    % 致谢开始
