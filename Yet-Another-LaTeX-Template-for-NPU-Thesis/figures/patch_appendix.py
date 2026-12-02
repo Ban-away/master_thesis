@@ -239,6 +239,41 @@ FiLM 增益随工况信息充分性递增。head-clip 口径对照：DS02 D 臂 
 \end{table}
 注：FD001 单工况单故障最易（0.890），工况/故障复杂度增加性能下降（FD004 0.660）；SKAB 突发故障排序好但工作点误报偏高（FPR 0.330）；Zenodo/HAI 漂移/攻击场景供泛化边界分析。
 
+\section{TSB-AD-M 基准广覆盖评测}
+为评估框架在更广时序异常检测基准上的泛化，本文在 TSB-AD-M 基准（200 条序列）上以固定 $P_{99}$ 阈值协议评测，覆盖 195/200（97.5\%），共 47 次运行、229 条序列记录，汇总见表~\ref{tab:tsbad}。
+\begin{table}[H]
+    \centering
+    \caption{TSB-AD-M 基准汇总（固定 $P_{99}$ 协议）}
+    \label{tab:tsbad}
+    \begin{tabularx}{\textwidth}{lCC}
+        \toprule
+        指标 & 均值 & 标准差 \\
+        \midrule
+        PR-AUC & 0.4483 & 0.3591 \\
+        AUC-ROC & 0.7338 & 0.2203 \\
+        $F_1$（$P_{99}$） & 0.3718 & 0.3515 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+指标方差较大，反映 TSB-AD-M 序列类型高度异质；框架在排序型指标（AUC 0.734）上表现稳定，工作点 $F_1$ 受序列异质性与固定阈值限制。该结果供广覆盖泛化边界参考，与本文燃机渐变退化主任务口径不同。
+
+\section{传统基线完整对比}
+统计/传统机器学习基线（MAD、PCA、KNN）在 SKAB 与 HAI 上的完整指标见表~\ref{tab:trad-baseline}。
+\begin{table}[H]
+    \centering
+    \caption{传统基线完整对比（AUC / $F_1$ / FPR）}
+    \label{tab:trad-baseline}
+    \begin{tabularx}{\textwidth}{lCCC}
+        \toprule
+        数据集 & MAD & PCA & KNN \\
+        \midrule
+        SKAB & 0.886 / 0.789 / 0.001 & 0.528 / 0.037 / 0.010 & 0.886 / 0.758 / 0.010 \\
+        HAI & 0.460 / 0.015 / 0.010 & 0.455 / 0.041 / 0.010 & 0.587 / 0.156 / 0.010 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+传统基线在 SKAB 突发故障上排序尚可（MAD/KNN AUC 0.886）但召回有限；在 HAI 攻击场景上普遍较弱（AUC 0.45--0.59），与本文跨数据集结论一致。
+
 %%-----------------------------------------------------------------------------%
 %% 缩写表
 %%-----------------------------------------------------------------------------%
