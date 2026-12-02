@@ -6,6 +6,8 @@ cross = json.load(open(r"D:\weixw\Documents\deepseek-harness\default-workspace\a
 
 # 跨数据集全阈值表(代表数据集, 多种子均值)
 def thr_rows(ds_list):
+    disp = {"fd001":"FD001","fd002":"FD002","fd003":"FD003","fd004":"FD004",
+            "skab":"SKAB","uci525_noco":"UCI525","zenodo_t1":"Zenodo-T1","hai_2204":"HAI-2204"}
     rows = []
     for ds in ds_list:
         a = cross.get(ds, {})
@@ -15,7 +17,7 @@ def thr_rows(ds_list):
             t = th.get(pv, {})
             cells.append(f"{t.get('score',0):.3f}")
         f1 = a.get("f1",(0,0))[0]; fpr=a.get("fpr",(0,0))[0]
-        rows.append(f"        {ds} & " + " & ".join(cells) + f" & {f1:.3f} & {fpr:.3f} \\\\")
+        rows.append(f"        {disp.get(ds,ds)} & " + " & ".join(cells) + f" & {f1:.3f} & {fpr:.3f} \\\\")
     return "\n".join(rows)
 
 APPENDIX = r"""\appendix
