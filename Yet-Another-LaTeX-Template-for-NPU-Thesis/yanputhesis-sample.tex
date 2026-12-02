@@ -2142,6 +2142,27 @@ HAI 三组工业控制数据的综合得分分别为 0.443、0.518 与 0.464，A
     {\footnotesize 注：所有方法同口径（$W60$/最大聚合/验证 $P_{99}$）。本文方法晚段 AUC 最优；KNN 综合分略高源于简单漂移下 $F_1$ 的阈值依赖优势，但晚段判别力（AUC）本文方法显著领先。}
 \end{table}
 
+\subsection{异常幅度敏感性与鲁棒性}
+
+为验证本文方法对异常强度的鲁棒性，在 UCI525 渐变漂移任务上扫描注入幅度（健康标准差的 0.5/1.0/2.0 倍），各 3 种子，结果见表~\ref{tab:amp-sensitivity}。综合分与晚段 AUC 随幅度单调上升：0.5$\sigma$ 时综合分 0.501、$\mathrm{AUC}_{late}$ 0.533（弱异常接近检测下限）；1.0$\sigma$ 时 0.782/0.893；2.0$\sigma$ 时 0.917/0.998（强异常几乎完全判别）。这表明本文方法对显著退化具有强判别力，对微弱退化则接近能力边界，符合重构式异常检测的预期行为——异常幅度越大，偏离健康重构越明显，越易检测。该单调趋势为方法在真实燃机不同退化程度下的适用性提供了鲁棒性证据。
+
+\begin{table}[H]
+    \centering
+    \caption{UCI525 渐变漂移异常幅度敏感性（同口径，3 种子均值）}
+    \label{tab:amp-sensitivity}
+    \begin{tabularx}{\textwidth}{>{\hsize=1.0\hsize}C>{\hsize=1.0\hsize}C>{\hsize=1.0\hsize}C}
+        \toprule
+        注入幅度 & 综合分 & $\mathrm{AUC}_{late}$ \\
+        \midrule
+        0.5$\sigma$ & 0.501 & 0.533 \\
+        1.0$\sigma$ & 0.782 & 0.893 \\
+        2.0$\sigma$ & 0.917 & 0.998 \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    {\footnotesize 注：幅度为健康标准差的倍数，单调上升表明方法对显著退化判别力强、对微弱退化接近边界。}
+\end{table}
+
 \subsection{与近年 SOTA 方法的公平口径对比}
 
 为进一步定位本文方法相对近年最先进（SOTA）时序异常检测方法的优势，在 N-CMAPSS DS02 主数据上复现三个代表性 SOTA 方法：Anomaly Transformer（ICLR 2022）、TranAD（VLDB 2022）与 TimesNet（ICLR 2023），采用相同的数据划分（训练机组 [2,5,10,16,18]、测试机组 [11,14,15,20]）与窗口长度。需要特别强调：这些方法原文报告的高 $F_1$（0.997--0.998）均依赖\textbf{点调整（point-adjustment）协议}——只要异常段内任一点被检出即整段判对，会严重虚高指标。本文采用\textbf{无点调整的公平口径}（逐窗口判定、验证 $P_{99}$ 阈值）重新评测，结果见表~\ref{tab:sota}。
