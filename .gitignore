@@ -77,3 +77,7 @@ Yet-Another-LaTeX-Template-for-NPU-Thesis/figures/style_unified_2026-11-28/outpu
 Yet-Another-LaTeX-Template-for-NPU-Thesis/figures/architecture_chronos_frd/output/
 Yet-Another-LaTeX-Template-for-NPU-Thesis/figures/guide_2025_2026-11-28/output/*.png
 Yet-Another-LaTeX-Template-for-NPU-Thesis/figures/guide_2025_2026-11-28/output/*.svg
+
+# 文档修改脚本不同步
+patch_*.py
+*.bak_*
