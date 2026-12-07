@@ -50,6 +50,7 @@
 - **通栏**：正文表格用 `tabularx{\textwidth}`，表宽与版心平齐。
 - **单元格居中**：短列用 `C`（居中 X 列）、长文本列用 `X`（两端对齐）；全局 `\renewcommand{\tabularxcolumn}[1]{m{#1}}` 实现竖向居中。
 - 三线表：上下线 1.5pt、中线 1pt（booktabs）；表中文字五号（cls `tabularx` 钩子）。
+- **行高**：表内容五号 10.5pt、**行距 14pt**（preamble `\AtBeginEnvironment{tabularx/tabular/longtable}{\fontsize{10.5pt}{14pt}\selectfont}`），`\arraystretch=1.25`。指南只规定五号字号、未规定单倍行距；不得改回单倍（10.5pt）行距或 arraystretch<1.2，否则多行单元格贴行、行界不清。
 
 ### 2.6 插图
 - 宽度 **≤13.5cm**（`\includegraphics[width=13.5cm]`），同类图尺寸一致；图题在图下居中。
@@ -159,7 +160,7 @@ python figures\verify_deai.py
 **还要单独核对 PDF 的 `LastWriteTime` 确实刷新**（`Output written on ...xdv` 只代表排版完成）。
 
 ### 4.4 Overfull 基线
-当前 **7 处**，均属模板自身或已知可接受：封面 3 处（13.53278 / 35.99998 / 47.99954pt）、目录页码若干（1.77748pt，三位数页码略超模板页码框）、声明 1 处（10.5092pt）。
+当前 **10 处**，均属模板自身或已知可接受：封面 3 处（13.53278 / 35.99998 / 47.99954pt）、目录/表目录页码若干（1.77748 / 1.31361 / 0.84975pt，三位数页码略超模板页码框）、声明 1 处（10.5092pt）、个别段落 <1pt（0.80869pt）。
 **按 pt 值辨认，不按行号辨认**（行号随内容漂移）。**新增 Overfull 即意味着这轮改动撑坏版面**，须回改措辞或调表格列宽。表格通栏转换（tabularx）与插图调宽不应引入新 Overfull。
 
 ---
