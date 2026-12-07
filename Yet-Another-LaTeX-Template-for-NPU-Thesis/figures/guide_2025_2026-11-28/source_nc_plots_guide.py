@@ -406,7 +406,7 @@ def fig_nc03():
              "Δ = %.1f K（%+.2f%%）" % (t_l.mean() - t_e.mean(), rel[j50]),
              ha="center", va="bottom", fontsize=mpl.rcParams["font.size"] - 1.8,
              color=INK)
-    axc.set_xlabel("压气机出口温度 T50 / R（同一巡航工况：alt 29–31 kft、Mach 0.68–0.72）")
+    axc.set_xlabel("低压涡轮出口温度 T50 / R（同一巡航工况：alt 29–31 kft、Mach 0.68–0.72）")
     axc.set_ylabel("概率密度")
     axc.set_xlim(1035, 1100)
     axc.set_ylim(0, 0.056)
@@ -415,13 +415,6 @@ def fig_nc03():
     despine(axc)
     tag(axc, "(c) 窗口内 T50 分布：统计上整体右移，但两组自身都宽于位移", pad=4)
 
-    fig.text(0.012, 0.972, "N-CMAPSS 的传感器信号几乎由工况决定：退化只是叠加其上的小量",
-             ha="left", va="top", fontsize=mpl.rcParams["font.size"] + 1.2, color=INK)
-    fig.text(0.012, 0.030,
-             "数据：N-CMAPSS_DS01-005.h5 全量 4 906 636 行。(a) 以 [1, alt, Mach, TRA, T2] 对每个传感器作最小二乘回归，"
-             "纵轴为 R²（横轴自 0.965 起，仅为分辨差异）；(b) 在巡航窗口内取 RUL≥80 与 RUL≤20 两组样本的均值差，"
-             "除以该通道全域跨度（P0–P100）；(c) 同一窗口内 T50 的样本级分布。",
-             fontsize=mpl.rcParams["font.size"] - 2.3, color=SUB)
     save(fig, "nc03_工况主导度.png")
     plt.close(fig)
 
