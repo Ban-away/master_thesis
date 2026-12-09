@@ -571,12 +571,12 @@ def fig_nc05():
     cb.ax.tick_params(labelsize=mpl.rcParams["font.size"] - 2.2, length=1.4, width=0.4)
     cb.outline.set_linewidth(0)
 
-    fig.text(0.012, 0.972, "传感器之间高度共线：压力通道近乎互为重复，冗余远多于退化信息",
+    fig.text(0.012, 0.972, "通道间存在较强相关性与信息冗余，通道取舍需结合物理含义与检测任务确定",
              ha="left", va="top", fontsize=mpl.rcParams["font.size"] + 1.2, color=INK)
     fig.text(0.012, 0.030,
-             "数据：DS01-005 全量 4 906 636 行。(a) 通道与工况量的 Pearson r；(b) 通道两两之间（下三角）。"
-             "三对通道 r ≥ 0.999（红框）：P15–P21 为 1.0000，Ps30–P40 为 0.99998，T30–Nc 为 0.99927；"
-             "P2 与 T2 的 r 达 0.991、与 alt 达 −0.994。色标 −0.45 至 1.0，按实际取值范围取值。",
+             "数据：DS01-005 全量 4 906 636 行。(a) 通道与高度、马赫数、油门解析角、风扇进口总温的 Pearson 相关系数；"
+             "(b) 通道两两相关系数的下三角矩阵，上三角留空。P15 与 P21、Ps30 与 P40、T30 与 Nc 三对的 r 均不低于 0.999（红框），"
+             "另有 19 对位于 0.95 至 0.999 之间。色标 −0.45 至 1.0，按实际取值截断。",
              fontsize=mpl.rcParams["font.size"] - 2.3, color=SUB)
     save(fig, "nc05_通道冗余结构.png")
     plt.close(fig)

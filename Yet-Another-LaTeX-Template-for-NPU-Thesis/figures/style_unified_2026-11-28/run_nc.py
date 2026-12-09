@@ -32,7 +32,12 @@ def crop_nc(source_stem, target_stem):
     px = gray.load()
     rowflags = [any(px[x, y] < 240 for x in range(0, w, 2)) for y in range(h)]
     rb = bands(rowflags)
-    top, bottom = rb[2][1] + 1, rb[-2][0]
+    # nc03 顶部两行是 (a)(b) 子图编号，需保留；其余图仍裁掉标题/注释。
+    if source_stem == "nc03_工况主导度":
+        top = rb[1][0]
+    else:
+        top = rb[2][1] + 1
+    bottom = rb[-2][0]
     colflags = [any(px[x, y] < 240 for y in range(top, bottom, 2)) for x in range(w)]
     keep = [b for b in bands(colflags) if b[2]]
     pad = 18
