@@ -387,7 +387,7 @@ def fig_nc03():
     axb.set_xticks([0, 1, 2, 3, 4])
     axb.tick_params(axis="y", length=0, labelleft=False)
     despine(axb, left=False)
-    tag(axb, "(b) 退化偏移相对工况跨度的大小", pad=4)
+    tag(axb, "(b) 退化偏移相对全域跨度的大小", pad=4)
 
     axc = fig.add_subplot(gs[1, :])
     bins = np.linspace(1035, 1100, 66)
@@ -416,14 +416,14 @@ def fig_nc03():
     axc.legend(loc="upper right", fontsize=mpl.rcParams["font.size"] - 2.0,
                handlelength=1.5, labelspacing=0.22)
     despine(axc)
-    tag(axc, "(c) 窗口内 T50 分布：统计上整体右移，但两组自身都宽于位移", pad=4)
+    tag(axc, "(c) 巡航区间内 T50 分布：统计上整体右移，但两组自身都宽于位移", pad=4)
 
     fig.text(0.012, 0.972, "N-CMAPSS 的传感器信号几乎由工况决定：退化只是叠加其上的小量",
              ha="left", va="top", fontsize=mpl.rcParams["font.size"] + 1.2, color=INK)
     fig.text(0.012, 0.030,
              "数据：N-CMAPSS_DS01-005.h5 全量 4 906 636 行。(a) 以 [1, alt, Mach, TRA, T2] 对每个传感器作最小二乘回归，"
-             "纵轴为 R²（横轴自 0.965 起，仅为分辨差异）；(b) 在巡航窗口内取 RUL≥80 与 RUL≤20 两组样本的均值差，"
-             "除以该通道全域跨度（P0–P100）；(c) 同一窗口内 T50 的样本级分布。",
+             "纵轴为 R²（横轴自 0.965 起，仅为分辨差异）；(b) 在巡航区间内取 RUL≥80 与 RUL≤20 两组样本的均值差，"
+             "除以该通道全域跨度（P0–P100）；(c) 同一巡航区间内 T50 的样本级分布。",
              fontsize=mpl.rcParams["font.size"] - 2.3, color=SUB)
     save(fig, "nc03_工况主导度.png")
     plt.close(fig)

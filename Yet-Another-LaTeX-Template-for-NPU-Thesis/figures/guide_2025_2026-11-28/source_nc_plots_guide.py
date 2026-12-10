@@ -384,7 +384,7 @@ def fig_nc03():
     axb.set_xticks([0, 1, 2, 3, 4])
     axb.tick_params(axis="y", length=0, labelleft=False)
     despine(axb, left=False)
-    tag(axb, "(b) 退化偏移相对工况跨度的大小", pad=4)
+    tag(axb, "(b) 退化偏移相对全域跨度的大小", pad=4)
 
     axc = fig.add_subplot(gs[1, :])
     bins = np.linspace(1035, 1100, 66)
@@ -413,7 +413,7 @@ def fig_nc03():
     axc.legend(loc="upper right", fontsize=mpl.rcParams["font.size"] - 2.0,
                handlelength=1.5, labelspacing=0.22)
     despine(axc)
-    tag(axc, "(c) 窗口内 T50 分布：统计上整体右移，但两组自身都宽于位移", pad=4)
+    tag(axc, "(c) 巡航区间内 T50 分布：统计上整体右移，但两组自身都宽于位移", pad=4)
 
     save(fig, "nc03_工况主导度.png")
     plt.close(fig)
