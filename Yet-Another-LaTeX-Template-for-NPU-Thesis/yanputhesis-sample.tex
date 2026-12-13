@@ -275,11 +275,11 @@
 \begin{abstract}
     燃气轮机关键部件随运行累积而缓慢退化，早期征兆微弱、健康基准随工况显著变化，且工程现场通常只有健康数据、异常标注稀缺，三者叠加使早期退化检测尤为困难。预训练时序基础模型在海量跨域序列上习得了通用动态先验，为这一问题提供了新的突破口；但先验能否转化为检测能力、重构基准如何随工况调整，尚不明确。本文围绕这两个问题提出 Chronos-FRD 检测框架。
 
-    框架设计源于对失效机理的定位。微调、冻结与随机初始化三态对照表明，冻结虽高于随机初始化，却仍低于全解冻微调，预训练先验只有经过任务适配，才能转化为检测能力；编码器入口的逐窗实例归一化在编码前抹除了承载退化的水平漂移，进一步削弱直接使用路径。针对这一机理，本文以训练集全局标准化与恒等映射改造输入表示，使水平信息贯穿输入、表征与判据；进而以变分隐空间重构约束确定性重构的过拟合倾向，并以工况向量经线性映射生成缩放与平移参数、对隐空间实施特征线性调制，使各工况共享编码器而各具重构基准。三项改造分别对应水平信息保留、重构判据约束与多工况基准对齐，调制参数仅约 640 个、与主模型联合优化，整个过程不依赖异常标注。
+    框架设计源于对失效机理的定位。微调、冻结与随机初始化三态对照表明，在本文配置下，冻结编码器的收敛种子均值高于随机初始化、低于全解冻微调，说明预训练先验的检测收益与任务适配方式密切相关；编码器入口的逐窗实例归一化在编码前抹除了承载退化的水平漂移，进一步削弱直接使用路径。针对这一机理，本文以训练集全局标准化与恒等映射改造输入表示，使水平信息贯穿输入、表征与判据；进而以变分隐空间重构约束确定性重构的过拟合倾向，并以工况向量经线性映射生成缩放与平移参数、对隐空间实施特征线性调制，使各工况共享编码器而各具重构基准。三项改造分别对应水平信息保留、重构判据约束与多工况基准对齐，调制参数仅约 640 个、与主模型联合优化，整个过程不依赖异常标注。
 
-    在 N-CMAPSS 上，框架综合得分为 0.9221，晚段 AUC 为 0.983，PR-AUC 为 0.941，显著高于同协议十二种基线中最强的 CNN-AE，后者综合得分为 0.8420，本文方法高出 0.0801。组件归因表明，工况条件化贡献最大增益 0.0445，配对检验 p 值为 0.001；变分正则另带来 0.0092 的小而显著增益，p 值为 0.041；而保留逐窗实例归一化时检测退回 0.47 至 0.51 的近随机区间，印证了输入改造的必要性。在真实工业燃气轮机数据上，本文方法对渐变漂移的晚段判别 AUC 达 0.89--0.91（UCI525 与 Zenodo），优于传统统计与距离基线；在无点调整的公平口径下，综合分显著高于 Anomaly Transformer、TranAD 与 TimesNet 等近年最先进方法（领先 0.33--0.54），印证了预训练时序先验与重构--判别联合建模在燃气轮机渐进退化检测上的有效性与先进性。预测式预训练优于掩码重构，全解冻微调优于冻结与随机初始化，说明先验只有经过任务适配，才能转化为能力。
+    在 N-CMAPSS 上，框架综合得分为 0.9221，晚段 AUC 为 0.983，PR-AUC 为 0.941，显著高于同协议十二种基线中最强的 CNN-AE，后者综合得分为 0.8420，本文方法高出 0.0801。组件归因表明，工况条件化贡献最大增益 0.0445，配对检验 p 值为 0.001；变分正则另带来 0.0092 的小而显著增益，p 值为 0.041；而保留逐窗实例归一化时检测退回 0.47 至 0.51 的近随机区间，印证了输入改造的必要性。在真实工业燃机运行记录的合成漂移实验中，本文方法在 UCI525 与 Zenodo 上的晚段判别 AUC 分别为 0.893 与 0.911；该结果针对受控注入异常，不代表对现场真实退化起点的验证。无点调整协议下，本文在主数据上的综合分为 0.9221，高于 Anomaly Transformer、TranAD 与 TimesNet 的 0.382--0.587，但不同方法的实现与采样限制仍须计入比较边界。预训练模型的观察性对照受接口与训练协议限制，不用于判定不同预训练范式的普遍优劣。
 
-    跨机组迁移平均得分为 0.872，且未出现失效子集。工况条件化增益在 N-CMAPSS 的 DS04 与 DS07 两个退化子集上均可复现，并随工况向量信息充分性递增。检测时效方面，跨机组共用绝对阈值会使告警落入健康段，不构成有效提前量。改用机组健康段自标定后，告警时点收敛到退化起点前后 10 小时量级，单台最高提前约 20 小时，相对机组百余小时的退化全程而言属于起点附近的早期确认。这表明框架能在退化起点附近可靠确认退化，但早期识别仍属概率性能力，且阈值须随机组标定。
+    N-CMAPSS 子集间迁移在固定规则下的平均得分为 0.872，最低子集结果为 0.795；各子集均取得一定检测能力，但不据此宣称不存在性能下降。工况条件化增益在 N-CMAPSS 的 DS04 与 DS07 两个退化子集上均可复现，并随工况向量信息充分性递增。检测时效方面，跨机组共用绝对阈值会使告警落入健康段，不构成有效提前量。改用机组健康段自标定后，告警时点收敛到退化起点前后 10 小时量级，单台最高提前约 20 小时，相对机组百余小时的退化全程而言属于起点附近的早期确认。这表明框架可在部分测试机组的退化起点附近确认异常，但并非每台机组都能触发有效告警，早期识别与阈值标定仍受机组健康波动限制。
 
     方法适用需满足三项条件：健康段样本达千窗量级、工况维度覆盖实际运行区间、退化信号在分数尺度上高于域偏移与噪声之和。控制响应与配对一致性实验以 ARX 等简单模型为参照，以配对真值残差为故障可检性参考上界，进一步界定能力边界。综上，预训练时序模型经输入保留、变分重构与工况条件化三项改造后，能在仅用健康数据下稳定检测燃机退化，其中输入侧改造可迁移至其他采用实例归一化的预训练骨干。
     \begin{keywords}
@@ -290,11 +290,11 @@
 \begin{engabstract}
     Gas turbine components degrade gradually as operating time accumulates. Early signatures are weak, the healthy baseline varies with operating conditions, and field data usually contain only healthy samples with scarce anomaly labels; together these make early degradation detection particularly difficult. Pretrained time-series foundation models acquire general dynamic priors from massive cross-domain sequences, offering a new avenue for this problem. Yet whether such priors can be turned into detection capability, and how the reconstruction baseline can follow operating conditions, remain unclear. This thesis proposes the Chronos-FRD framework around these two questions.
 
-    The framework design follows from locating the failure mechanism. Comparisons among fine-tuning, freezing and random initialization show that freezing, though above random initialization, still falls short of full fine-tuning, indicating that the pretrained prior must be adapted to the task before it yields detection capability; the per-window instance normalization at the encoder entry removes the level drift that carries degradation and further weakens the direct-transfer path. To address this mechanism, global standardization and an identity mapping reshape the input so that level information persists throughout the input, representation and decision. A variational latent-space reconstruction then constrains the overfitting tendency of deterministic reconstruction, and a linear map generates scaling and shifting parameters from the condition vector to apply feature-wise linear modulation to the latent space, so that all conditions share one encoder while retaining separate baselines. The three modifications correspond to level-information preservation, reconstruction-criterion constraint and multi-condition baseline alignment; the modulation branch adds about 640 parameters optimized jointly with the main model, and the whole procedure requires no anomaly labels.
+    The framework design follows from locating the failure mechanism. Comparisons among fine-tuning, freezing and random initialization show that, under the present configuration, the mean score over converged runs is higher for a frozen encoder than for random initialization but lower than for full fine-tuning, indicating that the detection benefit of pretrained priors depends on task adaptation; the per-window instance normalization at the encoder entry removes the level drift that carries degradation and further weakens the direct-transfer path. To address this mechanism, global standardization and an identity mapping reshape the input so that level information persists throughout the input, representation and decision. A variational latent-space reconstruction then constrains the overfitting tendency of deterministic reconstruction, and a linear map generates scaling and shifting parameters from the condition vector to apply feature-wise linear modulation to the latent space, so that all conditions share one encoder while retaining separate baselines. The three modifications correspond to level-information preservation, reconstruction-criterion constraint and multi-condition baseline alignment; the modulation branch adds about 640 parameters optimized jointly with the main model, and the whole procedure requires no anomaly labels.
 
-    On N-CMAPSS, the framework reaches a composite score of 0.9221, a late-stage AUC of 0.983 and a PR-AUC of 0.941, significantly above CNN-AE, the strongest of twelve baselines under the same protocol, whose composite score is 0.8420; the proposed method is 0.0801 higher. Component attribution shows that condition modulation contributes the largest gain of 0.0445 with a paired-test p-value of 0.001, variational regularization adds a small but significant gain of 0.0092 with a p-value of 0.041, and retaining per-window instance normalization returns detection to the near-random range of 0.47 to 0.51, confirming the necessity of the input modification. Predictive pretraining outperforms masked reconstruction, and full fine-tuning outperforms freezing and random initialization, indicating that the prior must be adapted to yield detection capability.
+    On N-CMAPSS, the framework reaches a composite score of 0.9221, a late-stage AUC of 0.983 and a PR-AUC of 0.941, significantly above CNN-AE, the strongest of twelve baselines under the same protocol, whose composite score is 0.8420; the proposed method is 0.0801 higher. Component attribution shows that condition modulation contributes the largest gain of 0.0445 with a paired-test p-value of 0.001, variational regularization adds a small but significant gain of 0.0092 with a p-value of 0.041, and retaining per-window instance normalization returns detection to the near-random range of 0.47 to 0.51, confirming the necessity of the input modification. In controlled drift-injection experiments on real industrial gas-turbine operating records, the late-stage AUC reaches 0.893 on UCI525 and 0.911 on Zenodo; these results concern injected anomalies rather than verified field degradation. Without point adjustment, the proposed method scores 0.9221 on the main dataset, compared with 0.382--0.587 for Anomaly Transformer, TranAD and TimesNet, subject to their documented implementation and sampling limitations. Observational comparisons across pretrained models are not used to claim a general advantage of one pretraining paradigm because their interfaces and training protocols are not equivalent.
 
-    Cross-unit migration averages 0.872 with no failing subset. The condition-modulation gain is reproduced on the DS04 and DS07 degradation subsets of N-CMAPSS and grows with the information sufficiency of the condition vector. Regarding detection timeliness, a shared absolute threshold across units places alarms in the healthy segment and yields no valid lead time. After per-unit calibration on each unit's healthy windows, the alarm time converges to the order of 10 hours around the degradation onset, with a largest lead of about 20 hours on a single unit; relative to the roughly hundred-hour degradation course of a unit, this is an early confirmation near the onset. The framework can therefore reliably confirm degradation near the onset, but early identification remains a probabilistic capability and the threshold must be calibrated per unit.
+    For within-family subset transfer on N-CMAPSS, the mean score under the fixed rule is 0.872 and the lowest subset result is 0.795; all subsets retain some detection capability, but performance degradation remains substantial in the weakest case. The condition-modulation gain is reproduced on the DS04 and DS07 degradation subsets of N-CMAPSS and grows with the information sufficiency of the condition vector. Regarding detection timeliness, a shared absolute threshold across units places alarms in the healthy segment and yields no valid lead time. After per-unit calibration on each unit's healthy windows, the alarm time converges to the order of 10 hours around the degradation onset, with a largest lead of about 20 hours on a single unit; relative to the roughly hundred-hour degradation course of a unit, this is an early confirmation near the onset. The framework can therefore confirm anomalies near the marked onset on some test units, but valid alarms are not obtained on every unit; early identification and threshold calibration remain constrained by unit-specific healthy variability.
 
     Application requires three conditions: healthy samples on the order of a thousand windows, condition coverage of the deployment range, and degradation exceeding domain shift plus noise in the score scale. Control-response and paired-consistency experiments use simple models such as ARX as references and the paired truth residual as a reference upper bound for fault detectability, further delineating the capability boundary. In summary, after input preservation, variational reconstruction and condition modulation, a pretrained time-series model can stably detect gas-turbine degradation using healthy data only, and the input-side modification transfers to other pretrained backbones with instance normalization.
     \begin{engkeywords}
@@ -367,7 +367,7 @@ Liu 等与 de Castro-Cros 等的综述还指出，多数智能诊断方法仍以
 
 预测残差式方法以历史窗口预测当前或未来取值，把预测残差作为异常分数。相比重构，预测式对时序因果方向的建模更直接，残差的物理含义也较清晰。DeepAnT 以卷积网络进行逐窗预测并以预测残差判异\cite{munir2019deepant}，Hundman 等则利用长短期记忆网络预测航天器遥测，以非参数动态阈值确定告警\cite{hundman2018}。Ahmad 等针对流式数据设计了可增量更新的实时检测结构\cite{ahmad2017}。这类方法的隐患在于预测残差与预测难度耦合。当输入偏离训练分布时，残差可能自然增大，但这种变化未必对应真实的设备异常。
 
-关联建模式方法关注时刻之间和变量之间的依赖结构。Anomaly Transformer 以先验关联与序列关联的差异构造判据\cite{xu2022anomaly}，图偏差评分方法则利用图注意力学习传感器之间的依赖关系\cite{deng2021}。此外，OmniAnomaly、USAD、MSCRED 和 MTAD-GAT 等方法分别从随机隐变量、对抗训练、多尺度状态表示和图注意力等角度改进多变量时序检测\cite{su2019,audibert2020,zhang2019mscrd,zhao2020mtadgat}。PatchTST、TimesNet 和 iTransformer 等通用时序结构进一步提供了序列分块、多尺度建模和变量注意力等表征方式\cite{nie2023patchtst,wu2023timesnet,liu2024itransformer}。这些结构增强了时序建模能力，但其优势能否转化为燃机渐变退化检测能力，仍取决于输入信息保留、健康基准构造和评价协议，不能仅由骨干复杂度推断。
+关联建模式方法关注时刻之间和变量之间的依赖结构。Anomaly Transformer 以先验关联与序列关联的差异构造判据\cite{xu2022anomaly}，图偏差评分方法则利用图注意力学习传感器之间的依赖关系\cite{deng2021}。此外，OmniAnomaly、USAD、MSCRED 和 MTAD-GAT 等方法分别从随机隐变量、对抗训练、多尺度状态表示和图注意力等角度改进多变量时序检测\cite{su2019,audibert2020,zhang2019mscrd,zhao2020mtadgat}。PatchTST、TimesNet 和 iTransformer 等通用时序结构进一步提供了序列分块、多尺度建模和变量注意力等表征方式\cite{nie2023patchtst,wu2023timesnet,liu2024itransformer}。这些结构增强了时序建模能力，但其优势能否转化为燃机渐变退化检测能力，仍取决于输入信息保留、健康基准构造和评价协议，不能仅由模型复杂度推断。
 
 深度异常检测方法不断增多，但评价口径尚未统一。Yahya 等的系统评估指出，数据划分、阈值选择与点调整策略的差异足以改变方法排序\cite{yahya2025}。Boniol 等和 Garg 等的评估也表明，不同实验协议会显著影响结论，部分方法在真实工业数据上的表现低于原有报告水平\cite{boniol2024,garg2022evaluation}。Liu 与 Paparrizos 进一步指出，点调整可能使高误报率的方法获得偏高的评价结果\cite{liu2024benchmark}。因此，本文将统一数据划分与阈值确定规则，综合报告阈值无关指标与阈值相关指标，并将配置选择与最终测试分离，使不同方法在一致口径下比较。
 
@@ -379,7 +379,7 @@ Liu 等与 de Castro-Cros 等的综述还指出，多数智能诊断方法仍以
 
 时序基础模型将大规模预训练与下游适配引入时序分析。Chronos 把连续取值量化为离散 token，以自回归语言模型的方式在公开时序语料上预训练，并在推理时生成未来序列\cite{ansari2024chronos}。Chronos-2 进一步将适用范围扩展到含协变量的多变量场景，支持零样本预测\cite{ansari2025chronos2}。TimesFM 采用仅解码器的 Transformer 结构，以分块输入和长程输出适配不同预测长度\cite{das2024timesfm}。Moirai 通过可变的输入输出维度处理异构数据\cite{woo2024moirai}，MOMENT 则以掩码重构为预训练目标，构建面向通用时序分析的开放模型族\cite{goswami2024moment}。
 
-相关综述从预训练目标、数据规模、模型架构和下游适配方式等角度归纳了上述工作。Ye 等指出，下游适配策略对最终效果具有重要影响，模型规模并非唯一决定因素\cite{ye2026survey}。Liang 等和 Kottapalli 等分别按任务类型与模型设计梳理了时序基础模型的应用和谱系\cite{liang2024foundation,kottapalli2025foundation}，长序列预测与语言模型时序分析的综述则补充了任务难度和接口迁移方面的讨论\cite{chen2023longsequence,zhang2024llmts}。与此同时，线性模型与轻量混合感知机在部分任务上的表现说明，Transformer 的精度优势并非无条件成立\cite{zeng2023dlinear,ekambaram2023tsmixer}。因此，本文选择骨干结构时，重点关注退化信息保留与检测判据构造，而不以模型规模或通用预测精度作为唯一依据。
+相关综述从预训练目标、数据规模、模型架构和下游适配方式等角度归纳了上述工作。Ye 等指出，下游适配策略对最终效果具有重要影响，模型规模并非唯一决定因素\cite{ye2026survey}。Liang 等和 Kottapalli 等分别按任务类型与模型设计梳理了时序基础模型的应用和谱系\cite{liang2024foundation,kottapalli2025foundation}，长序列预测与语言模型时序分析的综述则补充了任务难度和接口迁移方面的讨论\cite{chen2023longsequence,zhang2024llmts}。与此同时，线性模型与轻量混合感知机在部分任务上的表现说明，Transformer 的精度优势并非无条件成立\cite{zeng2023dlinear,ekambaram2023tsmixer}。因此，本文选择模型结构时，重点关注退化信息保留与检测判据构造，而不以模型规模或通用预测精度作为唯一依据。
 
 与生成式预训练并行的另一条路线是表征学习。TS2Vec 通过层级对比学习在时间与实例两个维度上学习通用表示，其表示可直接用于分类、预测与异常检测\cite{yue2022ts2vec}。以掩码重建为目标的 SimMTM 通过邻域聚合把局部片段还原为整体形态\cite{dong2023simmtm}，SoftCLT 则以软对比的方式缓解同类样本被过度推开的问题\cite{lee2023soft}。这类工作说明，时序预训练的价值不仅在于生成能力，也在于编码器对动态模式的刻画。对于嵌入相似度检测，编码器表征尤为关键，因为判断当前窗口是否符合正常演化规律，需要以具有判别能力的表征空间为基础。
 
@@ -395,13 +395,13 @@ Liu 等与 de Castro-Cros 等的综述还指出，多数智能诊断方法仍以
 
 工况分段建模按负荷、转速或环境温度将数据划分为若干稳态段，在每段内独立建立基线或训练模型。Liu 等针对燃机多工况辨识与性能预测的工作属于这一路线，即先识别当前工况，再调用相应的预测模型\cite{liuzhenyu2024}。该路线的物理含义清晰，段内基线易于解释，但划分规则依赖先验，过渡过程和分段边界附近的样本难以归属。在机组数量有限时，分段后的样本量也可能不足以支撑复杂模型。
 
-显式拼接将工况变量与传感量组合为同一输入，由模型学习二者的交互。这一做法在多变量预测中较为常见，Chronos-2 等支持协变量输入的基础模型也提供了类似接口\cite{ansari2025chronos2}。在检测场景中，直接拼接可能面临输入尺度不一致和预训练输入格式变化等问题，其实际影响取决于具体骨干、训练方式和工况变量质量，优劣仍需通过对照实验判断。
+显式拼接将工况变量与传感量组合为同一输入，由模型学习二者的交互。这一做法在多变量预测中较为常见，Chronos-2 等支持协变量输入的基础模型也提供了类似接口\cite{ansari2025chronos2}。在检测场景中，直接拼接可能面临输入尺度不一致和预训练输入格式变化等问题，其实际影响取决于具体模型、训练方式和工况变量质量，优劣仍需通过对照实验判断。
 
-条件化调制是第三条路线，其代表方法为特征线性调制（Feature-wise Linear Modulation，FiLM）。Perez 等在视觉推理任务中利用条件信号生成逐通道的缩放因子与偏移因子，对中间特征进行仿射变换，从而在不直接改变原始输入的情况下注入条件信息\cite{perez2018film}。在时序建模中，可逆实例归一化通过保存并恢复逐实例统计量应对分布偏移，也说明实例统计量可能携带与下游任务有关的信息\cite{kim2022revin}。这些方法为工况条件化提供了可借鉴的实现形式，但其用于燃机渐变退化检测时，仍需结合预训练骨干、注入位置和判据形式进行验证。
+条件化调制是第三条路线，其代表方法为特征线性调制（Feature-wise Linear Modulation，FiLM）。Perez 等在视觉推理任务中利用条件信号生成逐通道的缩放因子与偏移因子，对中间特征进行仿射变换，从而在不直接改变原始输入的情况下注入条件信息\cite{perez2018film}。在时序建模中，可逆实例归一化通过保存并恢复逐实例统计量应对分布偏移，也说明实例统计量可能携带与下游任务有关的信息\cite{kim2022revin}。这些方法为工况条件化提供了可借鉴的实现形式，但其用于燃机渐变退化检测时，仍需结合预训练编码器、注入位置和判据形式进行验证。
 
 在燃机领域，条件化建模已有初步尝试。Chen 等提出以条件变分自编码器结合自注意力开展燃机异常检测，在隐空间引入条件约束，使健康样本形成与条件有关的隐分布\cite{chendongchao2026}。Ma 等将工况与不确定性纳入数字孪生体，以区间估计描述健康状态\cite{ma2023}。这些研究说明工况信息对燃机建模具有重要价值，也为本文选择隐空间条件化提供了直接参考。
 
-结合本文研究对象，需要进一步考察如何在保留预训练时序表征的同时，以可控的参数规模将工况信息注入变分重构基准，并通过组件对照和跨场景验证明确其收益与适用条件。本文据此研究预训练骨干隐空间中的 FiLM 工况调制，分析其与输入表示改造及变分重构的协同作用，比较工作集中于所选隐空间调制方案及其关键组件。
+结合本文研究对象，需要进一步考察如何在保留预训练时序表征的同时，以可控的参数规模将工况信息注入变分重构基准，并通过组件对照和跨场景验证明确其收益与适用条件。本文据此研究预训练编码器的隐空间中的 FiLM 工况调制，分析其与输入表示改造及变分重构的协同作用，比较工作集中于所选隐空间调制方案及其关键组件。
 
 表~\ref{tab:related-compare} 按基准构造方式将上述方法整理为六类，其中统计方法与传统机器学习方法按判据形态分列，其余类别各对应一条技术路线。
 
@@ -418,7 +418,7 @@ Liu 等与 de Castro-Cros 等的综述还指出，多数智能诊断方法仍以
         传统机器学习 & KNN、LOF、孤立森林、OCSVM & 距离、密度与全局离群 & 对位于健康分布内部的渐变漂移敏感性有限 \\
         深度自编码 & AE、VAE、LSTM-AE & 由数据学习低维流形 & 健康样本有限时表征难泛化 \\
         时序基础模型 & Chronos-2、Moirai、MOMENT & 提供通用预测或表征，需另行构建健康检测基准 & 直接迁移时，水平信息保留与工况适配仍需检验 \\
-        条件化建模 & FiLM & 以工况条件调制中间特征 & 在预训练时序骨干与渐变退化检测中的收益和适用条件仍需验证 \\
+        条件化建模 & FiLM & 以工况条件调制中间特征 & 在预训练时序编码器与渐变退化检测中的收益和适用条件仍需验证 \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -431,11 +431,11 @@ Liu 等与 de Castro-Cros 等的综述还指出，多数智能诊断方法仍以
 
 方法有效性还依赖一致的评价口径。不同研究在数据划分、阈值标定和告警评价上的差异，可能改变方法之间的比较结果。对多机组数据，应保持训练与测试机组隔离，并将配置选择与最终评估分离。单机组工业数据则需明确时间划分方式及受控合成异常的证据边界。在此基础上，综合考察检测性能、跨数据集表现、检测延迟和适用边界。
 
-上述分析构成第~1.3~节三项研究内容的直接依据。本文以所选预训练骨干与燃机渐变退化场景为主要研究对象，训练阶段仅使用健康数据。
+上述分析构成第~1.3~节三项研究内容的直接依据。本文以所选预训练编码器与燃机渐变退化场景为主要研究对象，训练阶段仅使用健康数据。
 
 \section{研究内容与目标}
 
-本文的总体目标是在训练阶段仅使用健康数据、不依赖异常标注的条件下，构建以预训练时序基础模型为骨干的燃机异常状态检测方法，使其对渐变退化保持敏感，并能够适应多工况运行。围绕这一目标，本文在航空发动机仿真数据上开展跨机组与跨数据集验证，并在真实工业燃机运行数据上开展受控合成异常验证，分析方法的有效性和适用边界。本文将所构建的方法命名为 Chronos-FRD（Chronos-FiLM Reconstruction Detector），其名称中的三个成分分别对应预训练骨干、条件化调制与重构式判据。
+本文的总体目标是在训练阶段仅使用健康数据、不依赖异常标注的条件下，构建以预训练时序基础模型为编码器的燃机异常状态检测方法，使其对渐变退化保持敏感，并能够适应多工况运行。围绕这一目标，本文在航空发动机仿真数据上开展跨机组与跨数据集验证，并在真实工业燃机运行数据上开展受控合成异常验证，分析方法的有效性和适用边界。本文将所构建的方法命名为 Chronos-FRD（Chronos-FiLM Reconstruction Detector），其名称中的三个成分分别对应预训练编码器、条件化调制与重构式判据。
 
 围绕总体目标，研究从预训练时序模型在渐变退化检测中的信息损失与任务失配入手，进而讨论多工况健康重构基准的构建方法。方法的有效性及其适用范围则在统一评测协议下检验。基于这一思路，本文开展以下三项研究。
 
@@ -641,11 +641,11 @@ x_i(t) = \mu_i(c(t)) + d_i(t) + \eta_i(t)
 
 \section{时序基础模型的结构、预训练范式与迁移适配}
 
-本节说明时序基础模型的结构、预训练范式与迁移适配，重点讨论其如何编码时序动态，以及不同预训练范式与本文检测框架的衔接方式。节内以 Chronos-2、Moirai 与 MOMENT 三个代表模型为主线，其中 Chronos-2 为本文采用的骨干，Moirai 与 MOMENT 作为掩码重构范式的对照。通过对三者结构、接口与预训练目标的比较，说明本文选择 Chronos-2 的依据。
+本节说明时序基础模型的结构、预训练范式与迁移适配，重点讨论其如何编码时序动态，以及不同预训练范式与本文检测框架的衔接方式。节内以 Chronos-2、Moirai 与 MOMENT 三个代表模型为主线，其中 Chronos-2 为本文采用的预训练编码器，Moirai 与 MOMENT 作为掩码重构范式的对照。通过对三者结构、接口与预训练目标的比较，说明本文选择 Chronos-2 的依据。
 
 \subsection{预测式预训练模型的建模结构}
 
-时序骨干经历了从循环结构到注意力结构的演进，长短期记忆网络以门控机制缓解梯度消失\cite{hochreiter1997}，循环网络的训练困难已有专门分析\cite{pascanu2013difficulty}，Informer 则以稀疏注意力降低长序列预测的复杂度\cite{zhou2021informer}。深度表征学习在分层抽象与迁移方式上的积累，为模型从大规模语料迁移到具体任务提供了基础\cite{lecun2015,bengio2013}，这些进展共同构成预训练时序模型的结构前提。
+时序模型结构经历了从循环结构到注意力结构的演进，长短期记忆网络以门控机制缓解梯度消失\cite{hochreiter1997}，循环网络的训练困难已有专门分析\cite{pascanu2013difficulty}，Informer 则以稀疏注意力降低长序列预测的复杂度\cite{zhou2021informer}。深度表征学习在分层抽象与迁移方式上的积累，为模型从大规模语料迁移到具体任务提供了基础\cite{lecun2015,bengio2013}，这些进展共同构成预训练时序模型的结构前提。
 
 早期预测式预训练将时序建模转化为序列生成问题。Chronos 将连续取值通过分箱量化映射为离散 token，以自回归语言模型的方式在大规模时序语料上预训练，推理时将预测问题转化为 token 序列生成\cite{ansari2024chronos}。Chronos-2 在其基础上扩展到多变量与含协变量的预测，采用仅编码器的 Transformer 结构。该模型对各变量分别进行标准化与 $\sinh^{-1}$ 变换后沿时间轴切分为不重叠的 patch，每个 patch 附带时间索引与观测掩码，经残差网络映射为固定维度的嵌入。编码器交替堆叠时间注意力与组注意力，前者沿时间轴聚合单条序列内各 patch 的信息，后者在同一 patch 位置跨同组序列交换信息。分组标识由组号映射为注意力掩码，使信息只在组内流动。历史取值与协变量沿变量维拼接后输入编码器，预测头经单次前向传播直接输出多个未来时间步的分位数，不依赖逐 token 的自回归生成\cite{ansari2025chronos2}。
 
@@ -673,7 +673,7 @@ x_i(t) = \mu_i(c(t)) + d_i(t) + \eta_i(t)
 
 \subsection{预训练权重的迁移与适配}
 
-预训练权重的价值在于为下游任务提供已经形成的时序表征，但预测任务与异常检测任务的输出目标不同，这些表征仍需结合检测任务进行适配。冻结编码器仅训练检测头，可以保留预训练表征，却限制了骨干对燃机数据分布与重构目标的调整。全解冻微调则允许编码器与检测头共同优化，使通用时序知识转化为面向健康模式重构的任务表征。随机初始化不具备这种预训练先验，还需要从任务数据中学习全部时序结构。
+预训练权重的价值在于为下游任务提供已经形成的时序表征，但预测任务与异常检测任务的输出目标不同，这些表征仍需结合检测任务进行适配。冻结编码器仅训练检测头，可以保留预训练表征，却限制了编码器对燃机数据分布与重构目标的调整。全解冻微调则允许编码器与检测头共同优化，使通用时序知识转化为面向健康模式重构的任务表征。随机初始化不具备这种预训练先验，还需要从任务数据中学习全部时序结构。
 
 综合结构、预训练范式与权重适配方式，本文选用 Chronos-2 预训练编码器并采用全解冻微调。其编码器接口能够衔接窗口重构框架，预测式预训练形成的动态表征用于提取窗口特征，检测头再通过任务训练学习健康模式的重构映射。不同权重状态的具体对照结果在第~5.4.2~节报告。
 
@@ -709,7 +709,7 @@ D_{\mathrm{KL}} = \frac{1}{2}\sum_{j=1}^{L}\left(\mu_j^2 + \sigma_j^2 - \log\sig
 
 重构项的期望通过重参数化采样近似，令 $z = \mu + \sigma \odot \varepsilon$，其中 $\varepsilon \sim \mathcal{N}(0,I)$。单次采样即可得到梯度蒙特卡洛估计。在本文实现中，重构项采用 MAE 形式，训练目标相应为降低重构误差并约束隐分布。KL 项按式~\eqref{eq:kl-closed} 直接计算。
 
-式~\eqref{eq:elbo} 中，$\beta$ 控制 KL 正则相对于重构项的权重。$\beta$ 过大时，KL 项可能主导训练，使隐变量过度趋近先验并削弱对输入的区分能力。$\beta$ 过小时，重构项占据主导，变分约束的作用随之减弱。本文主配置取 $\beta=10^{-3}$，使正则项保持较弱权重。正则强度的具体取值及其影响在第~5~章的敏感性分析中检验。
+式~\eqref{eq:elbo} 中，$\beta$ 控制 KL 正则相对于重构项的权重。$\beta$ 过大时，KL 项可能主导训练，使隐变量过度趋近先验并削弱对输入的区分能力。$\beta$ 过小时，重构项占据主导，变分约束的作用随之减弱。本文在后续实验中采用 $\beta=10^{-3}$，使正则项保持较弱权重，其影响在第~5~章的敏感性分析中检验。
 
 完成训练后，需要将重构结果转换为异常分数。分数可以由重构概率或重构误差构造。二者均依赖重构输出，但重构概率还需要输出分布参数。An 与 Cho 的分析表明，重构概率显式考虑输出方差，其评分行为与固定重构误差不同\cite{ancho2015}。
 
@@ -865,46 +865,49 @@ C-MAPSS 是 N-CMAPSS 所基于的早期公开数据集，提供 FD001 至 FD004 
 \chapter{基于时序基础模型的燃机异常检测框架研究}
 \chaptermark{基于时序基础模型的燃机异常检测框架研究}
 
-%% 本章解决退化信号可见与检测稳定两个问题，是全篇方法的主体。
+%% 本章围绕退化信号可见性与检测稳定性展开失效诊断、框架设计与设计验证。
 
 \section{时序基础模型直接用于异常检测的失效分析}
 
-燃机运行异常以渐变退化为主，退化以传感通道的水平漂移为载体，健康基准随工况变化，异常样本稀缺且无法预知。在这一前提下，预训练时序基础模型直接迁移到异常检测任务会遇到哪些失效模式，是设计检测框架之前必须回答的问题。本节基于 N-CMAPSS 数据集上的系统实验，分析四种典型失效模式及其成因，检测框架的设计需求也从中归纳而来。
+本文关注燃机气路渐变退化，其传感响应主要表现为同工况下通道水平的缓慢漂移，健康基准随工况变化，异常样本稀缺且退化起始标注难以获取。在这一前提下，需要首先分析预训练时序基础模型直接迁移到异常检测任务时可能出现的失效模式，为检测框架设计提供依据。本节基于 N-CMAPSS 数据集上的系统实验，分析四种失效模式及其成因，并据此归纳检测框架的设计需求。
 
-\subsection{时序基础模型直接使用的三种路径及其表现}
+\subsection{直接使用路径与任务适配对照}
 
-预训练时序基础模型在时序预测任务上已具备较强的通用时序动态建模能力。迁移到异常检测任务，直接使用的方式大体有三，冻结骨干参数，仅在表征之上训练一个轻量检测头；对骨干微调，使表征向目标任务适配；直接以模型原始输出构造检测判据，例如以预测值作为分数，不经过专门设计的检测头。三者都想省去针对检测任务的专门设计，构成直接使用的主要形态。
+预训练时序基础模型在时序预测任务上已具备较强的通用时序动态建模能力。迁移到异常检测任务时，冻结编码器后接检测头与直接利用预测输出构造异常分数，是两种常见的直接使用方式。与这两种方式不同，全解冻微调通过任务训练调整编码器参数，本文将其作为任务适配对照，用于判断预训练表征经任务训练后的增益。直接使用可以保留预训练模型的基本结构，但未必能够满足燃机渐变退化检测对水平信息和重构基准的要求。
 
-三种方式在燃机渐变退化检测上的表现差异明显。统一评测协议下，对骨干全解冻微调的配置在退化后半段排序能力上达到 0.983，综合得分 0.9221。为单独检验初始化的作用，在一致的 C0 配置下比较权重状态，冻结编码器 0.8421，随机初始化 0.6750。冻结高于随机，说明预训练权重确实携带了对检测有用的先验\cite{ansari2025chronos2}；冻结仍低于微调，说明先验只有经过微调才能与燃机数据充分对齐，参数不可更新还限制了检测头的适配空间。时序基础模型的迁移方式选择已有综述讨论\cite{ye2026survey}，本文实验表明，直接使用路径的主要缺陷不在时序基础模型本身，而在其预训练目标与异常检测目标之间失配，这种失配无法通过简单冻结表征来弥合。
+为检验直接使用路径的适配限制，本文在 N-CMAPSS DS02 上设置全解冻微调、冻结编码器与随机初始化三组对照。三组均采用输入改造、变分正则与工况条件化，训练 300 轮，编码器学习率为 $10^{-3}$、检测头学习率为 $5\times10^{-3}$，阈值取验证集健康分数的 $P_{99}$。五项综合得分由 $F_1$、全段 PR-AUC、晚段 AUC、精确率及 $1-\mathrm{FPR}$ 等权合成。全解冻微调的晚段 AUC 为 0.983，五个随机种子的五项综合得分为 $0.9221\pm0.0083$。冻结 Chronos-2 编码器时，五项综合得分为 $0.8421\pm0.078$，随机初始化编码器时为 $0.6750\pm0.067$。后两组均仅统计三个收敛种子，另两个种子训练发散或不稳定。
 
-\subsection{水平盲区与归一化层的破坏效应}
+冻结得分高于随机初始化，说明预训练权重携带了对检测有用的先验\cite{ansari2025chronos2}，但其得分低于全解冻微调，表明固定编码器会限制表征对燃机数据分布和重构目标的适配。这表明，预训练先验能否转化为检测能力，还与面向检测任务的参数适配有关。
 
-直接使用的第一种失效模式发生在输入编码阶段。Chronos-2 在其编码器入口对每个 patch 化的输入窗口施加实例归一化（InstanceNorm），即对每个样本独立计算均值与方差并据此归一化\cite{ansari2025chronos2}。该操作的目的在于消除不同输入序列之间的幅值与尺度差异，使预训练阶段学习的模式不因绝对水平变化而失效。然而，对于以水平漂移为载体的渐变退化而言，这一操作恰好删除了最关键的判别信息，当退化仅表现为传感通道均值的缓慢偏移时，实例归一化在编码前已将这种偏移归一化掉，编码器所见的输入与健康窗口在统计意义上几乎一致，退化信号在进入网络之前即被抹除。
+\subsection{实例归一化导致的水平信息丢失}
 
-保留实例归一化时，逐机组重构 AUC 落在 0.47 至 0.51 之间，接近随机猜测；把该层换成恒等归一化后，检测性能回到可用水平。匹配预算的完整框架对照采用 C0 配置与 5 个随机种子，结果显示保留实例归一化使晚段 AUC 由 0.983 降至 0.863，配对差 0.120，$p<0.00001$，五个种子上方向一致，即充分微调时保留该层仍显著损害检测；冻结骨干的直接使用路径则接近随机。输入侧改造是恢复退化水平可见性的必要条件，归一化层是首个改造对象。
+水平信息丢失首先发生在输入编码阶段，Chronos-2 在编码器入口采用实例归一化（InstanceNorm），对每个样本独立计算均值与方差，并据此进行归一化\cite{ansari2025chronos2}。该处理旨在减小不同输入序列之间的幅值与尺度差异，降低绝对水平变化对模型学习的影响。
 
-\subsection{预训练范式与检测目标的失配}
+然而，对于以水平漂移为载体的渐变退化，窗口间的绝对水平差异正是重要的判别信息。当退化主要表现为传感通道均值的缓慢偏移时，逐样本归一化会压缩窗口间的水平差异，使编码器接收的退化窗口与健康窗口在统计意义上更加接近，从而削弱退化信号的可分性。
 
-骨干的预训练范式与检测目标的失配也会导致直接使用失效。当前主流时序基础模型有两类预训练范式，预测式与掩码重构式。预测式以未来的真实值或概率分布为目标，迫使模型学习跨时间的动态演化规律；掩码重构式以掩盖片段的重建为目标，促使模型学习局部结构与分布模式。从字面看，掩码重构与重构式异常检测的重构概念相近，似乎更适合作为检测骨干。
+实验结果与这一机制分析一致，保留实例归一化并冻结原生 Chronos-2 编码器时，逐机组重构 AUC 落在 0.47 至 0.51 之间，接近随机判别水平。进一步采用匹配预算的完整框架对照，沿用上述训练设置与 5 个随机种子，保留实例归一化使晚段 AUC 由 0.983 降至 0.863，配对差为 0.120，$p<0.00001$，且五个种子的变化方向一致。由此可见，即使经过充分微调，实例归一化仍会显著削弱检测性能，将编码器内部的实例归一化替换为恒等映射，是恢复退化水平可分性的必要输入侧改造。
 
-然而，统一配置下的实证比较否定了这一直觉，预测式预训练的骨干点值高于掩码重构预训练的骨干，其定量结果与归因分析已在前文给出\cite{woo2024moirai,goswami2024moment,ye2026survey}。直接使用路径在骨干选择上的这一失当说明，骨干不能依据任务名称上的表面相似性挑选，而应依据预训练范式所塑造的归纳偏置是否与检测目标匹配，这一原则构成总体设计的基础。
+\subsection{预训练模型与检测任务的接口适配}
 
-\subsection{确定性重构的过拟合上限}
+预训练时序基础模型能否用于本文检测任务，不仅取决于预训练范式，还取决于输入窗口、输出形式与检测判据之间的接口是否匹配。预测式预训练以未来的真实值或概率分布为目标，侧重跨时间的动态演化建模，而掩码重构式预训练以掩盖片段的重建为目标，侧重局部结构与上下文恢复。掩码重构关注被遮盖片段的恢复，本文检测框架则重构完整输入窗口并以重构误差衡量异常，二者在目标与接口上并不相同。
 
-在仅完成输入侧改造、未引入工况条件化与变分正则的配置下，以确定性自编码器重构输入窗口，AUC(late) 均值约 0.84。确定性重构以最小化逐点误差为目标，训练中模型倾向于记住训练集里的健康模式；测试窗口在工况或幅值上与训练窗口略有差异，重构误差就迅速上升，误报随之大量出现。确定性隐空间另一方面没有对不确定性的显式建模，模型无法区分重构不准与状态异常。
+本文对 Chronos-2、Moirai 与 MOMENT 的接入条件进行了核查。Chronos-2 的编码接口能够与本文多变量窗口重构头衔接。Moirai 的掩码预测接口需要另行构造输入对齐与输出适配层，当前接入尝试因接口参数不匹配而报错，尚未形成可比的检测结果。MOMENT 的固定窗口约束使其不能直接采用本文的 $W=60$ 设置，需要调整窗口构造或模型输入方式后才能接入。
 
-变分自编码器在隐空间引入均值与对数方差的隐分布建模，并施加 KL 散度正则，促使隐变量后验分布接近先验分布，在重构保真度与隐空间规整性之间取得平衡。实验上，完整框架越过了确定性重构在该配置下的水平。低资源批中，完整配置与去除变分组件后的综合得分分别为 0.482 和 0.484，两个种子的差值方向不一致，该组差异不构成可分辨增益。C0 配对消融则显示变分组件带来小幅均值增益，表明它并非整体性能的主要来源。
+上述核查表明，预训练模型的接入需要同时满足窗口构造、输出对齐与检测判据的要求，不能仅根据预训练范式的名称推断其适用性。本文选择 Chronos-2 的依据是其编码接口与当前重构框架能够衔接，而非据此认定预测式预训练普遍优于掩码重构式预训练。
+
+\subsection{确定性重构的过拟合风险与变分约束}
+
+确定性重构以最小化逐点误差为训练目标，容易过度拟合训练数据中的健康模式，而其隐空间缺少显式的概率分布约束。当测试窗口在运行状态或数据分布上偏离训练样本时，模型可能将未见的正常变化同样转化为较大的重构误差，从而增加误报风险。
+
+为考察该风险，本文设置仅完成输入侧改造、未引入工况条件化与变分正则的确定性重构对照，其 AUC(late) 均值约为 0.84；引入工况条件化与变分正则后，完整框架达到 0.983。由于两组配置同时改变了多个组件，该差值只能作为组合改进的诊断参照，不能全部归因于变分正则。
+
+变分自编码器在隐空间中估计均值与对数方差，并以 KL 散度约束隐变量后验分布接近先验分布，在重构保真度与隐空间规整性之间进行权衡。不同训练设置下的消融结果进一步限定了变分组件的作用。在训练 50 轮、使用 5000 个窗口的设置下，完整配置与去除变分组件后的综合得分分别为 0.482 和 0.484，两个种子的差值方向不一致，尚不能形成稳定增益判断。在训练 300 轮、使用 1715 个窗口的充分训练设置下，配对消融显示，引入变分组件后综合得分由 0.9129 提高至 0.9221，均差为 0.0092，配对检验 $p=0.041$。因此，变分正则在本文充分训练配置下带来了小幅均值增益，为降低确定性重构的过拟合风险提供了补充约束。
 
 \subsection{失效分析的结论与设计需求}
 
-时序基础模型直接用于燃机渐变退化检测，失效路径可以这样还原，任务适配不足使冻结表征受限；归一化层把水平信息当作干扰予以删除，形成盲区；预训练范式与检测目标失配，骨干选择随之失当；确定性重构过拟合，判据因此存在性能上限。框架设计要回答的问题都由这条路径引出。
+上述实验呈现出四条相互关联的失效路径：任务适配不足限制冻结表征的检测能力，归一化层在编码前削弱水平信息，预训练模型的窗口与输出接口制约其直接接入，确定性重构则可能因过度拟合训练健康模式而影响未见窗口上的判据稳定性。框架设计需要回应的正是这些问题。
 
-骨干必须经过任务适配。直接使用冻结表征或随机初始化均不及微调，框架应以微调方式将预训练先验迁移到检测任务。输入归一化必须保留水平信息。实例归一化类的逐样本归一化在编码前抹除水平漂移，框架应以恒等归一化取代之，使退化信号能够进入编码器。骨干的预训练范式还应与检测目标匹配。基于预测式预训练骨干构建检测框架，比掩码重构骨干更具优势。
-
-重构判据需要变分隐空间的支撑。仅完成输入侧改造、未引入工况条件化与变分正则的确定性重构，AUC(late) 存在约 0.84 的上限；在此基础上进一步引入工况条件化与变分正则，完整框架达到 0.983。
-上述四项失效引出四项设计需求；第~2.4~节的数据特性另提出健康基准随工况变化与健康样本稀缺两项数据要求，它们与四项需求一并构成总体设计的依据，框架层面的落实机制见第~3.2~节。
-
-失效模式、成因、需求与落实位置的对应关系见表~\ref{tab:failure-mapping}。表中任一需求若缺少成因或缺少落实位置，即说明该需求尚未落为结论。
+因此，编码器需要通过全解冻微调完成任务适配，输入归一化则应保留退化水平信息，模型接口还须与检测目标相匹配。针对确定性重构的过拟合风险，本文在重构判据中引入变分隐空间约束，以概率分布正则改善隐空间结构。上述四项失效分别对应任务适配、水平信息保留、接口适配与变分约束四项设计需求，并与第~2.2~节提出的健康基准随工况变化、异常样本稀缺两项数据要求共同构成总体设计的依据，具体落实机制见第~3.2~节。四类失效模式的主要表现、成因及对应设计需求见表~\ref{tab:failure-mapping}。
 
 \begin{table}[H]
     \centering
@@ -912,32 +915,44 @@ C-MAPSS 是 N-CMAPSS 所基于的早期公开数据集，提供 FD001 至 FD004 
     \label{tab:failure-mapping}
     \begin{tabularx}{\textwidth}{>{\hsize=0.95\hsize}C>{\hsize=1.35\hsize}L>{\hsize=0.75\hsize}L>{\hsize=0.95\hsize}L}
         \toprule
-        失效模式 & 主要表现 & 成因 & 设计需求与落实 \\
+        失效模式 & 主要表现 & 成因 & 设计需求及对应章节 \\
         \midrule
-        冻结编码器适配受限 & 一致 C0 下微调 0.9221>冻结 0.8421>随机 0.6750，冻结虽高于随机却低于微调 & 编码器固定、无法随任务适配 & 骨干须任务适配（3.2、5.4.2） \\
-        水平信息盲区 & 微调后仍然偏离退化方向 & 逐窗实例归一化抹除水平漂移 & 输入须保留水平信息（3.3） \\
-        预训练范式失配 & 掩码重构骨干 AUC(late) 0.856 至 0.968 & 表征缺演化结构 & 范式须匹配检测目标（3.2、5.4.1） \\
-        确定性重构上限 & 仅输入改造、无条件化与变分正则时 AUC(late) 约 0.84 & 逐点误差目标\newline 倾向于记忆\newline 健康模式 & 判据需变分隐空间（3.4） \\
+        冻结编码器适配受限 & 相同训练设置下，微调、冻结与随机初始化的综合得分分别为 0.9221、0.8421 与 0.6750 & 编码器参数固定，表征难以适配检测目标 & 编码器须进行任务适配（3.2、5.4.2） \\
+        水平信息丢失 & 保留实例归一化使晚段 AUC 由 0.983 降至 0.863 & 逐窗实例归一化压缩水平漂移 & 输入侧须保留水平信息（3.3） \\
+        模型接口适配受限 & Moirai 尚未形成可比检测结果；MOMENT 不能直接采用本文的 $W=60$ 设置 & 窗口、输出与检测判据不完全匹配 & 接口与检测目标须联合适配（3.2、5.4.1） \\
+        确定性重构过拟合风险 & 组合对照下 AUC(late) 约 0.84；充分训练下变分消融增益 0.0092 & 逐点误差目标可能过度拟合训练健康模式 & 引入变分隐空间约束（3.4） \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-本节从四种失效模式反推设计需求，使各组件都对应一项可追溯的失效机理。总体架构以满足四项需求为目标，分别落实输入侧改造、变分重构与决策规则，并通过整体性能与一致性检查验证各项需求。
-
 \section{检测框架总体设计}
 
-前述失效分析归纳出四项设计需求，骨干须经过任务适配、输入归一化须保留水平信息、骨干预训练范式应与检测目标匹配、重构判据需要变分隐空间支撑；数据特性另提出健康基准随工况变化、水平信息须保留、异常样本稀缺三项要求。两组要求综合为框架的设计原则，据此给出 Chronos-FRD 的总体架构与数据流，作为组件设计的结构蓝图。
+前述失效分析归纳出四项设计需求，即编码器须经过任务适配、输入归一化须保留水平信息、模型接口须与检测任务相匹配、重构判据须引入变分隐空间约束。与此同时，数据特性要求健康基准随工况变化，并在异常样本稀缺时保持学习可行性。上述设计要求与数据要求共同构成框架的设计依据，据此给出 Chronos-FRD 的总体架构与数据流，为后续组件设计提供总体框架。
 
 \subsection{设计原则与框架组成}
 
-综合第~3.1~节的四项设计需求与数据特性提出的数据要求，其中基准随工况变化与判据需变分隐空间两项归并为条件化与泛化原则，检测框架遵循四条设计原则。
-骨干先验与任务适配并重。预训练时序基础模型的编码器携带通用时序动态先验，但该先验只有在经过任务微调后才能服务于检测目标。框架采用预训练时序基础模型作为骨干，并在训练阶段对骨干进行全解冻微调，使表征向燃机退化模式适配。水平信息全程保留。退化以传感通道的水平漂移为载体，任何逐样本归一化都会抹除这一信号。框架在输入侧采用基于训练集全局统计的标准化，在骨干内部以恒等归一化替代实例归一化，保证水平信息从输入到判据全程可见。条件化与泛化并重。健康基准随工况变化，单一重构基准会把工况切换误判为退化。框架以工况变量为条件，对隐表征实施特征级线性调制，使同一套重构网络在不同工况下呈现不同的健康基准，同时以变分正则抑制过拟合，保证对未见工况的泛化。
+综合第~3.1~节的四项设计需求与第~2.2~节提出的数据要求，检测框架遵循四条设计原则。其中，模型接口适配体现在编码器与重构头的衔接方式中，工况基准变化与变分约束共同归入条件化与泛化原则。
 
-判据简单且可解释。检测头只负责输出窗口级重构误差，异常判定由阈值完成。阈值仅从健康验证集标定，不依赖异常标注，保证方法在异常样本稀缺条件下的可用性。
+第一，编码器先验与任务适配并重。预训练时序基础模型的编码器携带通用时序动态先验，但该先验需要经过任务适配才能服务于检测目标。框架采用预训练时序基础模型的编码器，并在训练阶段对其进行全解冻微调，使表征向燃机退化模式适配。
 
-依据上述原则，框架由输入改造层、骨干编码层、条件化重构层与检测决策层依次衔接而成。输入改造层完成标准化与窗口构造；骨干编码层以预训练时序基础模型提取多变量窗口的表征；条件化重构层在变分隐空间上施加工况调制并重构输入；检测决策层计算重构误差、标定阈值并输出告警。总体架构如图~\ref{fig:framework-arch} 所示。
+第二，水平信息全程保留。退化以传感通道的水平漂移为载体，逐样本归一化会削弱窗口间的水平差异。框架在输入侧采用基于训练集全局统计的标准化，在编码器内部以恒等归一化替代实例归一化，使水平信息从输入到判据保持可分辨。
 
-需求与组件的对应关系汇总于表~\ref{tab:design-mapping}。表中每一行是一项可追溯的需求、承担该需求的组件、具体手段以及验证它的位置。
+第三，条件化与泛化并重。健康基准随工况变化，单一重构基准可能将工况切换误判为退化。框架以工况变量为条件，对隐表征实施特征级线性调制，使同一套重构网络在不同工况下形成相应的健康基准，同时以变分正则抑制过拟合，改善模型对未见工况的适应性。
+
+第四，判据简单且可解释。检测头输出窗口级重构误差，异常判定由阈值完成。阈值仅从健康验证集标定，不依赖异常标注，保证方法在异常样本稀缺条件下的可用性。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=13cm]{figures/fig-framework-arch.pdf}
+  \caption{Chronos-FRD 检测框架总体架构}
+  \label{fig:framework-arch}
+\end{figure}
+
+依据上述原则，框架由输入改造层、编码层、条件化重构层与检测决策层依次衔接而成。输入改造层完成标准化与窗口构造，编码层提取多变量窗口表征，条件化重构层在变分隐空间上施加工况调制并重构输入，检测决策层再计算重构误差、标定阈值并输出告警。总体架构如图~\ref{fig:framework-arch} 所示。
+
+
+
+需求与组件的对应关系汇总于表~\ref{tab:design-mapping}。表中列出各项需求对应的组件、具体手段及设计与验证位置。
 
 \begin{table}[H]
     \centering
@@ -945,35 +960,27 @@ C-MAPSS 是 N-CMAPSS 所基于的早期公开数据集，提供 FD001 至 FD004 
     \label{tab:design-mapping}
     \begin{tabularx}{\textwidth}{CCLC}
         \toprule
-        设计需求 & 承担组件 & 具体手段 & 验证位置 \\
+        设计需求 & 对应组件 & 具体手段 & 设计与验证位置 \\
         \midrule
-        骨干须经任务适配 & 骨干编码层 & Chronos-2 全解冻微调 & 3.6、5.4.2 \\
+        编码器须经任务适配 & 编码层 & Chronos-2 全解冻微调 & 3.6、5.4.2 \\
         保留水平信息 & 输入改造层 & 全局统计标准化、恒等归一化 & 3.3.3、5.3 \\
+        模型接口与检测任务匹配 & 编码层、条件化重构层 & Chronos-2 编码接口与窗口重构头衔接 & 3.1.3、5.4.1 \\
         基准随工况变化 & 条件化重构层 & FiLM 缩放与平移调制 & 4.5、5.3 \\
-        判据需变分空间 & 条件化重构层 & 弱 KL 重参数化空间 & 3.4.4、5.3 \\
-        判据简单且可解释 & 检测决策层 & max 聚合、$P_{99}$ 阈值、连续 $k$ 窗确认 & 5.7、5.8 \\
+        判据引入变分约束 & 条件化重构层 & 弱 KL 正则与重参数化采样 & 3.4.4、5.3 \\
+        判据简单且可解释 & 检测决策层 & max 聚合、$P_{99}$ 阈值、连续 $k$ 窗确认 & 3.5、5.8 \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-该表同时给出需求的落实与验证路径，组件是否设立用于判断需求是否被回应，相应实验结果用于判断回应是否被验证。表中最后一列同时标出各验证所在章节，便于与后续实验对照。
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=13.5cm]{figures/fig-framework-arch.pdf}
-  \caption{Chronos-FRD 检测框架总体架构}
-  \label{fig:framework-arch}
-\end{figure}
-
 \subsection{总体架构与数据流}
 
-图~\ref{fig:framework-arch} 给出了框架的完整数据流。以训练机组健康段窗口为例，输入改造层将多通道传感器数据与工况变量组织为标准化窗口，原始窗口为 $B$ 个样本、14 个传感通道、每通道 $W$ 个时刻的量测，即形状为 $(B,14,W)$ 的张量；工况变量包括飞行高度、马赫数、油门解析角与风扇进口总温四个维度，即形状为 $(B,4)$ 的向量，分别对应公开数据集中的 alt、Mach、TRA 与 T2 字段。标准化采用训练集全局统计，即对每个通道按训练集均值与方差归一化，与逐样本归一化相区别。
+图~\ref{fig:framework-arch} 给出了框架的完整数据流,以训练机组健康段窗口为例，输入改造层将多通道传感器数据与工况变量组织为标准化窗口，原始窗口为 $B$ 个样本、14 个传感通道、每通道 $W$ 个时刻的量测，即形状为 $(B,14,W)$ 的张量。工况变量包括飞行高度、马赫数、油门解析角与风扇进口总温四个维度，即形状为 $(B,4)$ 的向量，分别对应公开数据集中的 alt、Mach、TRA 与 T2 字段。标准化采用训练集全局统计，即对每个通道按训练集均值与方差归一化，与逐样本归一化相区别。
 
-窗口在骨干编码层里的组织方式是变量为 token、时间为特征。每个样本的 14 个通道展平后成为 14 条独立的上下文序列，同一样本的多条序列共享同一分组标识，预训练编码器由此建模通道间关系。编码器输出经平均池化，形状为 $(B,14\times D_M)$，$D_M$ 即编码器的输出维度。
+窗口在编码层中以变量为 token、以时间为特征。每个窗口包含 14 个传感通道的序列，编码器在同一窗口内建模通道之间的依赖关系。编码器输出先对时间序列对应的 token 表示进行平均池化，保留通道维和特征维，再将各通道表征展平，形状为 $(B,14D_M)$，$D_M$ 为编码器的输出维度。
 
-条件化重构层将表征映射到变分隐空间，并以工况变量实施调制。UnifiedHead 由表征线性映射出隐变量的均值与对数方差，经重参数化采样得到隐变量；工况向量经线性层映射为调制参数，对隐变量实施特征级线性调制，得到工况条件化的隐变量。解码器将该隐变量映射回原始表征空间并重构出与输入同形状的窗口。
+本文将编码器之后的变分重构与工况调制模块统一实现为检测头 UnifiedHead。该检测头将展平后的通道表征分别输入两个线性层，得到隐变量分布的均值 $\mu$ 和对数方差 $\log\sigma^2$，再据此采样得到隐变量 $z$。同时，工况向量经线性层映射为调制参数 $\gamma$ 和 $\delta$，对隐变量进行特征级线性调制，得到工况条件化的隐变量 $z'$。解码器先将 $z'$ 映射回通道表征空间，再逐通道解码，最终重构出与输入窗口同形状的输出。
 
-各阶段的张量形状见表~\ref{tab:tensor-shapes}。表中以 $B$ 表示批内窗口数、$W$ 表示窗口长度、$D_M$ 表示编码器输出维度、$L$ 表示隐空间维度。形状的逐级变化说明框架的信息流向，通道维在 token 化后被保留到编码器输出，池化时才并入特征维；工况向量独立于传感窗口，只在调制阶段与隐变量汇合。
+各阶段的张量形状见表~\ref{tab:tensor-shapes}。其中，$B$ 表示批内窗口数，$W$ 表示窗口长度，$D_M$ 表示编码器输出维度，$L$ 表示隐空间维度。工况向量独立于传感窗口，仅在调制阶段与隐变量汇合。
 
 \begin{table}[H]
     \centering
@@ -986,48 +993,40 @@ C-MAPSS 是 N-CMAPSS 所基于的早期公开数据集，提供 FD001 至 FD004 
         原始输入窗口 & $(B, 14, W)$ & 14通道，窗口长度 60 \\
         标准化后窗口 & $(B, 14, W)$ & 通道维按训练集统计归一化 \\
         工况向量 & $(B, 4)$ & 高度、马赫数、油门角、总温 \\
-        通道 token 序列 & $(B, 14, W)$ & 变量为 token、时间为特征 \\
-        编码器输出 & $(B, 14, D_M)$ & 通道级表征 \\
-        池化表征 & $(B, 14 D_M)$ & 通道表征拼接 \\
-        隐分布参数 & $(B, 2L)$ & 均值与对数方差 \\
+        编码器输入的通道序列 & $(B, 14, W)$ & 每个通道对应长度为 $W$ 的时间序列 \\
+        编码器输出（token 序列池化后） & $(B, 14, D_M)$ & 保留通道级表征 \\
+        展平表征 & $(B, 14 D_M)$ & 各通道表征展平 \\
+        隐分布参数 & $(B, 2L)$ & 均值与对数方差的拼接 \\
         隐变量 & $(B, L)$ & 重参数化采样 \\
         调制参数 & $(B, 2L)$ & 缩放 $\gamma$ 与平移 $\delta$ \\
         重构窗口 & $(B, 14, W)$ & 与输入同形状 \\
         逐元素误差 & $(B, 14, W)$ & 通道与时刻的平方误差 \\
-        窗口分数 & $(B)$ & 通道维最大、时间维平均 \\
+        窗口分数 & $(B,)$ & 先沿时间维平均，再取通道最大值 \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-形状设计有两处值得说明。池化发生在编码器输出而非输入，池化把14路通道表征拼接为 $14 D_M$ 维向量，通道身份由位置编码承担；若在输入侧先做通道平均，通道间差异会在进入编码器之前被抹平，逐通道重构与 max 聚合都将失去作用对象。调制参数与隐变量同处 $L$ 维，形状完全对齐，因而调制是逐维的、不需要额外的广播或重排，这也是选择隐空间而非表征空间施加调制的一个工程理由。
+各阶段的张量形状变化有两点需要说明。池化作用于编码器输出的 token 序列维，而不是在输入端对通道进行平均；通道维在池化后仍被保留，展平后形成 $14D_M$ 维向量，因此不会在编码前削弱通道间差异，也为逐通道重构和最大值聚合保留了对应通道。缩放参数 $\gamma$、平移参数 $\delta$ 与隐变量 $z$ 均为 $L$ 维，因而可按隐变量维度逐元素进行调制，无需额外重排，这也是在隐空间而非高维表征空间实施调制的一个实现考虑。
 
-检测决策层以逐窗口的方式计算重构误差，将多通道、多时刻的误差聚合为窗口级异常分数，并与验证集标定的阈值比较。连续多个窗口越线时确认异常并输出告警，同时记录告警时刻以计算相对退化起点的检测延迟。
+检测决策层以逐窗口方式计算重构误差，将多通道、多时刻的误差聚合为窗口级异常分数，并与验证集标定的阈值比较。连续 $k$ 个窗口越线时确认异常并输出告警，同时记录告警时刻，用于计算相对退化起点的检测延迟。
 
 \subsection{训练与推理的一致性}
 
-训练与推理使用同一前向通路，差异只在数据来源与梯度计算。训练阶段，全部窗口来自训练机组健康段，按批前向计算重构损失与 KL 损失，反向传播更新编码器、检测头与调制网络；验证阶段，用训练机组健康段划分出的验证集的窗口分数标定阈值分位，前向但不反向；测试阶段，用固定阈值判据逐窗计算分数并判定异常。
+框架的训练、验证与推理采用相同的窗口组织、标准化、编码、工况调制和重构误差计算流程。训练阶段使用训练机组健康段窗口，按批计算重构损失与 KL 损失，并通过反向传播更新编码器、检测头与调制网络；验证阶段使用预留的健康验证窗口标定阈值，不更新模型参数。完成模型训练与阈值标定后，模型进入推理流程，对测试窗口逐窗计算异常分数并判定异常。测试是推理流程在性能评价中的应用，实际部署时则按相同流程处理持续到达的窗口。
 
-推理侧有三条约束必须满足。逐窗独立，每个窗口的分数只依赖该窗口内的 60 步量测与其对应工况，不使用任何未来数据，也不跨窗口累积状态，框架因此可按 60 步的节奏在线滚动执行，1 Hz 采样下约一分钟。无标注依赖，阈值在部署前由健康验证集一次性标定，运行中不要求任何异常标注。统计量固定，标准化参数与阈值均为常数，推理不引入在线统计更新，避免因运行状态变化导致判据漂移。
+推理过程遵循三项约束。首先，逐窗独立，每个窗口的分数只依赖该窗口内的 60 步量测及对应工况，不使用未来数据，也不跨窗口累积状态。其次，阈值在部署前由健康验证集标定，运行中不依赖异常标注。最后，标准化参数与阈值在推理时保持固定，不引入在线统计更新，避免判据随运行状态变化而漂移。窗口长度决定每次评分所使用的时间范围，实际检测频率则由窗口滑动步长与单窗计算耗时共同决定。
 
-训练与推理的一致性由标准化方式保证。标准化使用训练集全局统计而非当前窗口统计，因此同一个窗口在训练与推理中得到的标准化结果完全相同。若改用逐窗统计，即实例归一化，则同一窗口的标准化结果会随窗口内容变化，训练学到的映射在推理时不再成立，这也是本文在输入侧做改造的直接动因。
+具体而言，标准化参数由训练集健康数据统计得到，并在训练与推理过程中保持固定，不随当前窗口重新计算。若改用逐窗统计，输入变换会随窗口内容变化，可能改变重构误差的尺度与阈值的可比性，这也是本文进行输入侧改造的直接原因。
 
-\subsection{框架特性与章节安排}
-
-上述架构具有三个特性。从输入标准化到重构误差计算全链路可微，训练目标直接作用于检测所需的表征与判据；推理阶段每个窗口独立完成编码、调制、重构与判定，不依赖未来数据，满足在线监测要求；训练只需健康段窗口与工况变量，阈值在健康验证集标定，全程不依赖异常标注。
-
-
-
-四项设计需求落实为一个四层结构。输入改造层用训练集全局统计的标准化替换逐窗实例归一化，保住退化所依赖的水平漂移。骨干编码层把窗口映射为通道级表征，条件化重构层再把表征送进变分隐空间并按工况调制，检测决策层把重构误差聚合为窗口级分数并逐窗判定异常。四层以可微方式串联，训练目标直接作用于检测判据。推理逐窗独立，不依赖未来数据；训练仅需健康段与工况变量，不需要异常标注。
-
-预训练权重只在骨干层承担表征职责，任务适配交由微调完成，工况基准由调制网络承担，判据由变分重构与聚合规则承担，框架由此区别于直接套用预训练模型。四个环节各司其职，预训练先验才能被定向地转化为检测能力，而不是寄望于表征本身直接具备判别性。
+框架以预训练权重提供初始表征，通过全解冻微调完成任务适配，并利用调制网络构建随工况变化的健康基准。训练阶段仅使用健康窗口与工况变量，推理阶段则沿相同的数据流逐窗完成编码、调制、重构和异常判定，从而形成训练与阈值标定不依赖异常标注的在线检测流程。
 
 \section{面向渐变退化的输入归一化改造}
 
-预训练编码器入口处的实例归一化会在编码前抹除水平漂移，是直接使用路径中的主要失效环节。针对该问题的改造方案是以基于训练集全局统计的标准化取代窗口级统计，并在编码器内部以恒等归一化替代实例归一化。改造的目标是让水平信息从输入到判据全程可见，同时不破坏预训练权重的可用性。
+预训练编码器入口处的实例归一化会削弱窗口间的水平差异，是直接使用路径中的主要失效环节。针对该问题的改造方案是以基于训练集全局统计的标准化取代窗口级统计，并在编码器内部以恒等归一化替代实例归一化。改造的目标是让水平信息从输入到判据全程可见，同时不破坏预训练权重的可用性。
 
 \subsection{归一化的角色与水平信息破坏机理}
 
-归一化在深度时序模型中有两个角色。尺度统一，使不同通道、不同量纲的量测在进入网络前具有可比的幅值范围，避免个别通道主导学习；分布对齐，消除输入分布的整体偏移，使预训练阶段习得的模式在不同数据环境下可复用。预训练时序基础模型普遍用实例归一化完成这两件事，其统计量取自输入窗口自身，对绝对水平不敏感。
+归一化在深度时序模型中承担尺度统一与分布对齐两项作用：前者使不同通道、不同量纲的量测具有可比的幅值范围，避免个别通道主导学习；后者减弱输入分布的整体偏移，使预训练阶段习得的模式能够在不同数据环境下复用。预训练时序基础模型普遍用实例归一化完成这两项处理，其统计量取自输入窗口自身，对绝对水平不敏感。
 
 对绝对水平不敏感，在渐变退化检测中恰恰是缺陷所在。退化以传感通道均值的缓慢漂移为载体，窗口级归一化在编码前减去窗口均值、除以窗口标准差，漂移信息在进入编码器之前就被吸收进归一化统计量。编码器看到的只是归一化后的分布，退化窗口与健康窗口几乎无从区分，网络没有机会学习漂移模式。对照实验为此提供了经验证据，保留实例归一化时逐机组重构 AUC 徘徊在 0.47 至 0.51 之间，接近随机水平。
 
@@ -1042,7 +1041,7 @@ C-MAPSS 是 N-CMAPSS 所基于的早期公开数据集，提供 FD001 至 FD004 
         \toprule
         方案 & 做法 & 水平信息 & 适用性 \\
         \midrule
-        保留实例归一化 & 沿用预训练设置，逐窗减均值除标准差 & 被抹除 & 与预训练一致，\newline 但失效 \\
+        保留实例归一化 & 沿用预训练设置，逐窗减均值除标准差 & 被削弱 & 与预训练一致，\newline 但检测性能下降 \\
         完全去掉归一化 & 删去归一化层 & 保留 & 尺度失控，通道间幅值差异主导学习 \\
         逐窗统计标准化 & 用当前窗口统计做标准化 & 被吸收 & 自适应但判据不可比 \\
         全局标准化加恒等映射 & 训练集统计 + 恒等替换 & 保留 & 本文方案 \\
@@ -1064,23 +1063,23 @@ C-MAPSS 是 N-CMAPSS 所基于的早期公开数据集，提供 FD001 至 FD004 
 
 这一标准化与窗口内容无关，$\mu_i$、$\sigma_i$ 在训练阶段由健康数据一次性统计得到，推理阶段对所有窗口施加相同的变换。因此，窗口之间的相对水平差异被完整保留，水平漂移不会在标准化过程中被吸收。此处标准化不包含工况变量，工况变量仅参与条件化调制。
 
-编码器内部以恒等归一化替代实例归一化。Chronos-2 编码器在 patch 化输入后施加实例归一化层\cite{ansari2025chronos2}，该层在本文场景下无保留价值，输入侧已由全局标准化完成尺度统一，再对窗口级统计进行归一化只会重复抹除水平信息。框架将其替换为恒等归一化，即输出等于输入，使编码器直接以保留绝对水平的标准化窗口为输入。该替换不改变编码器的参数结构与预训练权重的语义，预训练表征能力得以完整保留。
+编码器内部以恒等归一化替代实例归一化。Chronos-2 编码器在 patch 化输入后施加实例归一化层\cite{ansari2025chronos2}，该层在本文场景下无保留价值，输入侧已由全局标准化完成尺度统一，再对窗口级统计进行归一化会进一步削弱水平信息。框架将其替换为恒等归一化，即输出等于输入，使编码器直接以保留绝对水平的标准化窗口为输入。该替换不改变编码器的参数结构与预训练权重的语义，预训练表征能力得以完整保留。
 
 \subsection{改造效果的实证验证}
 
-两项改造的必要性由失效路径给出，保留实例归一化时，水平漂移在编码前被抹除；换为恒等归一化后，退化水平重新可见。输入侧改造因此决定预训练时序模型能否识别渐变退化。
+两项改造的必要性由失效路径给出，保留实例归一化时，窗口间的水平差异在编码前被削弱；换为恒等归一化后，退化引起的水平变化能够进入编码器。输入侧改造因此是本文识别渐变退化的重要前提。
 
-改造的代价同样有限，全局统计量只需在训练集上算一次并固化为常数，训练与推理流程不变，模型结构也不增加参数。该改造因此可以独立迁移到其他带实例归一化的预训练骨干，不必重新设计网络。
+改造的代价同样有限，全局统计量只需在训练集上算一次并固化为常数，训练与推理流程不变，模型结构也不增加参数。该改造因此可以独立迁移到其他带实例归一化的预训练编码器，不必重新设计网络。
 
 两项改造合起来有三重效应。水平漂移作为检测信号全程可见，退化模式能够进入网络学习。全局标准化只做尺度统一而不做分布抹除，编码器输入相对预训练分布的偏移集中在水平分量上，该偏移经微调吸收，未妨碍预训练权重发挥作用。标准化参数固定，推理时每个窗口独立完成变换，不引入额外的在线统计负担，满足逐窗在线的检测要求。本节的输入改造与变分重构、工况调制共同构成 Chronos-FRD 的完整设计。
 
 \section{变分隐空间的重构建模}
 
-前述理论分析与实证证据表明，变分自编码器可形成重构判据，确定性重构存在性能上限。这里把变分重构落实到检测框架的具体实现，定义隐空间的形式化模型、重构目标与训练目标，说明各超参数的设计依据，并以消融实验给出变分正则的实际作用。
+前述理论分析与实证证据表明，变分自编码器可形成重构判据，而确定性重构在当前配置下存在过拟合风险。这里把变分重构落实到检测框架的具体实现，定义隐空间的形式化模型、重构目标与训练目标，说明各超参数的设计依据，并以消融实验给出变分正则的实际作用。
 
 \subsection{隐空间的变分建模与重参数化}
 
-框架的检测头在骨干表征之上构造变分隐空间。记骨干编码器对标准化窗口输出的表征为 $h \in \mathbb{R}^{D \times D_M}$，其中 $D$ 为传感通道数、$D_M$ 为编码器输出维度。UnifiedHead 将表征展平后经两个线性层分别映射为隐变量的均值与对数方差：
+框架的检测头在编码器表征之上构造变分隐空间。记编码器对标准化窗口输出的表征为 $h \in \mathbb{R}^{D \times D_M}$，其中 $D$ 为传感通道数、$D_M$ 为编码器输出维度。UnifiedHead 将表征展平后经两个线性层分别映射为隐变量的均值与对数方差：
 
 \begin{equation}
 \mu = W_\mu \cdot \mathrm{vec}(h) + b_\mu, \quad \log\sigma^2 = W_\sigma \cdot \mathrm{vec}(h) + b_\sigma
@@ -1094,9 +1093,9 @@ z = \mu + \sigma \odot \varepsilon, \quad \varepsilon \sim \mathcal{N}(0, I)
 \label{eq:reparam}
 \end{equation}
 
-重参数化把采样过程改写为确定性变换加噪声注入，采样由此对隐变量分布的参数可微，误差得以沿采样路径反向传播。即便 KL 权重极小，注入的随机性仍对隐表征形成隐式正则，其效果可由消融实验说明。
+重参数化把采样过程改写为确定性变换加噪声注入，使隐变量分布的参数可微，误差得以沿采样路径反向传播。即便 KL 权重较小，随机采样仍会对隐表征形成扰动约束，其具体作用由后续消融实验检验。
 
-解码器把隐变量映射回表征空间并重构输入窗口，先由线性层将 $z$ 映射为与表征同形状的张量，再逐通道解码为与输入窗口同形状的重构输出 $\hat{x}$。隐空间维度 $L$ 取 64，相对表征维度 $D \times D_M$ 是强压缩，迫使隐变量丢弃与状态无关的细节、保留跨通道的共性结构，从而增强对健康模式的泛化能力。
+解码器把隐变量映射回表征空间并重构输入窗口，先由线性层将 $z$ 映射为与表征同形状的张量，再逐通道解码为与输入窗口同形状的重构输出 $\hat{x}$。隐空间维度 $L$ 取 64，相对表征维度 $D \times D_M$ 形成较强压缩，其设计意图是减少与状态无关的局部细节，保留跨通道的共性结构；这一设计是否改善泛化，需要结合对照实验判断。
 
 \subsection{重构损失的选择}
 
@@ -1139,17 +1138,17 @@ D_{\mathrm{KL}} = -\frac{1}{2} \sum_{i} \left(1 + \log\sigma_i^2 - \mu_i^2 - \si
 \label{eq:kl}
 \end{equation}
 
-$\beta$ 控制正则强度，取 $10^{-3}$。如此小的 $\beta$ 使 KL 项对重构目标仅构成轻微约束，隐空间规整主要依靠重参数化的随机性实现。该设计规避了 $\beta$ 过强时常见的隐空间塌缩问题。独立的 KL 敏感性扫描中，$\beta$ 降至 $10^{-4}$ 时综合得分明显下降，而 $10^{-3}$ 与 $10^{-2}$ 两档基本持平；关键超参数单变量敏感性表中，$0.01$ 相对该组基准下降 $0.021$。两组训练的预算与分组不同，结论均限于各自组内。
+$\beta$ 控制正则强度，本文实验取 $10^{-3}$，使 KL 项对重构目标保持较弱约束。独立的 KL 敏感性扫描中，$\beta=10^{-4}$ 时综合得分下降，而 $10^{-3}$ 与 $10^{-2}$ 两档表现接近；另一组单变量敏感性实验中，$10^{-2}$ 相对该组基准下降 0.021。两组实验的预算与配置不同，只能说明 $\beta$ 过小或过大均可能影响训练效果，不据此宣称 $10^{-3}$ 为普遍最优值。
 
 KL 退火采用循环退火（cyclical anneal），在训练中周期性把 $\beta$ 从极小值提升再回落，优化轨迹在重构保真与分布规整之间交替推进，避免训练初期 KL 项过强导致隐空间过早定型。统一配置下，循环退火取得 0.892 的综合得分，优于线性退火的 0.885。
 
 \subsection{变分正则的实证作用}
 
-变分组件消融将 UnifiedHead 退化为确定性映射，即 $\sigma \to 0$、KL 项置零。在 EP50、5000 窗口的低资源预算下，两个种子的重复实验给出完整配置 0.482、去除变分组件 0.484，差 0.002，两个种子的差值方向不一致，该组差异不构成可分辨增益。主配置 C0 下的配对消融则显示，去除变分组件后综合得分由 0.9221 降至 0.9129，差 0.0092，配对 $t$ 检验 $p=0.041$，五个种子的差值方向一致，即变分组件带来小幅且显著的均值增益。该增益可能与隐空间的结构约束有关，量级远小于输入改造与工况条件化，表明变分组件并非整体性能的主要来源。C0 消融臂与主配置存在检测头梯度裁剪差异，两组单种子对照显示该设置的影响小于 0.004，但不能据此完全排除其影响。低资源组数值仅组内可比，其训练预算不同于 C0 的 EP300、1715 窗口。
+变分组件消融将 UnifiedHead 退化为确定性映射，即 $\sigma \to 0$、KL 项置零。在训练 50 轮、使用 5000 个窗口的设置下，两个种子的重复实验给出完整配置 0.482、去除变分组件 0.484，差 0.002，两个种子的差值方向不一致，该组差异不构成可分辨增益。主配置下的配对消融则显示，去除变分组件后综合得分由 0.9221 降至 0.9129，差 0.0092，配对 $t$ 检验 $p=0.041$，五个种子的差值方向一致，即变分组件带来小幅且显著的均值增益。该增益可能与隐空间的结构约束有关，量级远小于输入改造与工况条件化，表明变分组件并非整体性能的主要来源。主配置的消融配置与主配置存在检测头梯度裁剪差异，两组单种子对照显示该设置的影响小于 0.004，但不能据此完全排除其影响。该组数值仅组内可比，其训练 50 轮、使用 5000 个窗口的设置不同于主配置的训练 300 轮、1715 个窗口。
 
-前述失效分析已指出，仅完成输入侧改造、未引入工况条件化与变分正则的确定性重构，AUC(late) 约为 0.84，而完整配置在该输入改造基础上引入工况条件化与变分正则后达到 0.983，其中输入改造与条件化分担主要增益，变分正则提供隐空间结构约束。检出与误报的平衡同时得到改善，确定性重构对训练集健康模式的记忆更强，对未见窗口的误差更敏感，误报率随之上升；变分隐空间以平滑先验约束表征分布，把重构误差集中到真实的分布偏离上，误报因此得到控制。输入改造与工况条件化已分担了主要增益，变分重构与二者共同构成框架的整体有效性。
+综合上述结果，输入改造、工况条件化与变分正则分别回应水平信息丢失、多工况基准漂移和确定性重构过拟合风险，三者在框架中承担不同作用。输入改造与工况条件化贡献主要增益，变分正则提供隐空间结构约束，其独立贡献应结合训练轮数与样本规模评价，不宜与组合改进混为一谈。
 
-弱 KL 保留重构保真，重参数化随机性提供泛化，循环退火避免早期塌缩，三个超参数的设计取舍指向同一处。合起来，它们把确定性重构的记忆倾向转为带先验约束的分布建模，既约束了确定性重构的过拟合倾向，也为在隐空间上叠加工况调制提供了前提。隐变量具有分布意义之后，按工况平移与缩放才具有可解释性。
+弱 KL 约束、重参数化采样与循环退火共同构成变分重构的训练设计，其目的在于兼顾重构保真与隐空间规整，为后续在隐变量上施加工况调制提供统一载体。
 
 \section{异常分数构造与阈值确定}
 
@@ -1164,7 +1163,7 @@ s_{t,i} = (x_{t,i} - \hat{x}_{t,i})^2
 \label{eq:recon-error}
 \end{equation}
 
-其中 $t$ 遍历窗口内时刻、$i$ 遍历传感通道，误差张量 $s$ 与输入同形状。重构误差反映模型对当前窗口内容的熟悉程度，健康窗口处于健康模式的流形之上，重构误差小；退化窗口偏离健康模式，重构误差增大。异常分数将这一多通道、多时刻的误差张量聚合为标量，框架考察四种聚合方式。
+其中 $t$ 遍历窗口内时刻、$i$ 遍历传感通道，误差张量 $s$ 与输入同形状。重构误差反映当前窗口与已学习健康模式的偏离程度：健康窗口接近该模式时，重构误差通常较小；退化窗口偏离该模式时，重构误差相应增大。异常分数将这一多通道、多时刻的误差张量聚合为标量，框架考察四种聚合方式。
 最大值分数取各通道时间均值中的最大值，反映退化最显著的通道：
 
 \begin{equation}
@@ -1172,7 +1171,7 @@ s_{\mathrm{max}} = \max_{i} \left( \frac{1}{W} \sum_{t} s_{t,i} \right)
 \label{eq:score-max}
 \end{equation}
 
-均值分数对全部通道与时刻求平均，反映整体偏离程度；前三均值分数对各通道的时间均值排序后取前三的均值，兼顾显著通道与多通道累积；后半均值分数仅对窗口后一半时刻求平均，聚焦近期偏移。四种分数的排序高度一致，一致性比例约 96\%，其中最大值分数综合表现最优，框架以它作为默认异常分数。
+均值分数对全部通道与时刻求平均，反映整体偏离程度。前三均值分数对各通道的时间均值排序后取前三的均值，兼顾显著通道与多通道累积；后半均值分数仅对窗口后一半时刻求平均，聚焦近期偏移。四种分数的排序高度一致，一致性比例约 96\%，其中最大值分数综合表现最优，框架以它作为默认异常分数。
 
 \subsection{阈值标定协议}
 
@@ -1181,16 +1180,16 @@ s_{\mathrm{max}} = \max_{i} \left( \frac{1}{W} \sum_{t} s_{t,i} \right)
 
 \subsection{异常分数的聚合与阈值确定}
 
-早期版本曾在测试集上对池化方式与分位组合进行选优，但这一做法把测试信息带入工作点选择，且当时所用的选择准则与统一的五项综合得分准则不一致，已从主结果中剔除。综合得分定义如下：
+早期版本曾按测试集表现选择池化方式与分位组合，将测试信息带入工作点选择，该结果已从主结果中剔除。本文主结果在评测前固定聚合方式与分位规则，综合得分定义如下：
 
 \begin{equation}
 \mathrm{Score} = \frac{\mathrm{F1} + \text{PR-AUC} + \mathrm{AUC}_\mathrm{late} + \mathrm{Precision} + (1 - \mathrm{FPR})}{5}
 \label{eq:composite-score}
 \end{equation}
 
-其中 $\mathrm{F1}$ 为精确率与召回率的调和均值，$\text{PR-AUC}$ 为精确率—召回率曲线下面积，$\mathrm{AUC}_\mathrm{late}$ 为晚段受试者工作特征曲线下面积，$\mathrm{Precision}$ 为工作点上的精确率，$\mathrm{FPR}$ 为误报率。五项指标分别覆盖工作点的检出平衡、少数类排序能力、晚段排序能力、检出纯度与误报代价。指标取舍有两处，健康窗口在测试段占绝大多数，准确率会被高值掩盖、难以区分方法之间的优劣，故以 PR-AUC 与工作点精确率代替；漏报率与召回率完全共线，一并舍去，避免指标冗余对选择结果的偏置。
+其中 $\mathrm{F1}$ 为精确率与召回率的调和均值，$\text{PR-AUC}$ 为全段精确率—召回率曲线下面积，$\mathrm{AUC}_\mathrm{late}$ 为晚段受试者工作特征曲线下面积，$\mathrm{Precision}$ 为工作点上的精确率，$\mathrm{FPR}$ 为误报率。五项指标分别覆盖工作点的检出平衡、少数类排序能力、晚段排序能力、检出纯度与误报代价。指标取舍有两处，健康窗口在测试段占绝大多数，准确率会被高值掩盖、难以区分方法之间的优劣，故以 PR-AUC 与工作点精确率代替；漏报率与召回率完全共线，一并舍去，避免指标冗余对选择结果的偏置。
 
-聚合方式与阈值分位采用先验固定规则，聚合取通道维最大值，阈值取验证集健康分数的 $P_{99}$，两者在评测前确定，不在测试数据上做任何选择，全部方法在同一条件下比较。
+主实验的聚合方式与阈值分位采用先验固定规则，聚合取各通道时间均值的最大值，阈值取验证集健康分数的 $P_{99}$，两者在评测前确定，不在测试数据上做任何选择。跨数据集补充实验另按各节明示的固定协议评价，不与主实验的不同阈值结果混作同一工作点。
 
 为何不取更高或更低的分位，可从估计精度与判据代价两方面解释。验证集健康窗口为 427 个，$P_{99}$ 对应约四个窗口越过，再往极端取 $P_{99.9}$ 时超额样本不足一个，分位已无法由数据给出；估算所依据的样本越少，分位的抽样方差越大，追求更极端的分位只会把标定误差带入阈值。反之，取 $P_{95}$ 或更低则容差过宽，早期退化窗口更易被掩盖。$P_{99}$ 位于估计稳定性与判据敏感性的折中点，这是本文数据规模下的取值依据。
 
@@ -1200,59 +1199,23 @@ s_{\mathrm{max}} = \max_{i} \left( \frac{1}{W} \sum_{t} s_{t,i} \right)
 
 单窗口越线即判异常会产生大量瞬时误报，框架采用连续 $k$ 窗越线确认机制，当连续 $k$ 个窗口的异常分数均超过阈值时，判定异常发生，记录首个越线窗口的时刻作为告警时刻。$k$ 的取值在 1、3、5 中考察，$k$ 越大误报抑制越强、告警越滞后。检测延迟以告警时刻相对退化起点的时间差表示，若告警早于退化起点，该差值为负，其绝对值即提前量。在最终配置下四台测试机组均产生了告警，但跨机组共用阈值时告警落在健康段而非退化段。$k$ 的取值需要在误报抑制与告警时点之间权衡。
 
-连续确认的作用可用简单的概率模型刻画。若各窗口的越线事件相互独立、单窗误报率为 $p$，则连续 $k$ 窗全部越线的概率为 $p^{k}$，以 $p = 0.01$ 计，$k = 3$ 时为 $10^{-6}$，$k = 5$ 时为 $10^{-10}$，误报几乎被完全消除。
+若将各窗口的越线事件近似视为相互独立、单窗误报率为 $p$，则连续 $k$ 窗全部越线的概率为 $p^{k}$。这一模型只能说明连续确认具有抑制孤立越线的潜力，不能直接用于估计本文相关窗口的实际误报率。
 
-窗口虽按步长 60 无重叠，同一退化过程在相邻窗口上的分数却高度相关，健康段的波动同样具有短期相关性，样本独立这一前提在实际数据中站不住。$k$ 增大带来的误报下降因此远小于幂次预测所预期的水平，它真正起的作用更接近要求异常在时间上持续存在。实测数据提供了间接证据，$k$ 由 1 增至 5 时，表~\ref{tab:detection-latency} 的平均首告警时点由寿命起点的 148589 步前移至 123884 步，变动约 17\%；若 $k$ 只是在滤除独立抖动，首告警时点不应发生如此系统的移动。
+窗口虽按步长 60 无重叠，同一退化过程在相邻窗口上的分数仍具有时间相关性，健康段波动也可能呈现短期相关，因此独立同分布假设并不适用于直接估计误报率。$k$ 增大带来的误报下降不能用幂次模型简单预测，其主要作用更接近要求异常在时间上持续存在。实测数据提供了间接证据，$k$ 由 1 增至 5 时，表~\ref{tab:detection-latency} 的平均首告警时点由寿命起点的 148589 步前移至 123884 步，变动约 17\%；若 $k$ 只是在滤除独立抖动，首告警时点不应发生如此系统的移动。
 
-由此，$k$ 的工程含义在于设定确认时长，而非压缩误报率。$k$ 越大，要求退化信号持续越久，告警越可靠也越滞后。这一理解使 $k$ 的选择可以脱离统计假设，直接按运维对漏报与误报的相对代价确定。
+由此，$k$ 的工程含义主要在于设定确认时长，而非按幂次压缩误报率。$k$ 越大，要求异常信号持续越久，告警确认更充分，但响应也可能更滞后。其取值应结合运维对漏报与误报的相对代价确定。
 
-\section{框架有效性验证}
+\section{设计验证与评价边界}
 
-\subsection{验证配置与评估口径}
+本章实验用于检验框架设计是否回应了前述失效模式，而非替代第 5 章的完整性能评价。验证采用 Chronos-2 预训练编码器与变分重构检测头，编码器学习率为 $10^{-3}$、检测头学习率为 $5\times10^{-3}$，训练 300 轮。测试使用 11、14、15、20 号机组的全段数据，阈值取验证集健康分数的 $P_{99}$，五项综合得分按式~\eqref{eq:composite-score} 计算。
 
-框架验证采用前述数据集与决策协议。骨干为 Chronos-2 预训练编码器，检测头构造变分隐空间并采用 MAE 重构损失，编码器学习率 $10^{-3}$、检测头学习率 $5 \times 10^{-3}$，训练 300 个 epoch。测试机组为 $[11, 14, 15, 20]$ 四台机组的全段数据，阈值取验证集健康分数的 $P_{99}$，连续确认窗口数 $k=3$，综合得分按公式~\ref{eq:composite-score} 计算。
+任务适配对照表明，预训练权重能够保留部分可用先验，但固定编码器仍限制了表征对燃机数据分布和重构目标的适配；输入改造对照表明，保留实例归一化会显著削弱退化水平信息，恒等归一化与全局标准化能够使该信息进入编码器；变分消融则显示，变分组件在主配置下带来小幅均值增益，但其作用小于输入改造与工况条件化，且在训练 50 轮、使用 5000 个窗口的设置下未形成稳定增益。上述结果共同支撑本章的设计选择，但不构成对全部组件贡献的独立排序。
 
-\subsection{整体性能与稳定性}
-
-框架在测试机组上的整体性能与多种子稳定性由表~\ref{tab:overall-perf} 给出。表中综合得分与两项排序指标刻画退化信号与健康窗口的分离程度，$F_1$ 刻画固定阈值下精确率与召回的平衡，误报率刻画健康窗口被误判为异常的比例，五项指标均在五个随机种子的同一配置下统计。
-
-\begin{table}[H]
-    \centering
-    \caption{Chronos-FRD 框架整体检测性能（测试机组 $[11,14,15,20]$，5 个随机种子，max 聚合与验证集 $P_{99}$ 固定）}
-    \label{tab:overall-perf}
-    \begin{tabularx}{\textwidth}{CC}
-        \toprule
-        指标 & 5 种子 \\
-        \midrule
-        综合得分 & 0.9221$\pm$0.0083 \\
-        PR-AUC & 0.941 \\
-        AUC(late) & 0.983 \\
-        $F_1$ & 0.757--0.890 \\
-        误报率 & 7.2\%--13.0\% \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-主配置综合得分 0.9221、标准差 0.0083，95\% 置信区间为 $[0.9118, 0.9324]$；单种子最低 0.9087、最高 0.9316，极差 0.0229。PR-AUC 为 0.941、AUC(late) 为 0.983，表明退化信号能被稳定地排在正常窗口之前。$F_1$ 落在 0.757 至 0.890 之间、误报率落在 7.2\% 至 13.0\% 之间，排序能力在五个种子上几乎不动，工作点的精确率与召回平衡则随初始化有可见起伏，这也是表中后两项报区间而非均值的原因。五个种子的综合得分见图~\ref{fig:seed-stability}。
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=13.5cm]{figures/fig-seed-stability.pdf}
-  \caption{五个随机种子的综合得分（横轴为运行序号，点线为均值 0.9221，阴影带为 $\pm$1 标准差 0.0083；纵轴自 0.897 起以显示种子间波动，绝对差异见数值标注）}
-  \label{fig:seed-stability}
-\end{figure}
-
-\subsection{组件设计与框架整体的一致性}
-
-整体性能与组件分析相互印证。仅完成输入侧改造、未引入工况条件化与变分正则时，确定性重构的 AUC(late) 约为 0.84，主配置为 0.983，已高于该水平。各组件缺失均导致得分下降，但单跑对照的幅度对训练预算敏感，组件必要性的判断以四臂配对对照为准。
-
-过拟合维度是组合一致性的另一环。五个种子综合得分的极差为 0.0229、标准差 0.0083，种子间差异未超出报告精度，说明得分对随机初始化不敏感；留出机组实验未形成多种子记录，故不作为稳定性证据。
-
-组件验证回答各组件是否按设计工作，本节回答组合之后整体是否成立。横向对比、消融排序与跨数据集泛化在第 5 章给出，以刻画 Chronos-FRD 的能力边界与适用条件。
+完整的基线对比、组件消融、预训练权重与范式对照、跨数据集验证以及检测延迟分析见第 5 章。第 5 章将进一步区分不同训练设置、种子收敛情况和阈值协议，避免把本章的诊断性结果直接等同于方法的普遍性能结论。
 
 \section{本章小结}
 
-本章给出 Chronos-FRD 的输入侧与重构侧设计，以全局统计和恒等映射保留退化水平信息，以变分隐空间和弱 KL 正则构造重构判据，再以高百分位阈值与连续越线机制转化为检测结果。预训练编码器负责提供时序表征，重构头负责形成正常基准，异常分数由重构误差聚合得到。该结构直接对应预训练先验失效、水平信息丢失和确定性重构过拟合三类问题。
+本章围绕预训练时序基础模型直接迁移中的失效模式，提出 Chronos-FRD 检测框架。框架以全局统计标准化和恒等归一化保留退化水平信息，以全解冻微调完成任务适配，以变分隐空间和弱 KL 正则构造重构判据，再通过高百分位阈值与连续越线机制形成告警。设计验证表明，输入改造、任务适配与变分重构分别回应了水平信息丢失、冻结表征受限和确定性重构过拟合问题；完整性能评价与跨数据集边界分析由后续章节展开。
 \chapter{多工况条件下的重构基准建模方法研究}
 \chaptermark{多工况条件下的重构基准建模方法研究}
 
@@ -1276,11 +1239,11 @@ s_{\mathrm{max}} = \max_{i} \left( \frac{1}{W} \sum_{t} s_{t,i} \right)
 
 统一基准的失效在误报与漏报两侧同时出现，方向恰好相反。模型在训练数据占比高、量测水平接近的主工况上重构误差小，在占比低、量测水平偏离主工况的工况上重构误差系统性偏大，健康窗口在偏离工况下会越线触发误报。若为容纳全部工况的健康分布而放宽阈值，早期退化信号在工况偏移的背景下被稀释，退化窗口与健康窗口的分数差异缩小，漏报率转而上升。两者相互牵制，统一基准的检测性能在阈值空间上不存在可用的折中区域。
 
-这一失效机理与水平盲区问题不同。水平盲区是归一化抹除信号造成的结构性缺陷，统一基准失效是训练数据分布与推理数据分布不一致造成的基准漂移。前者通过输入侧改造解决，后者需要把工况作为显式条件引入重构过程，这正是本章方案的核心。
+这一失效机理与水平信息丢失不同。水平信息丢失源于归一化对窗口间水平差异的压缩，统一基准失效则源于训练数据分布与推理数据分布不一致造成的基准漂移。前者通过输入侧改造解决，后者需要把工况作为显式条件引入重构过程，这正是本章方案的核心。
 
 \subsection{工况条件化重构的需求}
 
-由上述分析，多工况检测的关键在于让重构基准随工况变化，而不是寻求一个覆盖全部工况的统一基准。实现这一目标需要回答三个问题，工况信息以何种形式进入模型，即工况变量的表示方式；工况信息作用于重构流程的哪个环节，即条件化的作用位置；条件化参数如何与主模型联合学习，即优化方式。
+由上述分析，多工况检测的关键在于让重构基准随工况变化，而不是寻求一个覆盖全部工况的统一基准。实现这一目标需要回答三个问题：工况变量以何种形式进入模型，条件化作用于重构流程的哪个环节，以及条件化参数如何与主模型联合学习。
 把可能的实现方式按基准组织方式归类，可得到表~\ref{tab:baseline-org} 中的三条路线。
 
 \begin{table}[H]
@@ -1298,11 +1261,13 @@ s_{\mathrm{max}} = \max_{i} \left( \frac{1}{W} \sum_{t} s_{t,i} \right)
     \end{tabularx}
 \end{table}
 
-三条路线的差别集中在两处。参数与样本的匹配是第一处，分段独立模型在段内样本量有限时难以支撑复杂模型，机组数量通常也不足以让每个工况都拿到上千条健康窗口；隐空间调制把工况差异压成数百个调制参数，共享的骨干与检测头仍由全部样本训练，样本利用效率更高。过渡工况的处理是第二处，真实运行中工况连续变化，分段路线必须决定边界样本归属，归错就会把健康窗口判成异常；连续调制不需要离散划分，工况向量在操作空间内插值即可得到对应的基准搬移。本文选第三条路线，依据正在于此。
+三条路线的差别集中在两处。参数与样本的匹配是第一处，分段独立模型在段内样本量有限时难以支撑复杂模型，机组数量通常也不足以让每个工况都拿到上千条健康窗口；隐空间调制把工况差异压成数百个调制参数，共享的编码器与检测头仍由全部样本训练，样本利用效率更高。过渡工况的处理是第二处，真实运行中工况连续变化，分段路线必须决定边界样本归属，归错就会把健康窗口判成异常；连续调制不需要离散划分，工况向量在操作空间内插值即可得到对应的基准搬移。本文选第三条路线，依据正在于此。
 
 重构基准要随工况变化，工况变量经线性映射生成缩放与平移参数，作用于隐空间表征，不同工况因此对应不同的重构基准；条件化参数与编码器、检测头在同一优化目标下联合训练。特征线性调制（FiLM）落实的正是这一思路，它要同时处理工况信息的进入形式、在重构流程中的作用环节，以及与原模型的联合学习方式。
 
-本节的分析确立一个判断，多工况问题不能还原为阈值问题。阈值只能在误报与漏报之间移动工作点；工况引起的基准漂移成族、系统性地出现，必须在基准层面处理。本章方案的形态由此确定，以条件化重构为核心，而非以自适应阈值为核心。工况自适应阈值的对照实验显示，分簇标定未获增益，反而在簇边界引入额外损失。
+本节的分析表明，多工况问题不能简单还原为阈值问题。阈值只能在误报与漏报之间移动工作点，而工况引起的基准漂移具有系统性，需要在基准层面处理。因此，本章以条件化重构为核心，而非以自适应阈值为核心；分簇标定的对照实验也未获增益，反而在簇边界引入了额外损失。
+
+窗内工况的聚合方式也会影响条件表达。FD002 与 FD004 的五种子对照显示，频率向量 G5 相对窗均值 G1 的增益分别为 0.059 与 0.042，逐时刻条件化则分别下降 0.137 与 0.188。该结果说明，条件表示的构造需要与工况变化频率相匹配，窗级均值并非在所有数据结构下都充分。
 
 \section{工况嵌入与特征线性调制}
 
@@ -1343,9 +1308,9 @@ z' = z \odot (1 + \gamma) + \delta
 
 \subsection{调制作用于隐空间的设计依据}
 
-工况调制选择作用在变分隐空间而非输入侧或骨干表征，有三点考虑。隐空间维度远低于表征维度，调制网络仅引入约 $O(L)$ 规模的参数，不显著增加模型容量；工况信息经由调制网络直接作用于重构基准，不进入时序编码器的上下文，避免工况变量污染时间序列的表征学习，编码器仍然只负责刻画传感通道的动态模式；调制作用在重参数化之后的隐变量上，与变分正则解耦，工况条件化不改变隐空间的先验约束。
+工况调制选择作用在变分隐空间而非输入侧或编码器表征，有三点考虑。隐空间维度远低于表征维度，调制网络仅引入约 $O(L)$ 规模的参数，不显著增加模型容量；工况信息经由调制网络直接作用于重构基准，不进入时序编码器的上下文，避免工况变量污染时间序列的表征学习，编码器仍然只负责刻画传感通道的动态模式；调制作用在重参数化之后的隐变量上，与变分正则解耦，工况条件化不改变隐空间的先验约束。
 
-调制参数 $\gamma$、$\delta$ 与编码器、检测头的其他参数在同一目标下联合优化。本节确立工况向量到调制参数的映射形式，调制网络新增的参数规模为 $10L$，其中 $W_\gamma$ 与 $W_\delta$ 各 $4L$，两个偏置各 $L$，$L=64$ 时为 640，与隐空间维度同阶，不改变骨干的编码逻辑，并说明调制放置在隐空间而非输入侧的原因，即参数开销小、不污染时序表征学习、与变分正则解耦。二者共同保证条件化是轻量且可解释的，每一次缩放与平移都对应工况空间中的一点，重构基准因而成为工况的连续函数，而不是离散工况的记忆表。
+调制参数 $\gamma$、$\delta$ 与编码器、检测头的其他参数在同一目标下联合优化。本节确立工况向量到调制参数的映射形式，调制网络新增的参数规模为 $10L$，其中 $W_\gamma$ 与 $W_\delta$ 各 $4L$，两个偏置各 $L$，$L=64$ 时为 640，与隐空间维度同阶，不改变编码器的编码逻辑，并说明调制放置在隐空间而非输入侧的原因，即参数开销小、不污染时序表征学习、与变分正则解耦。二者共同保证条件化是轻量且可解释的，每一次缩放与平移都对应工况空间中的一点，重构基准因而成为工况的连续函数，而不是离散工况的记忆表。
 
 \section{条件化重构的联合优化}
 
@@ -1368,7 +1333,7 @@ z' = z \odot (1 + \gamma) + \delta
 
 联合优化要求工况向量与传感窗口在时间上严格对应。训练数据以样本为单位组织，每条样本含某一时刻的传感窗口及其对应的工况向量，两者在同一数据循环中一并生成。
 
-配对一致性对调制有效性的影响由对照实验给出，若在数据生成流程中传感数据与工况数据分别产生、两者的对应关系发生错位，晚段 AUC 由 0.98 量级降至 0.524，接近随机水平。FiLM 调制的有效性因此完全建立在工况与量测的同步对应之上。对应关系一旦被破坏，模型学到的调制映射失去物理意义，重构基准反而被错误地搬移。
+配对一致性是调制有效性的前提。若传感数据与工况数据的对应关系发生错位，调制网络接收的条件便不再对应当前窗口的健康基准，重构误差可能同时受到工况失配与状态变化的影响。因此，本文只将同步配对的工况向量用于 FiLM，不将未经核验的错位实验结果作为定量证据。
 
 配对一致性的要求同样约束推理阶段。检测时，工况变量必须与待检测窗口同步采集，即工况向量取自该窗口对应时刻的运行状态，而非历史时刻或事后补录。本文所用数据的工况变量可随量测同步记录，满足这一要求。
 
@@ -1379,33 +1344,33 @@ z' = z \odot (1 + \gamma) + \delta
 \subsection{与主模型优化的兼容性}
 
 联合训练在参数更新上有三项具体取舍，它们共同决定条件化能否稳定收敛。
-学习率分组。编码器沿用 $10^{-3}$，检测头与调制网络采用 $5\times10^{-3}$。前者用于微调预训练先验，步长过大会破坏已有的表征结构，$5\times10^{-3}$ 的对照实验即出现崩溃；后者用于学习重构映射与调制参数，步长过小则 300 轮预算内难以收敛。两组学习率相差五倍，本质上是预训练与随机初始化两种参数状态对应的两种优化需求。不采用分阶段训练。常见做法是先冻结骨干、训练检测头，再解冻联合微调。本文未采用，原因是零初始化的调制网络已提供了渐进式的起点，训练初期 $\gamma=\delta=0$，调制退化为恒等变换，重构网络先学习与工况无关的通用基准；随着训练推进，调制参数逐步分化出各工况的修正量。这一方式与分阶段训练的作用相似，却不占用额外的训练轮数。预热实验也表明，人为压缩初期的学习率并未带来收益。不对调制参数施加额外正则。调制网络仅 640 个参数，相对骨干可忽略，单独加正则的边际收益很低；更关键的是，对 $\gamma$ 施加强正则会把它压向零，等价于削弱条件化，与组件目的相反。需要约束的是隐空间，不是调制参数，这一职责由 KL 项承担。
+学习率分组。编码器沿用 $10^{-3}$，检测头与调制网络采用 $5\times10^{-3}$。前者用于微调预训练先验，步长过大会破坏已有的表征结构，$5\times10^{-3}$ 的对照实验即出现崩溃；后者用于学习重构映射与调制参数，步长过小则 300 轮预算内难以收敛。两组学习率相差五倍，本质上是预训练与随机初始化两种参数状态对应的两种优化需求。不采用分阶段训练。常见做法是先冻结编码器、训练检测头，再解冻联合微调。本文未采用，原因是零初始化的调制网络已提供了渐进式的起点，训练初期 $\gamma=\delta=0$，调制退化为恒等变换，重构网络先学习与工况无关的通用基准；随着训练推进，调制参数逐步分化出各工况的修正量。这一方式与分阶段训练的作用相似，却不占用额外的训练轮数。预热实验也表明，人为压缩初期的学习率并未带来收益。不对调制参数施加额外正则。调制网络仅 640 个参数，相对编码器可忽略，单独加正则的边际收益很低；更关键的是，对 $\gamma$ 施加强正则会把它压向零，等价于削弱条件化，与组件目的相反。需要约束的是隐空间，不是调制参数，这一职责由 KL 项承担。
 
 上述取舍遵循同一原则，即正则与调度应作用于需要约束的参数，而非均匀施加于全部参数。部分配置改动之所以反而变差，原因在于约束被加到了本已充分受限的位置。
 
 \section{条件化方式与模型容量的关系分析}
 
-前文采用的缩放与平移并行调制并非唯一选择。本节通过对照实验分析调制方式与条件信息表达的关系，说明乘法支路的必要性，并从模型容量的角度解释条件化收益的来源。
+前文采用的缩放与平移并行调制并非唯一选择。本节从结构表达与已核验消融结果分析调制方式，说明缩放与平移支路的作用，并讨论条件化收益与参数开销的关系。
 
 \subsection{调制方式与条件信息的表达}
 
-工况条件化可以采取两种基本形式，加法式调制只引入平移支路，$z' = z + \delta(c)$，以工况相关的偏移调整重构基准的水平；乘法式调制同时引入缩放与平移支路，$z' = z \odot (1+\gamma(c)) + \delta(c)$，在水平调整之外还提供尺度调整。
+工况条件化可以采取两种基本形式。加法式调制只引入平移支路，即 $z' = z + \delta(c)$，以工况相关的偏移调整重构基准的水平；乘法式调制同时引入缩放与平移支路，即 $z' = z \odot (1+\gamma(c)) + \delta(c)$，在水平调整之外还提供尺度调整。
 
-两种形式表达条件信息的能力不同。量测信号随工况变化的不只是均值水平，不同工况下各通道的波动幅度、信号动态范围亦不相同。加法式调制只能搬移基准的均值，无法适配基准的尺度；乘法式调制的缩放支路恰好补足这一维度的表达。从信息论角度看，乘法式调制将工况条件刻画为仿射变换的全部两个自由度，而加法式调制只使用了平移自由度。
+两种形式表达条件信息的能力不同。量测信号随工况变化的不只是均值水平，不同工况下各通道的波动幅度、信号动态范围亦不相同。加法式调制只能搬移基准的均值，无法适配基准的尺度，乘法式调制的缩放支路恰好补足这一维度的表达。换言之，乘法式调制同时利用仿射变换的缩放与平移自由度，而加法式调制只使用平移自由度。
 
-\subsection{加法式调制的实证失效}
+\subsection{加法式调制的表达限制与证据边界}
 
-加法式调制的不足由对照实验直接给出，将 FiLM 的乘法支路去除、仅保留平移支路，综合得分降至 0.833，明显低于乘法式的完整配置。这一结果与理论分析一致，燃机工况切换同时改变量测的均值与波动范围，仅调整水平无法使重构基准对齐工况相关的分布形态，残留的尺度失配继续造成健康窗口的误报与退化窗口的漏检。
+仅保留平移支路时，模型只能通过 $\delta(c)$ 调整隐变量的位置，不能显式调节其尺度。本章实验采用缩放与平移并行调制，使工况相关的水平与尺度变化均有对应的表达通道。当前可核验归档尚不足以给出两种支路配置的统一多种子定量排序，因此本文不将某一历史单次得分作为加法式调制普遍失效的证据，具体贡献仍以完整配置与完全去除调制的配对对照评价。
 
-乘法支路的必要性还可以从另一角度理解。若工况只影响均值而不影响方差，加法式调制在理论上足够；实际数据中工况变化与波动形态强相关，缩放支路成为调制有效的必要组件。这也说明调制形式的选取应由数据特性驱动，而不是由实现复杂度驱动。
+若工况只影响均值而不影响方差，加法式调制在理论上足够；本文将缩放支路用于表达可能随工况变化的尺度差异，与完整 FiLM 的消融结果相互印证。该结构选择的依据是数据特性与实测整体增益，而不是单独依据两个支路的历史结果。
 
 \subsection{调制容量与模型容量的解耦}
 
-条件化的容量开销很小。调制网络是单个线性层，将四维工况映射为 $L$ 维缩放参数与平移参数，总计 $10L$ 个参数，$L=64$ 时为 640 个，相对骨干约一亿参数的规模可以忽略。条件化对性能的贡献则由四臂对照给出，在同一全量配置下把工况条件化换成不处理，综合得分差距 0.0445，五种子配对检验显著。
+条件化的容量开销很小。调制网络是单个线性层，将四维工况映射为 $L$ 维缩放参数与平移参数，总计 $10L$ 个参数，$L=64$ 时为 640 个，相对编码器约一亿参数的规模可以忽略。条件化对性能的贡献则由四臂对照给出，在同一全量配置下把工况条件化换成不处理，综合得分差距 0.0445，五种子配对检验显著。
 
-对比之下，工况条件化的收益来源于结构先验，与容量无关。调制网络把工况与重构基准的搬移显式绑定，让基准漂移这一物理规律写进网络结构；若将同等容量摊入主干由其自由学习，模型要从海量数据中自行发现该规律，且难以保证在工况空间上泛化。调制结构与容量解耦，条件化便以极小的参数开销换来了性能提升。
+调制网络把工况与重构基准的调整显式绑定，以少量参数提供条件通路。在本章实验设置下，该通路与 0.0445 的均值增益相伴，说明其性能收益并非简单由参数数量决定；但未设置等容量自由学习对照，不能进一步断言结构先验与容量在所有情形下完全解耦。
 
-两组对照给出两条结论。调制方式上乘法式优于加法式，原因是工况变化改变的不止均值，各通道的波动尺度也随之变动，仿射变换的两个自由度缺一不可；仅保留平移支路时综合得分降至 0.833。容量关系上，条件化的收益来自结构先验，与参数规模无关，640 个调制网络参数换来 0.0445 的提升，若将同等容量摊入主干由其自由学习，则难以在工况空间上稳定泛化。
+从结构设计看，仿射调制分别提供水平与尺度两个调节自由度，较平移调制更适合表达工况相关的分布变化；但两种支路的独立定量贡献仍需同协议对照确认。容量关系上，完整 FiLM 相对完全去除调制取得 0.0445 的均值增益，而调制网络仅含 640 个参数，说明在本文配置下，显式条件通路与性能改善相伴。该结果不等同于证明结构先验与参数量在一般任务中必然无关。
 
 两条结论指向同一方法学判断，在多工况检测中，把物理规律写进网络结构，比单纯增加模型容量更有效。判据层改进未获增益的结果也支持这一判断，即在决策层增加复杂度无法弥补结构层面的缺失。
 
@@ -1413,13 +1378,13 @@ z' = z \odot (1 + \gamma) + \delta
 
 工况条件化的设计从形式、优化与容量三个角度给出，并在多工况评测协议下验证其有效性，给出移除工况调制后的性能损失、调制参数对工况变化的响应，以及条件化引入后的稳定性与泛化。
 
-多工况评测协议与主配置 C0 一致，测试机组为 11、14、15、20，阈值由训练机组健康段划分出的验证集标定，指标为综合得分、$F_1$ 与 AUC(late)。这里意在相对比较，观察同一协议下移除组件带来的变化。组件级验证回答该组件是否必要，系统级评测回答整体处于什么水平。
+多工况评测沿用第~3~章的诊断实验设置，测试机组为 11、14、15、20，阈值由训练机组健康段划分出的验证集标定，指标为综合得分、$F_1$ 与 AUC(late)。这里意在相对比较，观察同一协议下移除组件带来的变化。组件级验证回答该组件是否必要，系统级评测回答整体处于什么水平。
 
 \subsection{去除工况调制的性能损失}
 
-在同一多工况评测协议下，将主配置中的工况调制整套替换为不处理，其余配置不变，综合得分由 0.9221 降至 0.8776，差距 0.0445。五个种子做配对检验得 $t = 8.651$、$p = 0.001$，按 Holm 方法校正三项同族检验后仍为 $p = 0.003$；该差距约为种子标准差 0.0083 的五倍。
+在同一多工况评测协议下，将完整配置中的工况调制整套替换为不处理，其余配置不变，综合得分由 0.9221 降至 0.8776，差距 0.0445。五个种子做配对检验得 $t = 8.651$、$p = 0.001$，按 Holm 方法校正三项同族检验后仍为 $p = 0.003$；该差距约为种子标准差 0.0083 的五倍。
 
-这一结果与调制方式的对照相互印证，整套移除工况调制的损失为 0.0445，仅保留平移支路时得分降至 0.833。两组对照的批次与口径不同，数值不直接比大小，但共同表明调制模块的水平与尺度搬移缺一不可。工况条件化与前文的输入改造等组件一样，属于框架的必要组成部分。
+整套移除工况调制造成 0.0445 的均值损失，表明完整调制通路在本文配置中具有可测贡献。水平与尺度两个支路为表达工况相关变化提供了结构基础，其独立贡献不作超出归档证据的拆分。工况条件化与前文的输入改造等组件一样，需要通过对应消融评价其作用。
 
 \subsection{调制参数的工况响应}
 
@@ -1429,12 +1394,12 @@ z' = z \odot (1 + \gamma) + \delta
 
 \subsection{稳定性与泛化}
 
-条件化保持了检测稳定性，5 个随机种子的综合得分均值为 0.9221、标准差 0.0083，与不处理工况时的标准差 0.0047 同量级，说明增益来自结构适配而非稳定性下降。
+五种子的综合得分均值为 0.9221、标准差为 0.0083，不处理工况时均值标准差为 0.0047，两者均处于较小的波动量级，说明条件化增益未伴随明显的种子间波动放大。该结果仅反映本文五次运行的稳定性，不用于排除其他形式的过拟合。
 
-稳定性的来源是条件化的结构约束。调制网络参数量小、自由度低，容量不足以记忆单个样本或单台机组的工况细节，只能学习工况层面的统计规律；零初始化的启动方式则保证了训练早期先建立通用基准，工况分化在稳定收敛之后逐步形成。结构约束与优化约束合在一处，多工况适配能力与检测稳定性得以同时成立。
+条件化的结构约束有助于控制优化波动。调制网络参数量较小，主要用于学习工况层面的统计规律；零初始化则使训练早期先建立通用基准，再逐步形成工况差异。结构约束与初始化共同作用，为兼顾多工况适配与检测稳定性提供了条件，但不排除其他来源的过拟合。
 
-验证结果表明，工况条件化是多工况检测的必要组件。四臂对照给出两段增益。相对完全不处理的 0.8776，主配置提高 0.0445，配对 $p = 0.001$；相对相似参数归一化这一物理域做法，该方法以温度比、压力比对转速、流量、压力、温度做无量纲化，文中符号仅在本段使用；其对照为 0.9107，主配置为 0.9221，高出 0.0114，配对 $p = 0.094$、效应量 $d_z = 1.09$，五个种子中四个高于对照。前者为显著收益，后者方向一致但未达显著水平。相似参数归一化需要 ISO 修正曲线才能用于工程，本文的 640 参数条件化直接从运行数据学得，其价值在于不依赖厂家修正曲线。分箱去均值对照仅为 0.6581，去均值破坏了分数尺度，验证集标定的 $P_{99}$ 在测试段对应全额越线，误报率为 1.0，阈值机制失效。简单工况统计量不能替代条件化。条件化在提升适配能力的同时未引入过拟合。
-组件的作用由移除后的损失大小、调制参数的工况响应以及是否引入过拟合风险三方面共同确认。
+验证结果表明，工况条件化是多工况检测的必要组件。四臂对照给出两段增益。相对完全不处理的 0.8776，主配置提高 0.0445，配对 $p = 0.001$；相对相似参数归一化这一物理域做法，该方法以温度比、压力比对转速、流量、压力、温度做无量纲化，文中符号仅在本段使用；其对照为 0.9107，主配置为 0.9221，高出 0.0114，配对 $p = 0.094$、效应量 $d_z = 1.09$，五个种子中四个高于对照。前者为显著收益，后者方向一致但未达显著水平。相似参数归一化需要 ISO 修正曲线才能用于工程，本文的 640 参数条件化直接从运行数据学得，其价值在于不依赖厂家修正曲线。分箱去均值对照仅为 0.6581，去均值破坏了分数尺度，验证集标定的 $P_{99}$ 在测试段对应全额越线，误报率为 1.0，阈值机制失效。简单工况统计量不能替代条件化。五种子结果未显示条件化放大得分波动，但其长期部署与其他数据条件下的过拟合风险仍需单独检验。
+组件的作用由移除后的性能变化、调制参数的工况响应与五种子波动共同评价。五种子 VUS-PR 的结果为完整 FiLM 0.9422、相似参数修正 0.9299、不处理工况 0.9033、分箱去均值 0.8824。该结果与综合分排序一致，为条件化结论提供了窗口容积指标下的补充证据。
 
 \section{本章小结}
 
@@ -1446,11 +1411,11 @@ z' = z \odot (1 + \gamma) + \delta
 
 \section{实验设计与评测协议}
 
-本章给出 Chronos-FRD 的系统实验验证，与典型检测方法的对比、组件消融、预训练范式的影响、跨数据集泛化、检测延迟与能力边界。各实验采用统一的评测协议与数据划分。
+本章给出 Chronos-FRD 的系统实验验证，与典型检测方法的对比、组件消融、预训练范式的影响、跨数据集泛化、检测延迟与能力边界。各实验按其任务采用固定评测协议与数据划分，不针对测试集调整。
 
 \subsection{评测指标与综合得分}
 
-检测性能按统一协议评测。逐元素重构误差经最大池化得到窗口分数，与验证集阈值比较后逐窗判定异常；指标取 PR-AUC 与晚段 AUC、$F_1$、精确率与误报率，综合得分为五项等权合成。各对比方法的分数都用同一协议计算，阈值取自验证集健康段，不需要异常标注。
+检测性能按统一协议评测。先计算各通道逐元素重构误差的窗口内时间均值，再取通道最大值形成窗口分数，并与验证集阈值比较后逐窗判定异常。评价指标包括 PR-AUC、晚段 AUC、$F_1$、精确率与误报率；计算五项综合得分时，误报率以 $1-\mathrm{FPR}$ 形式计入。各对比方法的分数都用同一协议计算，阈值取自验证集健康段，不需要异常标注。
 
 对需要设定内部参数的方法，近邻数、树数量、孤立森林污染率等均按验证集表现选取，测试集只在最终评测时使用一次。这一评测约定保证各方法的能力在统一的无异常标注约束下比较。
 
@@ -1458,13 +1423,13 @@ AUC 不依赖阈值位置，衡量分数对退化样本与健康样本的排序�
 
 AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样本一并计入，早期退化样本与健康段几乎不可分，这部分拉低了整体排序能力；晚段 AUC 只统计退化中后段，更接近工程上对检修前报出告警的需求。两者在本文配置下分别为 0.890 与 0.983，这一差距本身也包含信息，差距大，说明方法主要在退化晚段才建立分辨力；差距小，说明早期即有分辨力。告警时点的测试结果与此互为补充。
 
-综合得分取五项指标的等权合成，权重不做数据驱动的优化。理由在于，按测试集表现调权重，综合得分就会带上对测试集的过拟合，横向比较随之失去意义。等权合成放弃了对个别指标的强调，各方法因此能在同一把尺子下可比。消融实验中综合得分下降而 $F_1$ 上升这类方向不一致的现象，正是等权口径下需要如实报告的结果。
+五项综合得分取五项指标的等权合成，具体计算见式~\eqref{eq:composite-score}，权重不做数据驱动的优化。理由在于，按测试集表现调权重，综合得分就会带上对测试集的过拟合，横向比较随之失去意义。等权合成放弃了对个别指标的强调，各方法因此能在同一把尺子下可比。消融实验中综合得分下降而 $F_1$ 上升这类方向不一致的现象，正是等权口径下需要如实报告的结果。
 
 \subsection{数据划分与评测对象}
 
-实验数据以 N-CMAPSS 为主。训练机组为 2、5、10、16、18 五台，仅使用其循环数小于 3 的健康段样本，按 8:2 划分训练集与验证集；测试机组为 11、14、15、20 四台，使用全部运行段。训练得到 1715 个训练窗口与 427 个验证窗口。所有阈值与超参数只在训练集与验证集上确定，测试集与留出机组不参与任何选择过程。
+实验数据以 N-CMAPSS 为主，训练机组为 2、5、10、16、18 五台，仅使用其循环数小于 3 的健康段样本，按 8:2 划分训练集与验证集；测试机组为 11、14、15、20 四台，使用全部运行段。训练集与验证集分别包含 1715 和 427 个窗口，所有阈值与超参数只在训练集与验证集上确定，测试集与留出机组不参与任何选择过程。
 
-主评测对象为组合配置 C0，以 MAE 重构损失、检测头学习率 $5 \times 10^{-3}$，配合输入改造、变分正则与工况条件化组件；阈值采用最大分数下 $P_{99}$ 百分位。除非特别说明，本章后续对比均在该配置上展开。
+为与第~3~章的诊断性对照保持衔接，本文将统一的实验设置称为\textbf{主配置}：采用 MAE 重构损失、输入改造、变分正则与工况条件化，检测头学习率为 $5\times10^{-3}$，窗口分数取各通道时间均值的最大值，阈值取验证集健康分数的 $P_{99}$。完整超参数见表~\ref{tab:exp-config}，五项综合得分的定义见式~\eqref{eq:composite-score}。除非特别说明，本章后续对照均沿用该配置；不同实验仅补充其变更的设置、数据协议与随机种子数。
 
 \subsection{实现与计算配置}
 
@@ -1472,7 +1437,7 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
 
 \begin{table}[H]
     \centering
-    \caption{关键实验配置汇总（C0 主配置）}
+    \caption{主配置的关键实验参数}
     \label{tab:exp-config}
     \begin{tabularx}{\textwidth}{CCCC}
         \toprule
@@ -1481,7 +1446,7 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
         窗口长度 $W$ & 60 & 滑移步长 $S$ & 60 \\
         批大小 $B$ & 64 & 隐空间维度 $L$ & 64 \\
         KL 权重 $\beta$ & $10^{-3}$ & 权重衰减 & $10^{-3}$ \\
-        编码器学习率 & $10^{-3}$ & 检测头学习率 & $5 \times 10^{-3}$（C0） \\
+        编码器学习率 & $10^{-3}$ & 检测头学习率 & $5 \times 10^{-3}$ \\
         梯度裁剪 & 1.0 & 训练轮数 & 300 \\
         \bottomrule
     \end{tabularx}
@@ -1510,15 +1475,15 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
     \end{tabularx}
 \end{table}
 
-开销结构明显不对称，参数量的绝大部分集中在预训练编码器，训练与推理的成本也主要来自编码器前向；检测头仅约五十万参数，占总量不足百分之一，却承担变分建模、工况调制与重构输出三项职责。迁移成本由这一结构决定，更换检测头或调整隐空间维度只需重训轻量部分，编码器权重可以复用；更换骨干则需整体重训，耗时随骨干规模线性增长。
+开销结构明显不对称，参数量的绝大部分集中在预训练编码器，训练与推理的成本也主要来自编码器前向；检测头仅约五十万参数，占总量不足百分之一，却承担变分建模、工况调制与重构输出三项职责。迁移成本由这一结构决定，更换检测头或调整隐空间维度只需重训轻量部分，编码器权重可以复用；更换编码器则需整体重训，耗时随其规模线性增长。
 
-推理方面，单窗口耗时小于一秒，而窗口步长为 60 个时间步，在 1 Hz 采样下约一分钟，检测频率高于数据产生速率，满足在线监测要求。完整框架与消融均基于 5 个随机种子，综合得分以多种子统计给出。
+推理方面，单窗口耗时小于一秒，而窗口步长为 60 个时间步，在 1 Hz 采样下约一分钟，检测频率高于数据产生速率，满足在线监测要求。主配置及其明确标注的五种子对照采用 5 个随机种子，综合得分以多种子统计给出；低资源消融、跨数据集和部分扫描实验的种子数按相应表注单独报告。
 
-训练、验证与测试由统一脚本完成，随机种子显式设定，数据划分与阈值规则固化在配置中。5 个种子全部收敛，综合得分标准差 0.0083、极差 0.0229；初始化方式改变时得分未越出这一范围。配对检验以种子为重复单位，$n=5$；窗口不重叠仅保证单种子内样本独立，不增加重复数。
+训练、验证与测试由统一脚本完成，随机种子显式设定，数据划分与阈值规则固化在配置中。5 个种子全部收敛，综合得分标准差为 0.0083、极差为 0.0229，初始化方式改变时得分未越出这一范围。配对检验以随机种子为重复单位，$n=5$。无重叠窗口避免同一原始采样点重复出现，但不消除相邻窗口的时间相关性，也不增加独立重复数。
 
 \subsection{训练轮数与预热的饱和效应}
 
-在其余配置固定的条件下考察 300、400、500 轮三档，结果见表~\ref{tab:ep-saturation}。三档沿用同一 C0 配置、数据划分与工作点，只改变更新步数，表中同时列出各档相对 300 轮的得分变化与观察到的现象，以便判断性能在何处进入饱和、何处开始过拟合。
+在其余配置固定的条件下考察 300、400、500 轮三档，结果见表~\ref{tab:ep-saturation}。三档沿用同一 主配置、数据划分与工作点，只改变更新步数，表中同时列出各档相对 300 轮的得分变化与观察到的现象，以便判断性能在何处进入饱和、何处开始过拟合。
 
 \begin{table}[H]
     \centering
@@ -1534,7 +1499,7 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
         \bottomrule
     \end{tabularx}
     \par\smallskip
-    {\footnotesize 注：本组为轮数扫描组（训练预算与主配置不同），基准 0.901 与主配置 0.9221 口径不同，数值仅在本组内可比。500 轮的 0.833 属本轮数扫描组，与调制方式对照中的 0.833 不来自同一实验，不直接比较。}
+    {\footnotesize 注：本组为轮数扫描组，基准 0.901 与主配置的 0.9221 不属同一实验口径，数值仅在本组内可比。}
 \end{table}
 
 300 轮处在饱和区间的下沿，与 400 轮相差 0.003，落在种子波动范围内。400 轮的稳定性明显变差，同一配置在默认参数与单种子条件下曾跌至 0.648，这一轮数附近已进入不稳定区，小批量参数更新开始记忆训练集的健康模式。500 轮进入过拟合，综合得分降到 0.833，验证集健康分数分布右移抬高了阈值，召回率随之下降。轮数因此取饱和区间的下沿而非中位，兼顾性能与稳定性。
@@ -1559,7 +1524,7 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
 
 预热未生效，与调制网络的零初始化有关，FiLM 参数零初始使训练初期的调制退化为恒等变换，隐空间的初始状态本身就是稳定的通用基准，不存在需要预热抑制的早期震荡。在此基础上再压缩初期学习率，等于减少 300 轮预算内的有效更新步数，检测头未充分收敛。第~5.7~节的六类判据层改进同样未获增益，性质与此相同，稳定性问题已由结构设计解决，额外的训练技巧反而成为冗余。
 
-图~\ref{fig:training} 将两组曲线并列呈现。左侧的轮数曲线在 300 至 400 轮之间基本持平，500 轮时明显下落；右侧的预热曲线两档均低于无预热基准。就本框架而言，决定性能的是足够的更新步数，更保守的更新步长并不带来增益。
+图~\ref{fig:training} 将两组曲线并列呈现，左侧的轮数曲线在 300 至 400 轮之间基本持平，500 轮时明显下落；右侧的预热曲线两档均低于无预热基准。就本框架而言，足够的更新步数与性能饱和有关，更保守的更新步长并未带来增益。
 
 \begin{figure}[H]
   \centering
@@ -1571,7 +1536,7 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
 
 \subsection{关键超参数的敏感性}
 
-窗口长度、隐空间维度、KL 权重、学习率与权重衰减共同决定性能，单变量调整的结果见表~\ref{tab:hparam-sens}。该组基准为 0.892，表中数值用于组内的相对比较。
+窗口长度、隐空间维度、KL 权重、学习率与权重衰减共同影响模型性能，单变量调整的结果见表~\ref{tab:hparam-sens}。该组基准为 0.892，表中数值用于组内的相对比较。
 
 \begin{table}[H]
     \centering
@@ -1597,7 +1562,7 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
 
 窗口长度与编码器学习率小幅调整后分别是 0.883 与 0.878，两者都已接近局部最优，60 步窗口覆盖了退化漂移的主要时间尺度，再延长所得的信息增量会被工况内变异抵消，而 $10^{-3}$ 的微调学习率与 300 轮预算相匹配。全部单变量调整都没超过基准，与多变量组合负交互的观察一致；当前配置处在局部最优，继续调参的边际收益低于引入新特征或新结构。
 
-本章评测采用统一口径，以五项指标与综合得分为统一度量，以训练机组健康段构成训练集，以训练机组健康段划分出的验证集分数标定阈值，以四台测试机组全段作为测试集，主配置 C0 的超参数固定；所有对比方法共用同一划分、同一窗口化方式与同一阈值规则。
+本章评测采用统一口径，以五项指标与综合得分为统一度量。训练集来自训练机组健康段，阈值由同批健康段划分出的验证集分数标定，测试使用四台测试机组的全段数据，主配置的超参数保持固定；所有对比方法共用同一划分、同一窗口化方式与同一阈值规则。
 
 统一协议的意义在于排除三类常见的不公平，测试机组既不参与训练也不参与阈值标定，避免数据泄漏；所有方法使用同一分位阈值规则，避免阈值偏置；基线方法的内部参数按验证集表现选取，本文主配置与统一评测规则固定。传统方法比较三种版本，深度基线中 CNN-AE 以与本文一致的 300 轮全量预算复跑、其余三个深度基线沿用其原始设置并在表注注明，本文报告各自的最优结果，避免调参不对称。只有在这三项对齐之后，得分差异才能归因于方法本身而非实验设置。还需要说明，该协议下阈值相关指标建立在跨机组共用阈值的工作点上，这一口径的跨机组适用性在第~5.7~节单独检验，机组内自标定后的告警能力见该节。
 
@@ -1649,15 +1614,15 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
     {\footnotesize 注：本文与 CNN-AE 为 5 个随机种子的均值$\pm$标准差，其中 CNN-AE 为全量窗口、300 轮预算的公平复跑；MLP-AE、LSTM-AE 与 LSTM-VAE 为 3 个种子，采用 5000 个窗口、100 轮的设置；传统方法为单次运行。表内$\pm$值为总体口径标准差（除以 $n$），显著性检验按样本标准差计算，约为表内值的 1.12 倍。PR-AUC 由各方法的原始窗口分数计算；深度基线未保留该字段，故不报告。差值以本文均值 0.9221 为基准。}
 \end{table}
 
-本文方法综合得分 0.9221。传统组最优者为 LOF，得分 0.7809，PCA 次之，为 0.5900，其余六个落在 0.41 至 0.58 之间；深度组最优者为 CNN-AE，综合得分 0.8420。相对 LOF 高出 0.141，相对 CNN-AE 高出 0.0801。后者在五个种子对五个种子的独立双样本检验下 $t = 2.993$、$p = 0.0172$，Welch 校正后 $p = 0.0378$，三项同族检验经 Holm 校正后 $p = 0.0344$，差异仍显著。
+本文方法综合得分为 0.9221。传统组最优者为 LOF，得分 0.7809，PCA 次之为 0.5900，其余六个落在 0.41 至 0.58 之间；深度组最优者为 CNN-AE，综合得分为 0.8420。本文相对两者的增益分别为 0.141 与 0.0801。与 CNN-AE 的五个种子对五个种子的独立双样本检验得到 $t = 2.993$、$p = 0.0172$，Welch 校正后 $p = 0.0378$，三项同族检验经 Holm 校正后 $p = 0.0344$，差异仍显著。
 
 传统组内部的排序呈两段分布。LOF 与 PCA 借助健康样本的局部密度与主成分子空间，得分集中在 0.58 至 0.78；KNN、IQR、z-score、孤立森林、OCSVM 与 MAD 落在 0.41 至 0.58，其工作点上的 $F_1$ 多在 0.01 至 0.03 量级，阈值在这些方法上几乎无法把退化段与健康段分开。深度组中 CNN-AE 的 AUC 达 0.94，为五个种子均值，综合得分 0.8420$\pm$0.0529，其种子间标准差 0.0529 为全部方法中最大；MLP-AE、LSTM-AE 与 LSTM-VAE 的综合得分落在 0.44 至 0.51，序列结构并未带来增益。
 
-按基线类别汇总的最优者差距见表~\ref{tab:group-gap}。差距的量级本身携带信息，与传统组最优者的相对差距为 18.1\%，说明未做输入侧改造时判据形态的差异是结构性的；与深度重构模型最优者的相对差距为 9.5\%，已收窄但仍统计显著，其剩余差距一部分来自表征来源，一部分来自 CNN-AE 在 $P_{99}$ 工作点上的召回偏低，五个种子的召回分别为 0.18、0.45、0.32、0.25 与 0.55；与同为时序基座模型的 Moirai 差距约一成，可见在共享预训练表征的前提下，剩余差异主要来自范式与条件化设计，而非骨干规模。
+按基线类别汇总的最优者差距见表~\ref{tab:group-gap}。差距的量级本身携带信息，与传统组最优者的相对差距为 18.1\%，说明未做输入侧改造时判据形态的差异是结构性的；与深度重构模型最优者的相对差距为 9.5\%，已收窄但仍统计显著，其剩余差距一部分来自表征来源，一部分来自 CNN-AE 在 $P_{99}$ 工作点上的召回偏低，五个种子的召回分别为 0.18、0.45、0.32、0.25 与 0.55；既有素材中的 Moirai 观察值与本文主结果相差约一成，但该比较未统一最终训练协议，不能据此分离范式、条件化设计或编码器规模的影响。
 
 \begin{table}[H]
     \centering
-    \caption{三类基线的最优者与本文方法的差距}
+    \caption{两类同协议基线的最优者与本文方法的差距}
     \label{tab:group-gap}
     \begin{tabularx}{\textwidth}{CCCCC}
         \toprule
@@ -1665,17 +1630,16 @@ AUC 采用全段与晚段双口径。全段 AUC 把退化起始点前后的样�
         \midrule
         统计与距离方法 & LOF & 0.7809 & 0.141 & 18.1\% \\
         深度重构模型 & CNN-AE & 0.8420 & 0.080 & 9.5\% \\
-        时序基座模型 & Moirai & 0.829 & 0.093 & 11.2\% \\
         \bottomrule
     \end{tabularx}
     \par\smallskip
-    {\footnotesize 注：基座模型的对照沿用既有得分，其工作点与本表其余各行一致。}
+    {\footnotesize 注：本表仅比较具有明确同协议记录的基线。Moirai 等预训练模型的既有观察结果另列，不纳入本表的同协议排序。}
 \end{table}
 
 
 传统方法的失效原因在于评测约束。检测要求不依赖异常标注、阈值仅从健康段选取，单变量统计边界（z-score、IQR）与单点距离度量（KNN、LOF、OCSVM）都只能刻画各自视角下的偏离，无法联合刻画14通道的健康分布形态；退化信号与正常波动的重叠使这些方法在验证集健康段上构造的边界要么过宽、要么被个别异常样本带偏。孤立森林在无标注设定下等价于对健康分布的低密度区域建模，其边界同样不能对准渐变退化的方向。
 
-IQR 与 z-score 属单变量判据，每个通道独立定界，再取通道间最大或平均，二者的综合得分分别为 0.4105 与 0.4213，工作点 $F_1$ 仅为 0.0132 与 0.0256，阈值几乎不产生有效检出。退化在通道上并不同步，温度通道先漂、压力通道滞后，单变量边界只能捕捉单通道越界，多通道协同偏移这一最具判别力的证据反而用不上。z-score 的 $F_1$ 为 0.0256，略高于 IQR 的 0.0132，但两者的精确率只有 0.36 与 0.26，越线窗口中绝大部分仍是健康波动。
+IQR 与 z-score 属单变量判据，每个通道独立定界，再取通道间最大或平均，二者的综合得分分别为 0.4105 与 0.4213，工作点 $F_1$ 仅为 0.0132 与 0.0256，阈值几乎不产生有效检出。退化在通道上并不同步，温度通道先出现漂移、压力通道相对滞后，单变量边界只能捕捉单通道越界，难以利用多通道协同偏移这一重要判别信息。z-score 的 $F_1$ 为 0.0256，略高于 IQR 的 0.0132，但两者的精确率只有 0.36 与 0.26，越线窗口中绝大部分仍是健康波动。
 
 KNN 与 LOF 同属距离与密度判据，二者在本协议下的表现差别很大。LOF 综合得分 0.7809、PR-AUC 0.7721，是传统组最优；KNN 综合得分 0.5772、PR-AUC 0.5980，与其余方法处于同一水平。LOF 的优势来自局部可达密度的相对比较，以邻域密度比值作为分数，消除了绝对距离尺度随样本疏密变化的敏感性，$P_{99}$ 工作点上精确率 0.9052、$F_1$ 0.3587，是传统组中唯一阈值仍具操作意义的方法。KNN 直接用到第 $k$ 个健康近邻的绝对距离，距离分布随维度迅速变宽，同一分位阈值在不同机组上对应的召回差异很大，其 $F_1$ 仅 0.0311、精确率 0.4079。这一分化说明，在无标注、仅以健康段建模的约束下，把绝对距离判据改为相对密度判据本身即是一条可用的改良方向。
 
@@ -1683,15 +1647,15 @@ KNN 与 LOF 同属距离与密度判据，二者在本协议下的表现差别�
 
 深度组内部的分化落在各自的建模方式上。CNN-AE 综合得分 0.8420$\pm$0.0529、AUC 0.9406，在四者中最优；卷积结构对相邻通道同步漂移具有直接敏感性，这一结构性优势在本任务上成立。其余三者的顺序与时序结构应带来增益的预期相反，MLP-AE 为 0.5133、LSTM-VAE 为 0.4441、LSTM-AE 为 0.4403。MLP-AE 完全放弃时序结构却高于两个序列模型，说明在现有训练规模下，序列建模的额外容量未能转化为泛化能力，三个种子均在 40 轮前后早停；LSTM-VAE 的 KL 项在样本不足时占主导，与 KL 塌缩机理一致，隐空间过早趋近先验，重构能力随之下降。
 
-方法的排序在本任务上主要不取决于模型容量，而取决于判据是否对准多通道协同的水平漂移这一信号形态。CNN-AE、LOF 与 PCA 结构简单，判据落在这个形态上，综合得分分别为 0.8420、0.7809 与 0.5900；IQR、z-score、孤立森林、OCSVM 与 MAD 的判据偏离这一形态，综合得分集中在 0.41 至 0.47。MLP-AE 处于两者之间，它的判据是逐窗口的全连接重构，既无通道局部结构，也无时序建模。
+方法的排序在本任务上主要不取决于模型容量，而与判据能否刻画多通道协同水平漂移有关。CNN-AE、LOF 与 PCA 结构简单，能够较好刻画这一信号形态，综合得分分别为 0.8420、0.7809 与 0.5900；IQR、z-score、孤立森林、OCSVM 与 MAD 对该信号形态的刻画相对不足，综合得分集中在 0.41 至 0.47。MLP-AE 处于两者之间，其判据为逐窗口全连接重构，既不包含通道局部结构，也不包含时序建模。
 
-本文与深度基线使用同一划分与同一评测协议，C0 配置训练窗口为 1715 个；部分深度基线采用 5000 个窗口、100 轮的设置。在此规模下，从零训练的编码器仅在健康段上学习重构，隐空间难以覆盖健康段之外的退化形态。预训练编码器在这一点上不同，它在海量跨域时间序列上建立了通用的动态模式先验，再经全解冻微调适配燃机任务，重构基准在退化区域仍有分辨力。深度方法中最优的 CNN-AE 与预训练编码器相差 0.0801，其卷积结构对通道间局部模式的刻画仍不完整，剩余差距的根源在表征来源。
+本文与深度基线使用同一划分与同一评测协议，主配置训练窗口为 1715 个；部分深度基线采用 5000 个窗口、100 轮的设置。在此规模下，从零训练的编码器仅在健康段上学习重构，隐空间难以覆盖健康段之外的退化形态。预训练编码器在这一点上不同，它在海量跨域时间序列上建立了通用的动态模式先验，再经全解冻微调适配燃机任务，重构基准在退化区域仍有分辨力。深度方法中最优的 CNN-AE 与预训练编码器相差 0.0801，其卷积结构对通道间局部模式的刻画仍不完整，表明表征来源可能是剩余差距的重要影响因素。
 
 表~\ref{tab:method-compare} 中综合得分与 PR-AUC 的排序基本一致，差别在幅度，PR-AUC 的组间跨度最大，为 0.28 至 0.94，综合得分次之。IQR、z-score、孤立森林、OCSVM、MAD 与 MLP-AE 六者的 $F_1$ 集中在 0.013 至 0.058 的窄带内，说明它们的阈值几乎无法把退化段与健康段分开，而非仅仅排序能力不足。
 
 
 
-在无标注、仅以健康段建模的约束下，传统统计与距离方法的瓶颈在判据形态，单变量边界与单点距离刻画不了14通道健康分布的联合形态，其中最优的 LOF 与本文相差 0.141。深度自编码器的瓶颈则落在表征来源，主配置 1715 个、部分基线 5000 个健康窗口仍不足以支撑从零训练的表征泛化，最优的 CNN-AE 与本文相差 0.0801。差距一处出在判据，一处出在表征，渐变退化检测的门槛因此不在检测算法本身，而在表征质量与基准的可条件化程度。
+在无标注、仅以健康段建模的约束下，传统统计与距离方法的主要限制在于判据形态，单变量边界与单点距离难以刻画14通道健康分布的联合形态，其中最优的 LOF 与本文相差 0.141。深度自编码器的主要限制则可能来自表征来源，主配置 1715 个、部分基线 5000 个健康窗口仍不足以支撑从零训练的表征泛化，最优的 CNN-AE 与本文相差 0.0801。上述结果表明，渐变退化检测不仅与检测算法有关，还受到表征质量与基准可条件化程度的影响。
 
 三项指标对阈值的依赖程度不同，这一点决定了结果应当怎样读。AUC 只依赖分数的相对次序，与阈值位置无关，因而反映表征与判据的排序能力；$F_1$ 由阈值两侧的判定结果直接决定，反映阈值落在分布中的位置；综合得分混合两类指标，其变化既可能来自排序，也可能来自阈值平移。表~\ref{tab:method-compare} 中部分方法排序处于中等而 $F_1$ 极低，IQR 的 PR-AUC 为 0.3002、$F_1$ 仅 0.0132，原因并非排序完全失效，而是健康段与退化段的分数在阈值附近高度交叠，阈值稍作移动，精确率与召回率便同时恶化。由此得到一条部署层面的结论，表征与判据可跨机组复用，阈值必须在目标机组上重新标定，二者不能一并迁移。
 
@@ -1706,11 +1670,11 @@ KNN 与 LOF 同属距离与密度判据，二者在本协议下的表现差别�
 
 \section{消融实验与组件贡献分析}
 
-消融实验验证各组件的必要性，包含组件级单变量对照与 C0 级四臂对照，两者采用同一划分与阈值协议。工况条件化增益的跨子集配对对照另见第~\ref{sec:film-crossval}~节，用于检验增益能否复现，不用于判定组件必要性。
+消融实验验证各组件的必要性，包含组件级单变量对照与 主配置下的四组工况处理对照，两者采用同一划分与阈值协议。工况条件化增益的跨子集配对对照另见第~\ref{sec:film-crossval}~节，用于检验增益能否复现，不用于判定组件必要性。
 
 \subsection{消融设置}
 
-完整框架由三个组件构成，输入侧改造、变分正则与工况条件化调制，其中输入侧改造保留时序信息并去掉水平信息抹除；此外以预测目标替代重构目标设置一项目标层面的对照。消融时分别移除一个组件，restoreIN 指在编码器前加回实例归一化，noVAE 指以确定性编码器替代变分模块，noRecon 指以预测下一时间步替代重构当前窗口。四个配置共用同一数据划分、阈值协议与评测指标。C0 变分组件消融另行比较主配置与 noVAE 配置，两者在检测头梯度裁剪上存在设置差异，该差异的影响另由单种子对照检验。
+完整框架由输入侧改造、变分正则与工况条件化调制三个组件构成，其中输入侧改造保留时序信息并避免水平信息被削弱；此外设置以预测目标替代重构目标的架构对照。消融时分别移除一个组件，restoreIN 指在编码器前加回实例归一化，noVAE 指以确定性编码器替代变分模块，noRecon 指以预测下一时间步替代重构当前窗口。四个配置共用同一数据划分、阈值协议与评测指标。主配置的变分组件消融另行比较完整配置与 noVAE 配置，两者在检测头梯度裁剪上存在设置差异，该差异的影响另由单种子对照检验。
 
 \subsection{结果与判读}
 
@@ -1718,85 +1682,84 @@ KNN 与 LOF 同属距离与密度判据，二者在本协议下的表现差别�
 
 \begin{table}[H]
     \centering
-    \caption{组件级消融的得分量级（EP50、5000 窗口，固定 $P_{99}$ 工作点）}
+    \caption{组件级消融的得分量级（训练 50 轮、5000 窗口，固定 $P_{99}$ 工作点）}
     \label{tab:ablation}
     \begin{tabularx}{\textwidth}{>{\hsize=1.85\hsize}C>{\hsize=0.55\hsize}C>{\hsize=0.70\hsize}C>{\hsize=0.90\hsize}L}
         \toprule
         消融配置 & 综合得分 & 与完整框架\newline 之差 & 判读 \\
         \midrule
         完整框架（full） & 0.482 & --- & 基准 \\
-        保留实例归一化（restoreIN） & 0.555 & $+0.073$ & 低资源批未收敛，不作排序依据 \\
+        保留实例归一化（restoreIN） & 0.555 & $+0.073$ & 该训练设置下未收敛，不作排序依据 \\
         去除重构目标（noRecon） & 0.490 & $+0.008$ & 与基准不可分辨 \\
         去除变分正则（noVAE） & 0.484 & $+0.002$ & 与基准不可分辨 \\
         \bottomrule
     \end{tabularx}
     \par\smallskip
-    {\footnotesize 注：该组采用 EP50 与 5000 个窗口，与主配置 C0 的训练预算不同（EP300、1715 个窗口、综合得分 0.9221），数值仅在本组内可比。}
+    {\footnotesize 注：该组训练 50 轮、使用 5000 个窗口，与主配置训练 300 轮、使用 1715 个窗口的设置不同，综合得分 0.9221 为主配置结果，数值仅在本组内可比。}
 \end{table}
 
-组件贡献由 C0 配置下的配对检验与失效对照给出。restoreIN 在低资源批的反向结果源于训练未收敛；匹配预算的完整框架对照中保留实例归一化使晚段 AUC 由 0.983 降至 0.863（第~3.1.2~节），输入侧改造的必要性由该对照确认。
+组件贡献由主配置下的配对检验与失效对照给出。restoreIN 在该训练设置下的反向结果源于训练未收敛；匹配预算的完整框架对照中，保留实例归一化使晚段 AUC 由 0.983 降至 0.863（第~3.1.2~节），输入侧改造的必要性由该对照确认。
 
-工况条件化是各组件中增益最大的一项。C0 级四臂对照中，条件化配置综合得分 0.9221$\pm$0.0083，不处理工况的基准配置 0.8776$\pm$0.0047，差值 0.0445，配对 $t = 8.651$、$p = 0.001$，经 Holm 校正后 $p = 0.003$；分箱去均值配置降至 0.6581 且误报率退化为 1.0，说明决定差异的是工况进入模型的方式，而非是否处理工况。
+工况条件化是各组件中增益最大的一项。主配置下的四组工况处理对照中，条件化配置综合得分 0.9221$\pm$0.0083，不处理工况的基准配置 0.8776$\pm$0.0047，差值 0.0445，配对 $t = 8.651$、$p = 0.001$，经 Holm 校正后 $p = 0.003$；分箱去均值配置降至 0.6581 且误报率退化为 1.0，说明决定差异的是工况进入模型的方式，而非是否处理工况。
 
-输入侧改造的必要性来自失效路径，保留实例归一化会抹除水平漂移，恒等归一化则保留该信息。因此，输入侧改造决定退化能否被检测，是恢复水平可见性的必要条件。
+输入侧改造的必要性来自失效路径，保留实例归一化会削弱窗口间的水平差异，恒等归一化则保留该信息。因此，输入侧改造是恢复退化水平可分性的必要条件。
 
-变分正则与重构目标两项在该组消融中与基准的差值分别为 0.002 与 0.008，低于该配置的分辨能力。该低预算组未做配对检验，数值仅用于说明该训练预算下无法稳定区分组件贡献，不作为设计选择的独立依据。
+变分正则与重构目标两项在该组消融中与基准的差值分别为 0.002 与 0.008，低于该配置的分辨能力。该训练 50 轮、使用 5000 个窗口的设置未做配对检验，数值仅用于说明该设置下无法稳定区分组件贡献，不作为设计选择的独立依据。
 
-主配置 C0 下，按相同随机种子比较完整配置与 noVAE 配置。以确定性编码替代变分编码并移除 KL 项后，综合得分由 0.9221 降至 0.9129，下降 0.0092。五个种子的变化方向一致，配对 $t$ 检验得到 $p=0.041$，表明变分组件在该配置下带来了小幅且显著的均值增益。这一增益可能与隐空间的结构约束有关，其幅度表明变分组件并非整体性能的主要来源。消融臂另启用检测头梯度裁剪，两组单种子对照中该设置的得分影响均小于 0.004，但不能据此完全排除该设置的影响。
+主配置下，按相同随机种子比较完整配置与 noVAE 配置。以确定性编码替代变分编码并移除 KL 项后，综合得分由 0.9221 降至 0.9129，下降 0.0092。五个种子的变化方向一致，配对 $t$ 检验得到 $p=0.041$，表明变分组件在该配置下带来了小幅且显著的均值增益。这一增益可能与隐空间的结构约束有关，其幅度表明变分组件并非整体性能的主要来源。消融臂另启用检测头梯度裁剪，两组单种子对照中该设置的得分影响均小于 0.004，但不能据此完全排除该设置的影响。
 
 \subsection{组件分工}
 
-三项组件面向三种不同的失效机理，输入侧改造解决水平盲区，使退化趋势能够进入表征；工况条件化解决多工况基准漂移，使重构基准随工况移动；变分正则解决确定性重构在健康段上的过拟合上限。前两项决定框架能否成立，第三项决定其上限落在何处。三者承担的是不同性质的责任，应分别用对应证据判断，不采用单一得分排序。
+三项组件面向不同的失效机理：输入侧改造使退化水平漂移重新进入表征，工况条件化使重构基准随工况调整，变分正则用于约束确定性重构的过拟合倾向。三者承担不同职责，应分别依据对应实验判断其作用，不采用单一得分排序。
 
-三项组件分别作用于不同环节，输入侧改造使水平漂移重新可见，工况条件化使基准跟随工况，变分正则决定重构的上限。输入侧仍做逐窗归一化时检测能力落在随机水平，其余组件的收益无法体现。
-显著性检验用于判断均值差能否超出种子波动，组件必要性由失效对照确认。
+其中，输入侧仍采用逐窗归一化时，检测能力接近随机水平，其余组件的收益也难以体现。显著性检验用于判断均值差能否超出种子波动，组件必要性则由对应的失效对照确认。
 
 训练轮数在 300 轮处饱和，400 轮略降，500 轮明显过拟合。结构层与训练层同时出现继续叠加即下降的现象，当前配置已落入局部最优。改进的收益更可能来自输入表示、基准条件化与表征质量这些特征层要素，而不是检测头结构或训练策略的进一步复杂化。
 
 \subsection{重构目标与预测目标的架构对照}
 
-重构式框架以重构误差作为判据。需要检验的是，把重构目标换成预测目标，即预测下一窗口，能否让工况条件通路承担更实质的响应并提升检测。这里在 C0 配置下对照三种架构，self 重构输入窗，等价于 D 臂；next 预测下一窗并采用窗级 FiLM；next\_ps 预测下一窗并采用逐时刻 FiLM，三组各用 5 个随机种子，结果见表~\ref{tab:c12-arch} 与图~\ref{fig:c12-arch}。
+重构式框架以重构误差作为判据。需要检验的是，把重构目标换成预测目标，即预测下一窗口，能否让工况条件通路承担更实质的响应并提升检测。这里在主配置下对照三种架构，自重构配置（self）重构输入窗，对应主框架；下一窗预测配置（next）采用窗级 FiLM；逐时刻预测配置（next\_ps）采用逐时刻 FiLM，三组各用 5 个随机种子，结果见表~\ref{tab:c12-arch} 与图~\ref{fig:c12-arch}。
 
 \begin{table}[H]
     \centering
-    \caption{重构目标与预测目标的架构对照（C0 配置，5 个随机种子，max 聚合与验证集 $P_{99}$）}
+    \caption{重构目标与预测目标的架构对照（主配置，5 个随机种子，最大聚合与验证集 $P_{99}$）}
     \label{tab:c12-arch}
     \begin{tabularx}{\textwidth}{>{\hsize=1.55\hsize}C>{\hsize=0.60\hsize}C>{\hsize=0.925\hsize}C>{\hsize=0.925\hsize}C}
         \toprule
         架构 & 检测目标 & AUC(late) & 正常误报率 \\
         \midrule
-        self（重构） & 重构输入窗 & 0.9812$\pm$0.0033 & 0.0759$\pm$0.0129 \\
-        next（预测） & 预测下一窗 & 0.9818$\pm$0.0036 & 0.0808$\pm$0.0105 \\
-        next\_ps（逐时刻预测） & 预测下一窗 & 0.9878$\pm$0.0002 & 0.2281$\pm$0.0283 \\
-        D 臂（重构+窗级 FiLM） & 重构输入窗 & 0.9831$\pm$0.0032 & 0.0998$\pm$0.0246 \\
+        自重构（self） & 重构输入窗 & 0.9812$\pm$0.0033 & 0.0759$\pm$0.0129 \\
+        下一窗预测（next） & 预测下一窗 & 0.9818$\pm$0.0036 & 0.0808$\pm$0.0105 \\
+        逐时刻预测（next\_ps） & 预测下一窗 & 0.9878$\pm$0.0002 & 0.2281$\pm$0.0283 \\
+        主框架（重构+窗级 FiLM） & 重构输入窗 & 0.9831$\pm$0.0032 & 0.0998$\pm$0.0246 \\
         \bottomrule
     \end{tabularx}
     \par\smallskip
-    {\footnotesize 注：self 与 D 臂的等价性以旧消融口径得分（AUC(late)、AUC(full)、$F_1$、Accuracy 与误报率补项五项等权）做配对检验，差 0.0055，$p=0.079$，不显著；此处 Accuracy 为旧消融口径中的准确率项，不同于主表综合得分中的 Precision 项，仅用于本对照内部比较。}
+    {\footnotesize 注：自重构配置与主框架的等价性以旧消融口径得分（AUC(late)、AUC(full)、$F_1$、Accuracy 与误报率补项五项等权）做配对检验，差 0.0055，$p=0.079$，不显著；此处 Accuracy 为旧消融口径中的准确率项，不同于主表综合得分中的 Precision 项，仅用于本对照内部比较。}
 \end{table}
 
-self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照与主框架等价。把目标换成预测后，next 与 next\_ps 的检测性能并未超过重构式，next\_ps 的晚段 AUC 略高，为 0.988，但正常误报率升至 0.228，约为 self 正常误报率 0.076 的 3 倍，综合得分被误报拖低。预测式判据对健康段波动更敏感，预测下一窗的误差在正常过渡处也容易抬高，阈值难以兼顾排序能力与误报代价。
+自重构配置与主框架各项指标接近，配对差异不显著，确认自重构对照与主框架等价。把目标换成预测后，两种预测配置的检测性能并未超过重构式。逐时刻预测配置的晚段 AUC 略高，为 0.988，但正常误报率升至 0.228，约为自重构配置 0.076 的 3 倍，综合得分被误报拖低。预测式判据对健康段波动更敏感，预测下一窗的误差在正常过渡处也容易抬高，阈值难以兼顾排序能力与误报代价。
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=13.5cm]{figures/fig-c12-arch.pdf}
-  \caption{重构目标与预测目标的架构对照（C0 配置，5 个随机种子，均值$\pm$标准差）}
+  \caption{重构目标与预测目标的架构对照（主配置，5 个随机种子，均值$\pm$标准差）}
   \label{fig:c12-arch}
 \end{figure}
 
-因此，预测目标并未带来检测增益，反而以误报率为代价；重构目标在渐变退化检测上更合适。这一结论与后文预训练范式的比较并不矛盾，两组实验改变的是框架中不同的环节。预训练范式的比较只改变表征来源，预测式预训练得到的编码器表征在渐变退化数据上更占优；本节的对照只改变判据形态，改用预测误差打分后误报明显升高，重构式判据更稳。表征来源与判据形态由不同实验分别限定，两个结论各自成立。
+因此，预测目标并未带来检测增益，反而以误报率为代价，重构目标在渐变退化检测上更合适。这一结论与后文预训练范式的比较并不矛盾，两组实验改变的是框架中的不同环节。预训练范式的比较只改变表征来源，本节的对照只改变判据形态；后者表明，改用预测误差打分后误报明显升高，重构式判据更稳。表征来源与判据形态由不同实验分别限定，两个结论各自成立。
 
 \section{预训练权重与预训练范式的影响分析}
 
-本节从两个维度回答预训练在框架中的角色，预训练范式决定表征质量，预测式与掩码重构式两类均纳入比较，预训练权重经适配后决定检测能力。两组实验均在同一 C0 配置与评测协议下进行，差异仅限被考察的维度。
+本节分别考察预训练模型的接口适配与权重状态。模型间比较受接口、窗口与训练条件限制，只作观察性参照；权重状态对照采用一致主配置，用于分析任务适配的作用。
 
 \subsection{预训练范式的影响}
 
-将三个公开预训练时序模型作为编码器接入同一检测头，结果见表~\ref{tab:pretrain-paradigm}。三者只在预训练范式上不同，检测头结构、训练预算与评测工作点保持一致，表中按模型列出综合得分与晚段 AUC，用于区分预测式与掩码重构两类先验。
+为说明编码器选择与预训练范式的关系，本文汇总三个公开模型的既有观察结果与接口核查记录，见表~\ref{tab:pretrain-paradigm}。其中 Chronos-2 采用主实验的五种子的实测结果，Moirai 与 MOMENT 的数值来自既有素材记录，并非主配置下的最终同协议实测，故只作观察性参照，不用于判定预训练范式的因果效应。
 
 \begin{table}[H]
     \centering
-    \caption{预训练范式对比（统一 C0 配置与同一工作点）}
+    \caption{不同预训练模型的观察性结果（非主配置下的同协议比较）}
     \label{tab:pretrain-paradigm}
     \begin{tabularx}{\textwidth}{CCCC}
         \toprule
@@ -1808,20 +1771,18 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
         \bottomrule
     \end{tabularx}
     \par\smallskip
-    {\footnotesize 注：Chronos-2 行与主表表~\ref{tab:method-compare} 同口径（5 种子均值$\pm$标准差）；Moirai 与 MOMENT 沿用其既有得分，工作点与本表一致。}
+    {\footnotesize 注：Chronos-2 行为主实验五种子实测；Moirai 与 MOMENT 为既有素材记录，不属于主配置的最终实测，模型架构、接口与训练条件未完全控制，故不据此作范式优劣或显著性判断。}
 \end{table}
 
-预测式预训练的 Chronos-2 综合得分 0.9221；掩码重构预训练的 Moirai 与 MOMENT 分别为 0.829 与 0.710，AUC(late) 依次为 0.983、0.968、0.856。
-
-掩码重构预训练以被掩码区间的重建为目标，表征服务于局部插值，缺乏对时间演化方向的因果组织；预测式预训练以未来值分布为目标，隐状态编码了状态的动态演化信息。渐变退化本身就是时间演化过程，预测式先验的时间结构与此吻合，即使下游任务是重构式检测，预测式预训练的表征仍然占优。这一结果与掩码重构模型更适合重构式检测的预期相反。范式的影响在 AUC(late) 上尤其明显，Chronos-2 与 MOMENT 的差距达 0.127。
+从既有观察值看，Chronos-2 的综合得分与 AUC(late) 分别为 0.9221 与 0.983，Moirai 与 MOMENT 的对应记录分别为 0.829/0.968 与 0.710/0.856。由于这些结果并非同一最终协议下的受控比较，不能将差值归因于预测式或掩码重构范式本身。预测式预训练面向未来值分布建模，掩码重构预训练面向局部恢复建模，二者形成的时序先验存在结构差异；其在本文任务中的实际贡献仍需通过接口一致、训练条件受控的实验检验。本文据此将 Chronos-2 的选择限定为当前接口与训练条件下的工程决策，而不声称其普遍优于其他预训练模型。
 
 \subsection{预训练权重的贡献}
 
-同一编码器在三种权重状态下均采用完全一致的主配置 C0，即 EP300、编码器学习率 $10^{-3}$、检测头学习率 $5\times10^{-3}$、统一输入改造+条件化+变分正则与固定 $P_{99}$，其检测性能见表~\ref{tab:pretrain-weight}，全解冻微调为 0.9221，5 个种子全部收敛；冻结编码器为 0.8421，3 个收敛种子；同架构随机初始化为 0.6750，3 个收敛种子。三态的学习率与训练协议完全相同，仅编码器权重状态不同。
+同一编码器在三种权重状态下均采用一致主配置，即训练 300 轮，编码器学习率为 $10^{-3}$、检测头学习率为 $5\times10^{-3}$，统一采用输入改造、条件化与变分正则，并固定 $P_{99}$ 阈值。其检测性能见表~\ref{tab:pretrain-weight}：全解冻微调为 0.9221，5 个种子全部收敛；冻结编码器为 0.8421，3 个收敛种子；同架构随机初始化为 0.6750，3 个收敛种子。三组的学习率与训练协议完全相同，仅编码器权重状态不同。
 
 \begin{table}[H]
     \centering
-    \caption{C0 配置下权重状态三态对照（综合得分，固定 $P_{99}$）}
+    \caption{主配置下权重状态三态对照（综合得分，固定 $P_{99}$）}
     \label{tab:pretrain-weight}
     \begin{tabularx}{\textwidth}{LCCC}
         \toprule
@@ -1833,18 +1794,18 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
         \bottomrule
     \end{tabularx}
     \par\smallskip
-    {\footnotesize 注：均值按收敛种子计，种子数列以收敛数/总数表示。冻结 s42/s123、随机 s123/s2024 在标准 C0 学习率下训练发散或不稳定，未纳入均值。三态均含输入改造、条件化与变分正则，学习率与协议完全一致，仅编码器权重状态不同。}
+    {\footnotesize 注：均值按收敛种子计，种子数列以收敛数/总数表示。冻结配置的种子 42/123、随机初始化配置的种子 123/2024 在主配置的学习率下训练发散或不稳定，未纳入均值。三态均含输入改造、条件化与变分正则，学习率与协议相同，仅编码器权重状态不同。}
 \end{table}
 
-该对照在完全一致的学习率与协议下给出一致排序，微调均值最高且唯一五种子全部收敛，显著优于随机初始化，Welch $t$ 检验 $p=0.035$；优于冻结为方向性趋势，冻结运行间方差大、收敛种子仅 3 个，差异未达统计显著。
+该对照在相同学习率与协议下给出一致排序。微调均值最高且唯一五种子全部收敛，显著优于随机初始化，Welch $t$ 检验 $p=0.035$；相对冻结为方向性优势，但冻结运行间方差较大、收敛种子仅 3 个，差异未达统计显著。
 
-随机初始化在标准 C0 编码器学习率 $10^{-3}$ 下优化失稳，五个种子中两个发散、收敛种子综合得分仅 0.6750；冻结亦有两个种子不稳定，收敛种子均值 0.8421。微调则五种子全部收敛、得分最高且方差最小，为 0.0083。预训练权重的价值首先在于训练稳定性，微调能在较宽的学习率范围内稳定收敛，而从零训练对优化条件高度敏感。学习率鲁棒性实验表明，随机初始化须将编码器学习率降至 $10^{-4}$ 才能稳定收敛并接近微调水平 0.887，即随机并非性能上限不足，而是高学习率下优化失稳；冻结则因编码器无法随任务适配而始终低于微调。预训练权重的价值可归纳为训练稳定性与数据效率两方面，一致 C0 三态对照中微调高于冻结、冻结高于随机，300/600 窗数据效率实验给出相同排序，两项结果分别支持权重先验与数据效率的作用。跨域迁移与早段检测也给出一致结果，跨域迁移对照以源域 DS01/DS03 训练、目标域 DS02 测试，预训练与随机初始化各 3 个种子，其中，预训练迁移综合得分均值 DS01$\to$DS02 为 0.886、DS03$\to$DS02 为 0.915，分别高于随机初始化的 0.832 与 0.837，高出 0.054 和 0.078，且随机迁移在 DS01 上有一个种子发散、预训练全部收敛。早段检测以退化前半段对健康段的排序能力衡量，微调在 300/600 窗预算下早段 AUC 达 0.728/0.747，冻结为 0.668/0.692，随机仅为 0.491/0.498，接近随机判别水平，说明预训练经微调后能在退化早期、信号尚弱时建立判别力。
+随机初始化在主配置 编码器学习率 $10^{-3}$ 下优化失稳，五个种子中两个发散、收敛种子综合得分仅 0.6750；冻结亦有两个种子不稳定，收敛种子均值 0.8421。微调则五种子全部收敛、得分最高且方差最小，为 0.0083。预训练权重的价值首先在于训练稳定性，微调能在较宽的学习率范围内稳定收敛，而从零训练对优化条件高度敏感。学习率鲁棒性实验表明，随机初始化须将编码器学习率降至 $10^{-4}$ 才能稳定收敛并接近微调水平 0.887，即随机并非性能上限不足，而是高学习率下优化失稳；冻结则因编码器无法随任务适配而始终低于微调。预训练权重的价值可归纳为训练稳定性与数据效率两方面，一致主配置 三态对照中微调高于冻结、冻结高于随机，300/600 窗数据效率实验给出相同排序，两项结果分别支持权重先验与数据效率的作用。跨域迁移与早段检测也给出一致结果，跨域迁移对照以源域 DS01/DS03 训练、目标域 DS02 测试，预训练与随机初始化各 3 个种子，其中，预训练迁移综合得分均值 DS01$\to$DS02 为 0.886、DS03$\to$DS02 为 0.915，分别高于随机初始化的 0.832 与 0.837，高出 0.054 和 0.078，且随机迁移在 DS01 上有一个种子发散、预训练全部收敛。早段检测以退化前半段对健康段的排序能力衡量，微调在 300/600 窗预算下早段 AUC 达 0.728/0.747，冻结为 0.668/0.692，随机仅为 0.491/0.498，接近随机判别水平，说明预训练经微调后能在退化早期、信号尚弱时建立判别力。
 
 数据效率与学习率鲁棒性的完整网格分别见表~\ref{tab:data-efficiency} 与表~\ref{tab:lr-robustness}，趋势曲线见图~\ref{fig:data-efficiency} 与图~\ref{fig:lr-robustness}。
 
 \begin{table}[H]
     \centering
-    \caption{数据效率：不同训练窗预算下三态的综合得分（paper5\_full，括号内为收敛种子数/总数）}
+    \caption{不同训练窗预算下三种权重状态的综合得分（括号内为收敛种子数/总数）}
     \label{tab:data-efficiency}
     \begin{tabularx}{\textwidth}{LCCC}
         \toprule
@@ -1852,18 +1813,18 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
         \midrule
         300 & 0.877（4/5） & 0.852（5/5） & 0.717（1/5） \\
         600 & 0.899（5/5） & 0.862（5/5） & 0.653（2/5） \\
-        1715（C0） & 0.922（5/5） & 0.842（3/5） & 0.675（3/5） \\
+        1715（主配置） & 0.922（5/5） & 0.842（3/5） & 0.675（3/5） \\
         \bottomrule
     \end{tabularx}
     \par\smallskip
-    {\footnotesize 注：均值按收敛种子计；随机臂低预算下大量发散（300 窗仅 1/5 收敛），微调最省数据且最稳。早段 AUC（退化前半段对健康段）：微调 0.728/0.747、冻结 0.668/0.692、随机 0.491/0.498（300/600 窗），微调早段判别力最强。}
+    {\footnotesize 注：均值按收敛种子计；随机初始化在 300 窗设置下仅 1/5 收敛，微调在较少训练窗下仍保持较高的收敛比例。早段 AUC（退化前半段对健康段）：微调 0.728/0.747、冻结 0.668/0.692、随机 0.491/0.498（300/600 窗），微调早段判别力最强。}
 \end{table}
 
-数据效率曲线显示，微调在 300 窗预算下已取得 0.877，三个预算点均高于另外两态，且收敛种子数最稳定。该组结果只在不同的训练窗预算上比较，与后续学习率扫描的 EP100 预算不直接对应。
+数据效率曲线显示，微调在 300 窗预算下已取得 0.877，三个预算点均高于另外两态，且收敛种子数最稳定。该组结果只在不同的训练窗预算上比较，与后续学习率扫描的 训练 100 轮预算不直接对应。
 
 \begin{table}[H]
     \centering
-    \caption{学习率鲁棒性：编码器学习率扫描下微调与随机的综合得分（EP100 预算，paper5，$n=3$）}
+    \caption{学习率鲁棒性：编码器学习率扫描下微调与随机初始化的综合得分（训练 100 轮，$n=3$）}
     \label{tab:lr-robustness}
     \begin{tabularx}{\textwidth}{LCCC}
         \toprule
@@ -1875,7 +1836,7 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
         \bottomrule
     \end{tabularx}
     \par\smallskip
-    {\footnotesize 注：EP100 消融预算，paper5 口径组内可比；微调三档学习率均 3/3 收敛、宽学习率稳定，随机高学习率发散、须降至 $10^{-4}$ 才稳定并接近微调。}
+    {\footnotesize 注：训练 100 轮的消融预算，综合得分仅在组内比较；微调三档学习率均 3/3 收敛、宽学习率稳定，随机高学习率发散、须降至 $10^{-4}$ 才稳定并接近微调。}
 \end{table}
 
 学习率扫描表明，随机初始化在编码器学习率 $10^{-3}$ 与 $5\times10^{-4}$ 下均出现发散，只有降到 $10^{-4}$ 才能稳定并接近微调。数据效率曲线随后从训练样本量的角度呈现同一差异，两图分别对应学习率预算与样本预算，不作绝对值互推。
@@ -1896,11 +1857,11 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
     \label{fig:lr-robustness}
 \end{figure}
 
-编码器学习率扫描（表~\ref{tab:lr-robustness}）刻画的是骨干可训两态的稳定性；为把冻结臂纳入同一鲁棒性图景，另以三态共同可训的检测头学习率为扫描维度（编码器学习率按各态固定：微调 $10^{-3}$、从头 $10^{-4}$、冻结为 0），结果见表~\ref{tab:hlr-threestate} 与图~\ref{fig:hlr-threestate}。图~\ref{fig:lr-robustness} 中的冻结虚线取自头学习率扫描的冻结臂，该组施加了头部裁剪，而编码器学习率扫描的微调与从头曲线未施加，两者口径不同，虚线仅作量级参照，不与曲线作严格比较。
+编码器学习率扫描（表~\ref{tab:lr-robustness}）刻画的是编码器可训练的两种状态的稳定性；为把冻结臂纳入同一鲁棒性图景，另以三态共同可训的检测头学习率为扫描维度（编码器学习率按各态固定：微调 $10^{-3}$、从头 $10^{-4}$、冻结为 0），结果见表~\ref{tab:hlr-threestate} 与图~\ref{fig:hlr-threestate}。图~\ref{fig:lr-robustness} 中的冻结虚线取自头学习率扫描的冻结臂，该组施加了头部裁剪，而编码器学习率扫描的微调与从头曲线未施加，两者口径不同，虚线仅作量级参照，不与曲线作严格比较。
 
 \begin{table}[htbp]
     \centering
-    \caption{头学习率鲁棒性：三态在检测头学习率扫描下的综合得分（EP100，paper5，$n=3$，括号内收敛数）}
+    \caption{检测头学习率鲁棒性：三种权重状态的综合得分（训练 100 轮，$n=3$，括号内为收敛种子数/总数）}
     \label{tab:hlr-threestate}
     \begin{tabularx}{\textwidth}{XCCC}
         \toprule
@@ -1920,26 +1881,26 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=13.5cm]{figures/fig-hlr-threestate.pdf}
-    \caption{三态头学习率鲁棒性曲线：冻结编码器固定故最稳，从头联合优化高头学习率最易失稳，微调居中}
+    \caption{检测头学习率鲁棒性曲线：冻结编码器时收敛较稳定，从头联合优化时对高检测头学习率更敏感，微调居中}
     \label{fig:hlr-threestate}
 \end{figure}
 
-头学习率扫描给出与编码器学习率扫描互补的图景。冻结臂编码器固定，头学习率仅作用于轻量检测头，三档均 3/3 收敛，得分稳定在 0.894、0.889 与 0.896，对头学习率最鲁棒；从头臂编码器与头联合从头优化，头学习率升至 $10^{-2}$ 时两个种子发散，收敛得分降至 0.794，最敏感；微调臂居中，$10^{-2}$ 时一个种子发散。稳定性取决于哪个参数群被优化，预训练编码器一旦固定即成为稳定锚点，而微调与从头两态的编码器均参与更新，在高头学习率下更易失稳。该结果与编码器学习率扫描并不矛盾，前者刻画头学习率对轻量检测头的影响，后者刻画编码器学习率对可训骨干的影响。
+头学习率扫描给出与编码器学习率扫描互补的图景。冻结臂编码器固定，头学习率仅作用于轻量检测头，三档均 3/3 收敛，得分稳定在 0.894、0.889 与 0.896，对头学习率最鲁棒；从头臂编码器与头联合从头优化，头学习率升至 $10^{-2}$ 时两个种子发散，收敛得分降至 0.794，最敏感；微调臂居中，$10^{-2}$ 时一个种子发散。稳定性取决于哪个参数群被优化，预训练编码器一旦固定即成为稳定锚点，而微调与从头两态的编码器均参与更新，在高头学习率下更易失稳。该结果与编码器学习率扫描并不矛盾，前者刻画头学习率对轻量检测头的影响，后者刻画编码器学习率对可训练编码器的影响。
 
-范式决定表征是否具备时间演化结构，权重状态决定这一结构能否被任务稳定吸收。范式对照表明，预测式先验在重构式任务上同样占优，先验的价值在于时间结构；权重对照表明，一致协议下微调均值最高且唯一全收敛，显著优于随机、方向性优于冻结，随机仅在降低学习率后才接近微调，预训练的优势集中于训练稳定性与样本受限场景。引入时序基础模型的条件由此界定为范式选择与任务适配，权重先验作为训练稳定性与数据效率的补充。
+预训练范式与模型接口共同决定表征能否接入检测框架，权重状态则影响任务适配的优化过程。现有模型间观察结果不足以判定范式优劣；一致协议下的权重对照表明，微调均值最高且唯一全部收敛，显著优于随机、方向性优于冻结，随机仅在降低学习率后才接近微调。上述证据支持将预训练权重的价值限定为训练稳定性与数据效率，不外推为某一预训练范式的普遍优势。
 
 \subsection{工况条件化增益的跨子集复现}
 \label{sec:film-crossval}
 
-主集 DS02 上工况条件化（FiLM）带来 0.0445 的综合得分增益，配对检验 $p=0.001$。为检验这一增益是否依赖单一数据集，在 N-CMAPSS 的 DS04 与 DS07 两个子集上以相同协议重复开/关 FiLM 对照，D 臂开 FiLM、A 臂关 FiLM，各 5 个种子，并在 FDI-DS04 传感器故障数据集上做对照。各对照均含输入改造与变分正则，仅 FiLM 开关不同。因 DS04/DS07 数据尺度较大，FiLM 检测头在标准学习率下偶发梯度爆炸，统一施加范数 1.0 的头部梯度裁剪以稳定训练，编码器裁剪保持与主配置一致。在主配置 C0 的 EP300 预算下，该稳定化对收敛结果的影响可忽略，DS02 检测臂在施加与不施加头部裁剪下综合得分仅差 0.0037，即 0.9272 对 0.9235；DS04 关闭 FiLM 的 A 臂两者相差 0.0026，即 0.7372 对 0.7398，故跨子集对照的增益结论不受稳定化影响。这一结论限于 C0 的 EP300 口径，EP100 扫描预算下头部裁剪的影响明显更大，不宜据此外推。工况维数消融表明增益随条件充分性递增，在 DS02 上仅使用飞行高度一维工况时 FiLM 增益为 $+0.0283$，3 个收敛种子；加入马赫数后为 $+0.0409$，2 个收敛种子，另有 1 个种子发散；使用四维完整工况时为 $+0.0445$，5 个种子，与工况向量对传感器的解释力趋势一致，说明条件化收益取决于工况信息的充分程度。
+主集 DS02 上工况条件化（FiLM）带来 0.0445 的综合得分增益，配对检验 $p=0.001$。为检验这一增益是否依赖单一数据集，在 N-CMAPSS 的 DS04 与 DS07 两个子集上以相同协议重复开/关 FiLM 对照，实验组启用 FiLM、对照组关闭 FiLM，各 5 个种子，并在 FDI-DS04 传感器故障数据集上做对照。各对照均含输入改造与变分正则，仅 FiLM 开关不同。因 DS04/DS07 数据尺度较大，FiLM 检测头在标准学习率下偶发梯度爆炸，统一施加范数 1.0 的头部梯度裁剪以稳定训练，编码器裁剪保持与主配置一致。在主配置训练 300 轮的预算下，该稳定化对收敛结果的影响可忽略，DS02 完整 FiLM 在施加与不施加检测头梯度裁剪时综合得分仅差 0.0037，即 0.9272 对 0.9235；DS04 关闭 FiLM 时两种裁剪设置的结果相差 0.0026，即 0.7372 对 0.7398，故跨子集对照的增益结论不受稳定化影响。这一结论限于主配置训练 300 轮的口径，训练 100 轮的扫描预算下头部裁剪的影响明显更大，不宜据此外推。工况维数消融表明增益随条件充分性递增，在 DS02 上仅使用飞行高度一维工况时 FiLM 增益为 $+0.0283$，3 个收敛种子；加入马赫数后为 $+0.0409$，2 个收敛种子，另有 1 个种子发散；使用四维完整工况时为 $+0.0445$，5 个种子，与工况向量对传感器的解释力趋势一致，说明条件化收益取决于工况信息的充分程度。
 
 \begin{table}[H]
     \centering
-    \caption{工况条件化（FiLM）增益的跨数据集对照（D$-$A，综合得分，配对 $t$ 检验，固定 $P_{99}$ 工作点）}
+    \caption{工况条件化（FiLM）增益的跨数据集对照（启用 FiLM 与关闭 FiLM 的配对得分差，固定 $P_{99}$ 工作点）}
     \label{tab:film-gain}
     \begin{tabularx}{\textwidth}{LCCCC}
         \toprule
-        数据集 & 任务 & D$-$A & $n$ & $p$ \\
+        数据集 & 任务 & FiLM 增益 & $n$ & $p$ \\
         \midrule
         N-CMAPSS DS02（主集） & 退化 & $+0.0445$ & 5 & 0.001 \\
         N-CMAPSS DS04 & 退化 & $+0.0642\pm0.0120$ & 5 & 0.0003 \\
@@ -1948,21 +1909,21 @@ self 与 D 臂各项指标接近，配对差异不显著，确认自重构对照
         \bottomrule
     \end{tabularx}
     \par\smallskip
-    {\footnotesize 注：D 臂开 FiLM、A 臂关 FiLM，其余配置一致；DS04/DS07/FDI 施加头部梯度裁剪稳定训练。$n$ 为收敛配对数。}
+    {\footnotesize 注：实验组启用 FiLM、对照组关闭 FiLM，其余配置一致；DS04/DS07/FDI 施加头部梯度裁剪稳定训练。$n$ 为收敛配对数。}
 \end{table}
 
-四组配对对照的结果列于表~\ref{tab:film-gain}，并绘于图~\ref{fig:film-gain}。三个退化检测数据集的 FiLM 增益均为正且显著，DS04 为 $+0.0642\pm0.0120$，$n=5$、$p=0.0003$；DS07 为 $+0.0666\pm0.0122$，$n=4$、$p=0.0017$，一个种子训练发散未纳入，与主集 DS02 的 $+0.0445$ 方向一致、量级相当。FDI-DS04 传感器故障任务的增益较小，为 $+0.0159\pm0.0076$、$p=0.0095$，但仍显著。这表明工况条件化的收益在退化检测任务上可跨子集复现，而在传感器故障任务上减弱，与工况调制的机理一致，退化检测中工况变化主导正常分数分布，条件化收益大；传感器故障的判据更多依赖通道间残差，条件化收益相对有限。C0 级四臂对照用于确立主集上的核心增量，本节的跨子集配对对照用于检验增益能否复现并刻画其任务依赖；其余辅助数据集因工况向量的合法性与充分性差异，只纳入统一协议下的泛化评测，不参与本节配对对照。
+四组配对对照的结果列于表~\ref{tab:film-gain}，并绘于图~\ref{fig:film-gain}。三个退化检测数据集的 FiLM 增益均为正且显著，DS04 为 $+0.0642\pm0.0120$，$n=5$、$p=0.0003$；DS07 为 $+0.0666\pm0.0122$，$n=4$、$p=0.0017$，一个种子训练发散未纳入，与主集 DS02 的 $+0.0445$ 方向一致、量级相当。FDI-DS04 传感器故障任务的增益较小，为 $+0.0159\pm0.0076$、$p=0.0095$，但仍显著。这表明工况条件化的收益在退化检测任务上可跨子集复现，而在传感器故障任务上减弱，与工况调制的机理一致，退化检测中工况变化主导正常分数分布，条件化收益大；传感器故障的判据更多依赖通道间残差，条件化收益相对有限。主配置下的四组工况处理对照用于确立主集上的核心增量，本节的跨子集配对对照用于检验增益能否复现并刻画其任务依赖；其余辅助数据集因工况向量的合法性与充分性差异，只纳入统一协议下的泛化评测，不参与本节配对对照。
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=13.5cm]{figures/fig-film-gain.pdf}
-    \caption{工况条件化增益（D$-$A）的跨数据集对照（配对均值$\pm$标准差）}
+    \caption{启用与关闭 FiLM 的配对得分差（配对均值$\pm$标准差）}
     \label{fig:film-gain}
 \end{figure}
 
 \section{跨数据集泛化验证}
 
-本节检验框架在不同数据分布上的泛化能力，分三层展开，N-CMAPSS 子集之间的迁移、C-MAPSS 四个子集上的独立训练与测试、以及 SKAB、UCI525、Zenodo 与 HAI 四个外部数据集上的同协议评测。各组实验沿用统一评测协议，配置不做针对数据集的调整。除主集 DS02 取 $P_{99}$ 外，本节各数据集统一采用先验固定的 $P_{95}$ 工作点，以便在同一尺度上横向比较。
+本节检验框架在不同数据分布上的泛化能力，分三层展开，N-CMAPSS 子集之间的迁移、C-MAPSS 四个子集上的独立训练与测试、以及 SKAB、UCI525、Zenodo 与 HAI 四个外部数据集上的同协议评测。各组实验分别遵循其固定协议，配置不针对测试集调优。早期跨数据集对照中，除主集 DS02 取 $P_{99}$ 外，其余数据采用先验固定的 $P_{95}$ 工作点；后续 FiLM 统一复评另取 $P_{99}$，两组结果分别解读。
 
 \subsection{N-CMAPSS 子集间的迁移}
 
@@ -1970,7 +1931,7 @@ N-CMAPSS 的八个子集对应不同的故障注入方式与传感器组合，�
 
 24 次运行的结果给出两条边界。按验证集在聚合方式与分位组合中选优，均值 0.885；固定为最大值聚合与 $P_{95}$ 分位时，均值 0.872。两者相差 0.013，说明分位与聚合的选择确实能带来收益，但也说明这一收益不大，固定先验规则并不吃亏。子集之间的差异集中在 DS08a，该子集对应单一部件故障、退化信号集中在少数通道，固定规则下的综合得分降至 0.795，是八个子集中最低的一个。
 
-分位对迁移结果的影响比子集本身更明显。把工作点从 $P_{95}$ 移到 $P_{99}$，均值从 0.872 降至 0.792，降幅 0.080。原因在于，源域与目标域的健康分数分布幅度不同，同一分位对应的绝对阈值在两侧不等价，分位越靠尾部，这一偏移越难被吸收。迁移场景下的工作点因此宜取在 $P_{95}$ 附近，而非主集上最优的 $P_{99}$。
+分位对迁移结果的影响比子集本身更明显。把工作点从 $P_{95}$ 移到 $P_{99}$，均值从 0.872 降至 0.792，降幅为 0.080。源域与目标域的健康分数分布幅度不同，同一分位对应的绝对阈值在两侧并不等价，分位越靠尾部，这一偏移越难被吸收。迁移场景下的工作点因此宜取在 $P_{95}$ 附近，而非主集上最优的 $P_{99}$。
 
 \subsection{跨机型与跨领域的独立验证}
 
@@ -2002,7 +1963,7 @@ C-MAPSS 的四个子集、SKAB、UCI525、Zenodo 与 HAI 各自独立训练与�
         \bottomrule
     \end{tabularx}
     \par\smallskip
-    {\footnotesize 注：C-MAPSS 与 SKAB 为 4 个种子，UCI525 与 Zenodo 为 3 个种子，HAI 为 2 个种子。表内分数为统一协议下的泛化评测分数，不作为完整 FiLM 跨数据集复现证据。本文主集一行取 $P_{99}$，其余各行取 $P_{95}$，据以比较时须计入工作点差异。UCI525 的任务是以 CO 浓度 $P_{95}$ 为弱标签的代理预警，CO 不作为输入。}
+    {\footnotesize 注：C-MAPSS 与 SKAB 为 4 个种子，UCI525 与 Zenodo 为 3 个种子，HAI 为 2 个种子。表内分数为早期简化头、mean 聚合与固定 $P_{95}$ 工作点下的跨数据场景结果，不作为完整 FiLM 跨数据集复现证据。本文主集一行取 $P_{99}$，其余各行取 $P_{95}$，据以比较时须计入工作点差异。UCI525 的任务是以 CO 浓度 $P_{95}$ 为弱标签的代理预警，CO 不作为输入。}
 \end{table}
 
 表~\ref{tab:cross-dataset-wp} 补齐各数据集工作点的 $F_1$、误报率、精确率与召回率，与表~\ref{tab:cross-dataset} 的排序指标互为补充。
@@ -2034,20 +1995,53 @@ C-MAPSS 的四个子集、SKAB、UCI525、Zenodo 与 HAI 各自独立训练与�
     {\footnotesize 注：工作点指标揭示排序之外的阈值可用性。SKAB 与 Zenodo T1 误报率偏高（0.330/0.750），源于健康段波动大、$P_{95}$ 阈值迁移到测试段后误报抬升；Zenodo T2 在该阈值下无检出（$F_1=0$），与其综合得分接近零能力下限一致；HAI 精确率低，健康波动抬高噪声底。早段 AUC 仅适用于具渐变早/晚结构的 N-CMAPSS 与 FDI，突发/漂移型数据集无此度量。}
 \end{table}
 
-C-MAPSS 四个子集的得分随工况数增加与故障类型数增加依次下降。FD001 为单工况、单故障，综合得分 0.890$\pm$0.013，与 N-CMAPSS 主集只差 0.032，说明换机型本身不是主要损失来源。工况数增至六个的 FD002 降至 0.754，故障类型增至两类的 FD003 降至 0.739，两项叠加的 FD004 降至 0.660$\pm$0.061。FD004 的种子标准差 0.061 为全部结果中最大，其 AUC 0.732 与 PR-AUC 0.547 也最低，退化样本在多工况下的分数分布交叠最严重。
+在早期简化头、mean 聚合与 $P_{95}$ 工作点下，C-MAPSS 四个子集的综合得分依次为 FD001 0.890、FD002 0.754、FD003 0.739、FD004 0.660。该序列提示工况数与故障类型组合增加时检测难度上升，但子集间的样本构成、退化近似划分和通道适配均不同，不能据此将差值单独归因于机型或工况数。FD004 的得分标准差为 0.061，AUC 与 PR-AUC 分别为 0.732 与 0.547，是该协议下的薄弱场景。
 
-C-MAPSS 的结果按统一协议作为跨机型泛化对照，不用于判断工况条件化的完整增益。工况向量维数审计显示，工况信息的解释力随维数增加而提升，与 N-CMAPSS 上 FiLM 增益随工况维数增加的趋势一致；其中 FD001 的三操作设定恒定，不提供可用工况向量，FD004 的开/关调制配对对照受跨机型编码器适配限制未开展，该数据集因此不能独立复现完整条件调制路径。
+C-MAPSS 的结果按上述早期固定协议作为跨数据场景对照，不用于判断工况条件化的完整增益。工况向量维数审计显示，工况信息的解释力随维数增加而提升，与 N-CMAPSS 上 FiLM 增益随工况维数增加的趋势一致；其中 FD001 的三操作设定恒定，不提供可用工况向量，FD004 的开/关调制配对对照受跨机型编码器适配限制未开展，该数据集因此不能独立复现完整条件调制路径。
 
-SKAB 为抽取式泵系统的振动与压力数据，综合得分 0.791$\pm$0.028、AUC 0.929、PR-AUC 0.941，$F_1$ 0.756。该数据集的故障多为突发型，与燃机渐变退化的形态不同，但框架仍取得了高于零能力下限的检测能力，该下限约为 0.383，说明重构式判据并不依赖故障的渐变形式。UCI525 上以 CO 浓度为弱标签做代理预警，综合得分 0.887$\pm$0.008、PR-AUC 0.923，表明预训练表征可迁移到以运行参数随寿命漂移为标签的预测型任务。
+FD004 的四种子归因进一步表明，其困难不仅表现为整体得分下降，还表现为机组间差异：88 台测试机组中，四个种子的 AUC 低于随机水平的机组分别为 15、15、16 与 10 台，占 11\%--18\%；不同工况档之间未出现一致的单一失效档，逐机组难度具有跨种子相关性。因此，FD004 的低分主要应从逐机组异质性与少数失效机组解释，不能仅归因于多工况数量。
 
-Zenodo 的 T1 测试集综合得分 0.679$\pm$0.015、AUC 0.606，PR-AUC 0.796；T2 的 0.509$\pm$0.027 已接近零能力下限，说明该子集的健康波动与退化在分数尺度上几无间隔；T3 的三项指标均为 1.000，其故障幅度在分数尺度上远高于健康波动，属可完全分离的情形。三者的分布跨度说明，跨数据集得分主要取决于数据本身的信噪比，而非方法在某一数据集上的调优程度。
+SKAB 为泵系统的振动、压力等运行量测数据，综合得分 0.791$\pm$0.028、AUC 0.929、PR-AUC 0.941，$F_1$ 0.756。该数据集的故障多为突发型，与燃机渐变退化的形态不同，但框架仍取得了高于零能力下限的检测能力，该下限约为 0.383，说明重构式判据并不依赖故障的渐变形式。UCI525 上以 CO 浓度为弱标签做代理预警，综合得分 0.887$\pm$0.008、PR-AUC 0.923，表明预训练表征可迁移到以运行参数随寿命漂移为标签的预测型任务。
+
+Zenodo 的 T1 测试集综合得分 0.679$\pm$0.015、AUC 0.606，PR-AUC 0.796；T2 的 0.509$\pm$0.027 已接近零能力下限，说明该子集的健康波动与退化在分数尺度上几无间隔；T3 的三项指标均为 1.000，其故障幅度在分数尺度上远高于健康波动，属可完全分离的情形。三者的分布跨度说明，固定协议下的检测结果与健康波动、末段漂移幅度及阈值可用性密切相关；但测试窗口规模与标签退化情形不同，不能将得分差值完全归结为信噪比。
 
 HAI 三组工业控制数据的综合得分分别为 0.443、0.518 与 0.464，AUC 为 0.712、0.802 与 0.709。三者的 AUC 均为中等，综合得分却低于 0.5，原因在误报率，该数据集的健康段波动幅度大，$P_{95}$ 工作点上的误报率显著高于名义值，$(1-\mathrm{FPR})$ 分量因此拉低综合得分。三组仍略高于按各子集异常率计算的零能力下限，21.03 子集该值为 0.306，但提升有限，说明在强噪声工业控制信号上，重构残差的判别力会被噪声底抬高所抵消。
+
+\subsection{跨数据集传统基线对照}
+\label{sec:crossds-baselines}
+
+为避免只报告本文方法在跨数据集上的单点得分，本文在相同数据划分、窗口构造、归一化与固定 $P_{95}$ 工作点下补充传统基线对照，结果见表~\ref{tab:crossds-baseline}。该组采用早期简化头的跨数据集协议，与后续 FiLM、max/$P_{99}$ 统一复评分列，不将两套结果混合排序。
+
+\begin{table}[H]
+    \centering
+    \caption{跨数据集传统基线对照（同一早期协议，固定 $P_{95}$ 工作点）}
+    \label{tab:crossds-baseline}
+    \begin{tabularx}{\textwidth}{>{\hsize=0.9\hsize}C>{\hsize=0.55\hsize}C>{\hsize=1.15\hsize}C>{\hsize=1.35\hsize}L}
+        \toprule
+        数据集 & 本文综合分 & 最优传统基线综合分 & 排序指标对照 \\
+        \midrule
+        FD001 & 0.890 & MAD 0.937 & MAD 的 AUC 0.967，高于本文 0.939 \\
+        FD002 & 0.754 & PCA 0.427 & 本文 AUC 0.830，高于 PCA 0.535 \\
+        FD003 & 0.739 & LOF 0.840 & LOF 的 AUC 0.975，高于本文 0.934 \\
+        FD004 & 0.660 & Isolation Forest 0.444 & 本文 AUC 0.732，高于基线 0.568 \\
+        SKAB & 0.791 & Isolation Forest 0.858 & 本文 AUC 0.929，高于基线 0.912 \\
+        UCI525 & 0.887 & PCA 0.838 & 本文综合分与排序指标均领先 \\
+        Zenodo T1 & 0.679 & OCSVM 0.659 & 本文综合分略高 \\
+        Zenodo T2 & 0.509 & PCA 0.574 & PCA 的 AUC 0.892，高于本文 0.642 \\
+        Zenodo T3 & 1.000 & PCA 1.000 & 完全分离，仅作退化情形说明 \\
+        HAI 22.04 & 0.464 & 最优传统基线 0.448 & 本文综合分略高，均受工作点限制 \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    {\footnotesize 注：综合分按固定 $P_{95}$ 工作点计算，包含 HAI 时为 5 胜 4 负 1 平；不计 T3 的退化满分并列时，AUC/PR 排序口径为 6/9 领先。T3 不作能力优势证据。HAI 的基线使用全部训练窗，本文实验设训练窗上限，训练条件不弱于本文；FD、SKAB、UCI525 与 Zenodo 的训练窗均低于该上限。}
+\end{table}
+
+对照结果表明，本文方法并非在所有数据集上优于简单基线。本文在多变量耦合和部分弱标签场景下具有优势，而 FD001、FD003 与 Zenodo T2 中，传统方法在排序指标上反超，说明单变量残差或末段漂移明显的任务未必需要复杂的时序表征。SKAB 的本文 AUC 较高而综合分较低，主要反映固定阈值与异常比例、健康波动之间的失配，不能简单解释为整体检测能力失效。
 
 \subsection{FiLM 框架统一口径复评}
 \label{sec:crossds-film-unified}
 
-前述跨数据集结果（表~\ref{tab:cross-dataset}）采用补充实验早期的简化头（无 FiLM 调制）与 mean/$P_{95}$ 协议。为与主实验框架\textbf{完全一致}，本节以 UnifiedHead+FiLM+IdentityNorm 框架、最大聚合、验证 $P_{99}$ 阈值重新评测全部跨数据集，并同时报告 $\mathrm{AUC}_{late}$ 版与 $\mathrm{AUC}_{full}$ 版综合分（两版仅 AUC 项不同，其余完全一致），结果见表~\ref{tab:crossds-film}。其中 FDI-DS04 提供合法工况向量（XM/ALT/DTISA/EPR），C-MAPSS 提供操作设定，UCI525 提供环境量，均启用 FiLM；SKAB 工况偏弱、Zenodo 以环境量调制；HAI 无合法工况向量故关闭 FiLM（与主框架"有工况才调制"的逻辑一致）。
+前述跨数据集结果（表~\ref{tab:cross-dataset}）采用补充实验早期的简化头（无 FiLM 调制）与 mean/$P_{95}$ 协议。为与主实验框架\textbf{完全一致}，本节以 UnifiedHead+FiLM+IdentityNorm 框架、最大聚合、验证 $P_{99}$ 阈值重新评测表列跨数据集，并同时报告 $\mathrm{AUC}_{late}$ 版与 $\mathrm{AUC}_{full}$ 版综合分（两版仅 AUC 项不同，其余完全一致），结果见表~\ref{tab:crossds-film}。其中 FDI-DS04 提供合法工况向量（XM/ALT/DTISA/EPR），C-MAPSS 提供操作设定，UCI525 提供环境量，均启用 FiLM；SKAB 工况偏弱、Zenodo 以环境量调制；HAI 无合法工况向量故关闭 FiLM（与主框架"有工况才调制"的逻辑一致）。
 
 \begin{table}[H]
     \centering
@@ -2073,15 +2067,15 @@ HAI 三组工业控制数据的综合得分分别为 0.443、0.518 与 0.464，A
         \bottomrule
     \end{tabularx}
     \par\smallskip
-    {\footnotesize 注：框架与主实验逐行一致（UnifiedHead+FiLM+IdentityNorm）。C-MAPSS/FDI/SKAB/UCI525 为 3 种子，Zenodo/HAI 为 2--3 种子。综合分 full 版用 $\mathrm{AUC}_{full}$、late 版用 $\mathrm{AUC}_{late}$，其余项（$F_1$/PR-AUC$_{full}$/Precision/1-FPR）完全相同。}
+    {\footnotesize 注：模型结构与主配置一致（UnifiedHead+FiLM+IdentityNorm），数据窗口、划分与标签定义按各数据集协议执行。C-MAPSS/FDI/SKAB/UCI525 为 3 种子，Zenodo/HAI 为 2--3 种子。综合分 full 版用 $\mathrm{AUC}_{full}$、late 版用 $\mathrm{AUC}_{late}$，其余项（$F_1$/PR-AUC$_{full}$/Precision/1-FPR）完全相同。}
 \end{table}
 
-统一口径复评揭示了一个重要的口径效应：\textbf{最大聚合与 $P_{99}$ 阈值对多工况子集更为严格}。C-MAPSS FD002/FD004 在统一口径下综合分降至 0.456/0.350（早期 mean/$P_{95}$ 协议为 0.754/0.660），其 $\mathrm{AUC}_{late}$ 接近 0.5，说明在六工况/多故障模式下，最大聚合放大了工况切换引起的重构波动，验证 $P_{99}$ 阈值难以区分退化与工况噪声。单工况 FD001 则保持 0.830（$\mathrm{AUC}_{late}$ 0.913），与主实验 N-CMAPSS 的高判别力一致。SKAB（0.862）、UCI525（0.873）与 Zenodo T3（0.954）在统一口径下仍表现良好。这一结果诚实表明：本文方法在单工况或工况可观测的场景下判别力强，而在强多工况、工况不可观测的场景下，最大聚合/$P_{99}$ 口径会暴露其边界——这与第~\ref{sec:condition-vector-boundary}~节的工况向量边界讨论一致。两套口径（$\mathrm{AUC}_{late}$ 版与 $\mathrm{AUC}_{full}$ 版）的完整对比见附录实验补充材料，供评估时参考。
+统一复评显示，最大聚合与 $P_{99}$ 阈值下，FD002/FD004 的综合分分别为 0.456/0.350，低于早期 mean/$P_{95}$ 协议的 0.754/0.660，其 $\mathrm{AUC}_{late}$ 接近 0.5。两套协议同时改变了检测头、聚合与阈值，故该差异只能作为协议与工作点敏感性的证据，不能单独归因于最大聚合或工况数量。FD001 的 late 综合分为 0.830，SKAB、UCI525 与 Zenodo T3 的 full 综合分分别为 0.862、0.873 与 0.954。上述结果说明，在部分跨数据场景下仍能保持较好判别能力，但多工况子集与固定阈值之间存在明显适配限制，具体机制需结合逐机组与工况向量审计进一步分析。两套口径的完整对比见附录实验补充材料。
 
 \subsection{辅助数据集的工况向量构造与适用边界}
 \label{sec:condition-vector-boundary}
 
-工况条件化能否在某个数据集上启用，取决于该数据集是否提供独立可观测的工况向量。本文以三项审计判据筛选，工况到故障标签的逻辑回归 AUC 应接近 0.5，以排除工况编码故障状态；工况到通道的回归 $R^2$ 应足够高，以保证对被测通道的解释力；增加维度后 $R^2$ 不再显著上升，以确定维数充分。不满足者不纳入条件化对照。
+工况条件化能否在某个数据集上启用，取决于该数据集是否提供独立可观测的工况向量。本文以三项审计判据筛选：工况到故障标签的逻辑回归 AUC 应接近 0.5，以排除工况编码故障状态；工况到通道的回归 $R^2$ 应足够高，以保证对被测通道的解释力；增加维度后 $R^2$ 不再显著上升，以确定维数充分。不满足者不纳入条件化对照。
 
 按此判据，所用数据集分三类。第一类是原生多维设定。N-CMAPSS 各子集提供飞行高度、马赫数、油门解析角与风扇进口总温四维工况，C-MAPSS FD004 的三个操作设定联合时对六个被测通道的平均 $R^2$ 达 0.980，单字段仅 0.710。FDI-DS04 提供马赫数、高度、温度偏差与增压比四维设定，已在第~\ref{sec:film-crossval}~节列入配对对照，但其异常来自传感器通道注入，属传感器故障任务。第二类是单维弱工况。SKAB 仅泵供电电压可用，该量只与电流通道相关，$R^2=0.223$，对其余通道几无解释力。航发气路基准只有进口温度与故障独立，其余候选量随故障类型翻转，属控制器补偿动作。GT-SysID 仅功率杆角度变化且无故障标签。第三类是无合法工况向量。Petrobras 3W 的流量由储层产出决定而非设定值，MetroPT 的运行模式字段本身即状态标签。UCI-MGT 的电压与输出功率耦合过强，滞后 60 步的 $R^2=0.9863$，以其为条件会把异常一并解释掉。
 
@@ -2090,22 +2084,22 @@ HAI 三组工业控制数据的综合得分分别为 0.443、0.518 与 0.464，A
 增益差异由此有明确来源。主集上工况向量由一维增至四维时，调制增益由 $+0.0283$ 依次升至 $+0.0409$ 与 $+0.0445$，与工况信息解释力的提升同向；FDI-DS04 的传感器故障任务增益降至 $+0.0159$，因为判据更多依赖通道间残差而非工况引起的基准漂移。工况条件化的收益以存在独立可观测、对被测通道有解释力且维数充分的工况偏移为前提，并非对所有数据集普遍成立；工况近乎恒定、工况与故障观测耦合或缺少合法工况量时，调制缺少可利用的外部条件，增益自然有限。这与后文归纳的三类适用条件一致。
 \subsection{泛化能力的分工与边界}
 
-三层验证给出一致的画像，同族迁移上，从八个子集各自训练再迁移到 DS02 的 24 次运行，固定规则下均值 0.872，无失效子集；跨机型上，C-MAPSS 四个子集的综合得分从 0.890 依次降至 0.660，随工况数与故障类型数单调下降；跨领域上，SKAB 与 UCI525 分别保持在 0.791 与 0.887，Zenodo 除可完全分离的 T3 外与 HAI 落到 0.44 至 0.68 的区间。
+三层验证对应不同的证据范围。同族迁移的 24 次运行在固定规则下均值为 0.872，但最低子集结果降至 0.795。C-MAPSS 在早期 mean/$P_{95}$ 协议下的得分由 0.890 降至 0.660，统一 FiLM、max/$P_{99}$ 复评则显示 FD002 与 FD004 的工作点更为困难；跨领域结果同时受信号形态、标签性质与阈值适用性影响。上述结果用于界定适用范围，不作单一因素的普遍排序。
 
-三类的损失机制并不相同。同族迁移的损失主要来自分位选择，工作点从 $P_{95}$ 移到 $P_{99}$ 掉 0.080，表征本身并未失效；跨机型的损失随工况复杂度累积，FD004 的多工况使同一分位阈值在子集内部不再对应同一判定强度；跨领域的损失则由信噪比决定，Zenodo T2 的健康与退化在分数尺度上几乎无间隔，HAI 的健康波动抬高噪声底，两者的 AUC 尚可而综合得分低，说明限制来自阈值可用性而非排序能力。
+三类结果反映的限制并不相同。同族迁移中，工作点从 $P_{95}$ 移至 $P_{99}$ 时均值下降 0.080，说明阈值分位显著影响综合得分，但不能据此断言表征完全不受影响；C-MAPSS 的 FD004 还存在明显的逐机组异质性；跨领域结果则同时受到健康波动、末段漂移幅度与阈值可用性的影响。Zenodo T2 的 AUC 为 0.642、固定工作点 $F_1=0$，HAI 的 AUC 中等而综合得分偏低，均说明排序指标与工作点指标必须分开解释。
 
-有一点可以排除，换机型本身不是主要损失来源。FD001 为单工况、单故障，其 0.890 与 N-CMAPSS 主集的 0.9221 只差 0.032；把这一差距与 FD002、FD004 的降幅并列，可见决定得分的是工况与故障的组合复杂度，而非机型。
+FD001 与主集得分的接近说明，方法在部分跨数据场景下仍可保持较好的排序与工作点表现；但不同数据集的样本结构、工况条件与通道适配同时变化，现有结果不能排除机型因素，也不能把性能差异唯一归因于工况与故障组合。
 
 验证的边界也须说清。N-CMAPSS 各子集的通道种类与工况结构相同，子集间迁移并未检验通道体系变化；C-MAPSS 的通道数少于 N-CMAPSS，跨机型评测通过通道适配处理，而适配依赖人工确定通道对应关系。SKAB、UCI525 与 HAI 的通道语义与燃机完全不同，其上的评测说明表征可迁移。跨机型可迁移目前成立的两种情形是同族数据，以及通道可对应的跨域数据；对于通道体系差异较大的数据集，则需重新确认通道对应关系与适配方式。
 
 \section{工业燃气轮机真实数据验证}
 \label{sec:industrial-gt}
 
-前述实验以 N-CMAPSS 涡扇发动机仿真数据为主。为直接验证本文方法在\textbf{真实工业燃气轮机}上的有效性，本节在三套公开工业燃机运行数据上开展同口径实验：UCI525（5.68\,MW 单轴燃机，2011--2015 年共 36733 条小时级记录，含 TIT/TAT/CDP/GTEP/AFDP/TEY 六路气路传感器与 AT/AP/AH 三路环境量）、Zenodo 三机组燃机（每机组 1569 条记录，含功率与环境量）与 Mendeley 独立燃机（2690 条有效记录）。三套数据均无真实退化标注，故采用与主实验一致的合成异常注入协议：在测试段前 30\% 处起始注入漂移（drift）、阶跃偏置（bias）、增益（gain）与卡滞（stuck）四类异常，幅度为健康标准差的 1.0 倍，仅作用于前三路气路传感器；训练与验证仅用健康段。评测口径与主实验完全一致：窗口 $W=60$、步长 60、最大聚合、验证集 $P_{99}$ 阈值、综合分 $\mathrm{paper5\_full}=(F_1+\mathrm{PR\text{-}AUC}_{full}+\mathrm{AUC}_{late}+\mathrm{Precision}+(1-\mathrm{FPR}))/5$，框架同为 UnifiedHead+FiLM+IdentityNorm。每类异常重复 3 个随机种子。
+前述实验以 N-CMAPSS 涡扇发动机仿真数据为主。为检验本文方法在\textbf{真实工业燃气轮机运行记录}上的适用性，本节在三套公开工业燃机运行数据上开展同口径实验：UCI525（5.68\,MW 单轴燃机，2011--2015 年共 36733 条小时级记录，含 TIT/TAT/CDP/GTEP/AFDP/TEY 六路气路传感器与 AT/AP/AH 三路环境量）、Zenodo 三机组燃机（每机组 1569 条记录，含功率与环境量）与 Mendeley 独立燃机（2690 条有效记录）。三套数据均无真实退化标注，故采用与主实验一致的合成异常注入协议：在测试段前 30\% 处起始注入漂移（drift）、阶跃偏置（bias）、增益（gain）与卡滞（stuck）四类异常，幅度为健康标准差的 1.0 倍，仅作用于前三路气路传感器；训练与验证仅用健康段。评测采用与主实验相同的五项综合得分定义及 $P_{99}$ 验证阈值，窗口 $W=60$、步长 60、最大聚合，模型采用 UnifiedHead+FiLM+IdentityNorm 结构。每类异常重复 3 个随机种子。
 
 \subsection{工业燃机异常检测结果}
 
-表~\ref{tab:industrial-gt}~给出三套工业燃机数据上四类异常的检测结果。UCI525 与 Zenodo 的渐变漂移晚段判别能力突出：UCI525 drift 的 $\mathrm{AUC}_{late}$ 达 0.893，Zenodo drift 达 0.911、gain 达 0.970，表明本文方法能够有效捕捉真实燃机气路参数的渐进退化趋势。阶跃偏置与增益类突变因偏离健康重构明显，综合分较高（UCI525 bias 0.876、gain 0.871；Zenodo bias 0.959、gain 0.977）。卡滞类异常因传感器冻结值偏离健康重构较小，检测难度最大（UCI525 stuck 0.679、Zenodo stuck 0.515）。Mendeley 因有效记录仅 2690 条、步长 60 下训练窗仅约 27 个，模型欠训练，四类异常综合分均低于 0.52，故仅作小样本局限性的诚实标注，不作为主要有效性证据。
+表~\ref{tab:industrial-gt}~给出三套工业燃机数据上四类异常的检测结果。UCI525 与 Zenodo 的渐变漂移晚段判别能力突出：UCI525 drift 的 $\mathrm{AUC}_{late}$ 达 0.893，Zenodo drift 达 0.911、gain 达 0.970，表明本文方法能够识别真实燃机运行记录中受控注入的渐进漂移。阶跃偏置与增益类突变因偏离健康重构明显，综合分较高（UCI525 bias 0.876、gain 0.871；Zenodo bias 0.959、gain 0.977）。卡滞类异常因传感器冻结值偏离健康重构较小，检测难度最大（UCI525 stuck 0.679、Zenodo stuck 0.515）。Mendeley 因有效记录仅 2690 条、步长 60 下训练窗仅约 27 个，模型欠训练，四类异常综合分均低于 0.52，故仅作小样本局限性的诚实标注，不作为主要有效性证据。
 
 \begin{table}[H]
     \centering
@@ -2137,7 +2131,7 @@ HAI 三组工业控制数据的综合得分分别为 0.443、0.518 与 0.464，A
 
 \subsection{工业燃机传统基线对照}
 
-为验证本文方法相对传统异常检测方法的優勢，在 UCI525 上以完全相同的口径（$W60$/步长 60/最大聚合/验证 $P_{99}$/paper5\_full）实现四类传统基线：主成分分析重构（PCA）、中位数绝对偏差（MAD）、$k$ 近邻距离（KNN）与自回归预测残差（ARX）。表~\ref{tab:gt-baseline}~给出渐变漂移（drift）任务上的对比。本文方法的晚段判别力 $\mathrm{AUC}_{late}$ 达 0.893，显著高于 KNN（0.786）、MAD（0.816）、PCA（0.636）与 ARX（0.468），表明预训练时序先验与重构--判别联合建模对渐进退化趋势的刻画优于传统统计与距离方法。需要诚实指出：在阶跃偏置与增益等简单突变上，KNN/MAD 的距离/偏差度量对 abrupt 变化敏感，其 $F_1$ 与综合分具有竞争力（如 gain 任务 MAD 综合分 0.911）；本文方法的核心优势在于\textbf{渐变退化的晚段判别力}（阈值无关的 AUC），而非简单突变的阈值依赖 $F_1$，这与本文聚焦燃气轮机渐进退化检测的定位一致。
+为比较本文方法与传统异常检测方法的差异，在 UCI525 上以相同口径（$W60$/步长 60/最大聚合/验证 $P_{99}$/五项综合得分）实现四类传统基线：主成分分析重构（PCA）、中位数绝对偏差（MAD）、$k$ 近邻距离（KNN）与自回归预测残差（ARX）。表~\ref{tab:gt-baseline}~给出渐变漂移（drift）任务上的对比。本文方法的 $\mathrm{AUC}_{late}$ 为 0.893，高于 KNN（0.786）、MAD（0.816）、PCA（0.636）与 ARX（0.468），说明在该受控漂移任务与固定协议下，本文方法的晚段排序能力较强。需要同时指出，KNN 的综合分为 0.826，高于本文的 0.782，表明其工作点指标仍有优势；在阶跃偏置与增益等简单突变上，KNN/MAD 的距离或偏差度量也具有竞争力。本文结果支持的是渐变漂移的晚段判别能力，而非对所有异常类型和综合评价指标的全面领先。
 
 \begin{table}[H]
     \centering
@@ -2160,7 +2154,7 @@ HAI 三组工业控制数据的综合得分分别为 0.443、0.518 与 0.464，A
 
 \subsection{异常幅度敏感性与鲁棒性}
 
-为验证本文方法对异常强度的鲁棒性，在 UCI525 渐变漂移任务上扫描注入幅度（健康标准差的 0.5/1.0/2.0 倍），各 3 种子，结果见表~\ref{tab:amp-sensitivity}。综合分与晚段 AUC 随幅度单调上升：0.5$\sigma$ 时综合分 0.501、$\mathrm{AUC}_{late}$ 0.533（弱异常接近检测下限）；1.0$\sigma$ 时 0.782/0.893；2.0$\sigma$ 时 0.909/0.999（强异常几乎完全判别）。这表明本文方法对显著退化具有强判别力，对微弱退化则接近能力边界，符合重构式异常检测的预期行为——异常幅度越大，偏离健康重构越明显，越易检测。该单调趋势为方法在真实燃机不同退化程度下的适用性提供了鲁棒性证据。
+为验证本文方法对异常强度的鲁棒性，在 UCI525 渐变漂移任务上扫描注入幅度（健康标准差的 0.5/1.0/2.0 倍），各 3 种子，结果见表~\ref{tab:amp-sensitivity}。综合分与晚段 AUC 随幅度单调上升：0.5$\sigma$ 时综合分 0.501、$\mathrm{AUC}_{late}$ 0.533（弱异常接近检测下限）；1.0$\sigma$ 时 0.782/0.893；2.0$\sigma$ 时 0.909/0.999（强异常几乎完全判别）。这表明本文方法对显著退化具有强判别力，对微弱退化则接近能力边界，符合重构式异常检测的预期行为——异常幅度越大，偏离健康重构越明显，越易检测。该单调趋势说明方法能够区分不同幅度的受控注入漂移，并为显著退化的判别提供证据；它不代表现场自然退化过程已得到同等程度的验证。
 
 \begin{table}[H]
     \centering
@@ -2181,7 +2175,7 @@ HAI 三组工业控制数据的综合得分分别为 0.443、0.518 与 0.464，A
 
 \subsection{与近年 SOTA 方法的公平口径对比}
 
-为进一步定位本文方法相对近年最先进（SOTA）时序异常检测方法的优势，在 N-CMAPSS DS02 主数据上复现三个代表性 SOTA 方法：Anomaly Transformer（ICLR 2022）、TranAD（VLDB 2022）与 TimesNet（ICLR 2023），采用相同的数据划分（训练机组 [2,5,10,16,18]、测试机组 [11,14,15,20]）与窗口长度。需要特别强调：这些方法原文报告的高 $F_1$（0.997--0.998）均依赖\textbf{点调整（point-adjustment）协议}——只要异常段内任一点被检出即整段判对，会严重虚高指标。本文采用\textbf{无点调整的公平口径}（逐窗口判定、验证 $P_{99}$ 阈值）重新评测，结果见表~\ref{tab:sota}。
+为进一步定位本文方法相对近年最先进（SOTA）时序异常检测方法的优势，在 N-CMAPSS DS02 主数据上复现三个代表性 SOTA 方法：Anomaly Transformer（ICLR 2022）、TranAD（VLDB 2022）与 TimesNet（ICLR 2023），采用相同的数据划分（训练机组 [2,5,10,16,18]、测试机组 [11,14,15,20]）与窗口长度。需要特别说明：相关研究报告的高 $F_1$ 常采用\textbf{点调整（point-adjustment）协议}，只要异常段内任一点被检出即整段判对，与逐窗口无点调整口径不可直接比较。本文采用逐窗口判定、验证集 $P_{99}$ 阈值重新评测，结果见表~\ref{tab:sota}。
 
 \begin{table}[H]
     \centering
@@ -2199,10 +2193,10 @@ HAI 三组工业控制数据的综合得分分别为 0.443、0.518 与 0.464，A
         \bottomrule
     \end{tabularx}
     \par\smallskip
-    {\footnotesize 注：公平口径（无点调整、验证 $P_{99}$）。三 SOTA 原文 $F_1$ 0.997--0.998 系点调整虚高。TranAD 因全批量设计限制采用 60000 点代表性连续子段，其测试子段晚段标签退化故 $\mathrm{AUC}_{late}$ 不可算（$\mathrm{AUC}_{full}$ 0.464）。TimesNet 采用 d\_model=16 小模型适配。本文方法综合分较三 SOTA 高 0.33--0.54，优势显著。}
+    {\footnotesize 注：统一采用无点调整、验证 $P_{99}$ 的评测规则。TranAD 因全批量设计限制采用 60000 点代表性连续子段，其测试子段晚段标签退化，故 $\mathrm{AUC}_{late}$ 不可算，$\mathrm{AUC}_{full}$ 为 0.464；TimesNet 采用 d\_model=16 的小模型适配。本文方法综合分较三种复现方法高 0.33--0.54，差值仅在本文实现与采样条件下解释。}
 \end{table}
 
-综上，本文方法在真实工业燃气轮机（UCI525/Zenodo）上对渐变退化展现出 0.89--0.91 的晚段判别 AUC，优于传统基线；在主数据上公平口径综合分 0.9221 显著高于三个近年 SOTA 方法（0.38--0.59）。这从真实燃机有效性与 SOTA 对比两个维度支撑了本文方法的价值。局限性在于：工业燃机实验采用合成异常注入（无真实退化标注），Mendeley 小样本结果弱，TranAD 受全批量设计限制采用子段评测，这些均在相应表格注释中诚实标注。
+综上，本文方法在 UCI525 与 Zenodo 的受控漂移实验中取得 0.89--0.91 的晚段 AUC，在主数据的无点调整复现协议下综合分为 0.9221，高于三种对比方法的 0.38--0.59。前者使用真实运行记录但异常为合成注入，后者受具体实现、模型规模与采样条件限制，两组结果分别支持方法在受控漂移和当前复现协议下的有效性，不代表现场自然退化或所有原实现条件下的普遍优势。
 
 \section{动态响应与配对一致性验证}
 
@@ -2261,17 +2255,17 @@ RCSD 与 MAPNA 两个慢时标数据集用于长期条件响应，RCSD 温度与
   \label{fig:3w-transition}
 \end{figure}
 
-各项实验按数据条件分别给出结果，Chronos-FiLM 对应工况条件化重构，ARX 与直接配对残差提供更简单的参照；真实无标签数据支持正常响应与合成异常评估，仿真故障数据支持定量检测与定位。
+各项实验按数据条件分别给出结果。Chronos-FiLM 对应工况条件化重构，ARX 与直接配对残差提供更简单的参照；真实无标签数据支持正常响应与合成异常评估，仿真故障数据支持定量检测与定位。
 
 \section{检测延迟与告警能力分析}
 
-检测延迟衡量框架在实际告警场景中的实用性，从退化起点到发出可靠告警需要多长时间。本节在主配置 C0 下评测四台测试机组的告警时序，并对两种阈值口径分别报告，分别是跨机组共用的全局阈值，以及以各机组部署初期健康窗重新标定的机组内阈值。两者的差别不在数值大小，而在于哪一个能作为提前量的度量。
+检测延迟衡量框架在实际告警场景中的实用性，从退化起点到发出可靠告警需要多长时间。本节在主配置下评测四台测试机组的告警时序，并对两种阈值口径分别报告，分别是跨机组共用的全局阈值，以及以各机组部署初期健康窗重新标定的机组内阈值。两者的差别不在数值大小，而在于哪一个能作为提前量的度量。
 
 \subsection{延迟评测设置}
 
 退化标记点由数据集提供，告警提前量取标记点与首个持续越线告警时刻之差，为正说明告警早于标记点，为负则意味着滞后确认。为免单窗口偶然高分触发误报，判定规则要求连续 $k$ 个窗口越线，$k$ 取 1、3、5 三档。四台测试机组 u11、u14、u15、u20 全部参与评测，工况与退化模式各异，缓变与急变两类过程都有覆盖。
 
-阈值口径需要在评测前明确。C0 配置的阈值取验证集健康段分数的 $P_{99}$，而验证集只有 427 个窗口，且来自与测试机组不同的机组，分数尺度与测试机组并不一致。同一绝对阈值跨机组沿用，实际越线率会偏离标称的 1\%。因此先给出全局阈值下的告警提前量，再以各机组前 5\% 寿命的健康窗口重新标定阈值，给出机组内的实际告警时点。
+阈值口径需要在评测前明确。主配置的阈值取验证集健康段分数的 $P_{99}$，而验证集只有 427 个窗口，且来自与测试机组不同的机组，分数尺度与测试机组并不一致。同一绝对阈值跨机组沿用，实际越线率会偏离标称的 1\%。因此先给出全局阈值下的告警提前量，再以各机组前 5\% 寿命的健康窗口重新标定阈值，给出机组内的实际告警时点。
 
 \subsection{检测延迟结果}
 
@@ -2279,7 +2273,7 @@ RCSD 与 MAPNA 两个慢时标数据集用于长期条件响应，RCSD 温度与
 
 \begin{table}[H]
     \centering
-    \caption{各测试机组在全局 $P_{99}$ 阈值下的首告警时点（时间步，相对寿命起点；C0 配置；$k$ 为连续确认窗口数；四台机组均在健康段触发告警，故该时点不构成相对退化起点的有效提前量）}
+    \caption{各测试机组在全局 $P_{99}$ 阈值下的首告警时点（时间步，相对寿命起点；主配置；$k$ 为连续确认窗口数；四台机组均在健康段触发告警，故该时点不构成相对退化起点的有效提前量）}
     \label{tab:detection-latency}
     \begin{tabularx}{\textwidth}{CCCCCC}
         \toprule
@@ -2351,7 +2345,7 @@ RCSD 与 MAPNA 两个慢时标数据集用于长期条件响应，RCSD 温度与
 
 \subsection{两种口径的对照与方法边界}
 
-两种口径的对照给出一条明确的方法边界，跨机组共用绝对阈值在本数据上不可行，健康段越线率会偏离标称值一个数量级；机组内自标定可以修正这一偏差，但代价是阈值随健康段离散度抬升，检测灵敏度随之下降。u14 的失败并非退化不可见，而是它自身的健康段波动大到把阈值推离了退化段可达的区间。
+两种口径的对照给出一条明确的方法边界：跨机组共用绝对阈值在本数据上不可行，健康段越线率会偏离标称值一个数量级；机组内自标定可以修正这一偏差，但代价是阈值随健康段离散度抬升，检测灵敏度随之下降。u14 的失败并非退化不可见，而是其健康段波动过大，将阈值推离了退化段可达的区间。
 
 10 小时量级的确认能力有两层含义。技术含义上，它由早期退化信号相对健康段波动的幅度决定，是当前表征在该数据上的分辨力上限；工程含义上，对连续运行的地面发电机组而言10 小时足以支撑当班或次日的检查安排，但不足以支撑提前数日排产检修这类诉求。若部署场景要求更长的提前量，需要的是更低的健康段噪声或更强的早期特征，继续调整阈值不会有帮助，上一节关于自标定窗口长度的结果已经说明了这一点。
 
@@ -2361,7 +2355,7 @@ RCSD 与 MAPNA 两个慢时标数据集用于长期条件响应，RCSD 温度与
 
 \subsection{早期退化检测的边界}
 
-框架对退化后半段的排序能力达 AUC(late) 0.983，对包含早期退化的全段则为 AUC(full) 0.890，两者相差 0.093。漏报集中在早期退化阶段，渐变退化起始时各通道偏离健康基准的量级很小，与正常工况波动在分布上高度重叠，模型难以在信号层面区分。这一差距与阈值选取无关，原因在早期退化信号与健康波动在分布上的重叠，属数据层面的固有边界。
+主配置的 AUC(late) 汇总值为 0.983，AUC(full) 约为 0.890；其中 late 的五种子汇总含附录注明的前三种子均值估算项，full 为归档实测口径。两者相差约 0.093，说明晚段排序能力强于包含早期退化时的整体排序能力。工业燃机受控漂移实验进一步给出早段 AUC：UCI525 为 0.440、Zenodo 为 0.160、Mendeley 为 0.250，而对应晚段 AUC 分别为 0.893、0.911 与 0.389。早段漂移从零幅度开始增加，与健康波动高度重叠，当前方法尚不能稳定识别微弱起始变化。上述结果将方法的主要能力限定在退化形成一定幅度后的判别，而不是对现场自然退化起点的提前确认。
 
 \subsection{判据层改进的适用边界}
 
@@ -2390,29 +2384,29 @@ RCSD 与 MAPNA 两个慢时标数据集用于长期条件响应，RCSD 温度与
 
 传感器加权未获增益，A1 下降 0.048、A3 下降 0.092，症结在于通道选择已被聚合方式占用。max 聚合在每个窗口上逐元素挑选最敏感的通道，挑选结果随工况与退化阶段移动；固定权重却在全部窗口中共享，相当于把最敏感通道的判断固定为常量，与动态挑选相抵触。按 A3 方差归一化的损失更大，通道方差本身随工况变化，全局方差归一化会把工况项重新带进分数，抵消工况条件化的效果。
 
-分位估计的精度决定了工况自适应阈值能否生效，C1 下降 0.002、C2 下降 0.071。K-means 五簇后每簇约两千个样本，其 $P_{99}$ 分位估计的抽样方差显著大于全局近万样本的估计；C1 几乎无损但也几乎无收益，C2 的额外损失来自簇边界，工况连续变化，硬聚类在边界附近把不同工况的健康样本混入同一簇，阈值随之偏移。
+分位估计的精度决定了工况自适应阈值能否生效，C1 下降 0.002、C2 下降 0.071。K-means 五簇后每簇约两千个样本，其 $P_{99}$ 分位估计的抽样方差显著大于全局近万样本的估计。C1 几乎无损但也几乎无收益；C2 的额外损失来自簇边界，工况连续变化时，硬聚类在边界附近把不同工况的健康样本混入同一簇，阈值随之偏移。
 
 时序注意力池化同样没有收益，得分下降 0.024，问题出在分数的时间结构。退化发生时窗口内 60 步的重构误差整体抬升，注意力权重趋向均匀，退化为带噪的均值池化；均值池化在本任务上本就不如 max 聚合，后者保护局部异常不被稀释，该方案既没换来选择能力，又引入了额外参数带来的方差。
 
-机组自适应校准仅有 0.003 的提升，收益被噪声淹没。真实机组间的域偏移约为 0.005，而退化引起的分数抬升约 0.04，前者不到后者的八分之一；校准在消除 0.005 偏移的同时，把健康段样本不足带来的估计误差一并引入，两者相抵。这一结果也说明跨机组差异不是本任务的主要矛盾。
+机组自适应校准仅有 0.003 的提升，收益低于种子间波动。真实机组间的域偏移约为 0.005，而退化引起的分数抬升约为 0.04，前者不到后者的八分之一；校准在消除 0.005 偏移的同时，把健康段样本不足带来的估计误差一并引入，两者相抵。这一结果也说明跨机组差异并非本任务的主要限制因素。
 
 EWMA 漂移检测的 AUC(late) 约为 0.58，同样未能奏效。它假设退化表现为趋势的缓慢累积，慢速基线会在若干窗口后追上漂移，使漂移信号归零。燃机渐变退化的情形不同，在窗口尺度上更接近状态性的水平迁移，同一退化阶段内的分数维持在高位，并不持续上升。假设与形态不匹配，信号自然消失。
 
 多信号融合未获增益，得分下降 0.06 至 0.15 的原因在于弱分支稀释强分支。融合的前提是两个信号各自有效且互补，而 EWMA 分支的 AUC 仅 0.58，接近随机；在等权或固定权融合下，弱分支把强分支的高分位样本稀释，整体分辨力下降。融合权重若按验证集学习，又会因样本量限制而过拟合。
 
-六类改进的共同结构是它们都在决策层增加自由度，而这一层的可用自由度已被结构设计占满。max 聚合占用了通道选择，全局阈值占用了分位估计，条件化基准占用了工况解释。在已被占用的维度上再叠加一层，只引入方差而不降低偏差。由此得到的方法论结论是改进应发生在特征层，即输入表示、基准条件化与表征质量，判据层不是当前的主要矛盾。
+六类改进的共同结构是它们都在决策层增加自由度，而这一层的可用自由度已被结构设计占满。max 聚合占用了通道选择，全局阈值占用了分位估计，条件化基准占用了工况解释。在已被占用的维度上再叠加一层，只引入方差而不降低偏差。由此得到的方法学启示是，后续改进应优先考虑输入表示、基准条件化与表征质量，判据层复杂化在当前配置下的收益有限。
 
 \subsection{三类适用条件}
 
-框架的适用条件在跨数据集验证中逐步显现出来。C-MAPSS 四个子集中，单工况单故障的 FD001 取得 0.890，与 N-CMAPSS 主集只差 0.032；工况增至六类的 FD002 与故障增至两类的 FD003 分别降至 0.754 与 0.739，两项叠加的 FD004 降至 0.660。可见训练规模不是主要约束，工况与故障的组合复杂度才是。工况维度若在运行区间内几乎不变，例如 C-MAPSS 的 FD001，条件化机制缺少可学习的调制结构，据此推测其贡献有限，去除调制的损失可能很小；FD001 上未做 FiLM 开关对照，这一判断属于基于机理的推断。退化信号弱于域偏移与噪声之和时同样受限，早期退化与健康波动重叠，机组间域偏移约 0.005 虽小于退化信号 0.04，但在健康段样本有限时仍会与估计噪声相抵。
+框架的适用条件在跨数据集验证中逐步显现出来。C-MAPSS 四个子集中，单工况单故障的 FD001 取得 0.890，与 N-CMAPSS 主集只差 0.032；工况增至六类的 FD002 与故障增至两类的 FD003 分别降至 0.754 与 0.739，两项叠加的 FD004 降至 0.660。该趋势提示工况与故障组合可能影响检测难度，但现有跨数据集实验不能排除训练规模、逐机组异质性与协议差异的共同作用。工况维度若在运行区间内几乎不变，例如 C-MAPSS 的 FD001，条件化机制缺少可学习的调制结构，据此推测其贡献有限，去除调制的损失可能很小；FD001 上未做 FiLM 开关对照，这一判断属于基于机理的推断。退化信号弱于域偏移与噪声之和时同样受限，早期退化与健康波动重叠，机组间域偏移约 0.005 虽小于退化信号 0.04，但在健康段样本有限时仍会与估计噪声相抵。
 
-三类条件的共同特征是判据赖以成立的前提不成立，与模型容量无关。部署前可据此检查三项条件，健康段样本量是否足以支撑分位估计，本文经验为千窗量级；工况维度是否覆盖实际运行区间并具备判别力；目标退化在分数尺度上是否高于域偏移与噪声之和。三项检查均通过时，框架的检测性能与主配置结果处于同一量级。这三类条件分别由本章的横向比较、消融与跨数据集结果给出，共同界定了框架的部署前提。
+三类条件的共同特征是判据赖以成立的前提不成立，与模型容量无关。部署前可据此检查三项条件，健康段样本量是否足以支撑分位估计，本文经验为千窗量级；工况维度是否覆盖实际运行区间并具备判别力；目标退化在分数尺度上是否高于域偏移与噪声之和。三项检查用于识别明显的部署失配风险，不能保证不同数据上的检测性能与主配置处于同一量级。这三类条件分别由本章的横向比较、消融与跨数据集结果给出，共同界定了框架的部署前提。
 
-上述结论限定在既定配置、数据划分与指标口径内；部署前需核对健康样本量与工况判别信息。六类改进在 C0 配置、数据划分与评测指标上完全一致，差异只落在被考察的那一维，结论也仅在这一前提下成立。部署条件变化时需重新验证，健康段样本不足时全局阈值失效，按簇或按机组自适应可能有益；工况维度不含判别信息时，条件化无从发挥作用，结构越简单越稳健。这些条件均由实验标定，部署时应先行核对。
+上述结论限定在既定配置、数据划分与指标口径内；部署前需核对健康样本量与工况判别信息。六类改进在 主配置、数据划分与评测指标上完全一致，差异只落在被考察的那一维，结论也仅在这一前提下成立。部署条件变化时需重新验证，健康段样本不足时全局阈值失效，按簇或按机组自适应可能有益；工况维度不含判别信息时，条件化无从发挥作用，结构越简单越稳健。这些条件均由实验标定，部署时应先行核对。
 
 \section{本章小结}
 
-本章完成方法对比、组件消融、预训练价值、跨数据集泛化与检测时效验证。框架综合得分 0.9221，高于同协议的 CNN-AE 和 LOF，二者综合得分分别为 0.8420 和 0.7809；工况条件化提升 0.0445 且显著，输入侧改造失效时检测接近随机。N-CMAPSS 子集间迁移无失效子集，跨机组共用阈值使健康段误报率达到 9\%--28\%，自标定后一台机组提前约 20 小时告警。控制响应与配对一致性实验表明，ARX 在 UCI-MGT 上优于 NARX 与简化状态空间模型，Independent 的功率与温度响应可支持受控异常识别，配对残差提供故障可检性的参考上界。
+本章完成方法对比、组件消融、预训练价值、跨数据集泛化与检测时效验证。框架综合得分 0.9221，高于同协议的 CNN-AE 和 LOF，二者综合得分分别为 0.8420 和 0.7809；工况条件化提升 0.0445 且显著，输入侧改造失效时检测接近随机。N-CMAPSS 子集间迁移的最低子集得分为 0.795，跨机组共用阈值使健康段误报率达到 9\%--28\%，自标定后一台机组提前约 20 小时告警。控制响应与配对一致性实验表明，ARX 在 UCI-MGT 上优于 NARX 与简化状态空间模型，Independent 的功率与温度响应可支持受控异常识别，配对残差提供故障可检性的参考上界。
 \chapter{总结与展望}
 \chaptermark{总结与展望}
 
@@ -2420,29 +2414,29 @@ EWMA 漂移检测的 AUC(late) 约为 0.58，同样未能奏效。它假设退�
 
 \subsection{主要研究工作}
 
-本文研究燃气轮机渐变退化条件下的运行异常检测。多工况异质性会使检测基准漂移，Chronos-FRD 框架即针对这一问题构建。在方法层面，框架以预测式预训练的时序基础模型 Chronos-2 为编码器，通过移除实例归一化保留退化水平信息，解决表征层面的水平盲区问题；引入变分自编码器对隐变量进行分布建模，以弱正则的 KL 项与重参数化随机性约束隐空间结构、缓解确定性重构的过拟合倾向；与输入侧改造、工况条件化协同，完整框架的 AUC(late) 达到 0.983，高于仅完成输入侧改造、未引入工况条件化与变分正则时确定性直接重构的约 0.84；将工况参数经线性映射生成 FiLM 调制系数，对隐变量进行通道级仿射调制，使不同工况共享重构基准的同时保持各自的分布特性。检测决策采用逐元素重构误差的 max 聚合与验证集 $P_{99}$ 阈值；跨机组共用阈值时告警落在健康段，机组内自标定后才能用于判断告警时点。
+本文研究燃气轮机渐变退化条件下的运行异常检测。多工况异质性会使检测基准漂移，Chronos-FRD 框架即针对这一问题构建。在方法层面，框架以预测式预训练的时序基础模型 Chronos-2 为编码器，通过移除实例归一化保留退化水平信息，解决表征层面的水平盲区问题；引入变分自编码器对隐变量进行分布建模，以弱正则的 KL 项与重参数化随机性约束隐空间结构，缓解确定性重构的过拟合倾向。输入侧改造、变分正则与工况条件化共同作用后，完整框架的 AUC(late) 达到 0.983，高于仅完成输入侧改造、未引入工况条件化与变分正则时确定性直接重构的约 0.84。工况参数经线性映射生成 FiLM 调制系数，对隐变量进行通道级仿射调制，使不同工况共享编码器而保持各自的基准特性。检测决策采用逐元素重构误差的最大聚合与验证集 $P_{99}$ 阈值；跨机组共用阈值时告警落在健康段，机组内自标定后才能用于判断告警时点。
 
-验证层面，框架在主配置下综合得分 0.9221、AUC(late) 0.983、PR-AUC 0.941，高于包含统计方法、传统机器学习与深度学习方法的十二种基线。C0 级四臂对照确认了工况条件化的显著贡献，输入侧改造的必要性由失效路径给出；预训练分析验证了预测式范式与微调适配的必要性；N-CMAPSS 子集间迁移未出现失效子集；检测延迟的评测显示跨机组共用阈值不成立，机组内自标定后一台机组在退化起点前约 20 小时给出告警，其余确认时点落在起点前后10 小时量级。据此界定了方法的部署边界，稳态运行段的跨通道多变量检测可行；瞬态相位、长期部署与振动频域仍属待拓展场景。
+验证层面，框架在主配置下综合得分为 0.9221、AUC(late) 为 0.983、PR-AUC 为 0.941，高于包含统计方法、传统机器学习与深度学习方法的十二种基线。主配置下的四组工况处理对照确认了工况条件化的显著贡献，输入侧改造的必要性由失效路径给出；预训练权重分析验证了微调适配在本文配置下的作用，模型间观察结果不作为范式优劣证据。N-CMAPSS 子集间迁移均保持一定检测能力，但最低子集得分降至 0.795。检测延迟评测显示，跨机组共用阈值不成立，机组内自标定后一台机组在退化起点前约 20 小时给出告警，其余确认时点落在起点前后 10 小时量级。据此，稳态运行段的跨通道多变量检测具备可行性，瞬态相位、长期部署与振动频域仍属待拓展场景。
 
-控制响应与配对一致性实验界定了上述结论的适用范围。UCI-MGT 上 ARX 优于 NARX 与简化状态空间模型，说明动态结构和序列内校准是控制响应建模的基础；Independent 的真实正常数据能够支持功率与温度的条件响应和合成异常识别，但当前变量集不足以支撑振动预测。FDI 与 AeroEngine 的配对残差证明了故障可检性和定位能力，GT-SysID 的多轨迹结果表明动态历史增益依赖具体目标与激励方式。同协议对照显示，UCI-MGT 上 FiLM 与无 FiLM 的 AUC 都只有约 0.54，而 Independent 上 FiLM 的平均 AUC 为 0.9608，明显高于无调制的 0.8348，且接近 ARX。这些对照给出 FiLM 的收益及其适用条件。Chronos-FRD 表明预训练表征可服务于工业异常检测，适用条件由各项实验界定。
+控制响应与配对一致性实验界定了上述结论的适用范围。UCI-MGT 上 ARX 优于 NARX 与简化状态空间模型，说明动态结构和序列内校准是控制响应建模的基础；Independent 的真实正常数据能够支持功率与温度的条件响应和合成异常识别，但当前变量集不足以支撑振动预测。FDI 与 AeroEngine 的配对残差证明了故障可检性和定位能力，GT-SysID 的多轨迹结果表明动态历史增益依赖具体目标与激励方式。同协议对照显示，UCI-MGT 上 FiLM 与无 FiLM 的 AUC 都只有约 0.54，而 Independent 上 FiLM 的平均 AUC 为 0.9608，明显高于无调制的 0.8348，且接近 ARX。这些对照给出 FiLM 的收益及其适用条件，也说明预训练表征可服务于工业异常检测，但应用范围需由具体实验界定。
 
 \subsection{主要结论}
 
-渐变退化检测的门槛在表征质量与基准的可条件化程度，而不在检测算法本身。传统统计与距离方法的最优者 LOF 综合得分 0.7809，从零训练且同协议的深度重构模型最优者 CNN-AE 综合得分 0.8420，二者与本文框架的差距分别落在判据形态与表征来源；本文框架达到 0.9221，与这两者的差距为 0.141 与 0.080。这意味着在该任务上继续改进检测算子，收益小于更换表征与基准结构。
+渐变退化检测的关键在于表征质量与基准的可条件化程度，不能仅归因于检测算法本身。传统统计与距离方法的最优者 LOF 综合得分 0.7809，从零训练且同协议的深度重构模型最优者 CNN-AE 综合得分 0.8420，二者与本文框架的差距分别落在判据形态与表征来源；本文框架达到 0.9221，与这两者的差距为 0.141 与 0.080。这意味着在该任务上继续改进检测算子，收益小于更换表征与基准结构。
 
-输入侧归一化是预训练时序模型迁移到检测任务的首要障碍。恢复逐窗实例归一化后，逐机组重构 AUC 落在 0.47 至 0.51 的近随机区间，这不是得分的边际下降，而是判据失效，因为分数尺度被逐窗标准化抵消，退化水平无从分辨。该失效根源于输入表示，而非某个具体架构。
+输入侧归一化是预训练时序模型迁移到检测任务的重要限制因素。恢复逐窗实例归一化后，逐机组重构 AUC 落在 0.47 至 0.51 的近随机区间，表明分数对退化水平的判别能力显著下降。该现象与逐窗标准化压缩窗口间水平差异有关，说明输入表示是影响迁移效果的重要环节。
 
-多工况检测须在基准层面条件化，判据层的自适应无法替代这一条件化。工况条件化的缺失造成 0.0445 的损失，配对 $p=0.001$，Holm 校正后 0.003，而判据层的加权、分簇阈值、注意力池化、机组校准、EWMA 漂移与多信号融合六类改进，无一能在统一配置下挽回这一量级的损失。这组对照说明，结构层面的缺失无法在判据层面补救。
+多工况检测需要在基准层面进行条件化，判据层的自适应难以替代这一结构调整。工况条件化的缺失造成 0.0445 的损失，配对 $p=0.001$，Holm 校正后 0.003，而判据层的加权、分簇阈值、注意力池化、机组校准、EWMA 漂移与多信号融合六类改进，无一能在统一配置下挽回这一量级的损失。这组对照说明，在本文实验条件下，判据层调整难以弥补结构层面的缺失。
 
-时序基础模型的先验需选择与检测目标匹配的预训练范式，并通过任务适配才能转化为检测能力。预测式预训练的得分 0.9221，点值高于掩码重构的 0.829 与 0.710；须注意对照模型沿用既有得分，规模、架构与预训练语料均未控制，该比较仅为所选三款模型上的观察，不作范式因果定论。权重状态三态对照（第~5.4.2~节）表明，一致协议下微调均值最高且唯一全收敛，综合得分依次为 0.9221、0.8421 与 0.6750，显著优于随机，$p=0.035$；方向性优于冻结，冻结方差大未达显著，随机仅在降低编码器学习率后才接近微调，预训练权重的优势集中于训练稳定性与样本受限场景，一致 C0 三态对照与 300/600 窗数据效率实验均给出微调>冻结>随机的排序。检测头学习率的三态扫描进一步显示，冻结臂对头学习率最鲁棒，从头臂最敏感，微调臂居中，说明训练稳定性取决于被优化的参数群，编码器一旦固定即成为稳定锚点。引入时序基础模型因此包含范式选择与任务适配两个具体决策，权重先验作为训练稳定性与数据效率的补充。
+时序基础模型的预训练先验需要与检测目标及接口相适配。本文主配置的得分 0.9221 高于既有素材中 Moirai 与 MOMENT 的 0.829 与 0.710，但对照模型沿用非统一协议的观察记录，规模、架构、接口与预训练语料均未控制，故该比较只用于说明接入条件的差异，不作范式优劣或因果定论。权重状态三态对照（第~5.4.2~节）表明，一致协议下微调均值最高且唯一全收敛，综合得分依次为 0.9221、0.8421 与 0.6750，显著优于随机，$p=0.035$；相对冻结为方向性优势，冻结方差较大、差异未达显著。随机初始化仅在降低编码器学习率后才接近微调，说明预训练权重的优势集中于训练稳定性与样本受限场景；一致主配置的三态对照与 300/600 窗数据效率实验均给出微调>冻结>随机的排序。检测头学习率的三态扫描进一步显示，冻结臂对头学习率最鲁棒，从头臂最敏感，微调臂居中，说明训练稳定性取决于被优化的参数群，编码器一旦固定即成为稳定锚点。引入时序基础模型因此包含范式选择与任务适配两个具体决策，权重先验作为训练稳定性与数据效率的补充。
 
 \subsection{创新点}
 
-提出面向渐变退化水平漂移的输入侧改造方法。针对预训练时序模型内部实例归一化抹除水平信息的问题，以训练集全局标准化与恒等映射替换逐窗归一化，在不改变骨干结构、不增加参数的前提下恢复退化趋势的可观测性，且微调后预训练权重仍保持有效。该改造可独立迁移到其他带实例归一化的预训练骨干。
+提出面向渐变退化水平漂移的输入侧改造方法。针对预训练时序模型内部实例归一化削弱水平信息的问题，以训练集全局标准化与恒等映射替换逐窗归一化，在不改变编码器结构、不增加参数的前提下恢复退化趋势的可观测性，且微调后预训练权重仍保持有效。该改造可独立迁移到其他带实例归一化的预训练编码器。
 
 构建变分隐空间上的工况条件化重构基准。以特征线性调制的缩放与平移两个自由度对应工况引起的均值与尺度漂移，使同一编码器在不同工况下呈现不同的重构基准；条件化参数与主模型联合优化，参数量与隐空间维度同阶。该结构与输入侧改造、变分正则协同，完整框架 AUC(late) 达到 0.983，并将多工况检测由自适应阈值问题转化为条件化基准问题。多组跨子集配对对照与工况维数消融进一步刻画了该模块的收益边界，增益以独立可观测、对被测通道有解释力且维数充分的工况向量为前提。
 
-失效分析、设计需求、组件落实与实验验证的逐项对应构成评估体系。四类失效模式反推四项设计需求，每项指定落实位置与验证位置；统一协议下完成十二种基线参与的方法对比、C0 级四臂对照与组件消融、子集间迁移与跨数据集泛化、5 个随机种子的稳定性复核，以及六类判据层改进的边界验证。该体系把失效机理、设计需求与实验结论逐一对应，给出可直接复核的能力边界，结构层面的缺失无法在判据层面补救，跨子集与跨数据集的表现由工况信息的充分性和数据信噪比决定。
+失效分析、设计需求、组件落实与实验验证的逐项对应构成评估体系。四类失效模式反推四项设计需求，每项指定落实位置与验证位置；统一协议下完成十二种基线参与的方法对比、主配置下的四组工况处理对照与组件消融、子集间迁移与跨数据集泛化、5 个随机种子的稳定性复核，以及六类判据层改进的边界验证。该体系把失效机理、设计需求与实验结论逐一对应，给出可直接复核的能力边界。这组实验表明，判据层后处理难以弥补结构层面的缺失；跨子集与跨数据集的表现则受到工况信息充分性、逐机组异质性、数据波动和阈值协议的共同影响。
 
 \section{工作展望}
 
@@ -2454,9 +2448,9 @@ EWMA 漂移检测的 AUC(late) 约为 0.58，同样未能奏效。它假设退�
 
 \subsection{研究局限}
 
-实验以 N-CMAPSS 与 C-MAPSS 两套仿真数据为主，并在 UCI-MGT、Independent、AeroEngine、FDI-Bench、GT-SysID、SKAB、UCI525、Zenodo 与 HAI 上验证。UCI-MGT 与 Independent 的真实运行数据用于验证正常响应、漂移与受控合成异常；N-CMAPSS 与 C-MAPSS 的标注退化轨迹用于评估检测性能与告警时点。跨机体验证按对应通道展开，阈值按机组或序列重新标定。上述实验覆盖了带标注退化、真实运行响应、受控合成异常与跨机组迁移四类条件。
+实验以 N-CMAPSS 与 C-MAPSS 两套仿真数据为主，并在 UCI-MGT、Independent、AeroEngine、FDI-Bench、GT-SysID、SKAB、UCI525、Zenodo 与 HAI 上验证。UCI-MGT 与 Independent 的真实运行数据用于验证正常响应、漂移与受控合成异常，N-CMAPSS 与 C-MAPSS 的标注退化轨迹用于评估检测性能与告警时点。跨机体验证按对应通道展开，阈值按机组或序列重新标定。上述实验覆盖了带标注退化、真实运行响应、受控合成异常与跨机组迁移四类条件。
 
-另有两项条件需要一并说明。工况覆盖与健康样本量的耦合方面，跨数据集结果已经显示工况与故障的组合复杂度先于模型结构限制显现，FD002 至 FD004 的得分随两者叠加而下降；但在给定样本量下如何分配工况覆盖、以何种工况采样密度才足以支撑条件化基准，本文尚未给出可操作的判据。综合得分采用五项指标等权平均，本文以它作为配置选择与横向比较的统一尺度，未对权重做敏感性分析；若应用更看重误报率或告警提前量，等权平均可能掩盖指标之间的取舍，工程部署时需按场景重新定义评价口径。
+另有两项条件需要一并说明。工况覆盖与健康样本量的耦合方面，跨数据集结果已经显示工况与故障的组合复杂度先于模型结构限制显现，FD002 至 FD004 的得分随两者叠加而下降；但在给定样本量下如何分配工况覆盖、以何种工况采样密度才足以支撑条件化基准，本文尚未给出可操作的判据。综合得分采用五项指标等权平均，本文以它作为配置选择与横向比较的统一尺度，但未对权重做敏感性分析；若应用更看重误报率或告警提前量，等权平均可能掩盖指标之间的取舍，工程部署时需按场景重新定义评价口径。
 
 \section{人工智能生成合成内容说明}
 
@@ -2514,7 +2508,7 @@ EWMA 漂移检测的 AUC(late) 约为 0.58，同样未能奏效。它假设退�
 
 \section{算法实现细节}
 \subsection{输入表示改造（IdentityNorm）}
-预训练编码器入口的逐窗实例归一化对每个窗口独立计算均值方差并标准化，会抹除承载退化的水平漂移。本文将其替换为恒等映射，并以训练集全局统计量 $(\mu_{\mathrm{train}},\sigma_{\mathrm{train}})$ 做标准化：
+预训练编码器入口的逐窗实例归一化对每个窗口独立计算均值方差并标准化，会削弱承载退化的窗口间水平差异。本文将其替换为恒等映射，并以训练集全局统计量 $(\mu_{\mathrm{train}},\sigma_{\mathrm{train}})$ 做标准化：
 \begin{equation}
     x' = \frac{x - \mu_{\mathrm{train}}}{\sigma_{\mathrm{train}}},
 \end{equation}
@@ -2539,10 +2533,10 @@ EWMA 漂移检测的 AUC(late) 约为 0.58，同样未能奏效。它假设退�
 各工况共享编码器而各具重构基准，新增调制参数约 640 个，与主模型联合优化。
 
 \section{实验配置超参表}
-主配置 C0 的超参数汇总于表~\ref{tab:hyperparam}，全部对照实验除被考察维度外均与此一致。
+主配置的超参数汇总于表~\ref{tab:hyperparam}，全部对照实验除被考察维度外均与此一致。
 \begin{table}[H]
     \centering
-    \caption{主配置 C0 超参数}
+    \caption{主配置超参数}
     \label{tab:hyperparam}
     \begin{tabularx}{\textwidth}{lLl}
         \toprule
@@ -2566,19 +2560,19 @@ EWMA 漂移检测的 AUC(late) 约为 0.58，同样未能奏效。它假设退�
 %% 附录B 实验信息补充
 %%-----------------------------------------------------------------------------%
 \chapter{实验信息补充}
-本附录补充正文因篇幅限制未完整展示的实验数据，全部结果与正文同口径（综合分 $\mathrm{paper5\_full}=(F_1+\text{PR-AUC}_{\mathrm{full}}+\mathrm{AUC}_{\mathrm{late}}+\text{Precision}+(1-\mathrm{FPR}))/5$）。
+本附录补充正文因篇幅限制未完整展示的实验数据。除特别注明外，综合得分均按 $F_1$、全段 PR-AUC、晚段 AUC、精确率及 $1-\mathrm{FPR}$ 五项等权合成，与正文式~\eqref{eq:composite-score} 一致。
 
 \section{三态对照逐种子完整结果}
-微调、冻结、随机初始化三态在标准 C0 下的逐种子综合分见表~\ref{tab:threestate-seeds}。微调五种子全收敛；冻结与随机在标准 C0 下存在运行间不稳定，仅列稳定收敛种子。
+微调、冻结、随机初始化三态在主配置下的逐种子综合分见表~\ref{tab:threestate-seeds}。微调五种子全收敛；冻结与随机在主配置下存在运行间不稳定，仅列稳定收敛种子。
 \begin{table}[H]
     \centering
-    \caption{三态对照逐种子综合分（标准 C0，DS02）}
+    \caption{三态对照逐种子综合分（主配置，DS02）}
     \label{tab:threestate-seeds}
     \begin{tabularx}{\textwidth}{lCCCCC}
         \toprule
-        臂 & s42 & s123 & s456 & s789 & s2024 \\
+        权重状态 & 42 & 123 & 456 & 789 & 2024 \\
         \midrule
-        微调 & 0.9272 & 0.9087 & 0.9167 & 0.9316 & 0.9263 \\
+        全解冻微调 & 0.9272 & 0.9087 & 0.9167 & 0.9316 & 0.9263 \\
         冻结 & 不稳 & 不稳 & 0.9034 & 0.8925 & 0.7304 \\
         随机 & 0.6021 & 发散 & 0.7651 & 0.6579 & 发散 \\
         \bottomrule
@@ -2602,17 +2596,17 @@ EWMA 漂移检测的 AUC(late) 约为 0.58，同样未能奏效。它假设退�
         \bottomrule
     \end{tabularx}
 \end{table}
-早段检测 AUC（早段退化 vs 健康）：w300 微调 0.728 / 冻结 0.668 / 随机 0.491；w600 微调 0.747 / 冻结 0.692 / 随机 0.498。各预算微调$>$冻结$>$随机，微调最省数据、早段判别力最强、低资源下最稳定。
+早段检测 AUC（早段退化 vs 健康）：300 窗预算下微调、冻结与随机初始化分别为 0.728、0.668、0.491；600 窗预算下分别为 0.747、0.692、0.498。各预算均呈微调>冻结>随机的排序，微调在低资源下保持较高的早段判别力与收敛稳定性。
 
 \section{学习率鲁棒性完整结果}
-编码器学习率扫描（EP100，三种子）见表~\ref{tab:lr-full}。
+编码器学习率扫描（训练 100 轮，三种子）见表~\ref{tab:lr-full}。
 \begin{table}[H]
     \centering
     \caption{学习率鲁棒性（综合分，收敛数/3）}
     \label{tab:lr-full}
     \begin{tabularx}{\textwidth}{lCCC}
         \toprule
-        编码器 LR & 微调 & 随机 & 随机发散 \\
+        编码器学习率 & 微调 & 随机 & 随机发散 \\
         \midrule
         $10^{-3}$ & 0.912 (3/3) & 0.626 (2/3) & 1/3 \\
         $5\times10^{-4}$ & 0.899 (3/3) & 0.515 (1/3) & 2/3 \\
@@ -2640,14 +2634,14 @@ EWMA 漂移检测的 AUC(late) 约为 0.58，同样未能奏效。它假设退�
 预训练迁移性能更高、早段检测更强（DS01 早段 AUC 0.827 vs 0.771；DS03 0.837 vs 0.758）、更稳定。
 
 \section{FiLM 跨数据集验证完整结果}
-开/关 FiLM 配对对照（head-clip 稳定化）见表~\ref{tab:film-full}。
+开/关 FiLM 配对对照（检测头梯度裁剪 稳定化）见表~\ref{tab:film-full}。
 \begin{table}[H]
     \centering
-    \caption{FiLM 跨数据集配对增益（D$-$A）}
+    \caption{FiLM 跨数据集配对增益（FiLM 增益）}
     \label{tab:film-full}
     \begin{tabularx}{\textwidth}{lCCCCC}
         \toprule
-        数据集 & 任务 & D$-$A 均值$\pm$std & n & $p$ & 收敛 \\
+        数据集 & 任务 & FiLM 增益 均值$\pm$std & n & $p$ & 收敛 \\
         \midrule
         DS02 & 退化 & $+0.0445$ & 5 & 0.001 & 5/5 \\
         DS04 & 退化 & $+0.0642\pm0.0120$ & 5 & 0.00028 & 5/5 \\
@@ -2666,7 +2660,7 @@ FiLM 增益随工况向量维数变化见表~\ref{tab:cdim-full}（A 臂基准 0
     \label{tab:cdim-full}
     \begin{tabularx}{\textwidth}{lCCC}
         \toprule
-        工况维数 & D 均值 & n & D$-$A \\
+        工况维数 & D 均值 & n & FiLM 增益 \\
         \midrule
         1 维 (alt) & 0.9059 & 3 & $+0.0283$ \\
         2 维 (alt+Mach) & 0.9185 & 2 & $+0.0409$ \\
@@ -2674,7 +2668,7 @@ FiLM 增益随工况向量维数变化见表~\ref{tab:cdim-full}（A 臂基准 0
         \bottomrule
     \end{tabularx}
 \end{table}
-FiLM 增益随工况信息充分性递增。head-clip 口径对照：DS02 D 臂 nohc 0.9272 vs hc 0.9235（差 0.0037），稳定化不改变结论。
+FiLM 增益随工况信息充分性递增。检测头梯度裁剪 口径对照：DS02 完整 FiLM 在未施加与施加检测头梯度裁剪时分别为 0.9272 与 0.9235（差 0.0037），稳定化不改变结论。
 
 \section{跨数据集全阈值结果}
 跨数据集在不同阈值分位下的综合分（多种子均值）见表~\ref{tab:crossds-thr}，正文仅报告固定 $P_{95}$ 主值。
@@ -2700,7 +2694,7 @@ FiLM 增益随工况信息充分性递增。head-clip 口径对照：DS02 D 臂 
 注：FD001 单工况单故障最易（0.890），工况/故障复杂度增加性能下降（FD004 0.660）；SKAB 突发故障排序好但工作点误报偏高（FPR 0.330）；Zenodo/HAI 漂移/攻击场景供泛化边界分析。
 
 \section{TSB-AD-M 基准广覆盖评测}
-为评估框架在更广时序异常检测基准上的泛化，本文在 TSB-AD-M 基准（200 条序列）上以固定 $P_{99}$ 阈值协议评测，覆盖 195/200（97.5\%），共 47 次运行、229 条序列记录，汇总见表~\ref{tab:tsbad}。
+为评估框架在更广时序异常检测基准上的泛化，本文在 TSB-AD-M 基准（200 条序列）上以固定 $P_{99}$ 阈值协议评测，去重覆盖 195/200（97.5\%）。共执行 47 次运行、形成 229 条运行记录，其中包含不同 offset 的重复运行，不能视为 229 条独立序列。未覆盖的 5 条均为全异常记录，无法从健康段标定阈值，属于该协议下的数据条件限制。汇总见表~\ref{tab:tsbad}。
 \begin{table}[H]
     \centering
     \caption{TSB-AD-M 基准汇总（固定 $P_{99}$ 协议）}
@@ -2765,7 +2759,7 @@ FiLM 增益随工况信息充分性递增。head-clip 口径对照：DS02 D 臂 
 
 \begin{table}[H]
     \centering
-    \caption{主实验 N-CMAPSS DS02 双口径逐种子对比}
+    \caption{主实验 N-CMAPSS DS02 双口径汇总（含补充估算项）}
     \label{tab:app-dual}
     \begin{tabularx}{\textwidth}{CCCC}
         \toprule
@@ -2774,14 +2768,14 @@ FiLM 增益随工况信息充分性递增。head-clip 口径对照：DS02 D 臂 
         42 & 0.9272 & 0.9108 & 0.986 \\
         123 & 0.9087 & 0.8862 & 0.978 \\
         456 & 0.9167 & 0.8968 & 0.981 \\
-        789 & 0.9316 & 0.9150 & 0.982 \\
-        2024 & 0.9263 & 0.9110 & 0.986 \\
+        789 & 0.9316 & 0.9150 & 0.982（估算） \\
+        2024 & 0.9263 & 0.9110 & 0.986（估算） \\
         \midrule
         均值 & \textbf{0.9221} & 0.9040 & 0.983 \\
         \bottomrule
     \end{tabularx}
     \par\smallskip
-    {\footnotesize 注：late 版为论文主口径（与主实验一致）；full 版改用全程 AUC，综合分降约 0.018。种子 789/2024 的 $\mathrm{AUC}_{late}$ 用前 3 种子均值估算（$\mathrm{AUC}_{full}$ 为实测）。}
+    {\footnotesize 注：late 版为论文主口径，full 版改用全程 AUC。种子 789/2024 的 $\mathrm{AUC}_{late}$ 原始字段未完整归档，表中按前三个实测种子的均值 0.982 补作估算，非新增实验结果；其 $\mathrm{AUC}_{full}$ 为实测。正文引用的 0.983 为含该估算的汇总值，不应解读为五种子全部实测。}
 \end{table}
 
 跨数据集双口径（FiLM 统一框架、最大聚合、验证 $P_{99}$）见表~\ref{tab:crossds-film}。单段退化数据（如 C-MAPSS FD001）两版几乎相等；多段异常数据（如 Zenodo T2）full 版与 late 版差异较大。晚段标签定义：主实验为 per-unit 退化起点后半，跨数据集为异常连续段后半（单段退化等价）。
@@ -2792,7 +2786,7 @@ FiLM 增益随工况信息充分性递增。head-clip 口径对照：DS02 D 臂 
 
 \subsection{SOTA 公平口径对比汇总}
 
-正文表~\ref{tab:sota}~给出与 Anomaly Transformer、TranAD、TimesNet 的公平口径对比。需强调：三方法原文报告的高 $F_1$（0.997--0.998）依赖点调整协议，本文采用无点调整、验证 $P_{99}$ 的公平口径重评，综合分分别为 0.587/0.382/0.570，本文方法 0.9221 显著领先。TranAD 因全批量设计限制采用 60000 点代表性连续子段（其测试子段晚段标签退化，$\mathrm{AUC}_{late}$ 不可算，$\mathrm{AUC}_{full}$ 0.464）；TimesNet 采用 d\_model=16 小模型适配共享算力。这些协议差异均诚实标注，不影响"本文方法在公平口径下显著优于近年 SOTA"的结论。
+正文表~\ref{tab:sota}~给出与 Anomaly Transformer、TranAD、TimesNet 的无点调整对比，综合分分别为 0.587、0.382 与 0.570，本文方法为 0.9221。相关文献中的高点调整 $F_1$ 与本文逐窗口工作点指标不可直接比较。TranAD 因全批量设计限制采用 60000 点代表性连续子段，其测试子段晚段标签退化，$\mathrm{AUC}_{late}$ 不可算，$\mathrm{AUC}_{full}$ 为 0.464；TimesNet 采用 d\_model=16 的小模型适配共享算力。上述实现与采样限制必须纳入比较边界，因此该结果支持本文方法在当前复现协议下取得更高综合分，不构成对所有数据与原实现下 SOTA 性能的全面判定。
 
 \end{document}
 %%=============================================================================%

@@ -1,0 +1,505 @@
+{
+  "canvas": [
+    1400,
+    1160
+  ],
+  "baseline": "fig-framework-arch.pdf（当前图 3-1）",
+  "nodes": {
+    "input": {
+      "box": [
+        75,
+        125,
+        380,
+        115
+      ],
+      "label": "原始输入窗口 X"
+    },
+    "standardize": {
+      "box": [
+        95,
+        265,
+        340,
+        95
+      ],
+      "label": "全局统计标准化"
+    },
+    "encoder": {
+      "box": [
+        95,
+        390,
+        340,
+        95
+      ],
+      "label": "Chronos-2 编码器"
+    },
+    "representation": {
+      "box": [
+        75,
+        525,
+        380,
+        115
+      ],
+      "label": "通道级表征 h"
+    },
+    "collapsed_latent": {
+      "box": [
+        95,
+        660,
+        340,
+        65
+      ],
+      "label": "变分隐空间与工况调制"
+    },
+    "h_detail": {
+      "box": [
+        575,
+        130,
+        290,
+        85
+      ],
+      "label": "通道级表征 h"
+    },
+    "mu": {
+      "box": [
+        550,
+        255,
+        170,
+        70
+      ],
+      "label": "均值 μ"
+    },
+    "logvar": {
+      "box": [
+        750,
+        255,
+        180,
+        70
+      ],
+      "label": "log σ²"
+    },
+    "z": {
+      "box": [
+        648,
+        348,
+        84,
+        84
+      ],
+      "label": "重参数化隐变量 z"
+    },
+    "film": {
+      "box": [
+        644,
+        474,
+        92,
+        92
+      ],
+      "label": "FiLM"
+    },
+    "condition": {
+      "box": [
+        1030,
+        330,
+        180,
+        65
+      ],
+      "label": "工况 c"
+    },
+    "linear": {
+      "box": [
+        1030,
+        440,
+        180,
+        70
+      ],
+      "label": "线性层"
+    },
+    "z_mod": {
+      "box": [
+        565,
+        600,
+        250,
+        105
+      ],
+      "label": "调制后隐变量 z′"
+    },
+    "decoder": {
+      "box": [
+        900,
+        615,
+        170,
+        75
+      ],
+      "label": "解码器"
+    },
+    "reconstruction": {
+      "box": [
+        1160,
+        605,
+        160,
+        95
+      ],
+      "label": "重构窗口 X̂"
+    },
+    "error": {
+      "box": [
+        770,
+        865,
+        350,
+        165
+      ],
+      "label": "重构误差聚合"
+    },
+    "threshold": {
+      "box": [
+        390,
+        865,
+        330,
+        165
+      ],
+      "label": "阈值判定与连续确认"
+    },
+    "alarm": {
+      "box": [
+        100,
+        900,
+        180,
+        75
+      ],
+      "label": "告警"
+    },
+    "training": {
+      "box": [
+        390,
+        1035,
+        830,
+        85
+      ],
+      "label": "MAE 与 KL 训练目标"
+    }
+  },
+  "edges": [
+    {
+      "from": "input",
+      "to": "standardize",
+      "points": [
+        [
+          265,
+          240
+        ],
+        [
+          265,
+          265
+        ]
+      ],
+      "kind": "main"
+    },
+    {
+      "from": "standardize",
+      "to": "encoder",
+      "points": [
+        [
+          265,
+          360
+        ],
+        [
+          265,
+          390
+        ]
+      ],
+      "kind": "main"
+    },
+    {
+      "from": "encoder",
+      "to": "representation",
+      "points": [
+        [
+          265,
+          485
+        ],
+        [
+          265,
+          525
+        ]
+      ],
+      "kind": "main"
+    },
+    {
+      "from": "representation",
+      "to": "collapsed_latent",
+      "points": [
+        [
+          265,
+          640
+        ],
+        [
+          265,
+          660
+        ]
+      ],
+      "kind": "main"
+    },
+    {
+      "from": "collapsed_latent",
+      "to": "h_detail",
+      "points": [
+        [
+          435,
+          692
+        ],
+        [
+          528,
+          692
+        ],
+        [
+          528,
+          172
+        ],
+        [
+          575,
+          172
+        ]
+      ],
+      "kind": "grey"
+    },
+    {
+      "from": "h_detail",
+      "to": "mu",
+      "points": [
+        [
+          720,
+          215
+        ],
+        [
+          720,
+          235
+        ],
+        [
+          635,
+          235
+        ],
+        [
+          635,
+          255
+        ]
+      ],
+      "kind": "main"
+    },
+    {
+      "from": "h_detail",
+      "to": "logvar",
+      "points": [
+        [
+          720,
+          215
+        ],
+        [
+          720,
+          235
+        ],
+        [
+          840,
+          235
+        ],
+        [
+          840,
+          255
+        ]
+      ],
+      "kind": "main"
+    },
+    {
+      "from": "mu",
+      "to": "z",
+      "points": [
+        [
+          635,
+          325
+        ],
+        [
+          635,
+          350
+        ],
+        [
+          662,
+          363
+        ]
+      ],
+      "kind": "main"
+    },
+    {
+      "from": "logvar",
+      "to": "z",
+      "points": [
+        [
+          840,
+          325
+        ],
+        [
+          840,
+          350
+        ],
+        [
+          718,
+          363
+        ]
+      ],
+      "kind": "main"
+    },
+    {
+      "from": "z",
+      "to": "film",
+      "points": [
+        [
+          690,
+          432
+        ],
+        [
+          690,
+          474
+        ]
+      ],
+      "kind": "main"
+    },
+    {
+      "from": "condition",
+      "to": "linear",
+      "points": [
+        [
+          1120,
+          395
+        ],
+        [
+          1120,
+          440
+        ]
+      ],
+      "kind": "gold"
+    },
+    {
+      "from": "linear",
+      "to": "film",
+      "points": [
+        [
+          1030,
+          475
+        ],
+        [
+          965,
+          475
+        ],
+        [
+          965,
+          520
+        ],
+        [
+          736,
+          520
+        ]
+      ],
+      "kind": "gold"
+    },
+    {
+      "from": "film",
+      "to": "z_mod",
+      "points": [
+        [
+          690,
+          566
+        ],
+        [
+          690,
+          605
+        ]
+      ],
+      "kind": "main"
+    },
+    {
+      "from": "z_mod",
+      "to": "decoder",
+      "points": [
+        [
+          815,
+          650
+        ],
+        [
+          900,
+          650
+        ]
+      ],
+      "kind": "main"
+    },
+    {
+      "from": "decoder",
+      "to": "reconstruction",
+      "points": [
+        [
+          1070,
+          650
+        ],
+        [
+          1160,
+          650
+        ]
+      ],
+      "kind": "main"
+    },
+    {
+      "from": "reconstruction",
+      "to": "error",
+      "points": [
+        [
+          1240,
+          700
+        ],
+        [
+          1240,
+          845
+        ],
+        [
+          945,
+          845
+        ],
+        [
+          945,
+          865
+        ]
+      ],
+      "kind": "red"
+    },
+    {
+      "from": "error",
+      "to": "threshold",
+      "points": [
+        [
+          770,
+          937
+        ],
+        [
+          720,
+          937
+        ]
+      ],
+      "kind": "red"
+    },
+    {
+      "from": "threshold",
+      "to": "alarm",
+      "points": [
+        [
+          390,
+          937
+        ],
+        [
+          280,
+          937
+        ]
+      ],
+      "kind": "red"
+    }
+  ],
+  "notes": [
+    "工况支路只汇入 FiLM，不进入 Chronos-2 编码器。",
+    "MAE 与 KL 仅用于训练参数更新；测试判据使用健康验证集 P99 阈值。",
+    "候选稿未替换论文正式图件。"
+  ]
+}
