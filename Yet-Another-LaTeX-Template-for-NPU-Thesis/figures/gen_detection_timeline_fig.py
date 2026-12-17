@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
-"""图 5-15：四台机组早/晚段划分；保持原始分数与阶段定义不变。"""
-import glob
+"""图 5-8：四台机组早/晚段划分。
+
+样式与图 5-7（fig-n01-evidence）对齐：同一画布比例、字体字号、配色、细线原始分数与
+121 窗滚动中位数粗线。现有实验数据、阶段定义、阈值口径和越线率标签保持不变。
+"""
 import os
 from pathlib import Path
-import sys
 
 import numpy as np
 import matplotlib
@@ -12,109 +14,119 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
 HERE = Path(__file__).resolve().parent
-STYLE_DIR = HERE / "style_unified_2026-11-28"
-sys.path.insert(0, str(STYLE_DIR))
-from thesis_figure_style import TEAL, OCHRE, RED, LIGHT, PAPER, use_style
+DATA_DIR = Path(r"D:\Personal\wxw\西北工业大学\学习\0-毕业论文\1-中期考核\03_实验数据")
+DATA = DATA_DIR / "attn_eval_data.npz"
+DPI = 300
 
-OUT = Path(os.environ.get("THESIS_FIGURE_DIR", str(HERE)))
-OUT.mkdir(parents=True, exist_ok=True)
-DPI = 400
-C_ONSET = "#4A7A4A"
-C_HEALTH = "#E8F0E8"
-C_EARLY = "#FFF3CD"
-C_LATE = "#F8D7DA"
+INK = "#1F4B52"
+OCHRE = "#A8763E"
+RED = "#A8382C"
+HEALTH_FILL = "#DCE5E9"
+EARLY_FILL = "#F1E6D7"
+LATE_FILL = "#D9B48E"
+BOX = dict(boxstyle="round,pad=0.22", fc="white", ec="none", alpha=0.86)
 
-ROOT = r"D:\Personal\wxw\西北工业大学\学习\0-毕业论文"
-DATA = [
-    x for x in glob.glob(os.path.join(ROOT, "**", "attn_eval_data.npz"), recursive=True)
-    if "site-packages" not in x
-][0]
+plt.rcParams["font.family"] = "sans-serif"
+plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
+plt.rcParams["axes.unicode_minus"] = False
+plt.rcParams["font.size"] = 9.6
+plt.rcParams["pdf.fonttype"] = 42
+plt.rcParams["ps.fonttype"] = 42
+plt.rcParams["svg.fonttype"] = "none"
+
+z = np.load(DATA, allow_pickle=False)
+S = z["test_scores_max"].astype(float)
+Y = z["test_y"].astype(bool)
+YL = z["test_yl"].astype(bool)
+U = z["test_units"]
+threshold = float(np.percentile(z["val_scores_max"].astype(float), 99))
+units = [11, 14, 15, 20]
 
 
-def finish_axes(ax):
-    ax.grid(axis="y", color=LIGHT, lw=0.55, linestyle=":", zorder=0)
-    ax.set_axisbelow(True)
-    ax.tick_params(axis="both", length=3, width=0.6, pad=3)
-    for side in ("top", "right"):
-        ax.spines[side].set_visible(False)
+def rolling_median(values, k=121):
+    n = len(values)
+    half = k // 2
+    return np.array([
+        np.median(values[max(0, i - half):min(n, i + half + 1)])
+        for i in range(n)
+    ])
 
 
-def main():
-    data = np.load(DATA, allow_pickle=True)
-    val_scores = data["val_scores_max"]
-    test_scores = data["test_scores_max"]
-    test_y = data["test_y"]
-    test_yl = data["test_yl"]
-    test_units = data["test_units"]
-    threshold = np.percentile(val_scores, 99)
+fig, axes = plt.subplots(4, 1, figsize=(7.0, 6.6), sharex=False)
 
-    use_style(9.2)
-    units = [11, 14, 15, 20]
-    fig, axes = plt.subplots(
-        4, 1, sharex=True, figsize=(13.5 / 2.54, 12.2 / 2.54), dpi=DPI
+for index, (ax, unit) in enumerate(zip(axes, units)):
+    mask = U == unit
+    scores = S[mask]
+    degradation = Y[mask]
+    late_mask = YL[mask]
+    n = len(scores)
+    progress = np.arange(n) / n * 100.0
+
+    onset = int(np.argmax(degradation))
+    late = int(np.argmax(late_mask))
+    onset_pct = onset / n * 100.0
+    late_pct = late / n * 100.0
+    early_mask = degradation & ~late_mask
+    early_rate = float((scores[early_mask] >= threshold).mean()) if early_mask.any() else 0.0
+    late_rate = float((scores[late_mask] >= threshold).mean()) if late_mask.any() else 0.0
+
+    ax.axvspan(0, onset_pct, color=HEALTH_FILL, lw=0, alpha=0.55)
+    ax.axvspan(onset_pct, late_pct, color=EARLY_FILL, lw=0, alpha=0.55)
+    ax.axvspan(late_pct, 100, color=LATE_FILL, lw=0, alpha=0.45)
+
+    pos = scores > 0
+    raw_log = np.log10(np.where(pos, scores, np.nan))
+    median = rolling_median(scores)
+    med_log = np.log10(np.where(median > 0, median, np.nan))
+
+    ax.plot(progress, raw_log, color=INK, lw=0.45, alpha=0.30)
+    ax.plot(progress, med_log, color=INK, lw=1.0)
+
+    ax.axhline(np.log10(threshold), color=OCHRE, ls="--", lw=0.9)
+    ax.axvline(onset_pct, color="#3A3A3A", ls="-", lw=0.9)
+    ax.axvline(late_pct, color=RED, ls=":", lw=1.2)
+
+    lo = np.nanmin(raw_log)
+    hi = np.nanmax(raw_log)
+    lo = min(lo, np.log10(threshold)) - 0.45
+    hi = max(hi, np.log10(threshold)) + 0.35
+    ax.set_ylim(lo, hi)
+
+    label = (
+        f"u{unit}　退化/晚段起点 {onset_pct:.1f}% / {late_pct:.1f}%\n"
+        f"早期/晚期越线率 {early_rate:.0%} / {late_rate:.0%}"
     )
-    fig.patch.set_facecolor(PAPER)
+    ax.text(0.012, 0.93, label, transform=ax.transAxes, ha="left", va="top",
+            fontsize=9.3, color="#333333", bbox=BOX, zorder=6, linespacing=1.6)
 
-    for index, (ax, unit) in enumerate(zip(axes, units)):
-        mask = test_units == unit
-        scores = test_scores[mask]
-        degradation = test_y[mask].astype(bool)
-        late_mask = test_yl[mask].astype(bool)
-        count = len(scores)
-        progress = np.arange(count) / count * 100
-        early_mask = degradation & ~late_mask
-        onset = int(np.argmax(degradation))
-        late = int(np.argmax(late_mask))
-        onset_pct = onset / count * 100
-        late_pct = late / count * 100
-        upper = scores.max() * 1.8
+    ax.set_ylabel("log$_{10}$ 分数", fontsize=9.1)
+    ax.tick_params(labelsize=8.6, length=2.4)
+    ax.set_xlim(0, 100)
+    for spine in ("top", "right"):
+        ax.spines[spine].set_visible(False)
+    ax.grid(axis="y", color="#E5E5E5", lw=0.5)
+    if index < len(axes) - 1:
+        ax.tick_params(labelbottom=False)
 
-        # 三段底色只表示既有健康/早期/晚段定义，不改变逐窗分数。
-        ax.axvspan(0, onset_pct, color=C_HEALTH, alpha=0.60, zorder=0)
-        ax.axvspan(onset_pct, late_pct, color=C_EARLY, alpha=0.75, zorder=0)
-        ax.axvspan(late_pct, 100, color=C_LATE, alpha=0.75, zorder=0)
-        ax.plot(progress, np.maximum(scores, 1e-5), color=TEAL, lw=0.65, zorder=3)
-        ax.axhline(threshold, color=OCHRE, ls="--", lw=1.2, zorder=4)
-        ax.axvline(onset_pct, color=C_ONSET, ls=":", lw=1.2, zorder=5)
-        ax.axvline(late_pct, color=RED, ls=":", lw=1.2, zorder=5)
+axes[-1].set_xlabel("归一化寿命 / %", fontsize=9.3)
 
-        # 百分比集中放入子图标题，避免任何说明文字覆盖分数曲线。
-        early_rate = (scores[early_mask] >= threshold).mean() if early_mask.any() else 0
-        late_rate = (scores[late_mask] >= threshold).mean() if late_mask.any() else 0
-        ax.set_title(
-            f"机组 {unit}　退化/晚段起点 {onset_pct:.0f}% / {late_pct:.0f}%　"
-            f"早期/晚期越线率 {early_rate:.0%} / {late_rate:.0%}",
-            loc="left", fontsize=9.2, color="#333333", pad=3,
-        )
-        ax.set_yscale("log")
-        ax.set_xlim(0, 100)
-        ax.set_ylim(1e-4, upper)
-        ax.set_ylabel("")
-        finish_axes(ax)
-        if index < len(axes) - 1:
-            ax.tick_params(labelbottom=False)
+handles = [
+    Patch(facecolor=HEALTH_FILL, label="健康段"),
+    Patch(facecolor=EARLY_FILL, label="早期退化"),
+    Patch(facecolor=LATE_FILL, label="晚期退化"),
+    plt.Line2D([], [], color="#3A3A3A", lw=0.9, label="退化起点"),
+    plt.Line2D([], [], color=RED, ls=":", lw=1.2, label="晚段起点"),
+    plt.Line2D([], [], color=OCHRE, ls="--", lw=0.9,
+               label=f"全局 $P_{{99}}$ 阈值（{threshold:.4f}）"),
+]
+fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False,
+           fontsize=8.8, bbox_to_anchor=(0.5, -0.008),
+           handlelength=1.6, columnspacing=1.2)
+fig.subplots_adjust(left=0.085, right=0.985, top=0.985, bottom=0.155, hspace=0.16)
 
-    axes[-1].set_xlabel("全寿命进度（%）")
-    fig.text(0.025, 0.55, "异常分数", rotation=90, ha="center", va="center", fontsize=9.2)
-    handles = [
-        Patch(color=C_HEALTH, label="健康段"),
-        plt.Line2D([], [], color=OCHRE, ls="--", lw=1.2,
-                   label=f"$P_{{99}}$ 阈值={threshold:.4f}"),
-        Patch(color=C_EARLY, label="早期退化"),
-        plt.Line2D([], [], color=C_ONSET, ls=":", lw=1.2, label="退化起点"),
-        Patch(color=C_LATE, label="晚期退化"),
-        plt.Line2D([], [], color=RED, ls=":", lw=1.2, label="晚段起点"),
-    ]
-    fig.legend(handles=handles, loc="lower center", ncol=3,
-               bbox_to_anchor=(0.5, 0.012), handlelength=2.0, columnspacing=1.8)
-    fig.subplots_adjust(left=0.115, right=0.965, bottom=0.19, top=0.94, hspace=0.55)
-
-    for suffix in ("pdf", "png"):
-        target = OUT / f"fig-detection-timeline.{suffix}"
-        fig.savefig(target, dpi=DPI, facecolor=PAPER)
-        print("saved", target)
-    plt.close(fig)
-
-
-if __name__ == "__main__":
-    main()
+for suffix in ("pdf", "png", "svg"):
+    target = HERE / f"fig-detection-timeline.{suffix}"
+    fig.savefig(target, dpi=DPI, facecolor="white",
+                bbox_inches="tight", pad_inches=0.04)
+    print("saved", target)
+plt.close(fig)
