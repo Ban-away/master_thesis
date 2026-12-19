@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9}{11}\selectfont,
+ every node/.style={align=center,inner sep=1.8pt},
+ a/.style={-{Stealth[length=1.6mm,width=1.2mm]},line width=.45pt},
+ b/.style={draw=black!85,minimum height=.56cm,fill=white,minimum width=4.05cm},
+ edgebox/.style={draw=blue!32!black,line width=.55pt},
+ guide/.style={densely dashed,black!60,thin},
+ h/.style={font=\fontsize{9}{11}\selectfont\bfseries},
+ s/.style={fill=cyan!14}, latent/.style={fill=violet!13}, c/.style={fill=orange!22}]
+
+\node[b,minimum width=2.64cm] (src) at (0,0) {重参数化采样};
+\node[b,minimum width=2.64cm] (end) at (10.6,0) {逐通道解码};
+\foreach \x/\op/\val/\form in {3.25/{\times}/{1+\gamma}/{1+(W_\gamma c+b_\gamma)},7.35/{+}/{\delta}/{W_\delta c+b_\delta}}{
+ \node[circle,draw,minimum size=.57cm] at (\x,0) {$\op$};
+ \node[b,c,minimum width=3.12cm] at (\x,-1.57) {$\form$};
+ \draw[a] (\x,-1.29)--(\x,-.29) node[midway,right] {$\val$};
+ \draw[a] (5.3,-3.02)--(5.3,-2.32)-|(\x,-1.85);}
+\draw[a] (src)--(2.96,0) node[midway,above] {$z$};
+\draw[a] (3.54,0)--(7.06,0) node[midway,above] {$z\odot(1+\gamma)$};
+\draw[a] (7.64,0)--(end) node[midway,above] {$z'$};
+\node[b,c,minimum width=3.8cm] at (5.3,-3.3) {同窗工况向量 $c\in\mathbb R^4$};
+\fill (5.3,-2.32) circle (.042);
+\node at (.04,-1.57) {缩放支路};
+\node at (10.55,-1.57) {平移支路};
+\end{tikzpicture}

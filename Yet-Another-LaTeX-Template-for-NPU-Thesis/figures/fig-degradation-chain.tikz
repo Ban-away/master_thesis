@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9}{11}\selectfont,
+ every node/.style={align=center,inner sep=1.8pt},
+ a/.style={-{Stealth[length=1.6mm,width=1.2mm]},line width=.45pt},
+ b/.style={draw=black!85,minimum height=.56cm,fill=white,minimum width=4.05cm},
+ edgebox/.style={draw=blue!32!black,line width=.55pt},
+ guide/.style={densely dashed,black!60,thin},
+ h/.style={font=\fontsize{9}{11}\selectfont\bfseries},
+ s/.style={fill=cyan!14}, latent/.style={fill=violet!13}, c/.style={fill=orange!22}]
+
+\foreach \x/\txt in {0/部件退化形式,5/主要物理影响,10/可能出现的量测变化}{
+ \node[h] at (\x,.74) {\txt};
+ \draw[edgebox] (\x-2.02,.4)--++(4.04,0);}
+\foreach \y/\lft/\midtxt/\rt in {
+0/压气机流道积垢/通流能力与效率下降/出口压力与温度偏移,
+-1.04/燃烧室喷嘴结焦/燃油雾化与燃烧组织改变/排气温度与油耗变化,
+-2.08/涡轮叶片侵蚀/膨胀效率下降/排气温度偏移,
+-3.12/轴承磨损/机械振动增强/振动幅值增大}{
+ \node at (0,\y) {\lft};
+ \node at (5,\y) {\midtxt};
+ \node at (10,\y) {\rt};
+ \draw[a] (1.77,\y)--(2.69,\y);
+ \draw[a] (7.31,\y)--(8.23,\y);}
+\draw[guide] (-2,-2.6)--(12,-2.6);
+\end{tikzpicture}

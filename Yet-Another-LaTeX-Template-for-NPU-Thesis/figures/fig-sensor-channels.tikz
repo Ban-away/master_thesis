@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9}{11}\selectfont,
+ every node/.style={align=center,inner sep=1.8pt},
+ a/.style={-{Stealth[length=1.6mm,width=1.2mm]},line width=.45pt},
+ b/.style={draw=black!85,minimum height=.56cm,fill=white,minimum width=4.05cm},
+ edgebox/.style={draw=blue!32!black,line width=.55pt},
+ guide/.style={densely dashed,black!60,thin},
+ h/.style={font=\fontsize{9}{11}\selectfont\bfseries},
+ s/.style={fill=cyan!14}, latent/.style={fill=violet!13}, c/.style={fill=orange!22}]
+
+\foreach \y/\topic/\ls/\desc in {
+0/温度/{T24,T30,T48,T50}/压气机与涡轮出口,
+-.86/压力/{P2,P15,P21,P24,Ps30,P40,P50}/气路各截面,
+-1.72/转速/{Nf,Nc}/风扇与核心机,
+-2.58/燃油流量/{Wf}/燃油供给系统}{
+ \node[h,anchor=east] at (0,\y) {\topic};
+ \foreach \v [count=\n] in \ls {
+  \node[draw,thin,minimum width=1.05cm,minimum height=.58cm] at (1.15*\n-.3,\y){\v};}
+ \node[anchor=west] at (8.7,\y) {\desc};}
+\draw[edgebox] (8.48,.36)--(8.48,-2.94);
+\end{tikzpicture}

@@ -1,0 +1,65 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9}{11}\selectfont,
+ every node/.style={align=center,inner sep=1.8pt},
+ a/.style={-{Stealth[length=1.6mm,width=1.2mm]},line width=.45pt},
+ b/.style={draw=black!85,minimum height=.56cm,fill=white,minimum width=4.05cm},
+ edgebox/.style={draw=blue!20!black,line width=.55pt},
+ guide/.style={densely dashed,black!60,thin},
+ h/.style={font=\fontsize{9}{11}\selectfont\bfseries},
+ s/.style={fill=cyan!14}, latent/.style={fill=violet!13}, c/.style={fill=orange!22}]
+
+% 中央为前向路径，两侧为对应算子的局部展开。每条色带只标记张量类别。
+\foreach \y/\name/\txt in {
+ 0/obs/{标准化窗口 $x\in\mathbb{R}^{14\times60}$},
+ 1.28/enc/{Chronos-2 编码器},
+ 3.08/post/{变分后验与重参数化},
+ 4.92/film/{工况调制 FiLM},
+ 6.75/dec/{逐通道解码},
+ 8.54/score/{由 $x-\hat{x}$ 计算窗口分数}}{
+ \node[b] (\name) at (0,\y) {\txt};}
+\foreach \from/\to in {obs/enc,enc/post,post/film,film/dec,dec/score}
+ \draw[a] (\from)--(\to);
+\foreach \y/\sty/\lab in {2.17/s/{$h\in\mathbb{R}^{14\times768}$},4/latent/{$z\in\mathbb{R}^{64}$},5.84/latent/{$z'\in\mathbb{R}^{64}$},7.64/s/{$\hat{x}\in\mathbb{R}^{14\times60}$}}{
+ \foreach \i in {0,...,6} \draw[\sty,draw=black!75,thin] (-1.91+.235*\i,\y-.13) rectangle ++(.235,.26);
+ \node[anchor=west] at (.1,\y) {\lab};}
+\node[anchor=west] at (.12,.64) {同窗通道分组};
+\draw[a] (score)--(0,9.25) node[above] {窗口越限判据 $s_{\max}>\tau$};
+
+% 局部展开
+\foreach \xx/\y/\title in {-5.09/0/通道表征,-5.09/3.62/隐变量采样,5.09/5.69/重构与评分}{
+  \draw[edgebox] (\xx-2.07,\y) rectangle ++(4.14,3.35);
+  \node[h] at (\xx,\y+3.02) {\title};}
+\foreach \y/\txt in {.43/{入口恒等映射},1.36/{时序编码与全量微调},2.32/{去掉末两项后沿序列求均值}}{
+ \node[b,minimum width=3.72cm] at (-5.09,\y) {\txt};}
+\draw[a] (-5.09,.71)--(-5.09,1.08);
+\draw[a] (-5.09,1.64)--(-5.09,2.04);
+\node at (-5.09,3.98) {$\mathrm{vec}(h)\in\mathbb{R}^{10752}$};
+\foreach \x/\lab in {-6.18/{$\mu$},-4.36/{$\log\sigma^2$}}{
+ \node[b,minimum width=1.65cm] at (\x,4.95) {线性层};
+ \draw[a] (-5.09,4.27)-|(\x,4.67);
+ \draw[a] (\x,5.23)--(\x,5.85) node[midway,right]{\lab};}
+\node[b,latent,minimum width=3.7cm] at (-5.09,6.12) {$z=\mu+\sigma\odot\varepsilon$};
+\draw[edgebox] (3.02,-.28) rectangle (7.16,4.56);
+\node[h] at (5.09,4.25) {工况支路};
+\foreach \y/\txt in {.1/{alt\quad Mach\quad TRA\quad T2},1.12/{窗内均值与标准化},2.24/{工况向量 $c\in\mathbb{R}^4$}}{
+ \node[b,minimum width=3.72cm] at (5.09,\y) {\txt};}
+\draw[a] (5.09,.38)--(5.09,.84);
+\draw[a] (5.09,1.4)--(5.09,1.96);
+\node[b,c,minimum width=3.72cm] (lin) at (5.09,3.44) {线性映射 $4\rightarrow 2\times64$};
+\draw[a] (5.09,2.52)--(lin);
+\draw[a] (lin.west) -- (2.59,3.44) |- (film.east);
+\node[above] at (2.67,4.92) {$\gamma(c),\,\delta(c)$};
+\foreach \y/\txt in {6.09/{恢复 $14\times768$ 维表征},7.03/{共享线性层 $768\rightarrow60$},8.01/{通道均方误差取最大值}}{
+ \node[b,minimum width=3.72cm] at (5.09,\y) {\txt};}
+\draw[a] (5.09,6.37)--(5.09,6.75);
+\draw[a] (5.09,7.31)--(5.09,7.73);
+\draw[guide] (enc.south west)--(-3.02,0) (enc.north west)--(-3.02,3.35)
+(post.south west)--(-3.02,3.62) (post.north west)--(-3.02,6.97)
+(dec.south east)--(3.02,5.69) (score.north east)--(3.02,9.04);
+\node[h] at (-5.09,8.78) {健康窗口训练目标};
+\node at (-5.09,8.12) {$\mathcal L_{\rm rec}+\frac{\beta}{B}\sum_b K_b$};
+\node at (-5.09,7.53) {$\beta=10^{-3}$};
+\draw[edgebox] (-7.16,7.29) rectangle (-3.02,9.16);
+\foreach \x/\sty/\txt in {-5.55/s/通道表征与重构量,-.95/latent/隐变量,2.96/c/工况映射}{
+ \draw[\sty] (\x,-.99) rectangle ++(.39,.26);
+ \node[anchor=west] at (\x+.49,-.86) {\txt};}
+\end{tikzpicture}
