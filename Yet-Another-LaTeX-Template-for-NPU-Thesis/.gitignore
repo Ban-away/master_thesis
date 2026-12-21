@@ -19,7 +19,6 @@
 *.hd
 zhmakeindex
 yanputhesis.pdf
-yanputhesis-sample.pdf
 
 # Python 运行缓存
 __pycache__/
