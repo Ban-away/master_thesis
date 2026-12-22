@@ -286,7 +286,7 @@
 
     在航空发动机仿真数据集 N-CMAPSS 的 DS02 子集上，采用五台机组的历史记录建立模型，在另外四台机组上评价检测性能。依据原始健康状态标记确定退化起点。仅用健康训练窗口估计标准化参数时，完整模型五次运行的平均综合得分为 0.9176，健康窗口误报率为 $7.54\%$。全段受试者工作特征曲线下面积为 0.8966，单独比较退化早段与健康阶段时为 0.8111。与无工况调制模型相比，完整模型在四组共同收敛的试验中平均提高综合得分 0.0342，经多重比较校正后差异未达到显著水平。采用五台建模机组的完整记录估计标准化参数时，完整模型的平均综合得分为 0.9231。单独保留缩放或平移支路时，两种方案与完整调制的得分差异均未达到统计显著水平。
 
-    在相同测试窗口上，完整模型的全段判别能力高于所测五种传统方法。将误报率限制在 $1\%$ 以内时，四组配对试验中完整模型的平均早段检出率仅为 $0.94\%$。在工业燃机运行记录上注入渐变漂移后，UCI525、Zenodo 和 Mendeley 的晚段 ROC 曲线下面积分别为 0.893、0.911 和 0.389。现场自然退化的识别效果仍需结合有明确退化记录的机组加以验证。
+    在 N-CMAPSS 的九份子集及 AGTF30 的五种退化组合上，完整模型的配对平均综合得分均高于无调制模型。在 DS02 的相同测试窗口上，完整模型的全段判别能力高于所测五种传统方法。将误报率限制在 $1\%$ 以内时，四组配对试验中完整模型的平均早段检出率仅为 $0.94\%$。在工业燃机运行记录上注入渐变漂移后，UCI525、Zenodo 和 Mendeley 的晚段 ROC 曲线下面积分别为 0.893、0.911 和 0.389。现场自然退化的识别效果仍需结合有明确退化记录的机组加以验证。
 
     采用统一阈值时，四台测试机组均在健康阶段出现连续越限。利用各机组最初五个运行小时的健康窗口分别标定阈值后，误报事件减少，三台机组在退化后能够确认告警，另一台机组在五次运行中均未触发。结果表明，工况调制有助于改善渐变退化的判别能力。在严格限制误报的条件下，早期退化的识别与告警时效仍受到机组间差异和健康波动的影响。
     \begin{keywords}
@@ -301,7 +301,7 @@
 
     On the DS02 subset of the N-CMAPSS aircraft engine simulation dataset, records from five units were used for model development and four other units for evaluation. Degradation onset was determined from the recorded health state. When standardization parameters were estimated from healthy training windows alone, the full model achieved a mean composite score of 0.9176 and a false positive rate of 7.54\% across five runs. The area under the receiver operating characteristic curve (AUC) was 0.8966 for the full degradation period and 0.8111 for early degradation against healthy operation. Across four matched pairs of converged runs, modulation improved the mean composite score by 0.0342. The difference was not statistically significant after adjustment for multiple comparisons. When the complete records of the five development units were used for standardization, the full model achieved a mean composite score of 0.9231. Neither scaling alone nor shifting alone differed significantly from full modulation in composite score.
 
-    The full model achieved a higher AUC for the entire degradation period than the five conventional methods evaluated on the same windows. At a false positive rate of at most 1\%, however, mean early-stage sensitivity was only 0.94\% across the four paired runs. For gradual drift injected into industrial gas turbine records, late-stage ROC AUC was 0.893 on UCI525, 0.911 on Zenodo and 0.389 on Mendeley. Assessing naturally occurring degradation will require field records with documented degradation histories.
+    The full model achieved a higher mean paired composite score than its unmodulated counterpart on each of nine N-CMAPSS subsets and five AGTF30 fault configurations. On DS02, it achieved a higher AUC for the entire degradation period than the five conventional methods evaluated on the same windows. At a false positive rate of at most 1\%, however, mean early-stage sensitivity was only 0.94\% across the four paired runs. For gradual drift injected into industrial gas turbine records, late-stage ROC AUC was 0.893 on UCI525, 0.911 on Zenodo and 0.389 on Mendeley. Assessing naturally occurring degradation will require field records with documented degradation histories.
 
     A common threshold produced consecutive exceedances during healthy operation on all four test units. Calibrating each unit on its first five hours of healthy operation reduced false alarm events. Three units triggered alarms after onset, while the fourth triggered none in any of the five runs. Conditioning the reconstruction on operating conditions improved discrimination of gradual degradation. Variation in healthy measurements within and across units continued to limit early detection and timely alarms under tight false alarm constraints.
     \begin{engkeywords}
@@ -772,17 +772,18 @@ D_{\mathrm{KL}} = \frac{1}{2}\sum_{j=1}^{L}\left(\mu_j^2 + \sigma_j^2 - \log\sig
 
 \section{实验数据集}
 
-本文以 N-CMAPSS 为主要数据集，以 C-MAPSS 为跨数据集对照，两类数据的主要用途见表~\ref{tab:datasets}。此外，本文引入控制响应、独立燃机运行、动态系统辨识、传感器与模型配对以及结构化传感器故障数据，分别用于分析控制响应与序列校准、检验独立燃机运行记录上的适用性、研究动态系统辨识、构造配对参考上界以及评价故障定位能力。
+本文以 N-CMAPSS 为主要数据集，在 DS02 上开展模型设计与消融实验，并利用其余八份子集考察飞行任务与退化模式变化对检测性能的影响。选用 AGTF30 齿轮传动涡扇发动机全寿命仿真数据\footnote{数据来源为 Zenodo 公开数据集 Run-to-failure simulations of 480 geared turbofan engines under recorded flight conditions，记录编号 24294565，采用第 1.0 版和第 1.1 版发布的文件。}开展整机留出验证。各类仿真数据的用途见表~\ref{tab:datasets}。工业燃机运行记录用于分析实际负荷波动下的检测响应。
 
 \begin{table}[H]
     \centering
-    \caption{N-CMAPSS 与 C-MAPSS 两类数据的用途}
+    \caption{发动机仿真数据及其用途}
     \label{tab:datasets}
     \begin{tabularx}{\textwidth}{>{\hsize=0.85\hsize}C>{\hsize=0.80\hsize}C>{\hsize=1.55\hsize}C>{\hsize=0.80\hsize}C}
         \toprule
         数据集 & 来源 & 规模与结构 & 本文用途 \\
         \midrule
-        N-CMAPSS DS02 & 公开仿真数据\cite{ariaschao2021} & 14 路传感器、4 维工况及全生命周期轨迹 & 主实验数据集 \\
+        N-CMAPSS & 公开仿真数据\cite{ariaschao2021} & 14 路传感器与 4 维工况变量 & DS02 主实验及子集间验证 \\
+        AGTF30 & 全寿命仿真数据 & 五种退化组合，每种 60 台机组 & 整机留出验证 \\
         C-MAPSS 四个子集 & 公开仿真数据\cite{saxena2008} & 21 通道及寿命相关信息 & 跨数据集对照 \\
         \bottomrule
     \end{tabularx}
@@ -2099,7 +2100,65 @@ Chronos-FRD & 0.8983 & 0.8115 & 0.9836 & 0.7686 & 0.0995 & 0.9231 \\
 
 \section{跨数据集适用性与真实运行记录验证}
 
-本节检验框架在不同数据分布上的适用性，依次考察 N-CMAPSS 子集间迁移、完整 FiLM 主框架的跨数据集同规则复评、真实工业燃机运行记录上的受控异常，以及工况信息与跨域适用边界。各组实验分别遵循其固定协议，配置不针对测试集调优。早期简化头、mean 聚合与 $P_{95}$ 工作点仅作为协议参照，不与完整 FiLM 主框架的 $P_{99}$ 复评结果混合排序。
+本节首先考察不同退化模式下工况调制对检测性能的影响，随后分析模型从一组机组迁移至另一组机组时的阈值变化。最后利用工业燃机运行记录上的受控异常，评价实际工况波动对异常检出的影响。
+
+\subsection{不同退化模式下工况调制的作用}
+
+在 DS02 上观测到的调制增益可能与该子集的任务剖面和退化模式有关。为分离数据来源对比较结果的影响，在 N-CMAPSS 的九份子集上分别训练完整模型和无调制模型。两种模型使用相同的健康训练窗口估计标准化参数，各自根据健康验证分数的第 99 百分位数确定阈值。DS02 沿用主实验的机组划分，其余子集采用发布方划分。为保持同一窗口内的采样连续性，在原有时间网格上剔除跨越航班边界的窗口。
+
+每份子集设置五个随机种子。表~\ref{tab:nc-pair-new}按照相同种子下两种模型均收敛的运行计算均值，综合得分差取完整模型得分减去无调制模型得分。为比较相同误报约束下的检出能力，另在各次试验的测试分数上选取误报率不超过 $1\%$ 的工作点，分别计算退化早段和晚段的检出率差。该项比较刻画两类分数对不同退化阶段的区分能力，实际告警仍采用健康验证集确定的阈值。
+
+\begin{table}[htbp]
+\centering
+\caption{N-CMAPSS 各子集的配对综合得分与分阶段检出率差}
+\label{tab:nc-pair-new}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+子集 & 配对数 & 完整模型 & 无调制模型 & 得分差 & 早段差值 & 晚段差值 \\
+\midrule
+DS01 & 5 & 0.8893 & 0.8276 & 0.0618 & 0.09 & 40.48\\
+DS02 & 4 & 0.9280 & 0.8923 & 0.0357 & 0.07 & 39.30\\
+DS03 & 4 & 0.9220 & 0.8769 & 0.0452 & 1.67 & 40.73\\
+DS04 & 4 & 0.8209 & 0.7137 & 0.1072 & 0.06 & 19.12\\
+DS05 & 5 & 0.8631 & 0.7952 & 0.0678 & 0.00 & 30.53\\
+DS06 & 4 & 0.8755 & 0.7812 & 0.0943 & 0.04 & 39.89\\
+DS07 & 5 & 0.8903 & 0.8149 & 0.0754 & 0.07 & 41.26\\
+DS08a & 5 & 0.8558 & 0.7659 & 0.0899 & 0.05 & 35.87\\
+DS08c & 4 & 0.8556 & 0.7835 & 0.0720 & 0.24 & 34.65\\
+\bottomrule
+\end{tabular*}
+\par\smallskip\parbox{\linewidth}{\footnotesize 注\quad 早段和晚段差值的单位为百分点。各项差值均在舍入前计算。}
+\end{table}
+
+九份子集共形成 40 对有效结果，各对试验中完整模型的综合得分均高于无调制模型。DS04 的两种模型各有一次训练发散，DS02、DS03、DS06 和 DS08c 的无调制模型各有一次训练发散。同一子集上的不同种子共享测试机组，配对结果反映了固定机组条件下训练随机性对得分的影响。
+
+工况调制对检出能力的影响随退化程度而变化。在相同误报约束下，晚段检出率的平均增幅介于 19.12 与 41.26 个百分点之间。早段增幅最大的 DS03 仅提高 1.67 个百分点，其余子集均未超过 0.24 个百分点。以 DS04 为例，该子集的综合得分差最大，早段检出率却仅提高 0.06 个百分点。可见，综合得分的改善主要伴随晚段检出能力的提高，轻微退化与健康波动之间仍存在较大重叠。
+
+\subsection{不同发动机仿真模型下的整机留出验证}
+
+AGTF30 采用齿轮传动涡扇发动机模型，沿用 N-CMAPSS 记录的飞行剖面。两类仿真数据的工况来源相关，发动机模型和故障设置有所不同。本文选取五种部件退化组合，在各组合内分别训练模型，考察工况调制对未参与建模机组的作用。
+
+每种组合包含 60 台机组。按照飞行任务类别对 42 台开发机组分层，每类选取 11 台用于训练，另取 3 台用于验证。其余 18 台机组用于测试。训练集和验证集仅使用健康窗口，三组机组互不重叠。表~\ref{tab:agtf-pair-new}给出了五个随机种子下共同收敛的配对结果。
+
+\begin{table}[htbp]
+\centering
+\caption{AGTF30 不同部件退化组合下的整机留出结果}
+\label{tab:agtf-pair-new}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+退化组合 & 配对数 & 完整模型 & 无调制模型 & 综合得分差\\
+\midrule
+HPT & 5 & 0.9279 & 0.8871 & 0.0409\\
+HPC & 5 & 0.9112 & 0.8021 & 0.1091\\
+HPTLPT & 4 & 0.9379 & 0.8621 & 0.0758\\
+LPCHPC & 4 & 0.9205 & 0.7875 & 0.1330\\
+ALL & 5 & 0.9479 & 0.8692 & 0.0787\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+完整模型在 HPTLPT 和 LPCHPC 上各有一次训练发散，无调制模型的 25 次训练均收敛。其余 23 对试验中完整模型的得分均较高。其中，低压压气机与高压压气机联合退化时平均得分差为 0.1330，高压涡轮单独退化时为 0.0409。上述结果表明，在不同发动机模型上利用各自的健康数据重新建模后，工况调制仍能改善综合检测性能，改善幅度与退化组合有关。
 
 \subsection{N-CMAPSS 子集间的迁移}
 
@@ -2428,6 +2487,8 @@ u11 的五次运行在退化后均能确认告警，其中两次延迟为 6.38 �
 固定编码器内部的恒等映射时，采用全局标准化与逐窗标准化的晚段 AUC 分别为 0.9836 和 0.5176。逐窗处理同时改变了重构目标的量测尺度。将外部标准化参数的估计范围限定在健康训练窗口内，并保持重构目标不变时，采用内部恒等映射与实例归一化的晚段 AUC 分别为 0.9805 和 0.8846。恒等映射保留了窗口间的水平差异，但在相同的验证分位数下，健康测试窗口的误报率也有所升高。
 
 保持训练批大小一致时，完整模型相对无工况调制模型的综合得分平均提高 0.0463，四个共同收敛的种子均取得正增益。完整调制与单独缩放或平移之间的差异均未达到显著水平。对输入端拼接和输出端残差校正的比较也未表明隐空间调制具有显著优势。在四组配对试验中，将误报率限制在 $1\%$ 以内时，完整模型的平均早段检出率仅为 $0.94\%$，尚难满足低误报条件下的早期预警要求。
+
+在 N-CMAPSS 的九份子集上，剔除跨航班窗口后，完整模型相对无调制模型的配对平均综合得分提高了 0.0357 至 0.1072。将误报率限制在 $1\%$ 以内，晚段检出率提高了 19.12 至 41.26 个百分点，早段检出率的增幅最高为 1.67 个百分点。在 AGTF30 的五种退化组合上，按机组独立划分训练集、验证集和测试集后，工况调制仍取得稳定的配对得分增益。
 
 在早期权重对照中，编码器学习率为 $10^{-3}$ 时，微调组的五次训练均收敛。冻结和随机初始化两组分别只有三次收敛。降低学习率后，随机初始化模型的得分接近微调模型，说明评价预训练权重的作用还需同时考虑训练样本量与优化条件。
 
