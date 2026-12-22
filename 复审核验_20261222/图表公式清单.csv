@@ -1,0 +1,159 @@
+﻿类别,编号,印刷页,PDF页,TeX行,标签,题名或所在小节,审核要点与适用范围,依据分组,文件或定位入口,核对深度
+表,1-1,8,26,429,tab:related-compare,燃机异常检测的主要方法类别与局限,按方法类别归纳，保留适用条件,综述,第1至4章相邻论述和文献核对.csv,结构或示意
+图,1-1,10,28,476,fig:organization,论文组织结构,组织关系与六章目录对照,综述,第1至4章相邻论述和文献核对.csv,结构或示意
+式,2-1,13,31,511,eq:window-input,任务定义,通道在行、时间在列，检查起止索引和步长,理论,本文定义或解析推导，核对文内前提和量纲,定义与推导
+式,2-2,14,32,530,eq:alarm-event,评价指标,取首次满足连续k窗的时点，前置零避免重复告警,固定,E/P1C_事件级评价与在线稳定性_20261219/per_unit_metrics.csv，verify.py，fixed300.csv,定义与推导
+表,2-1,15,33,546,tab:metrics,窗口判别与事件告警的评价指标,窗口率与事件数分列核查,理论,本文定义或解析推导，核对文内前提和量纲,结构或示意
+图,2-1,16,34,590,fig:engine-stations,N-CMAPSS 数据集所依托的双转子涡扇发动机结构与主要测点位置\textsuperscript {\cite {ariaschao2021}},区分发动机截面与传感器位置,数据,D/N-CMAPSS/data_set，按机组及航班分组,按协议和相关资料比对，非全量重算
+图,2-2,17,35,601,fig:sensor-channels,N-CMAPSS 的 14 个传感通道及其测量对象,与14个输入通道顺序对照,数据,D/N-CMAPSS/data_set，按机组及航班分组,按协议和相关资料比对，非全量重算
+图,2-3,18,36,612,fig:nc-redundancy,DS01 传感通道与工况变量的相关性。（a）各通道与四个工况变量的 Pearson 相关系数。（b）传感通道间的相关系数，方框标出 $r\geq 0.999$ 的三对通道,核查相关矩阵的两轴和色标含义,数据,D/N-CMAPSS/data_set，按机组及航班分组,按协议和相关资料比对，非全量重算
+图,2-4,19,37,627,fig:nc-conditioning,DS01 传感量随工况与寿命阶段的变化。图（b）与图（c）的巡航样本取自高度 29 至 31 kft 且马赫数为 0.68 至 0.72 的区间,工况变化与寿命进程分图阅读,数据,D/N-CMAPSS/data_set，按机组及航班分组,按协议和相关资料比对，非全量重算
+图,2-5,20,38,640,fig:degradation-chain,典型部件退化对燃机量测的影响。虚线上方为气路退化，下方为机械退化,示意路径只说明机理假设,综述,第1至4章相邻论述和文献核对.csv,结构或示意
+式,2-3,20,38,653,eq:health-model,数据特性对检测方法的要求,工况、退化和噪声为解释性分解,理论,本文定义或解析推导，核对文内前提和量纲,定义与推导
+表,2-2,22,40,681,tab:paradigm-compare,预测式与掩码重构两类预训练范式的特点及其与本文判据的关系,区分预测和掩码目标,综述,第1至4章相邻论述和文献核对.csv,结构或示意
+式,2-4,23,41,717,eq:elbo,变分自编码器与隐空间正则,最大化方向和KL负号，区分β加权目标与标准下界,理论,本文定义或解析推导，核对文内前提和量纲,定义与推导
+式,2-5,23,41,723,eq:kl-closed,变分自编码器与隐空间正则,单位高斯先验，对角后验逐维求和,理论,本文定义或解析推导，核对文内前提和量纲,定义与推导
+表,2-3,24,42,752,tab:cond-forms,条件信息接入与特征调整方式的比较,连接位置与调整变量分列,综述,第1至4章相邻论述和文献核对.csv,结构或示意
+表,2-4,25,43,783,tab:datasets,发动机仿真数据及其用途,区分主数据与补充验证用途,数据,D/N-CMAPSS/data_set，按机组及航班分组,按协议和相关资料比对，非全量重算
+图,2-6,26,44,803,fig:nc-envelope,DS02 开发分区六台机组的飞行包线与样本分布。图（a）与图（c）每 25 行取 1 行。图（b）实线为高度，虚线为马赫数。图（d）条长为循环数,保留开发分区与实际训练机组数之别,数据,D/N-CMAPSS/data_set，按机组及航班分组,按协议和相关资料比对，非全量重算
+图,2-7,27,45,814,fig:nc-degradation,DS01 与 DS02 的寿命轨迹及健康参数修正量。图（b）选取 DS01 的 1 号和 DS02 的 2 号机组。图（c）横线表示未改写。图（d）空心点为首次超过本机峰值 35\% 的循环,采用各自的寿命参照，不比较绝对时长,数据,D/N-CMAPSS/data_set，按机组及航班分组,按协议和相关资料比对，非全量重算
+表,2-5,27,45,824,tab:cmapss-subsets,C-MAPSS 四个子集的构成,C-MAPSS 与 N-CMAPSS 的名称分开,综述,第1至4章相邻论述和文献核对.csv,结构或示意
+表,2-6,28,46,860,tab:split-strategy,三种数据划分方式对本任务的适配性,比较划分的实验单位和泄漏风险,理论,本文定义或解析推导，核对文内前提和量纲,结构或示意
+表,2-7,29,47,884,tab:ds02inventory,DS02 各机组的运行记录与窗口分配,区分六台开发机与五台训练机,标签,D/N-CMAPSS/data_set/N-CMAPSS_DS02-006.h5，H/windows.csv，verify.py,按协议和相关资料比对，非全量重算
+式,2-6,30,48,910,eq:ds02labels,飞行循环与评测窗口的对应关系,零基索引，窗口末点与下一采样点相差1,标签,D/N-CMAPSS/data_set/N-CMAPSS_DS02-006.h5，H/windows.csv，verify.py,定义与推导
+表,2-8,30,48,919,tab:ds02boundary,按原始健康状态核定的退化起点与测试窗口构成,用健康状态首次翻转重算退化起点,标签,D/N-CMAPSS/data_set/N-CMAPSS_DS02-006.h5，H/windows.csv，verify.py,原始记录或逐窗分数复算
+式,2-7,31,49,945,eq:flight-continuity-new,航班内分窗与不同子集的样本构成,两端和目标点须同航班，依赖航班号按时序连续,标签,D/N-CMAPSS/data_set/N-CMAPSS_DS02-006.h5，H/windows.csv，verify.py,定义与推导
+表,2-9,31,49,954,tab:flight-size-new,N-CMAPSS 各子集按航班连续性筛选后的窗口构成,对照输入和标签同时位于航班内的样本,跨窗,A/T21_noncross_round*/raw_scores，A/T19_unit_holdout/raw_scores，A/T19_multiseed/raw_scores，A/T34_cnnae/raw_scores，crosscheck.csv,按协议和相关资料比对，非全量重算
+表,2-10,32,50,986,tab:agtf-size-new,AGTF30 各退化组合的训练与评价样本,按整机划分，组合与机组不是同一层级,跨窗,A/T21_noncross_round*/raw_scores，A/T19_unit_holdout/raw_scores，A/T19_multiseed/raw_scores，A/T34_cnnae/raw_scores，crosscheck.csv,按协议和相关资料比对，非全量重算
+表,3-1,37,55,1061,tab:failure-mapping,四类失效模式与设计需求的对应关系,失效模式只作设计动机,理论,本文定义或解析推导，核对文内前提和量纲,结构或示意
+图,3-1,38,56,1094,fig:framework-arch,Chronos-FRD 整体架构,编码器、变分支路与工况支路的数据流对照表3-3,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,结构或示意
+表,3-2,39,57,1104,tab:design-mapping,设计需求与框架组件的对应关系,将结构选择与独立有效性区分,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,结构或示意
+表,3-3,40,58,1132,tab:tensor-shapes,框架各阶段的张量形状,修正展平形状和两条后验参数支路,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,结构或示意
+表,3-4,41,59,1180,tab:norm-options,面向渐变退化检测的归一化方案对比,标准化范围与编码器内部操作分开,入口,A/P1B_entry，A/G3_norm_identity，A/_server_code/ablation_lib.py,按协议和相关资料比对，非全量重算
+式,3-1,42,60,1199,eq:global-norm,全局标准化与恒等映射的改造方案,标准差加稳定项，训练后冻结,精度,H/precision.csv，A/codex_tail_20261221/ds02_scale_check.py，stats_frozen.csv,定义与推导
+式,3-2,43,61,1224,eq:scale-scope,标准化参数的估计范围与计算精度,有效尺度包含稳定项，代回等式两端相同,精度,H/precision.csv，A/codex_tail_20261221/ds02_scale_check.py，stats_frozen.csv,定义与推导
+表,3-5,43,61,1233,tab:scale-precision,不同统计范围与累加精度下的通道均值,控制数组顺序后再比较累加精度,精度,H/precision.csv，A/codex_tail_20261221/ds02_scale_check.py，stats_frozen.csv,按协议和相关资料比对，非全量重算
+式,3-3,44,62,1260,eq:vae-params,隐空间的变分建模与重参数化,双输出层分别给出均值和对数方差,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,定义与推导
+式,3-4,44,62,1266,eq:reparam,隐空间的变分建模与重参数化,标准差乘噪声，非方差,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,定义与推导
+表,3-6,44,62,1280,tab:loss-compare,重构损失候选形式的性质比较,明确训练用绝对误差与评价用平方误差,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,结构或示意
+式,3-5,45,63,1295,eq:rec-reduction,重构损失的选择,批内平均，窗和通道求和,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,定义与推导
+式,3-6,45,63,1308,eq:vae-loss,训练目标与正则设计,两损失均按同一批大小归约,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,定义与推导
+式,3-7,45,63,1314,eq:kl,训练目标与正则设计,对应式2-5单样本项,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,定义与推导
+式,3-8,45,63,1329,eq:kl-growth-new,变分重构中的数值尺度与训练稳定性,对数方差求导，指数项系数为二分之一,理论,本文定义或解析推导，核对文内前提和量纲,定义与推导
+式,3-9,46,64,1346,eq:recon-error,重构误差与异常分数的构造,局部平方残差与训练绝对误差用途不同,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,定义与推导
+式,3-10,46,64,1352,eq:score-max,重构误差与异常分数的构造,先沿时间求均值再取通道最大值,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,定义与推导
+式,3-11,47,65,1370,eq:composite-score,综合得分与检测工作点,五项各占五分之一，晚段AUC的负类含早段,主,"A/P1A_strict/raw_scores/p1a_{full,no,cnnae}_s*.npz，A/_server_code/p1a_eval.py，stats.py",定义与推导
+式,3-12,47,65,1387,eq:transfer-fpr-new,健康分数分布与阈值迁移,右尾严格大于阈值，离散情形不要求精确等于目标,理论,本文定义或解析推导，核对文内前提和量纲,定义与推导
+式,3-13,48,66,1398,eq:condition-fpr-new,健康分数分布与阈值迁移,展开全概率公式，分解分组占比及组内变化,理论,本文定义或解析推导，核对文内前提和量纲,定义与推导
+式,3-14,48,66,1406,eq:quantile-index-new,健康分数分布与阈值迁移,427窗的P99插值位置422.74，权重和为1,主,"A/P1A_strict/raw_scores/p1a_{full,no,cnnae}_s*.npz，A/_server_code/p1a_eval.py，stats.py",定义与推导
+式,3-15,48,66,1416,eq:stage-recall,误报约束下的分阶段检出能力,分段分母只含对应正样本,主,"A/P1A_strict/raw_scores/p1a_{full,no,cnnae}_s*.npz，A/_server_code/p1a_eval.py，stats.py",定义与推导
+式,3-16,48,66,1421,eq:fixed-fpr-new,误报约束下的分阶段检出能力,一基顺序统计量配严格大于，控制经验上限,主,"A/P1A_strict/raw_scores/p1a_{full,no,cnnae}_s*.npz，A/_server_code/p1a_eval.py，stats.py",定义与推导
+表,4-1,52,70,1476,tab:baseline-org,多工况重构基准的三条组织路线,对照是否共享健康样本,综述,第1至4章相邻论述和文献核对.csv,结构或示意
+式,4-1,53,71,1509,eq:film-cond,特征线性调制的具体形式,两组线性映射输出维度与隐向量相同,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,定义与推导
+式,4-2,53,71,1515,eq:film-cond-z,特征线性调制的具体形式,缩放含恒等项，按维相乘,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,定义与推导
+图,4-1,53,71,1526,fig:film-structure,工况向量对采样隐变量的逐维缩放与平移（$d_c=4$）,缩放和偏移共用工况输入，残差缩放含常数1,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,结构或示意
+式,4-3,54,72,1548,eq:cond-loss,联合训练目标,正则作用于调制前后验,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,定义与推导
+式,4-4,56,74,1600,eq:decoder-cond,工况扰动经调制支路的传递,线性解码展开式，固定隐向量,理论,本文定义或解析推导，核对文内前提和量纲,定义与推导
+式,4-5,56,74,1607,eq:cond-response,工况扰动经调制支路的传递,固定隐向量时的工况响应矩阵,理论,本文定义或解析推导，核对文内前提和量纲,定义与推导
+式,4-6,57,75,1622,eq:cond-error,工况测量偏差对窗口判定的影响,展开残差平方差，交叉项为负,理论,本文定义或解析推导，核对文内前提和量纲,定义与推导
+式,4-7,57,75,1631,eq:cond-margin,工况测量偏差对窗口判定的影响,最大值不等式与柯西不等式，分母为窗长,理论,本文定义或解析推导，核对文内前提和量纲,定义与推导
+式,4-8,57,75,1642,eq:nearest-condition,基于训练样本邻域的工况覆盖分析,在相同标准化空间计算最近邻距离,覆盖,H/coverage.csv，H/coverage.npz，H/condition.csv,定义与推导
+图,4-2,58,76,1652,fig:coverage-cdf,各机组到最近训练窗的工况距离分布。竖线为验证集的第 95 百分位数（0.2528）,累积分布的横轴为最近邻距离,覆盖,H/coverage.csv，H/coverage.npz，H/condition.csv,按协议和相关资料比对，非全量重算
+表,4-2,58,76,1660,tab:ds02coverage,各机组的工况距离及超过验证集第 95 百分位数的窗口比例,逐机组分母与分位阈值对应,覆盖,H/coverage.csv，H/coverage.npz，H/condition.csv,按协议和相关资料比对，非全量重算
+式,4-9,59,77,1687,eq:tra-range-new,窗口平均工况与窗内调节幅度,极差与均值同量纲,油门,C/audit_tra.csv，C/audit_range_sensitivity.csv，C/tra_sensitivity.py,定义与推导
+图,4-3,59,77,1695,fig:tra-new,DS02 健康窗口内油门杆角度的均值与极差,角度极差分组与表4-3一致,油门,C/audit_tra.csv，C/audit_range_sensitivity.csv，C/tra_sensitivity.py,按协议和相关资料比对，非全量重算
+表,4-3,60,78,1703,tab:tra-sets-new,DS02 不同样本分区中油门杆角度极差的分布,组别边界对应窗内极差,油门,C/audit_tra.csv，C/audit_range_sensitivity.csv，C/tra_sensitivity.py,按协议和相关资料比对，非全量重算
+式,4-10,60,78,1741,eq:condition-bound-new,工况区域的留出与窗口边界,检查均值和逐点归属的逻辑区别,区域,A/G6_unseen_conditions，A/T16_matched，A/T18_pointwise，H/g6_input_check.csv，H/g6_label_check.csv,定义与推导
+图,4-4,61,79,1730,fig:region-new,DS02 建模机组与测试机组的窗口平均飞行高度和马赫数,区分区域边界和单点穿越,区域,A/G6_unseen_conditions，A/T16_matched，A/T18_pointwise，H/g6_input_check.csv，H/g6_label_check.csv,按协议和相关资料比对，非全量重算
+表,4-4,61,79,1749,tab:regions-new,DS02 工况区域划分与健康候选样本变化,区分均值落区与整窗落区,区域,A/G6_unseen_conditions，A/T16_matched，A/T18_pointwise，H/g6_input_check.csv，H/g6_label_check.csv,按协议和相关资料比对，非全量重算
+表,5-1,64,82,1801,tab:exp-config,主配置的关键实验参数,结合附录A核对窗长、步长和模型配置,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,结构或示意
+表,5-2,64,82,1824,tab:exp-env,实验软硬件环境,训练环境与本次CPU复算环境分开,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,结构或示意
+表,5-3,65,83,1856,tab:healthy-scale-paired,仅用健康训练窗口估计标准化参数时的 DS02 检测结果,五次完整模型和四次无调制有效训练，均值与配对分开,主,"A/P1A_strict/raw_scores/p1a_{full,no,cnnae}_s*.npz，A/_server_code/p1a_eval.py，stats.py",原始记录或逐窗分数复算
+表,5-4,66,84,1885,tab:healthy-operating,DS02 主实验中两种阈值选取方式下的检出率与误报率（\%）,验证P99与事后1%约束分列,主,"A/P1A_strict/raw_scores/p1a_{full,no,cnnae}_s*.npz，A/_server_code/p1a_eval.py，stats.py",原始记录或逐窗分数复算
+图,5-1,66,84,1909,fig:paired-healthy,DS02 主实验中完整模型相对参照模型的综合得分差。横线表示均值的未校正 95\% 置信区间,重绘两幅配对差图，保留零线和未校正区间,主,"A/P1A_strict/raw_scores/p1a_{full,no,cnnae}_s*.npz，A/_server_code/p1a_eval.py，stats.py",原始记录或逐窗分数复算
+表,5-5,67,85,1919,tab:weights-healthy,改变评价指标权重后完整模型相对两种参照模型的配对平均得分差,改权重时固定共同收敛样本,主,"A/P1A_strict/raw_scores/p1a_{full,no,cnnae}_s*.npz，A/_server_code/p1a_eval.py，stats.py",原始记录或逐窗分数复算
+表,5-6,67,85,1944,tab:loo-fix-new,依次移除建模机组后在固定测试集上的检测性能,五折重复使用同一批测试机,机组,A/T17_loo，C/audit_loo.csv,按协议和相关资料比对，非全量重算
+图,5-2,68,86,1967,fig:loo-new,不同建模机组组合下健康窗口误报率与分阶段检出率,固定测试机和逐台留出机分别解读,机组,A/T17_loo，C/audit_loo.csv,按协议和相关资料比对，非全量重算
+表,5-7,68,86,1975,tab:loo-held-new,各留出机组的全寿命轨迹评价结果,留出机轨迹补评，不能计为新增训练,机组,A/T17_loo，C/audit_loo.csv,按协议和相关资料比对，非全量重算
+式,5-1,69,87,2010,eq:pooled-auc,逐机组检测性能与样本构成的影响,按跨机组正负样本对数加权，含异机配对,历史,H/scores.npz，H/all_metrics.csv，H/sources.csv，H/audit.py,定义与推导
+表,5-8,70,88,2019,tab:ds02-unitauc,完整记录对照中 DS02 各机组的分阶段排序指标与固定阈值检测结果,分机组AUC与混合样本AUC不等价,历史,H/scores.npz，H/all_metrics.csv，H/sources.csv，H/audit.py,按协议和相关资料比对，非全量重算
+表,5-9,71,89,2056,tab:ds02traditional,DS02 完整记录对照中各方法在相同测试窗口上的检测性能,传统基线对齐相同标签，核对标准化范围,传统,H/baseline_val_test.npz，H/all_metrics.csv，C/p1a_corrected.json,按协议和相关资料比对，非全量重算
+图,5-3,72,90,2082,fig:lowfpr,完整记录对照在低误报率区间的经验 ROC 曲线。早段评价剔除晚段窗口，完整模型和无调制模型按四组配对试验取均值,仅为完整记录条件的事后比较,低误报,H/roc.csv，E/P1离线补充分析_固定FPR分阶段_20261220,按协议和相关资料比对，非全量重算
+表,5-10,72,90,2096,tab:sota,DS02 早期时序异常检测方法复现结果（历史标签，未采用点调整）,保留原协议，不能直接排名,SOTA,E/三态C0_微调价值_2026-11-26/sota_*_metrics.json,按协议和相关资料比对，非全量重算
+表,5-11,73,91,2131,tab:main-ablation,DS02 各组件对照的综合得分及与完整模型的配对差,四类组件试验不作为各分支必要性证明,组件,A/G1_film_branch 至 G4_mod_position，H/all_metrics.csv，A/P1B_entry,按协议和相关资料比对，非全量重算
+表,5-12,75,93,2172,tab:ds02dist,训练工况覆盖程度不同的测试窗口上引入调制前后的检测结果,按覆盖分组解释，避免将关联写成因果,覆盖,H/coverage.csv，H/coverage.npz，H/condition.csv,按协议和相关资料比对，非全量重算
+表,5-13,75,93,2198,tab:tra-rates-new,油门杆角度极差分组下的窗口越限比例,窗口计数与误报率对应,油门,C/audit_tra.csv，C/audit_range_sensitivity.csv，C/tra_sensitivity.py,按协议和相关资料比对，非全量重算
+图,5-4,76,94,2221,fig:tra-error-new,不同油门杆角度极差组内各测试机组的误报率,同一极差分组下分机组看误报,油门,C/audit_tra.csv，C/audit_range_sensitivity.csv，C/tra_sensitivity.py,按协议和相关资料比对，非全量重算
+表,5-14,76,94,2231,tab:tra-cut-new,完整模型健康误报分布对角度极差界限的敏感性,切点变化下检查趋势,油门,C/audit_tra.csv，C/audit_range_sensitivity.csv，C/tra_sensitivity.py,按协议和相关资料比对，非全量重算
+表,5-15,77,95,2254,tab:region-comp-new,不同工况留出条件下各调制方式的区域综合得分,区域留出和条件接入分别比较,区域,A/G6_unseen_conditions，A/T16_matched，A/T18_pointwise，H/g6_input_check.csv，H/g6_label_check.csv,按协议和相关资料比对，非全量重算
+表,5-16,78,96,2280,tab:region-match-new,健康样本删减方式对区域检测性能的影响,对照等量删减,区域,A/G6_unseen_conditions，A/T16_matched，A/T18_pointwise，H/g6_input_check.csv，H/g6_label_check.csv,按协议和相关资料比对，非全量重算
+表,5-17,78,96,2304,tab:c12-arch,重构目标与预测目标的架构对照（历史对照，5 个随机种子，最大聚合与验证集 $P_{99}$）,目标函数和输出时刻分别辨认,架构,E/_服务器归档_final/logs_results/C12_条件短路消融/c12_*.json,按协议和相关资料比对，非全量重算
+图,5-5,79,97,2325,fig:c12-arch,不同重构与预测目标下的晚段 AUC 和误报率。点为五次运行的均值，线段表示均值上下一个标准差,晚段排序与阈值工作点分开解释,架构,E/_服务器归档_final/logs_results/C12_条件短路消融/c12_*.json,按协议和相关资料比对，非全量重算
+表,5-18,79,97,2338,tab:film-gain,按机组连续分窗时工况调制对综合得分的影响,沿机组连续分窗，不能拼接新协议失败种子,跨组,A/G5_cross_dataset，A/T11_delivery_prep/corrected/corrected_paired.json,按协议和相关资料比对，非全量重算
+图,5-6,80,98,2378,fig:film-gain,DS04 和 DS07 核定标签下各随机种子对应的工况调制增益,核查旧配置，不能替代航班内分窗结果,跨组,A/G5_cross_dataset，A/T11_delivery_prep/corrected/corrected_paired.json,按协议和相关资料比对，非全量重算
+表,5-19,80,98,2392,tab:pretrain-paradigm,早期试验中三种预训练模型的检测结果,预训练接口存在差异，按观察对照保留,预训,E/_服务器归档_final/logs_results/pretraining_comparison.json,按协议和相关资料比对，非全量重算
+表,5-20,81,99,2415,tab:pretrain-weight,历史标签下三种编码器权重状态的检测结果（验证集 $P_{99}$）,历史标签的权重状态比较,三态,E/三态C0_微调价值_2026-11-26/all_results_summary.json 和 结果汇总.md,按协议和相关资料比对，非全量重算
+图,5-7,81,99,2442,fig:data-efficiency,训练窗口数量对三种权重设置下综合得分与收敛次数的影响,重绘得分和收敛次数，精确值见附录B,三态,E/三态C0_微调价值_2026-11-26/all_results_summary.json 和 结果汇总.md,按协议和相关资料比对，非全量重算
+图,5-8,82,100,2451,fig:lr-robustness,编码器与检测头学习率对收敛运行平均综合得分的影响,重绘两类学习率扫描，图区分收敛与得分,三态,E/三态C0_微调价值_2026-11-26/all_results_summary.json 和 结果汇总.md,按协议和相关资料比对，非全量重算
+表,5-21,83,101,2473,tab:nc-pair-new,N-CMAPSS 各子集的配对综合得分与分阶段检出率差,九个子集共40对，按组内相同种子作差,跨窗,A/T21_noncross_round*/raw_scores，A/T19_unit_holdout/raw_scores，A/T19_multiseed/raw_scores，A/T34_cnnae/raw_scores，crosscheck.csv,原始记录或逐窗分数复算
+表,5-22,84,102,2506,tab:agtf-pair-new,AGTF30 整机留出试验的配对综合得分与分阶段检出率差,五个组合共23对，增加早晚段检出率差及单位,跨窗,A/T21_noncross_round*/raw_scores，A/T19_unit_holdout/raw_scores，A/T19_multiseed/raw_scores，A/T34_cnnae/raw_scores，crosscheck.csv,原始记录或逐窗分数复算
+表,5-23,85,103,2534,tab:cross-base-final,不同退化模式下完整模型与三种参照方法的综合得分,同窗CNN-AE与传统基线，样本数不同,跨基线,C/paired_baselines.csv，C/audit_T34.csv，C/audit_T35.csv，crosscheck.csv,按协议和相关资料比对，非全量重算
+图,5-9,85,103,2571,fig:seed-new,各子集上完整模型相对 CNN-AE 的逐种子综合得分差,同窗配对，仅对共同收敛种子作差,跨基线,C/paired_baselines.csv，C/audit_T34.csv，C/audit_T35.csv，crosscheck.csv,按协议和相关资料比对，非全量重算
+表,5-24,86,104,2583,tab:agtf-operating-new,AGTF30 上两种重构模型的全段判别能力与阈值判定结果,整体排序与工作点召回可能反向,跨基线,C/paired_baselines.csv，C/audit_T34.csv，C/audit_T35.csv，crosscheck.csv,按协议和相关资料比对，非全量重算
+图,5-10,87,105,2608,fig:stage-new,不同误报率约束下两种重构模型的退化早段检出率,同一误报上限下比较阶段检出率,跨窗,A/T21_noncross_round*/raw_scores，A/T19_unit_holdout/raw_scores，A/T19_multiseed/raw_scores，A/T34_cnnae/raw_scores，crosscheck.csv,按协议和相关资料比对，非全量重算
+式,5-2,87,105,2622,eq:channel-topk,通道误差聚合方式对检出的影响,由大到小取前k项，k为1或3或14,通道,C/audit_channel.csv,定义与推导
+表,5-25,88,106,2629,tab:channel-new,不同通道误差聚合方式下的综合得分与全段 AUC,各规则单独标定,通道,C/audit_channel.csv,按协议和相关资料比对，非全量重算
+图,5-11,88,106,2652,fig:channel-new,独立标定各通道聚合规则后的召回率与误报率,各聚合规则用各自的验证分数标定,通道,C/audit_channel.csv,按协议和相关资料比对，非全量重算
+表,5-26,89,107,2664,tab:convergence-new,不同模型在两类仿真数据上的训练收敛情况,区分训练失败和正常完成，保留分母,失败,A/T11_delivery_prep/full_integration/t11_failed_registry.csv，A/T21_noncross_round7_DS08c,按协议和相关资料比对，非全量重算
+图,5-12,89,107,2684,fig:stability-new,DS08c 无调制模型发散前的中间量与损失变化,训练发散实例不从计划次数中扣除,失败,A/T11_delivery_prep/full_integration/t11_failed_registry.csv，A/T21_noncross_round7_DS08c,按协议和相关资料比对，非全量重算
+表,5-27,90,108,2700,tab:forward-matched,DS02 向其他子集迁移时不同适配方式的综合得分与误报率,只比较目标域与评价样本一致的行,迁移,A/T22_transfer，C/check_transfer_40.py，C/audit_T36_matched.csv,按协议和相关资料比对，非全量重算
+表,5-28,92,110,2743,tab:crossds-film,跨数据集 FiLM 框架同规则复评（最大聚合与验证集 $P_{99}$，双 AUC 口径）,保留不同标签来源及任务边界,跨域,E/5_5_跨数据集，E/G5_协议审计与CPU基线_2026-12-17,按协议和相关资料比对，非全量重算
+表,5-29,93,111,2782,tab:industrial-split,工业燃机受控异常试验的样本划分与扰动对象,按原始来源核对三组切分与有效窗数,工业,A/_server_code/p0_gt.py，G/工业燃机统一口径协议_2026-12-02.md，G/两套口径对比_2026-12-02.md,按协议和相关资料比对，非全量重算
+表,5-30,94,112,2810,tab:industrial-gt,工业燃机运行记录上四种受控异常的检测结果,四类受控注入，历史汇总未逐窗重算,工业,A/_server_code/p0_gt.py，G/工业燃机统一口径协议_2026-12-02.md，G/两套口径对比_2026-12-02.md,历史汇总，缺逐窗复算
+表,5-31,94,112,2844,tab:gt-baseline,UCI525 渐变漂移试验中不同检测方法的比较,验证集标定PCA并与深度模型对齐训练窗数,基线,D/UCI525*/gt_20*.csv，G/gt_baselines.py，E/三态C0_微调价值_2026-11-26/gt_baselines.json，uci.py,原始记录或逐窗分数复算
+表,5-32,95,113,2867,tab:amp-sensitivity,UCI525 漂移终值对检测结果的影响（三次训练均值）,漂移终值是注入尺度，不能外推自然故障,工业,A/_server_code/p0_gt.py，G/工业燃机统一口径协议_2026-12-02.md，G/两套口径对比_2026-12-02.md,历史汇总，缺逐窗复算
+式,5-3,96,114,2900,eq:fpr-weights,健康窗口误报率的机组间差异,分母分别按健康窗口数和机组数,主,"A/P1A_strict/raw_scores/p1a_{full,no,cnnae}_s*.npz，A/_server_code/p1a_eval.py，stats.py",定义与推导
+图,5-13,96,114,2910,fig:unit-fpr-new,健康验证阈值在不同测试机组上的实际误报率,健康误报按机组展示，核对不同分母,分机,C/audit_units.csv，C/audit_cross.csv,按协议和相关资料比对，非全量重算
+表,5-33,97,115,2931,tab:healthy-events,DS02 主实验按健康验证阈值连续三窗确认的逐机组结果,按机组统计新增事件，见units.csv,主,"A/P1A_strict/raw_scores/p1a_{full,no,cnnae}_s*.npz，A/_server_code/p1a_eval.py，stats.py",原始记录或逐窗分数复算
+表,5-34,98,116,2958,tab:detection-latency,全局阈值下首次告警确认时刻与退化起点的时间差（单位为 h）,首次确认有符号时差可为负,事件,H/events.csv，H/scores.npz，E/5_6_检测延迟,按协议和相关资料比对，非全量重算
+图,5-14,98,116,2980,fig:sensor-onset,u20 各传感通道重构误差随运行进程的变化。将 12801 个窗口等分为 40 段，按通道对各段均方根误差的中位数作极差归一化。白点表示首次达到该通道极差一半的区段,通道残差和标签起点分别标注,历史,H/scores.npz，H/all_metrics.csv，H/sources.csv，H/audit.py,按协议和相关资料比对，非全量重算
+表,5-35,99,117,2990,tab:selfcal-latency,各机组前 5\% 窗口标定后的健康段越限率与告警时间（种子 42）,前5%用到全程长度，属于回顾标定,事件,H/events.csv，H/scores.npz，E/5_6_检测延迟,按协议和相关资料比对，非全量重算
+图,5-15,99,117,3009,fig:n01-evidence,四台机组的窗口分数与首次告警（种子 42）。虚线为机组阈值，点线为全局阈值。竖线为退化起点，圆点为机组标定后首次连续三窗越限的确认时刻,首次确认与退化后新增告警分开,事件,H/events.csv，H/scores.npz，E/5_6_检测延迟,按协议和相关资料比对，非全量重算
+图,5-16,100,118,3020,fig:detection-timeline,统一阈值下各机组在健康阶段和退化早晚阶段的单窗越限率（种子 42）,以同一时轴对照首次确认与健康期误报,事件,H/events.csv，H/scores.npz，E/5_6_检测延迟,按协议和相关资料比对，非全量重算
+式,5-4,100,118,3034,eq:false-event-rate,固定标定时长下的误报事件与检出延迟,每分钟一窗，百小时率为6000倍事件数除健康窗数,固定,E/P1C_事件级评价与在线稳定性_20261219/per_unit_metrics.csv，verify.py，fixed300.csv,定义与推导
+表,5-36,101,119,3041,tab:ds02event,完整记录标准化对照中共同观察时段的误报事件率与检出延迟,仅比较相同观测区间,事件,H/events.csv，H/scores.npz，E/5_6_检测延迟,按协议和相关资料比对，非全量重算
+表,5-37,101,119,3065,tab:primary300,健康训练窗方案下两种标定方式的逐机组告警结果,双方案从第301窗开始，复核跨起点事件,固定,E/P1C_事件级评价与在线稳定性_20261219/per_unit_metrics.csv，verify.py，fixed300.csv,原始记录或逐窗分数复算
+表,5-38,102,120,3092,tab:mc-repeat,固定训练权重时隐变量取值方式对 DS02 检测结果的影响,三组固定权重，各八次采样，区分后验均值,抽样,A/P1A_strict/checkpoints/p1a_full_s*，mc.py，mc*_units.csv，mc*.csv,原始记录或逐窗分数复算
+表,5-39,103,121,3122,tab:postprocessing,DS02 单次训练结果在不同通道聚合方式和阈值下的检测性能,同组残差，验证工况单独聚类。旧全段及晚段标签各修正444和222窗,判据,D:/Development/paper/code/docs/V5/实验数据/sq_analysis_data.npz，postprocess.py，postprocess.csv,原始记录或逐窗分数复算
+表,A-1,117,135,3228,tab:symbols,关键符号含义汇总,符号与量纲回查第2至5章,理论,本文定义或解析推导，核对文内前提和量纲,结构或示意
+式,A-1,117,135,3262,eq:app-scale,输入表示改造（IdentityNorm）,与式3-1的稳定项一致,精度,H/precision.csv，A/codex_tail_20261221/ds02_scale_check.py，stats_frozen.csv,定义与推导
+式,A-2,118,136,3270,eq:app-sample,变分隐空间重构,与式3-4重参数化一致,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,定义与推导
+式,A-3,118,136,3275,eq:app-loss,变分隐空间重构,与式3-5至3-7的批归约一致,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,定义与推导
+式,A-4,118,136,3283,eq:app-film,工况特征线性调制（FiLM）,与式4-1及4-2的恒等偏置一致,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,定义与推导
+表,A-2,118,136,3293,tab:hyperparam,主配置超参数,对照训练和推理参数,结构,A/_server_code/ablation_lib.py，A/_server_code/p1a_eval.py,结构或示意
+表,B-1,119,137,3327,tab:ep-saturation,训练轮数与学习率预热扫描（组内口径）,单列历史轮数，不混入主统计,早期,R/核心正式实验结果汇总_2026-11-19.json，R/追加实验结果汇总_2026-11-19.md，E/5_3_消融实验,按协议和相关资料比对，非全量重算
+图,B-1,119,137,3346,fig:training,训练轮数与学习率预热对综合得分的作用（纵轴数值用于组内趋势比较）,轮数与预热分别作为横轴,早期,R/核心正式实验结果汇总_2026-11-19.json，R/追加实验结果汇总_2026-11-19.md，E/5_3_消融实验,按协议和相关资料比对，非全量重算
+表,B-2,120,138,3354,tab:hparam-sens,关键超参数的单变量敏感性（基准 0.892，数值仅在本组内可比）,识别扫描时固定的其他超参数,早期,R/核心正式实验结果汇总_2026-11-19.json，R/追加实验结果汇总_2026-11-19.md，E/5_3_消融实验,按协议和相关资料比对，非全量重算
+表,B-3,120,138,3379,tab:ablation,低资源组件对照（训练 50 轮、5000 窗口，固定 $P_{99}$ 工作点）,低资源条件与全量训练分开,早期,R/核心正式实验结果汇总_2026-11-19.json，R/追加实验结果汇总_2026-11-19.md，E/5_3_消融实验,按协议和相关资料比对，非全量重算
+图,B-2,121,139,3405,fig:threshold-joint,阈值分位与误差聚合方式的联合影响（种子 42）。空心圆标出各曲线在所测分位中的最优值,分位和聚合方式为联合扫描,早期,R/核心正式实验结果汇总_2026-11-19.json，R/追加实验结果汇总_2026-11-19.md，E/5_3_消融实验,按协议和相关资料比对，非全量重算
+图,B-3,121,139,3414,fig:threshold-tradeoff,阈值分位对检测指标的影响及召回率与误报率的关系,与联合扫描共享部分点，专看阈值权衡,早期,R/核心正式实验结果汇总_2026-11-19.json，R/追加实验结果汇总_2026-11-19.md，E/5_3_消融实验,按协议和相关资料比对，非全量重算
+表,B-4,122,140,3422,tab:threestate-seeds,三态对照逐种子综合得分（DS02 历史标签）,保留逐种子结果供回查,三态,E/三态C0_微调价值_2026-11-26/all_results_summary.json 和 结果汇总.md,按协议和相关资料比对，非全量重算
+表,B-5,122,140,3439,tab:data-efficiency,训练窗口数对早期试验综合得分的影响（括号内为收敛数与总数之比）,核查旧预算与标签口径,三态,E/三态C0_微调价值_2026-11-26/all_results_summary.json 和 结果汇总.md,按协议和相关资料比对，非全量重算
+表,B-6,122,140,3457,tab:dataeff-full,有限训练窗口下三种权重状态的早段 AUC,图5-7对应精确值与收敛次数,三态,E/三态C0_微调价值_2026-11-26/all_results_summary.json 和 结果汇总.md,按协议和相关资料比对，非全量重算
+表,B-7,123,141,3475,tab:lr-full,不同学习率下的平均综合得分与收敛次数,图5-8对应精确值与收敛次数,三态,E/三态C0_微调价值_2026-11-26/all_results_summary.json 和 结果汇总.md,按协议和相关资料比对，非全量重算
+表,B-8,123,141,3498,tab:transfer-full,不同源子集下的迁移得分与收敛次数,迁移来源和训练收敛分列，另查raw_json/E2_transfer_v2,三态,E/三态C0_微调价值_2026-11-26/all_results_summary.json 和 结果汇总.md,按协议和相关资料比对，非全量重算
+表,B-9,123,141,3515,tab:film-full,FiLM 跨数据集配对增益（启用与关闭 FiLM 的综合得分差）,保留配对方向及失败种子,跨组,A/G5_cross_dataset，A/T11_delivery_prep/corrected/corrected_paired.json,按协议和相关资料比对，非全量重算
+表,B-10,124,142,3534,tab:cdim-full,工况维数消融（DS02 历史标签）,改变工况维数不代表独立因果贡献,组件,A/G1_film_branch 至 G4_mod_position，H/all_metrics.csv，A/P1B_entry,按协议和相关资料比对，非全量重算
+表,B-11,124,142,3552,tab:crossds-thr,早期协议下跨数据集多阈值综合得分与工作点指标（均值）,同一方法的多个分位不是独立训练,跨域,E/5_5_跨数据集，E/G5_协议审计与CPU基线_2026-12-17,按协议和相关资料比对，非全量重算
+表,B-12,125,143,3582,tab:cross-dataset,早期协议下跨机型与跨领域的检测性能（各数据集独立训练，先验固定工作点）,保留失效类型和领域差别,跨域,E/5_5_跨数据集，E/G5_协议审计与CPU基线_2026-12-17,按协议和相关资料比对，非全量重算
+表,B-13,126,144,3612,tab:cross-dataset-wp,早期协议下跨数据集工作点指标（$P_{95}$ 固定阈值，均值，种子数同表~\ref {tab:cross-dataset}）,分清阈值指标和排序指标,跨域,E/5_5_跨数据集，E/G5_协议审计与CPU基线_2026-12-17,按协议和相关资料比对，非全量重算
+表,B-14,127,145,3647,tab:crossds-baseline,早期协议下跨数据集传统基线对照（固定 $P_{95}$ 工作点）,核查传统方法同一数据边界,跨域,E/5_5_跨数据集，E/G5_协议审计与CPU基线_2026-12-17,按协议和相关资料比对，非全量重算
+表,B-15,127,145,3675,tab:tsbad,TSB-AD-M 基准去重序列汇总（固定 $P_{99}$ 协议）,核查去重范围，只作广覆盖参照,专项,E/E6_TSB_AD基准，E/E6_TSB_AD对标,按协议和相关资料比对，非全量重算
+表,B-16,128,146,3695,tab:trad-baseline,早期传统基线的补充指标（AUC、$F_1$ 与 FPR）,核对早期标签下的基线,传统,H/baseline_val_test.npz，H/all_metrics.csv，C/p1a_corrected.json,按协议和相关资料比对，非全量重算
+表,B-17,129,147,3734,tab:method-compare,DS02 主实验与早期 CNN-AE 实验的样本构成,比对样本构成，不直接合并均值,历史,H/scores.npz，H/all_metrics.csv，H/sources.csv，H/audit.py,按协议和相关资料比对，非全量重算
+表,B-18,130,148,3759,tab:g5-cpu,跨数据集复评中传统方法的晚段综合得分,区分原始记录和复评标签,跨域,E/5_5_跨数据集，E/G5_协议审计与CPU基线_2026-12-17,按协议和相关资料比对，非全量重算
+表,B-19,130,148,3791,tab:app-dual,DS02 完整记录标准化对照中两种计分方式的逐种子结果,同一组结果在不同标签定义下计分,历史,H/scores.npz，H/all_metrics.csv，H/sources.csv，H/audit.py,按协议和相关资料比对，非全量重算
+图,B-4,131,149,3824,fig:dynamic-response-validation,控制输入与功率响应及受控异常检测结果。（a）UCI-MGT 控制电压与电功率。（b）Independent 功率与温度。（c）UCI-MGT 模型对照。（d）Independent 不同注入对象的检测结果,连续响应与受控异常分开,动态,R/ChronosFiLM_GPU对照实验_2026-11-20.md，R/无卡模式追加实验结果_2026-11-19.md，R/UCI_MGT_EE_动态联动实验总结_2026-11-18.md，R/追加实验结果汇总_2026-11-19.md,按协议和相关资料比对，非全量重算
+图,B-5,132,150,3835,fig:chronos-film-ablation,动态预测的判别能力与标定敏感性。图（c）中的百分数为序列内标定长度占比,判别与标定分开，避免与主任务混算,动态,R/ChronosFiLM_GPU对照实验_2026-11-20.md，R/无卡模式追加实验结果_2026-11-19.md，R/UCI_MGT_EE_动态联动实验总结_2026-11-18.md，R/追加实验结果汇总_2026-11-19.md,按协议和相关资料比对，非全量重算
+图,B-6,133,151,3854,fig:fdi-aero-gt-supplement,辅助任务的检测及辨识结果。图（c）为 GT-SysID 其余 30 条轨迹的平均增益,各任务指标分别标示，不能直接比较高度,辅助,R/追加实验结果汇总_2026-11-19.md，R/新实验一致性审计汇总_2026-11-21.md，R/数据与方案一致性审计_2026-11-21.md,按协议和相关资料比对，非全量重算
+图,B-7,134,152,3865,fig:3w-transition,3W 油气井数据中不同故障阶段的包络偏离。（a）相对于正常记录的 AUC。（b）超出正常包络的通道比例均值,过渡段只提供跨领域旁证,过渡,R/3W跨领域过渡态旁证_2026-11-21.md,按协议和相关资料比对，非全量重算
