@@ -1,0 +1,43 @@
+\documentclass[border=0pt,tikz]{standalone}
+\usepackage{amsmath,amssymb,fontspec,xeCJK}
+\setsansfont{Arial}\setCJKsansfont{Microsoft YaHei}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{142F49}
+\definecolor{blue}{HTML}{155A8A}
+\definecolor{teal}{HTML}{006E65}
+\definecolor{muted}{HTML}{4B6175}
+\definecolor{rule}{HTML}{CAD6DF}
+\begin{document}
+\begin{tikzpicture}[font=\sffamily, text=ink,>={Stealth[length=3.2mm,width=2.4mm]},
+ flow/.style={->,line width=1pt,draw=muted},
+ tag/.style={font=\sffamily\bfseries\fontsize{14}{17}\selectfont,anchor=west},
+ body/.style={font=\sffamily\fontsize{13}{18}\selectfont,align=center},
+ box/.style={body,draw=rule,fill=white,line width=.9pt,minimum height=2.5cm,inner sep=1pt},
+ ans/.style={font=\sffamily\fontsize{14}{18}\selectfont,anchor=west}]
+\path[fill=white] (0,0) rectangle (32,18);
+\node[tag,text=teal] at (1,17.1) {燃机气路性能退化检测 \quad / \quad N-CMAPSS \quad DS02};
+\node[anchor=west,font=\sffamily\bfseries\fontsize{26}{30}\selectfont] at (1,15.9) {4 项运行条件如何参与 14 路传感量的重构？};
+\node[ans,text=muted] at (1,14.75) {每个窗口含 60 个采样点。两种方法使用同期观测，均只对 14 路传感量计算重构误差。};
+\draw[rule] (1,14.1)--(31,14.1);
+\node[tag,text=blue] at (1,13.42) {主模型\qquad 在编码完成后调节隐变量};
+\node[box,minimum width=6.1cm,fill=blue!4,draw=blue!55] (x) at (4.05,11.45) {\textbf{14 路传感量}\quad $14\times60$\\温度、压力、转速、燃油流量};
+\node[box,minimum width=6.1cm] (enc) at (11.1,11.45) {\textbf{Chronos-2 编码与变分映射}\\形成 64 维隐变量 $z$};
+\node[box,minimum width=6.1cm,fill=teal!4,draw=teal!65] (c) at (4.05,8.05) {\textbf{4 项运行条件}\quad $4\times60$\\高度、马赫数、油门杆位置\\及风扇进口总温};
+\node[box,minimum width=6.1cm] (cond) at (11.1,8.05) {\textbf{逐项取均值并标准化}\\四维向量 $c$ 经线性映射\\输出两组 64 维调制参数};
+\node[box,minimum width=7.7cm,minimum height=4.45cm,draw=ink] (film) at (19.15,9.75) {\textbf{逐维仿射调制}\\[7pt]$\displaystyle z'=\bigl(1+\gamma(c)\bigr)\odot z+\delta(c)$\\[7pt]同一工况的调整量还取决于 $z$};
+\node[box,minimum width=6.55cm,minimum height=4.45cm] (out) at (27.72,9.75) {\textbf{解码并重构当前窗口}\\[5pt]$\widehat X\in\mathbb{R}^{14\times60}$\\[5pt]取各通道均方误差的最大值\\与健康验证阈值比较};
+\draw[flow,blue] (x)--(enc);\draw[flow,teal] (c)--(cond);
+\draw[flow,blue] (enc.east)--(film.west|-enc.east);
+\draw[flow,teal] (cond.east)--(film.west|-cond.east);
+\draw[flow] (film)--(out);
+\draw[rule] (1,6.24)--(31,6.24);
+\node[tag,text=muted] at (1,5.53) {拼接对照\qquad 在编码前加入运行条件};
+\node[box,minimum width=9.9cm,minimum height=1.82cm] (mix) at (5.95,3.85) {14 路传感量与 4 路窗内恒定的工况均值\\沿通道维拼接为 $18\times60$};
+\node[box,minimum width=9.45cm,minimum height=1.82cm] (e) at (16.66,3.85) {共同编码并形成隐变量\\停用隐空间工况调制};
+\node[box,minimum width=8.65cm,minimum height=1.82cm] (o) at (26.67,3.85) {重构同一窗口的 14 路传感量\\采用相同的误差聚合规则};
+\draw[flow] (mix)--(e);\draw[flow] (e)--(o);
+\fill[ink] (0,0) rectangle (32,2.27);
+\node[ans,text=white] at (1,1.47) {\textbf{已有对照结果}\qquad 按完整轨迹标准化时，主模型相对拼接的综合得分平均高 0.0117，校正后 $p=0.2473$。};
+\node[ans,text=white] at (1,.66) {\textbf{仍需验证的问题}\quad 在相同误报负担下，显式调制能否比直接拼接更早发现性能退化？};
+\end{tikzpicture}
+\end{document}
