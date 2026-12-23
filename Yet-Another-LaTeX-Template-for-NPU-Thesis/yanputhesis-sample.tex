@@ -292,30 +292,34 @@
 }\endgroup
 %%-----------------------------------------------------------------------------%
 \begin{abstract}
-    燃气轮机气路部件逐渐退化时，温度和压力等量测会缓慢偏离健康水平。负荷与环境条件的变化也会引起测点读数波动，其幅度往往超过早期退化造成的偏移。为在退化样本稀缺的条件下检测燃机气路性能退化，本文采用时序基础模型学习多工况下的健康量测特征，构建条件化重构模型 Chronos-FRD。
+    燃机气路部件的性能退化可使温度和压力等量测逐渐偏离健康水平。正常的负荷调节和进气条件变化也会引起量测波动，其幅度可能超过退化初期的偏移。为在运行条件不断变化时识别气路性能退化，本文采用时序大模型 Chronos-2 的编码器，结合工况信息建立多通道量测的健康重构基准。
 
-    为保留不同窗口之间的水平差异，本文利用健康训练窗口估计各传感通道的均值和标准差，将 Chronos-2 编码器入口的实例归一化替换为恒等映射。变分自编码器将多通道表征压缩为隐变量。工况支路根据同期运行条件生成缩放与平移参数，调节隐变量后由解码器重构当前传感窗口。模型以各通道均方重构误差的最大值为异常分数，按健康验证分数的第 99 百分位数标定阈值。
+    为保留窗口之间的量测水平差异，本文根据健康训练记录估计各通道的均值和标准差，用同一组统计量对各窗口进行标准化，并取消编码器入口的逐窗归一化。编码器提取的时序特征经变分映射形成隐变量。模型根据同期飞行高度、马赫数、油门杆位置和风扇进口总温的窗口均值，逐维调整隐变量的尺度和偏置，重构当前窗口的传感序列。以各通道均方重构误差的最大值为检测分数，采用健康验证分数的第 99 百分位数作为判定阈值。
 
-    本文以航空发动机仿真数据集 N-CMAPSS 为主要验证对象。在 DS02 子集上，利用五台机组的健康记录建立模型，在另外四台机组上按原始健康状态标记评价检测性能。五次训练的全段和早段受试者工作特征曲线下面积均值分别为 0.8966 和 0.8111。采用验证阈值时，健康窗口误报率为 $7.54\%$，早段和晚段检出率分别为 $39.99\%$ 和 $97.49\%$。在测试集上事后将误报率限制在 $1\%$ 以内，早段检出率降至 $0.90\%$。
+    在航空发动机仿真数据集 N-CMAPSS 的 DS02 子集上，选取五台发动机的健康记录建立模型，利用另外四台发动机的运行记录评价检测性能。按数据集的健康状态标记确定退化起点，将退化段按采样点数等分为早段和晚段。五次训练的平均健康窗口误报率为 $7.54\%$，退化早段和晚段的平均窗口检出率分别为 $39.99\%$ 和 $97.49\%$。若根据测试集的健康窗口分数事后将误报率限制在 $1\%$ 以内，早段检出率降至 $0.90\%$。
 
-    在四组共同收敛的配对试验中，工况调制使综合得分平均提高 0.0342，差异经多重比较校正后未达显著水平。按航班分窗评价时，调制模型在 N-CMAPSS 九个子集上的配对平均得分均高于无调制模型。在另一发动机仿真数据集 AGTF30 上，卷积自编码器在五种退化组合中的四种取得了更高的平均得分。研究结果表明，保留量测水平并引入工况信息有助于识别已形成明显偏移的退化。早期告警能力还取决于健康参考样本的工况覆盖和阈值在不同机组间的适用性。
+    在 N-CMAPSS 的九个子集上剔除跨航班窗口后，本文进一步比较了有无工况调制时的检测结果。在相同的测试误报率上限下，引入工况调制后各子集的晚段检出率平均提高 19.12 至 41.26 个百分点，早段检出率的增幅最高为 1.67 个百分点。在 DS02 上，按健康训练窗口中油门杆位置极差的第 75 百分位数划分调节幅度。较大幅度组占健康测试窗口的 $22.90\%$。沿用健康验证阈值时，调制模型在四组配对试验中有 $91.29\%$ 的误报出现在该组。
+
+    工况调制的检出增益主要集中在退化晚段。利用窗口均值描述运行条件时，健康基准的建立和阈值标定还需考虑参考样本对不同调节幅度的覆盖程度。
 
     \begin{keywords}
-        燃气轮机 \sep 气路性能退化检测 \sep 时序大模型 \sep 变分自编码器 \sep 特征线性调制
+        燃气轮机 \sep 气路性能退化检测 \sep 时序大模型 \sep 工况调制 \sep 变分自编码器
     \end{keywords}
 \end{abstract}                                              % 中文摘要结束
 %%-----------------------------------------------------------------------------%
 \begin{engabstract}
-    Gradual deterioration of gas turbine components shifts gas path measurements away from their healthy levels. Changes in load and ambient conditions can produce larger shifts than early deterioration. This thesis presents Chronos-FRD, a condition-dependent reconstruction method for detecting gas path performance degradation from healthy operating data.
+    Early degradation of gas turbine components can cause smaller shifts in gas path temperatures and pressures than normal changes in load and inlet conditions. To detect degradation under varying conditions, this thesis combines the encoder of Chronos-2, a time series foundation model, with operating data to reconstruct healthy sensor signals.
 
-    To preserve differences in signal levels across windows, the method estimates channel means and standard deviations from healthy training windows and replaces instance normalization at the Chronos-2 encoder input with an identity map. A variational autoencoder compresses the multichannel representation. The operating conditions determine how the latent variables are scaled and shifted to reconstruct the observed window. The anomaly score is the largest channel-wise mean squared error. The threshold is the 99th percentile of healthy validation scores.
+    To preserve differences in signal levels across windows, each channel is standardized using healthy training statistics, with window-wise normalization disabled at the encoder input. A variational mapping converts encoded features into latent variables. Window means of altitude, Mach number, throttle position and fan inlet total temperature determine the scale and offset of each latent variable. The decoder reconstructs the observed window. The largest channel-wise mean squared reconstruction error is compared with the 99th percentile of healthy validation scores.
 
-    The primary dataset is N-CMAPSS. On its DS02 subset, five engines supplied healthy development data and four others were evaluated using recorded health states. Across five runs, the mean areas under the receiver operating characteristic curve were 0.8966 for all degradation and 0.8111 for early degradation against healthy operation. The validation threshold yielded a false positive rate of 7.54\% and detection rates of 39.99\% and 97.49\% for early and late degradation. A retrospective analysis limiting the test false positive rate to 1\% reduced early detection to 0.90\%.
+    On the DS02 subset of the N-CMAPSS aircraft engine simulation dataset, healthy records from five engines were used for model development and records from four other engines for evaluation. The recorded health state defined the onset of degradation. The degradation period was divided into two halves by sample count. Across five runs, the mean false positive rate for healthy windows was $7.54\%$. Mean detection rates were $39.99\%$ in the first half and $97.49\%$ in the second. In a retrospective analysis, setting thresholds on healthy test scores to limit the false positive rate to $1\%$ reduced early-stage detection to $0.90\%$.
 
-    Modulation increased the mean composite score by 0.0342 in four converged pairs. The difference was not significant after adjustment for multiple comparisons. With windows confined to individual flights, modulation improved the paired mean score on all nine N-CMAPSS subsets. On AGTF30, a convolutional autoencoder attained higher mean scores in four of five degradation configurations. Preserving signal levels and conditioning reconstruction on operating conditions aided detection of established degradation. Early warning remained sensitive to operating conditions represented in healthy data and to threshold transfer across engines.
+    Paired comparisons across nine N-CMAPSS subsets used windows confined to individual flights. Under the same limit on test false positives, modulation increased mean detection rates by 19.12 to 41.26 percentage points in the second half of degradation and by at most 1.67 percentage points in the first half. On DS02, the throttle position range exceeded the 75th percentile of healthy training ranges in $22.90\%$ of healthy test windows. With thresholds set on healthy validation data, these windows accounted for $91.29\%$ of false positives from the model with modulation across four paired runs.
+
+    Modulation primarily improved late-stage detection. When operating conditions are summarized by window means, healthy reference data for modeling and threshold calibration should cover a range of throttle adjustments.
 
     \begin{engkeywords}
-        gas turbine; gas path degradation detection; time-series foundation model; variational autoencoder; feature-wise linear modulation
+        gas turbine; gas path performance degradation detection; time series foundation model; feature modulation by operating conditions; variational autoencoder
     \end{engkeywords}
 \end{engabstract}                                           % 英文摘要结束
 %%-----------------------------------------------------------------------------%
