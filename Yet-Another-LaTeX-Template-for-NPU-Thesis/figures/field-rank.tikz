@@ -1,7 +1,7 @@
 \begin{tikzpicture}[font=\fontsize{10pt}{12pt}\selectfont]
-\definecolor{onech}{RGB}{24,73,109}
-\definecolor{twoch}{RGB}{177,78,26}
-\definecolor{threech}{RGB}{29,114,97}
+\definecolor{onech}{RGB}{26,72,109}
+\definecolor{twoch}{RGB}{149,69,34}
+\definecolor{threech}{RGB}{36,101,87}
 \foreach \offset/\name/\a/\b/\c/\d/\e/\f/\g/\h/\i in {
 0/恒定/64.8/84.4/97.4/56.9/79.6/94/49.6/74.2/91.3,
 4.48/随负荷增大/59.1/82.6/98.1/50/75.3/95/43.5/67.5/88.7,

@@ -1,0 +1,37 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9pt}{11pt}\selectfont,
+ every node/.style={align=center,inner sep=1.5pt},
+ core/.style={draw=navy,fill=navy!6,minimum width=4.64cm,minimum height=.56cm,line width=.6pt},
+ mod/.style={core,draw=rust,fill=rust!8},
+ fitm/.style={core,draw=jade,fill=jade!7},
+ lab/.style={font=\fHei\fontsize{9.5pt}{11.5pt}\selectfont},
+ art/.style={-{Stealth[length=1.75mm,width=1.3mm]},draw=black!75,line width=.64pt},
+ detail/.style={densely dashed,line width=.52pt,draw=black!55},
+ sub/.style={font=\fontsize{8.5pt}{10.8pt}\selectfont}]
+\definecolor{navy}{RGB}{26,72,109}
+\definecolor{rust}{RGB}{149,69,34}
+\definecolor{jade}{RGB}{36,101,87}
+
+\node[lab] at (3.15,4.52) {给定功率与调节事件};
+\node[lab] at (10.13,4.52) {实测功率与负荷位置};
+\foreach \x in {0,6.99}{
+ \draw[art] (\x+.5,.67)--(\x+6.32,.67) node[below left,sub] {时间};
+ \draw[art] (\x+.5,.67)--(\x+.5,4.1);}
+\foreach \x/\k in {2.1/1,4.17/2}{
+ \draw[detail] (\x,.67)--(\x,3.8);
+ \node[sub] at (\x,.35) {$t_{\k}$};}
+\draw[navy,line width=1.1pt] (.52,1.28)--(2.1,1.28)--(2.1,2.4)--(4.17,2.4)--(4.17,3.49)--(6.08,3.49);
+\foreach \x/\y in {2.1/2.4,4.17/3.49} \fill[rust] (\x,\y) circle (2pt);
+\node[sub] at (1.29,1.62) {原平台};
+\node[sub] at (3.11,2.76) {第一次调节};
+\node[sub] at (5.16,3.84) {第二次调节};
+\draw[navy,line width=1pt] (7.51,1.15)--(8.27,1.15)--(9.64,2.52)--(9.97,2.31)--(10.47,2.40)--(11.92,3.85)--(13.04,3.85);
+\foreach \x/\y/\i in {8.52/1.4/{j-1},9.02/1.9/j,9.52/2.4/{j+1},10.97/2.9/{j+2},11.47/3.4/{j+3}}{
+ \draw[detail] (7.49,\y)--(13.06,\y);
+ \node[anchor=east,sub] at (7.45,\y) {$\xi_{\i}$};
+ \fill[rust] (\x,\y) circle (2pt);}
+\draw[art] (11.98,1.51) node[below,sub] {重复穿越} -- (10.49,2.32);
+\draw[navy,line width=1pt] (.64,-.25)--(1.38,-.25);
+\node[anchor=west,sub] at (1.54,-.25) {功率给定值或实测功率的滑动中位数};
+\fill[rust] (8.22,-.25) circle (2pt);
+\node[anchor=west,sub] at (8.42,-.25) {选取的时刻};
+\end{tikzpicture}

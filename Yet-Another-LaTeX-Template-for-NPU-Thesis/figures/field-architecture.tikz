@@ -1,57 +1,66 @@
-\begin{tikzpicture}[x=1cm,y=1cm,
- every node/.style={font=\fontsize{10pt}{13pt}\selectfont,align=center,inner sep=2pt},
- unit/.style={draw=black!70,line width=.62pt,fill=white,minimum height=.90cm},
- arr/.style={-{Stealth[length=2.1mm,width=1.5mm]},line width=.69pt,draw=black!82},
- grouphead/.style={font=\fHei\fontsize{10.5pt}{13pt}\selectfont},
- smalltxt/.style={font=\fontsize{9.5pt}{12pt}\selectfont}]
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9pt}{11pt}\selectfont,
+ every node/.style={align=center,inner sep=1.5pt},
+ core/.style={draw=navy,fill=navy!6,minimum width=4.64cm,minimum height=.56cm,line width=.6pt},
+ mod/.style={core,draw=rust,fill=rust!8},
+ fitm/.style={core,draw=jade,fill=jade!7},
+ lab/.style={font=\fHei\fontsize{9.5pt}{11.5pt}\selectfont},
+ art/.style={-{Stealth[length=1.75mm,width=1.3mm]},draw=black!75,line width=.64pt},
+ detail/.style={densely dashed,line width=.52pt,draw=black!55},
+ sub/.style={font=\fontsize{8.5pt}{10.8pt}\selectfont}]
 \definecolor{navy}{RGB}{26,72,109}
 \definecolor{rust}{RGB}{149,69,34}
-% Coordinate systems refer to recorded sequences and to matched historical passages.
-\node[grouphead,text=navy] at (3.4,0) {调节事件的时间响应};
-\node[grouphead,text=rust] at (10.91,0) {同向负荷过程的测点比较};
-\draw[navy,line width=.9pt] (0,-.35)--(6.88,-.35);
-\draw[rust,line width=.9pt] (7.5,-.35)--(14.36,-.35);
-\draw[black!28,dashed] (7.19,-.37)--(7.19,-9.6);
-\node at (3.44,-.81) {给定功率\quad 实测功率\quad 进口温度与压力代理量};
-\node at (10.93,-.81) {实测功率\quad 调节方向\quad 八支出口总温};
-% Change instant and direction of intersection are conceptual only.
-\begin{scope}[shift={(.48,-2.62)}]
- \draw[arr] (0,0)--(5.96,0) node[below left,smalltxt]{时间};
- \draw[navy,line width=.96pt] (0,.25)--(1.63,.25)--(1.63,1.22)--(5.66,1.22);
- \draw[black!65,densely dashed] (1.63,.25)--(1.63,-.11) node[below,smalltxt] {$t_e$};
- \draw[black!65,densely dashed] (5.66,1.22)--(5.66,-.06);
- \node[smalltxt] at (.76,.78) {起始水平};
- \draw[<->,>=Stealth,thin] (1.66,.61)--(5.63,.61) node[midway,above,smalltxt]{已观测时长 $k$};
-\end{scope}
-\begin{scope}[shift={(8.04,-2.62)}]
- \draw[arr] (0,0)--(5.98,0) node[below left,smalltxt]{功率};
- \draw[black!50,dashed] (0,.26) .. controls (1.76,.33) and (3.5,1.28) .. (5.66,1.39);
- \draw[rust,line width=.96pt] (0,.08) .. controls (1.76,.15) and (3.5,.9) .. (5.66,1.15);
- \foreach \x in {0.6,1.2,...,5.4}{\draw[black!55,thin] (\x,0)--(\x,-.08);}
- \draw[black!60,densely dashed] (2.4,-.08)--(2.4,1.25);
- \draw[black!60] (2.4,.731) circle (1.65pt);
- \fill[rust] (2.4,.479) circle (1.7pt);
- \node[smalltxt] at (1.18,1.03) {同向历史};
- \node[smalltxt] at (4.38,.45) {当前过程};
- \node[below,smalltxt] at (2.4,-.04) {同一功率位置};
-\end{scope}
-\node[unit,minimum width=3.48cm] (a) at (1.76,-3.95) {四通道重叠分块\\保留有效采样位置};
-\node[unit,minimum width=2.95cm] (b) at (5.39,-3.95) {初始工作点\\功率历史与趋势};
-\node[unit,draw=navy,fill=navy!5,minimum height=1.36cm,minimum width=3.48cm] (c) at (1.76,-5.65) {Chronos-2 编码器\\按转速和均温响应\\调整时间注意力};
-\node[unit,minimum width=2.95cm,draw=navy] (d) at (5.39,-5.65) {物理特征核\\$\boldsymbol K_f$};
-\node[unit,minimum width=6.83cm] (g) at (3.44,-7.41) {时序表征核与物理特征核加权\\估计折算转速增量与均温增量};
-\node[unit,minimum width=6.83cm,draw=navy,fill=navy!5] (delta) at (3.44,-9.03) {还原后残差\quad $\Delta N_g-\widehat{\Delta N}_g$\quad $\Delta\bar T-\widehat{\Delta\bar T}$};
-\node[unit,minimum width=6.81cm] (ref) at (10.93,-3.95) {按首次越过时刻取样，匹配历史过程};
-\node[unit,minimum width=2.95cm,minimum height=1.36cm] (level) at (9.01,-5.65) {逐条校正\\历史响应\\取中位数};
-\node[unit,minimum width=3.46cm,minimum height=1.36cm,draw=rust,fill=rust!5] (dif) at (12.6,-5.65) {构造 28 对温差\\保留温差水平\\与过程内变化};
-\node[unit,minimum width=2.95cm] (com) at (9.01,-7.41) {同功率参考水平};
-\node[unit,minimum width=3.46cm] (local) at (12.6,-7.41) {各点偏移量及其\\跨参照库上下界};
-\node[unit,minimum width=2.95cm,draw=rust,fill=rust!5] (lev) at (9.01,-9.03) {均温水平偏差};
-\node[unit,minimum width=3.46cm,draw=rust,fill=rust!5] (rank) at (12.6,-9.03) {首位测点及稳定性};
-\draw[arr] (1.76,-3.01)--(a.north);
-\draw[arr] (5.39,-3.01)--(b.north);
-\draw[arr] (10.93,-3.09)--(ref.north);
-\foreach \s/\t in {a/c,b/d,g/delta,level/com,dif/local,com/lev,local/rank}\draw[arr] (\s)--(\t);
-\foreach \n in {c,d} \draw[arr] (\n.south)--(\n.south |- g.north);
-\foreach \n in {level,dif} \draw[arr] (ref.south -| \n.north)--(\n.north);
+\definecolor{jade}{RGB}{36,101,87}
+
+\node[lab] (inp) at (6.7,.84) {四路条件序列\quad $4\times64$};
+\node[mod] (patch) at (6.7,1.58) {重叠分块与位置编码};
+\foreach \i in {0,...,12}{
+ \draw[navy,fill=navy!13,line width=.36pt] (4.65+.32*\i,2.1) rectangle ++(.27,.29);}
+\node[core] (front) at (6.7,2.93) {第 1 至 8 层编码};
+\draw[navy!75,line width=.6pt] (4.15,3.54) rectangle (9.25,6.43);
+\node[lab,text=navy] at (6.7,6.12) {Chronos-2\quad 第 9 至 12 层};
+\node[mod] (att) at (6.7,3.98) {分响应的时间注意力};
+\node[core] (grp) at (6.7,4.76) {同一事件内的组注意力};
+\node[core] (ff) at (6.7,5.54) {前馈网络};
+\node[core] (last) at (6.7,7.02) {末块表征归一化与幅度缩放};
+\node[fitm] (ridge) at (6.7,7.94) {转速与均温的核岭回归估计};
+\foreach \a/\b in {inp/patch,front/att,att/grp,grp/ff,last/ridge}\draw[art] (\a)--(\b);
+\draw[art] (patch)--(6.7,2.09);
+\draw[art] (6.7,2.4)--(front);
+\draw[art] (6.7,6.44)--(last);
+\draw[rust!80] (.03,3.54) rectangle (3.67,8.22);
+\node[lab,text=rust] at (1.85,7.87) {给定功率通道};
+\node (events) at (1.85,4.02) {建模段的调节记录};
+\node[mod,minimum width=3.12cm] (profile) at (1.85,4.99) {分时段响应增量};
+\node[mod,minimum width=1.46cm] (n) at (1,6.01) {转速};
+\node[mod,minimum width=1.46cm] (t) at (2.7,6.01) {均温};
+\node[mod,minimum width=3.12cm,minimum height=.86cm] (bias) at (1.85,7.04) {点积得分修正\\$\ell_{h,ij}+m_{ij}+b_y(i-j)$};
+\draw[art] (events)--(profile);
+\foreach \a in {n,t}{\draw[art] (profile.north)--++(0,.18)-|(\a.south);
+\draw[art] (\a.north)--(\a.north|-bias.south);}
+\draw[detail] (3.67,8.22)--(4.15,4.32);
+\draw[detail] (3.67,3.54)--(4.15,3.65);
+\draw[rust!80] (.03,.6) rectangle (3.67,2.98);
+\node[lab,text=rust] at (1.85,2.63) {重叠分块};
+\foreach \i in {0,1,2}{
+\draw[fill=rust!12,draw=rust,line width=.48pt] (.50+.45*\i,1.36+.32*\i) rectangle ++(1.8,.22);}
+\node[sub] at (1.85,.99) {块长 16 秒\quad 步长 4 秒};
+\draw[detail] (3.67,2.98)--(patch.north west);
+\draw[detail] (3.67,.6)--(patch.south west);
+\draw[jade!85] (9.73,3.54) rectangle (13.37,8.22);
+\node[lab,text=jade] at (11.55,7.89) {联合估计};
+\node (joint) at (11.55,7.22) {归一化核加权\\$0.9\,K_f/s_f+0.1\,K_z/s_z$};
+\node[fitm,minimum width=3.12cm] (fz) at (11.55,6.15) {时序核 $K_z$ 与物理核 $K_f$};
+\node[fitm,minimum width=3.12cm] (phys) at (11.55,5.12) {多尺度历史与响应卷积};
+\node (hist) at (11.55,4.08) {初始工作点\\已观测功率变化};
+\foreach \a/\b in {hist/phys,phys/fz,fz/joint}\draw[art] (\a)--(\b);
+\draw[art] (last.east)--(9.49,7.02)|-(fz.west);
+\draw[art] (joint.west)--(9.48,7.22)|-(ridge.east);
+\draw[navy!75] (9.73,.6) rectangle (13.37,2.98);
+\node[lab,text=navy] at (11.55,2.63) {输入变量};
+\foreach \i/\name in {0/给定功率,1/实测有功功率,2/进口总温,3/过滤间入口压力}{
+\node[anchor=west,sub] at (10.02,2.17-.38*\i) {\name};}
+\draw[art] (9.73,.84)--(inp.east);
+\foreach \x/\clr/\name in {2.02/navy/冻结预训练参数,6.35/rust/改变计算方式,10.48/jade/拟合响应模型}{
+\draw[draw=\clr,fill=\clr!12] (\x-.47,.04) rectangle ++(.34,.24);
+\node[anchor=west,sub] at (\x,.16) {\name};}
 \end{tikzpicture}

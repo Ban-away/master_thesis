@@ -1,36 +1,46 @@
-\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{10.5pt}{13pt}\selectfont,
- every node/.style={align=center,inner sep=2pt},
- unit/.style={draw=black!72,line width=.62pt,fill=white,minimum height=.92cm},
- head/.style={font=\fHei\fontsize{10.5pt}{13pt}\selectfont},
- main/.style={unit,minimum width=7.1cm},
- cond/.style={unit,minimum width=5.55cm},
- arr/.style={-{Stealth[length=2.1mm,width=1.5mm]},line width=.72pt},
- ref/.style={arr,dashed,draw=black!70},
- note/.style={font=\fontsize{9.5pt}{12pt}\selectfont,inner sep=3pt,fill=white}]
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9pt}{11pt}\selectfont,
+ every node/.style={align=center,inner sep=1.5pt},
+ core/.style={draw=navy,fill=navy!6,minimum width=4.64cm,minimum height=.56cm,line width=.6pt},
+ mod/.style={core,draw=rust,fill=rust!8},
+ fitm/.style={core,draw=jade,fill=jade!7},
+ lab/.style={font=\fHei\fontsize{9.5pt}{11.5pt}\selectfont},
+ art/.style={-{Stealth[length=1.75mm,width=1.3mm]},draw=black!75,line width=.64pt},
+ detail/.style={densely dashed,line width=.52pt,draw=black!55},
+ sub/.style={font=\fontsize{8.5pt}{10.8pt}\selectfont}]
 \definecolor{navy}{RGB}{26,72,109}
 \definecolor{rust}{RGB}{149,69,34}
-\node[head,text=navy] at (4.39,.33) {气路量测与辅助运行量\quad $14\times60$};
-\node[head,text=rust] at (11.6,.33) {同步运行条件\quad $4\times60$};
-\draw[navy,line width=.9pt] (.84,0)--(7.94,0);
-\draw[rust,line width=.9pt] (8.825,0)--(14.375,0);
-\node[main] (x) at (4.39,-.89) {健康训练集标准化\quad 入口恒等映射 $x$};
-\node[cond] (c) at (11.6,-.89) {窗内取均值后逐项标准化};
-\node[main,draw=navy,fill=navy!5,minimum height=1.16cm] (enc) at (4.39,-2.62)
- {Chronos-2 编码器（联合微调）\\通道内时间注意力与同窗组注意力};
-\node[cond] (map) at (11.6,-2.62) {条件向量 $c\in\mathbb R^4$};
-\node[main] (pool) at (4.39,-4.35) {对时间块取均值，按通道拼接表征};
-\node[cond,draw=rust,fill=rust!5] (coef) at (11.6,-4.35) {仿射映射\quad $4\rightarrow128$};
-\node[main] (z) at (4.39,-5.95) {估计后验分布并采样\quad $z\in\mathbb R^{64}$};
-\node[cond] (param) at (11.6,-5.95) {缩放修正 $\gamma$ 与平移量 $\delta$};
-\node[main,fill=navy!5,draw=navy] (film) at (4.39,-7.55) {条件调制\quad $z'=z\odot(1+\gamma)+\delta$};
-\node[main] (out) at (4.39,-9.15) {逐通道解码\quad $\hat{x}\in\mathbb{R}^{14\times60}$};
-\node[main] (error) at (4.39,-10.85) {重构残差\quad $x-\hat{x}$};
-\node[cond,minimum height=1.2cm] (score) at (11.6,-10.85) {沿时间计算各通道均方误差\\取通道最大值};
-\node[cond,draw=navy,fill=navy!5] (alarm) at (11.6,-9.15) {连续越限确认告警};
-\foreach \s/\t in {x/enc,enc/pool,pool/z,z/film,film/out,out/error,c/map,map/coef,coef/param,error/score,score/alarm}
-  \draw[arr] (\s) -- (\t);
-\draw[arr,draw=rust] (param.south) |- (film.east);
-\node[note] at (9.82,-7.23) {$\gamma,\delta \in\mathbb{R}^{64}$};
-\draw[ref] (x.west) -- (.16,-.89) |- (error.west);
-\node[note,rotate=90] at (.16,-5.72) {残差计算的量测参照 $x$};
+\definecolor{jade}{RGB}{36,101,87}
+
+\node[lab] (x) at (6.65,.54) {同步量测\quad $14\times60$};
+\node[mod] (sc) at (6.65,1.35) {入口恒等映射};
+\node[core,minimum height=1.07cm] (c) at (6.65,2.61) {Chronos-2 编码器\\时间注意力与同窗组注意力};
+\node[core] (pool) at (6.65,3.83) {时间片池化与通道拼接};
+\node[fitm] (z) at (6.65,4.87) {后验采样\quad $z\in\mathbb R^{64}$};
+\node[mod,minimum height=.94cm] (film) at (6.65,6.1) {隐变量调制\\$z'=z\odot(1+\gamma)+\delta$};
+\node[fitm,minimum height=.85cm] (out) at (6.65,7.49) {解码重构\quad $\hat x\in\mathbb R^{14\times60}$};
+\foreach \a/\b in {x/sc,sc/c,c/pool,pool/z,z/film,film/out}\draw[art] (\a)--(\b);
+\draw[rust] (.02,3.01) rectangle (3.76,7.92);
+\node[lab,text=rust] at (1.89,7.48) {运行条件支路};
+\node (in) at (1.89,3.73) {飞行高度与马赫数\\进口总温与油门杆位置};
+\node[mod,minimum width=3.22cm,minimum height=.86cm] (avg) at (1.89,4.92) {窗内平均与标准化};
+\node[mod,minimum width=3.22cm,minimum height=.86cm] (param) at (1.89,6.1) {映射为 $\gamma$ 与 $\delta$\\各 64 维};
+\foreach \a/\b in {in/avg,avg/param,param/film}\draw[art] (\a)--(\b);
+\draw[navy] (.02,.27) rectangle (3.76,2.62);
+\node[lab,text=navy] at (1.89,2.22) {量值尺度};
+\node at (1.89,1.3) {按健康训练样本\\逐通道标准化\\保留窗口间水平差异};
+\draw[detail] (3.76,2.62)--(sc.north west);
+\draw[detail] (3.76,.27)--(sc.south west);
+\draw[jade] (9.54,3.01) rectangle (13.28,7.92);
+\node[fitm,minimum width=3.2cm] (err) at (11.41,7.49) {残差 $x-\hat x$};
+\node (loss) at (11.41,6.55) {训练时联合优化\\重构损失与分布正则};
+\draw[detail] (9.73,5.91)--(13.09,5.91);
+\node[lab,text=jade] at (11.41,5.49) {检测时固定参数};
+\node (score) at (11.41,4.66) {各通道均方误差\\取通道最大值};
+\node[fitm,minimum width=3.2cm] (alarm) at (11.41,3.54) {连续越限确认告警};
+\draw[art] (out)--(err);
+\draw[art] (score)--(alarm);
+\draw[art,dashed] (x.east)--(9.26,.54)--(9.26,8.24)-|(err.north);
+\node[anchor=west,sub] at (9.65,1.95) {实线为模型计算};
+\node[anchor=west,sub] at (9.65,1.36) {虚线为量测参照};
+\node[anchor=west,sub] at (9.65,.77) {编码器参与联合训练};
 \end{tikzpicture}

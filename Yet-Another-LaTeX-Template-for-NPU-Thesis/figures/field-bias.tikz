@@ -1,6 +1,6 @@
 \begin{tikzpicture}[x=2.8cm,y=.105cm,font=\fontsize{10pt}{12pt}\selectfont]
-\definecolor{continuing}{RGB}{34,80,113}
-\definecolor{recovered}{RGB}{176,89,43}
+\definecolor{continuing}{RGB}{26,72,109}
+\definecolor{recovered}{RGB}{149,69,34}
 \foreach \v in {-20,-10,0,10,20}{
  \draw[black!18] (-0.42,\v)--(3.43,\v);
  \node[anchor=east] at (-.45,\v) {$\v$};

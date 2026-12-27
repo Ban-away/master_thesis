@@ -30,6 +30,8 @@
 %% 导言区：请自行添加额外宏包
 %%-----------------------------------------------------------------------------%
 \usepackage{blindtext}
+\usepackage{adjustbox}
+\newcommand{\gasfigure}[1]{\begin{adjustbox}{max totalsize={13.5cm}{9cm}}\input{figures/#1.tikz}\end{adjustbox}}
 \setlength{\lightrulewidth}{1pt}
 \setlength{\heavyrulewidth}{1.5pt}
 % 增大页眉容器，保持页眉基线与正文上边界的位置。
@@ -221,17 +223,18 @@
 \sDefault
 \input{chapters/introduction}
 \input{chapters/basis}
-\input{chapters/public-method}
-\input{chapters/public-evaluation}
 \input{chapters/field-method}
 \input{chapters/field-results}
+\input{chapters/public-method}
+\input{chapters/public-evaluation}
 \input{chapters/conclusion}
 \cleardoublepage
 \bibliographystyle{nputhesis}
 \bibliography{reference}
 \appendix
-\input{chapters/public-appendix}
 \input{chapters/field-appendix}
+\input{chapters/sim-appendix}
+\input{chapters/public-appendix}
 \glsaddall
 \printglossary[type=\acronymtype,title=缩写表,nonumberlist]
 

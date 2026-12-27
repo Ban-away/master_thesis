@@ -1,6 +1,6 @@
 \begin{tikzpicture}[x=0.212cm,y=0.67cm,font=\fontsize{10pt}{12pt}\selectfont]
 \definecolor{shaftline}{RGB}{26,72,109}
-\definecolor{heatline}{RGB}{164,74,35}
+\definecolor{heatline}{RGB}{149,69,34}
 \foreach \x in {0,10,...,50}{
  \draw[black!17] (\x,0.12) -- (\x,6.65);
  \node[below] at (\x,0) {\x};

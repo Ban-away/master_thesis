@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9pt}{11pt}\selectfont,
+ every node/.style={align=center,inner sep=1.5pt},
+ core/.style={draw=navy,fill=navy!6,minimum width=4.64cm,minimum height=.56cm,line width=.6pt},
+ mod/.style={core,draw=rust,fill=rust!8},
+ fitm/.style={core,draw=jade,fill=jade!7},
+ lab/.style={font=\fHei\fontsize{9.5pt}{11.5pt}\selectfont},
+ art/.style={-{Stealth[length=1.75mm,width=1.3mm]},draw=black!75,line width=.64pt},
+ detail/.style={densely dashed,line width=.52pt,draw=black!55},
+ sub/.style={font=\fontsize{8.5pt}{10.8pt}\selectfont}]
+\definecolor{navy}{RGB}{26,72,109}
+\definecolor{rust}{RGB}{149,69,34}
+\definecolor{jade}{RGB}{36,101,87}
+
+\foreach \x/\title/\mode in {0/仅过程内连接/0,4.55/跨过程同类连接/1,9.1/跨过程错配连接/2}{
+\begin{scope}[xshift=\x cm]
+\node[lab] at (2.12,4.21) {\title};
+\foreach \i in {0,1,2,3,4,5}{
+ \pgfmathsetmacro{\u}{.68+.54*\i}
+ \foreach \j in {0,1,2,3,4,5}{
+ \pgfmathsetmacro{\v}{3.52-.54*\j}
+ \pgfmathtruncatemacro{\same}{(\i<3)==(\j<3)}
+ \pgfmathtruncatemacro{\link}{(\mode==1 && abs(\i-\j)==3) || (\mode==2 && ((\i+\j==4 && abs(\i-\j)>1) || (\i+\j==7 && abs(\i-\j)==3)))}
+ \ifnum\same=1\fill[navy!86] (\u,\v) rectangle ++(.5,-.5);
+ \else\ifnum\link=1\fill[rust!90] (\u,\v) rectangle ++(.5,-.5);
+ \else\fill[black!6] (\u,\v) rectangle ++(.5,-.5);\fi\fi
+ }}
+\foreach \i/\q in {0/P,1/T,2/p,3/P,4/T,5/p}{
+ \node[sub] at (.93+.54*\i,3.74) {$\q$};
+ \node[sub] at (.43,3.27-.54*\i) {$\q$};}
+\node[sub] at (1.47,.05) {当前};
+\node[sub] at (3.09,.05) {历史};
+\end{scope}}
+\foreach \x/\clr/\name in {2.47/navy!86/同一过程,6.03/rust!90/不同过程,9.45/black!6/屏蔽连接}{
+\fill[\clr] (\x-.42,-.64) rectangle ++(.28,.28);
+\node[anchor=west,sub] at (\x,-.5) {\name};}
+\end{tikzpicture}

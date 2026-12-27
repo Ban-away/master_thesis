@@ -4,7 +4,7 @@
  shaft/.style={line width=.7pt,black!78},
  smalltxt/.style={font=\fontsize{9.5pt}{12.5pt}\selectfont}]
 \definecolor{air}{RGB}{26,72,109}
-\definecolor{hot}{RGB}{148,66,34}
+\definecolor{hot}{RGB}{149,69,34}
 \draw[black!65,line width=.6pt] (1.56,2.1)--(1.56,2.29)--(9.56,2.29)--(9.56,2.1);
 \node[above] at (5.56,2.29) {燃气发生器};
 \draw[gas] (-.04,0)--(1.55,0);

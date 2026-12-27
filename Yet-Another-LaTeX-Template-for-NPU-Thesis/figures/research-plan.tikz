@@ -1,37 +1,28 @@
-\begin{tikzpicture}[x=1cm,y=1cm,
- every node/.style={font=\fontsize{10.5pt}{13pt}\selectfont,align=center,inner sep=2pt},
- title/.style={font=\fHei\fontsize{11pt}{14pt}\selectfont},
- flow/.style={draw=black!75,-{Stealth[length=2mm,width=1.5mm]},line width=.68pt}]
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9pt}{11pt}\selectfont,
+ every node/.style={align=center,inner sep=1.5pt},
+ core/.style={draw=navy,fill=navy!6,minimum width=4.64cm,minimum height=.56cm,line width=.6pt},
+ mod/.style={core,draw=rust,fill=rust!8},
+ fitm/.style={core,draw=jade,fill=jade!7},
+ lab/.style={font=\fHei\fontsize{9.5pt}{11.5pt}\selectfont},
+ art/.style={-{Stealth[length=1.75mm,width=1.3mm]},draw=black!75,line width=.64pt},
+ detail/.style={densely dashed,line width=.52pt,draw=black!55},
+ sub/.style={font=\fontsize{8.5pt}{10.8pt}\selectfont}]
 \definecolor{navy}{RGB}{26,72,109}
 \definecolor{rust}{RGB}{149,69,34}
-\draw[black!75,line width=.7pt] (0,0)--(14.55,0);
-\node[anchor=west,title] at (.1,-.44) {第一章\quad 监测问题};
-\node[anchor=west] at (4.72,-.44) {运行条件变化时，如何判断气路测点的偏离程度？};
-\draw[black!32] (0,-.88)--(14.55,-.88);
-\node[anchor=west,title] at (.1,-1.34) {第二章\quad 监测基础};
-\node[anchor=west] at (4.72,-1.34) {轴系功率平衡与热响应\quad 测点选取\quad 数据分段与评价};
-\draw[black!75,line width=.7pt] (0,-1.8)--(14.55,-1.8);
-\foreach \x/\col/\name in {0/navy/公开仿真机组,7.65/rust/工业燃机运行记录}{
- \begin{scope}[shift={(\x,0)}]
- \draw[flow] (3.45,-1.8)--(3.45,-2.36);
- \fill[\col!8] (0,-2.36) rectangle (6.90,-3.11);
- \draw[\col,line width=.95pt] (0,-2.36)--(6.9,-2.36);
- \node[title,text=\col] at (3.45,-2.74) {\name};
- \draw[flow] (3.45,-4.58)--(3.45,-5.19);
- \draw[\col,line width=.8pt] (0,-6.7)--(6.9,-6.7);
- \draw[flow] (3.45,-6.7)--(3.45,-7.26);
- \end{scope}}
-\draw[densely dashed,black!36] (7.275,-2.36)--(7.275,-6.7);
-\node[title] at (3.45,-3.58) {第三章\quad 多工况健康重构};
-\node at (3.45,-4.18) {量值保留与工况调制\quad 重构残差};
-\node[title] at (3.45,-5.56) {第四章\quad 退化检测评价};
-\node at (3.45,-6.16) {分阶段检出率\quad 健康期误报与操纵变化};
-\node[title] at (11.10,-3.58) {第五章\quad 变负荷气路监测};
-\node at (11.10,-4.18) {转速与截面均温估计\quad 测点间温差};
-\node[title] at (11.10,-5.56) {第六章\quad 实际调节过程回放};
-\node at (11.10,-6.16) {响应估计误差\quad 偏移辨识与排序稳定性};
-\draw[black!75,line width=.7pt] (0,-7.27)--(14.55,-7.27);
-\node[anchor=west,title] at (.1,-7.73) {第七章\quad 总结与展望};
-\node[anchor=west] at (4.72,-7.73) {气路参考响应的适用条件与现场测点复核依据};
-\draw[black!75,line width=.7pt] (0,-8.19)--(14.55,-8.19);
+\definecolor{jade}{RGB}{36,101,87}
+
+\node[lab,text=navy] at (6.65,7.77) {第一章\quad 变负荷条件下的燃机气路健康监测问题};
+\node[core,minimum width=12.8cm,minimum height=.76cm] (data) at (6.65,6.83) {第二章\quad 燃机公司数据集的测点选择与样本构造};
+\draw[art] (6.65,7.52)--(data);
+\foreach \x/\i/\a/\b in {3.32/1/按调节时刻估计转速与截面均温/响应时间差与估计误差,9.98/2/按同向功率位置比较八点温差/受扰测点辨识与排序稳定性}{
+\node[core,minimum width=6.14cm,minimum height=1.05cm] (model\i) at (\x,5.46) {第三章\quad \a};
+\node[fitm,minimum width=6.14cm,minimum height=1.05cm] (test\i) at (\x,3.98) {第四章\quad \b};
+\draw[art] (\x,6.45)--(model\i);
+\draw[art] (model\i)--(test\i);}
+\node[lab,text=rust] at (6.65,2.88) {补充分析\quad 正常操纵变化与性能退化对监测残差的影响};
+\node[mod,minimum width=5.94cm,minimum height=.91cm] (sim) at (3.22,1.93) {第五章\quad 仿真机组的条件重构};
+\node[mod,minimum width=5.94cm,minimum height=.91cm] (eval) at (10.08,1.93) {第六章\quad 健康期误报与分阶段检出};
+\draw[art] (sim)--(eval);
+\node[core,minimum width=12.8cm,minimum height=.75cm] (s) at (6.65,.55) {第七章\quad 主要结论与现场应用条件};
+\foreach \x in {3.22,10.08}\draw[art] (\x,1.47)--(\x,.94);
 \end{tikzpicture}

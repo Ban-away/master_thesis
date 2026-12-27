@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9pt}{11pt}\selectfont,
+ every node/.style={align=center,inner sep=1.5pt},
+ core/.style={draw=navy,fill=navy!6,minimum width=4.64cm,minimum height=.56cm,line width=.6pt},
+ mod/.style={core,draw=rust,fill=rust!8},
+ fitm/.style={core,draw=jade,fill=jade!7},
+ lab/.style={font=\fHei\fontsize{9.5pt}{11.5pt}\selectfont},
+ art/.style={-{Stealth[length=1.75mm,width=1.3mm]},draw=black!75,line width=.64pt},
+ detail/.style={densely dashed,line width=.52pt,draw=black!55},
+ sub/.style={font=\fontsize{8.5pt}{10.8pt}\selectfont}]
+\definecolor{navy}{RGB}{26,72,109}
+\definecolor{rust}{RGB}{149,69,34}
+\definecolor{jade}{RGB}{36,101,87}
+
+\foreach \x/\r/\tag in {0/1/单点偏移,4.52/3/三点同向偏移,9.04/4/四点同向偏移}{
+\begin{scope}[xshift=\x cm]
+\node[lab] at (2.16,4.14) {\tag};
+\draw[black!14] (.63,3.54)--(4.28,3.54);
+\draw[black!14] (.63,.54)--(4.28,.54);
+\foreach \v/\m in {3.54/1,1.54/0,.54/{-0.5}}{\node[sub,anchor=east] at (.57,\v) {$\m$};}
+\foreach \i in {1,...,8}{
+\pgfmathsetmacro{\xx}{.40+.45*\i}
+\ifnum\i>\r\fill[navy] (\xx-.145,1.54) rectangle ++(.29,{-2*\r/8});
+\else\fill[rust] (\xx-.145,1.54) rectangle ++(.29,{2*(1-\r/8)});\fi
+\node[sub] at (\xx,.26) {\i};}
+\draw[black!75] (.63,1.54)--(4.28,1.54);
+\end{scope}}
+\node at (6.71,-.32) {测点序号};
+\foreach \x/\clr/\name in {2.86/rust/受扰点,7.35/navy/其余测点}{
+\fill[\clr] (\x,4.76) rectangle ++(.32,.23);
+\node[anchor=west] at (\x+.42,4.87) {\name};}
+\end{tikzpicture}

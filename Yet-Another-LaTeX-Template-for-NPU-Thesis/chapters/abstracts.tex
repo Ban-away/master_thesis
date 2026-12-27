@@ -1,14 +1,14 @@
 \begin{abstract}
 
-在相同输出功率下，燃气轮机升负荷与降负荷过程中的燃气发生器转速和动力涡轮出口均温可能不同。转子动能的变化取决于轴系净功率的累积作用，出口温度还受到燃气膨胀、部件换热和测温元件动态特性的影响。若仅按当前功率确定参考值，先前负荷调节引起的偏差容易被误判为气路性能退化。本文利用带有退化标注的仿真数据分析误报来源，结合某型工业燃机的实际运行记录，研究基于时序大模型的变负荷气路响应估计与局部排温偏移辨识方法。
+在相同输出功率下，燃气轮机升负荷与降负荷过程中的燃气发生器转速和动力涡轮出口均温可能不同。转子动能的变化取决于轴系净功率的累积作用，出口温度还受到燃气膨胀、部件换热和测温元件动态特性的影响。若仅按当前功率确定参考值，先前负荷调节引起的偏差容易被误判为气路性能退化。本文以燃机公司数据集中的变负荷过程为研究对象，利用时序大模型估计燃气发生器转速与动力涡轮出口均温的动态响应，并根据同一截面温差随负荷的变化辨识局部排温偏移。
 
-在仿真机组上，按健康训练样本逐通道标准化，以保留不同窗口间的量值差异。联合训练 Chronos-2 编码器与变分重构模块，利用飞行条件和操纵量调制隐变量。在 N-CMAPSS 的 DS02 子集上，取健康验证集重构分数的第 99 百分位数为阈值，五次试验的健康窗口平均误报率为 $7.54\%$，退化早段和晚段的平均检出率分别为 $39.99\%$ 和 $97.49\%$。在航班内分窗的四组配对试验中，油门杆位置变化较大的窗口占健康测试窗口的 $22.90\%$，却集中了完整模型 $91.29\%$ 的健康误报。
+由分钟记录筛选升降负荷过程，按给定功率变化时刻对齐秒级记录，比较转速与截面均温达到各自末段变化量一半所需的时间。85 次可连续观察 96 秒的补充调节分布在 21 个运行段中，其中 20 段的均温响应较晚，时间差中位数为 10 秒。针对相邻调节阶段可能落入同一时间块的问题，在短时估计中冻结 Chronos-2 编码器参数，保持块长为 16 秒，将给定功率、实测功率与进气条件序列的分块步长由 16 秒缩至 4 秒。根据两类响应的增量分布，在末四层对给定功率通道的时间注意力得分分别施加偏置。通过核岭回归联合时序表征和物理特征，估计转速与均温增量。
 
-按给定功率变化时刻对齐现场秒级记录，比较转速与截面均温达到各自末段变化量一半所需的时间。85 次可连续观察 96 秒的补充调节分布在 21 个运行段中，其中 20 段的均温响应较晚，时间差中位数为 10 秒。针对相邻调节阶段可能落入同一时间块的问题，在短时估计中冻结 Chronos-2 编码器参数，保持块长为 16 秒，将给定功率、实测功率与进气条件序列的分块步长由 16 秒缩至 4 秒。根据建模阶段两类响应的增量分布，在末四层对给定功率通道的时间注意力得分分别施加偏置。将时序表征与初始工作点及功率历史等物理特征相结合，通过核岭回归估计转速与均温的变化量。
+对 23 个运行段共 200 次调节进行短时回放，在物理特征基础上加入原编码器提取的时序表征后，均温平均绝对误差由 $0.2035\,^\circ\mathrm{C}$ 降至 $0.1947\,^\circ\mathrm{C}$，转速误差由 2.90 增至 2.95 $\mathrm{r/min}$。采用重叠分块并调整时间注意力后，均温误差为 $0.1963\,^\circ\mathrm{C}$。另取三个运行段的 25 次调节进行检验，调整后的两项误差均低于原编码器，略高于仅采用重叠分块的结果。按响应分别设置时间权重未能稳定提高估计精度。
 
-对 23 个运行段共 200 次调节进行短时回放。在仅用物理特征的回归模型中加入原编码器提取的时序表征后，均温平均绝对误差由 $0.2035\,^\circ\mathrm{C}$ 降至 $0.1947\,^\circ\mathrm{C}$，转速误差由 2.90 增至 2.95 $\mathrm{r/min}$。采用重叠分块并调整时间注意力后，均温误差为 $0.1963\,^\circ\mathrm{C}$。另取三个运行段的 25 次调节进行检验，调整后的两项误差均低于原编码器，略高于仅采用重叠分块的结果。按响应分别设置时间权重未能稳定提高估计精度。
+为辨识局部排温偏移，选取 37 个变负荷过程，在相同调节方向和功率下比较八个测点之间的温差。根据成对温差及其随负荷的变化确定复核次序，给出首位测点不随历史参照权重改变的充分条件。在实测背景中对三个测点施加同向模拟偏移，幅值随负荷增至 $20\,^\circ\mathrm{C}$。对正负两种偏移取平均并按运行段等权汇总后，点对温差法将全部受扰点排在其余测点之前的成功率为 $67.5\%$，高于算术中心法的 $45.0\%$，与稳健中心法的 $67.4\%$ 接近。该排序可用于选择现场复核测点。
 
-为辨识局部排温偏移，选取同向变负荷过程，在相同功率下比较八个测点之间的温差。根据成对温差及其随负荷的变化确定复核次序，给出首位测点不随历史参照权重改变的充分条件。在实测背景中对三个测点施加同向模拟偏移，幅值随负荷增至 $20\,^\circ\mathrm{C}$。对正负两种偏移取平均并按运行段等权汇总后，点对温差法将全部受扰点排在其余测点之前的成功率为 $67.5\%$，高于算术中心法的 $45.0\%$，与稳健中心法的 $67.4\%$ 接近。结合整体响应与测点间的相对变化，可为现场选择复核时段和排温测点提供依据。
+为考察正常调节对退化判别的影响，利用 N-CMAPSS 和 AGTF30 开展有标注的仿真对照。以健康训练样本为基准对各通道进行标准化，联合训练 Chronos-2 编码器与变分重构模块，利用飞行条件和操纵量调制隐变量。在 DS02 子集上，取健康验证集重构分数的第 99 百分位数为阈值，五次试验的健康窗口平均误报率为 $7.54\%$，退化早段和晚段的平均检出率分别为 $39.99\%$ 和 $97.49\%$。在航班内分窗的四组配对试验中，油门杆位置变化较大的窗口占健康测试窗口的 $22.90\%$，却集中了完整模型 $91.29\%$ 的健康误报。
 
 \begin{keywords}
 燃气轮机\sep 气路健康监测\sep 时序大模型\sep 变负荷响应\sep 排温偏移
@@ -16,15 +16,15 @@
 \end{abstract}
 
 \begin{engabstract}
-Gas generator speed and power turbine exhaust temperature can differ between loading and unloading at the same power output. To distinguish transient effects from gas path deterioration, this thesis uses labeled simulations to analyze false alarms and industrial gas turbine records to estimate transient responses and identify local exhaust temperature deviations.
+Gas generator speed and power turbine exhaust temperature can differ between loading and unloading at the same power output. Using the Gas Turbine Company Dataset, this thesis estimates transient responses with a time series foundation model and identifies local deviations in exhaust temperature at matched loads.
 
-Fixed channel scales preserve level shifts. A Chronos-2 encoder and a variational reconstruction module are trained jointly. Flight conditions and control inputs modulate latent variables. On N-CMAPSS DS02, a threshold set at the 99th percentile of healthy validation scores gave a mean false positive rate of $7.54\%$ over five runs. Detection rates averaged $39.99\%$ and $97.49\%$ in the first and second halves of degradation. In four paired runs within flights, large throttle excursions accounted for $22.90\%$ of healthy test windows and $91.29\%$ of false positives.
-
-In 85 adjustments observed for 96 seconds, mean exhaust temperature reached half its terminal change later than gas generator speed in 20 of 21 operating periods. The median difference was 10 seconds. For short events, a frozen Chronos-2 encoder processes power and inlet histories with the patch stride reduced from 16 to 4 seconds. Training response increments bias temporal attention for commanded power in the last four layers. Kernel ridge regression combines the resulting representations with the initial operating point and power history to estimate speed and temperature changes.
+For 85 events tracked for 96 s, mean exhaust temperature reached half its terminal change later than gas generator speed in 20 of 21 operating periods. The median lag was 10 s. For short events, a frozen Chronos-2 encoder processes power and inlet histories with the patch stride reduced from 16 to 4 seconds. Training response increments bias temporal attention for commanded power in the last four layers. Kernel ridge regression combines the resulting representations with the initial operating point and power history to estimate speed and temperature changes.
 
 For 200 adjustments across 23 periods, adding the original encoder to physical features reduced the mean absolute temperature error from $0.2035$ to $0.1947\,^\circ\mathrm{C}$ but raised the speed error from 2.90 to 2.95 rpm. Overlapping patches with modified attention gave a temperature error of $0.1963\,^\circ\mathrm{C}$. On 25 further adjustments, both errors were lower than with the original encoder but slightly higher than with overlapping patches alone. Response-specific weighting thus gave no consistent additional gain.
 
-Pairwise temperature differences among eight sensors are compared at matched loads and directions. Bounds establish when the top-ranked sensor is invariant to historical reference weights. For three same-sign simulated offsets growing in magnitude to $20\,^\circ\mathrm{C}$ with load, all affected sensors ranked above the others with a success rate of $67.5\%$ averaged over both signs and equally weighted periods. Mean and robust centering achieved $45.0\%$ and $67.4\%$, respectively. The ranking can guide sensor inspection.
+Pairwise temperature differences among eight sensors are compared at matched loads and directions in 37 load changes. Bounds establish when the top-ranked sensor is invariant to historical reference weights. For three same-sign simulated offsets growing in magnitude to $20\,^\circ\mathrm{C}$ with load, all affected sensors ranked above the others with a success rate of $67.5\%$ averaged over both signs and equally weighted periods. Mean and robust centering achieved $45.0\%$ and $67.4\%$, respectively. The ranking can guide sensor inspection.
+
+On N-CMAPSS and AGTF30, a conditional variational model with a Chronos-2 encoder was used to study false alarms. On N-CMAPSS DS02, a threshold set at the 99th percentile of healthy validation scores gave a mean false positive rate of $7.54\%$ over five runs. Detection rates averaged $39.99\%$ and $97.49\%$ in the first and second halves of degradation. In four paired runs within flights, large throttle excursions accounted for $22.90\%$ of healthy test windows and $91.29\%$ of false positives.
 
 \begin{engkeywords}
 gas turbine\ensep gas path health monitoring\ensep time series foundation model\ensep transient load response\ensep exhaust temperature deviation

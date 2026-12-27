@@ -1,5 +1,5 @@
 \begin{tikzpicture}[x=0.31cm,y=1cm, every node/.style={font=\fontsize{10pt}{12pt}\selectfont,inner sep=1.5pt}]
-\definecolor{bluep}{RGB}{36,78,111}
+\definecolor{bluep}{RGB}{26,72,109}
 \definecolor{greenp}{RGB}{36,101,87}
 \draw[-{Stealth[length=2mm]}] (-.5,0)--(33.5,0);
 \foreach \x/\lab in {0/-32,4/-28,8/-24,12/-20,16/-16,20/-12,24/-8,28/-4,32/0}{

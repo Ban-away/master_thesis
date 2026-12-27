@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9pt}{11pt}\selectfont,
+ every node/.style={align=center,inner sep=1.5pt},
+ core/.style={draw=navy,fill=navy!6,minimum width=4.64cm,minimum height=.56cm,line width=.6pt},
+ mod/.style={core,draw=rust,fill=rust!8},
+ fitm/.style={core,draw=jade,fill=jade!7},
+ lab/.style={font=\fHei\fontsize{9.5pt}{11.5pt}\selectfont},
+ art/.style={-{Stealth[length=1.75mm,width=1.3mm]},draw=black!75,line width=.64pt},
+ detail/.style={densely dashed,line width=.52pt,draw=black!55},
+ sub/.style={font=\fontsize{8.5pt}{10.8pt}\selectfont}]
+\definecolor{navy}{RGB}{26,72,109}
+\definecolor{rust}{RGB}{149,69,34}
+\definecolor{jade}{RGB}{36,101,87}
+
+\node[lab] at (1.13,4.81) {偏移幅值};
+\node[lab] at (6.57,4.81) {按运行段等权计算的定位结果};
+\node[lab] at (11.94,4.81) {给出首位后命中率};
+\foreach \x/\title/\col in {2.1/正确指定/navy,5.55/错误指定/rust,9.0/未指定首位/black!14}{
+ \fill[\col] (\x,5.35) rectangle ++(.44,.24);
+ \node[anchor=west] at (\x+.55,5.47) {\title};}
+\foreach \i in {0,25,50,75,100}{
+ \draw[black!14] (2.73+.077*\i,.41)--++(0,4.03);
+ \node[sub] at (2.73+.077*\i,.11) {\i\%};}
+% Rows are aggregated by operating segment. No position represents a raw event.
+\foreach \y/\size/\lib/\hit/\issued/\prec in {
+4.11/10/3/.198370/.358696/55.3,
+3.55/10/4/.013587/.050272/27.0,
+2.78/20/3/.474185/.578804/81.9,
+2.22/20/4/.139946/.168478/83.1,
+1.45/40/3/.876359/.880435/99.5,
+.89/40/4/.839674/.842391/99.7}{
+\node[sub] at (2.02,\y) {\lib\ 库};
+\fill[black!14] (2.73,\y-.186) rectangle ++(7.7,.372);
+\fill[rust] (2.73,\y-.186) rectangle ++(7.7*\issued,.372);
+\fill[navy] (2.73,\y-.186) rectangle ++(7.7*\hit,.372);
+\node at (11.94,\y) {\prec\%};}
+\foreach \y/\v in {3.83/10,2.50/20,1.17/40}{\node at (.68,\y) {$\v\,^\circ\mathrm C$};}
+\foreach \y in {3.165,1.835}{\draw[black!25,line width=.45pt] (0,\y)--(13.23,\y);}
+\end{tikzpicture}

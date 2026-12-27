@@ -1,6 +1,6 @@
 \begin{tikzpicture}[x=1.38cm,y=2.15cm,font=\fontsize{10pt}{12pt}\selectfont]
 \definecolor{navy}{RGB}{26,72,109}
-\definecolor{rust}{RGB}{164,74,35}
+\definecolor{rust}{RGB}{149,69,34}
 \foreach \v/\s in {0/0,.5/0.5,1/1.0,1.5/1.5}{
  \draw[black!14] (-.52,\v)--(8.52,\v);
  \node[anchor=east] at (-.58,\v) {\s};}
