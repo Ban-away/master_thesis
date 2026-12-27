@@ -1,0 +1,57 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+ every node/.style={font=\fontsize{10pt}{13pt}\selectfont,align=center,inner sep=2pt},
+ unit/.style={draw=black!70,line width=.62pt,fill=white,minimum height=.90cm},
+ arr/.style={-{Stealth[length=2.1mm,width=1.5mm]},line width=.69pt,draw=black!82},
+ grouphead/.style={font=\fHei\fontsize{10.5pt}{13pt}\selectfont},
+ smalltxt/.style={font=\fontsize{9.5pt}{12pt}\selectfont}]
+\definecolor{navy}{RGB}{26,72,109}
+\definecolor{rust}{RGB}{149,69,34}
+% Coordinate systems refer to recorded sequences and to matched historical passages.
+\node[grouphead,text=navy] at (3.4,0) {调节事件的时间响应};
+\node[grouphead,text=rust] at (10.91,0) {同向负荷过程的测点比较};
+\draw[navy,line width=.9pt] (0,-.35)--(6.88,-.35);
+\draw[rust,line width=.9pt] (7.5,-.35)--(14.36,-.35);
+\draw[black!28,dashed] (7.19,-.37)--(7.19,-9.6);
+\node at (3.44,-.81) {给定功率\quad 实测功率\quad 进口温度与压力代理量};
+\node at (10.93,-.81) {实测功率\quad 调节方向\quad 八支出口总温};
+% Change instant and direction of intersection are conceptual only.
+\begin{scope}[shift={(.48,-2.62)}]
+ \draw[arr] (0,0)--(5.96,0) node[below left,smalltxt]{时间};
+ \draw[navy,line width=.96pt] (0,.25)--(1.63,.25)--(1.63,1.22)--(5.66,1.22);
+ \draw[black!65,densely dashed] (1.63,.25)--(1.63,-.11) node[below,smalltxt] {$t_e$};
+ \draw[black!65,densely dashed] (5.66,1.22)--(5.66,-.06);
+ \node[smalltxt] at (.76,.78) {起始水平};
+ \draw[<->,>=Stealth,thin] (1.66,.61)--(5.63,.61) node[midway,above,smalltxt]{已观测时长 $k$};
+\end{scope}
+\begin{scope}[shift={(8.04,-2.62)}]
+ \draw[arr] (0,0)--(5.98,0) node[below left,smalltxt]{功率};
+ \draw[black!50,dashed] (0,.26) .. controls (1.76,.33) and (3.5,1.28) .. (5.66,1.39);
+ \draw[rust,line width=.96pt] (0,.08) .. controls (1.76,.15) and (3.5,.9) .. (5.66,1.15);
+ \foreach \x in {0.6,1.2,...,5.4}{\draw[black!55,thin] (\x,0)--(\x,-.08);}
+ \draw[black!60,densely dashed] (2.4,-.08)--(2.4,1.25);
+ \draw[black!60] (2.4,.731) circle (1.65pt);
+ \fill[rust] (2.4,.479) circle (1.7pt);
+ \node[smalltxt] at (1.18,1.03) {同向历史};
+ \node[smalltxt] at (4.38,.45) {当前过程};
+ \node[below,smalltxt] at (2.4,-.04) {同一功率位置};
+\end{scope}
+\node[unit,minimum width=3.48cm] (a) at (1.76,-3.95) {四通道重叠分块\\保留有效采样位置};
+\node[unit,minimum width=2.95cm] (b) at (5.39,-3.95) {初始工作点\\功率历史与趋势};
+\node[unit,draw=navy,fill=navy!5,minimum height=1.36cm,minimum width=3.48cm] (c) at (1.76,-5.65) {Chronos-2 编码器\\按转速和均温响应\\调整时间注意力};
+\node[unit,minimum width=2.95cm,draw=navy] (d) at (5.39,-5.65) {物理特征核\\$\boldsymbol K_f$};
+\node[unit,minimum width=6.83cm] (g) at (3.44,-7.41) {时序表征核与物理特征核加权\\估计折算转速增量与均温增量};
+\node[unit,minimum width=6.83cm,draw=navy,fill=navy!5] (delta) at (3.44,-9.03) {还原后残差\quad $\Delta N_g-\widehat{\Delta N}_g$\quad $\Delta\bar T-\widehat{\Delta\bar T}$};
+\node[unit,minimum width=6.81cm] (ref) at (10.93,-3.95) {按首次越过时刻取样，匹配历史过程};
+\node[unit,minimum width=2.95cm,minimum height=1.36cm] (level) at (9.01,-5.65) {逐条校正\\历史响应\\取中位数};
+\node[unit,minimum width=3.46cm,minimum height=1.36cm,draw=rust,fill=rust!5] (dif) at (12.6,-5.65) {构造 28 对温差\\保留温差水平\\与过程内变化};
+\node[unit,minimum width=2.95cm] (com) at (9.01,-7.41) {同功率参考水平};
+\node[unit,minimum width=3.46cm] (local) at (12.6,-7.41) {各点偏移量及其\\跨参照库上下界};
+\node[unit,minimum width=2.95cm,draw=rust,fill=rust!5] (lev) at (9.01,-9.03) {均温水平偏差};
+\node[unit,minimum width=3.46cm,draw=rust,fill=rust!5] (rank) at (12.6,-9.03) {首位测点及稳定性};
+\draw[arr] (1.76,-3.01)--(a.north);
+\draw[arr] (5.39,-3.01)--(b.north);
+\draw[arr] (10.93,-3.09)--(ref.north);
+\foreach \s/\t in {a/c,b/d,g/delta,level/com,dif/local,com/lev,local/rank}\draw[arr] (\s)--(\t);
+\foreach \n in {c,d} \draw[arr] (\n.south)--(\n.south |- g.north);
+\foreach \n in {level,dif} \draw[arr] (ref.south -| \n.north)--(\n.north);
+\end{tikzpicture}

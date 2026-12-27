@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1.38cm,y=2.15cm,font=\fontsize{10pt}{12pt}\selectfont]
+\definecolor{navy}{RGB}{26,72,109}
+\definecolor{rust}{RGB}{164,74,35}
+\foreach \v/\s in {0/0,.5/0.5,1/1.0,1.5/1.5}{
+ \draw[black!14] (-.52,\v)--(8.52,\v);
+ \node[anchor=east] at (-.58,\v) {\s};}
+\foreach \u/\a/\b in {0/.2136/.2704,1/.7035/.3339,2/1.3573/.9413,3/1.5670/1.4067,4/1.5898/1.3195,5/1.3556/1.5215,6/1.1007/1.3067,7/.5435/1.1285,8/.5690/.7714}{
+ \pgfmathtruncatemacro{\tick}{4*\u}
+ \fill[navy] (\u-.29,0) rectangle (\u-.018,\a);
+ \draw[draw=rust,line width=.76pt,fill=rust!14] (\u+.018,0) rectangle (\u+.29,\b);
+ \node[below] at (\u,0) {\tick};}
+\draw[black!65,thin] (-.52,1.7)--(-.52,0)--(8.52,0);
+\draw[black!80,dashed,line width=.65pt] (-.52,1)--(8.52,1);
+\node at (4,-.37) {历史块末端距当前时刻的时间/s};
+\node[rotate=90] at (-1.25,.84) {响应时间因子};
+\fill[navy] (1.2,1.83) rectangle (1.49,1.955);
+\node[anchor=west] at (1.55,1.89) {燃气发生器转速};
+\draw[draw=rust,line width=.76pt,fill=rust!14] (4.78,1.83) rectangle (5.07,1.955);
+\node[anchor=west] at (5.13,1.89) {动力涡轮出口均温};
+\end{tikzpicture}

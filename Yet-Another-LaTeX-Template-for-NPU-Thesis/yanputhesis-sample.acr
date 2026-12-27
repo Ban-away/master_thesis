@@ -1,50 +1,48 @@
 \glossarysection[\glossarytoctitle]{\glossarytitle}\glossarypreamble
 \begin{theglossary}\glossaryheader
 \glsgroupheading{A}\relax \glsresetentrylist %
-\glossentry{auc}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}\glsgroupskip
+\glossentry{ap}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}%
+\glossentry{auc}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}\glsgroupskip
 \glsgroupheading{C}\relax \glsresetentrylist %
-\glossentry{cmapss}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}%
-\glossentry{chronosfrd}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}\glsgroupskip
+\glossentry{cmapss}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}%
+\glossentry{cnnae}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}\glsgroupskip
 \glsgroupheading{D}\relax \glsresetentrylist %
-\glossentry{dbscan}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}\glsgroupskip
-\glsgroupheading{E}\relax \glsresetentrylist %
-\glossentry{ewma}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}\glsgroupskip
+\glossentry{dbscan}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}\glsgroupskip
 \glsgroupheading{F}\relax \glsresetentrylist %
-\glossentry{f1}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}%
-\glossentry{film}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}\glsgroupskip
-\glsgroupheading{I}\relax \glsresetentrylist %
-\glossentry{iqr}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}\glsgroupskip
+\glossentry{film}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}%
+\glossentry{fpr}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}\glsgroupskip
+\glsgroupheading{H}\relax \glsresetentrylist %
+\glossentry{hpc}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}%
+\glossentry{hpt}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}\glsgroupskip
 \glsgroupheading{K}\relax \glsresetentrylist %
-\glossentry{kl}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}%
-\glossentry{knn}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}\glsgroupskip
+\glossentry{kl}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}\glsgroupskip
 \glsgroupheading{L}\relax \glsresetentrylist %
-\glossentry{lof}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}\glsgroupskip
+\glossentry{lpc}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}%
+\glossentry{lpt}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}\glsgroupskip
 \glsgroupheading{M}\relax \glsresetentrylist %
-\glossentry{mae}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}\glsgroupskip
+\glossentry{mae}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}\glsgroupskip
 \glsgroupheading{N}\relax \glsresetentrylist %
-\glossentry{ncmapss}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}\glsgroupskip
-\glsgroupheading{O}\relax \glsresetentrylist %
-\glossentry{ocsvm}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}\glsgroupskip
-\glsgroupheading{P}\relax \glsresetentrylist %
-\glossentry{p99}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}%
-\glossentry{phm}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}\glsgroupskip
-\glsgroupheading{V}\relax \glsresetentrylist %
-\glossentry{vae}{\glossaryentrynumbers{\relax 
-		\setentrycounter[]{page}\glsnumberformat{XI}}}%
+\glossentry{ncmapss}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}\glsgroupskip
+\glsgroupheading{R}\relax \glsresetentrylist %
+\glossentry{roc}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}\glsgroupskip
+\glsgroupheading{T}\relax \glsresetentrylist %
+\glossentry{tra}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}%
+\glossentry{tsfm}{\glossaryentrynumbers{\relax
+		\setentrycounter[]{page}\glsnumberformat{122}}}%
 \end{theglossary}\glossarypostamble

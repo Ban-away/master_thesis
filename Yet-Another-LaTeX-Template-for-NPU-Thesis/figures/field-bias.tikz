@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=2.8cm,y=.105cm,font=\fontsize{10pt}{12pt}\selectfont]
+\definecolor{continuing}{RGB}{34,80,113}
+\definecolor{recovered}{RGB}{176,89,43}
+\foreach \v in {-20,-10,0,10,20}{
+ \draw[black!18] (-0.42,\v)--(3.43,\v);
+ \node[anchor=east] at (-.45,\v) {$\v$};
+}
+\draw[black!60] (-.42,0)--(3.43,0);
+\node[rotate=90] at (-.89,0) {有向附加响应/$^\circ$C};
+\foreach \i/\a/\b in {0/20.00/0.00,1/18.19/-1.81,2/1.57/-18.43,3/0.00/-20.00}{
+ \fill[continuing] (\i-.25,0) rectangle (\i-.03,\a);
+ \fill[recovered] (\i+.03,0) rectangle (\i+.25,\b);
+ \node[above] at (\i-.14,\a) {$\a$};
+ \node[below] at (\i+.14,\b) {$\b$};
+ \node at (\i,-28) {\i};
+}
+\node at (1.5,-33) {近期三条历史参照中含有相同偏移的条数};
+\fill[continuing] (.08,28) rectangle (.21,31);
+\node[right] at (.23,29.5) {当前偏移持续};
+\fill[recovered] (1.71,28) rectangle (1.84,31);
+\node[right] at (1.86,29.5) {当前偏移消失};
+\end{tikzpicture}

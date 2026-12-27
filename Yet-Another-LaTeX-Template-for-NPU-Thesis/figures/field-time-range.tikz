@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=0.212cm,y=0.67cm,font=\fontsize{10pt}{12pt}\selectfont]
+\definecolor{shaftline}{RGB}{26,72,109}
+\definecolor{heatline}{RGB}{164,74,35}
+\foreach \x in {0,10,...,50}{
+ \draw[black!17] (\x,0.12) -- (\x,6.65);
+ \node[below] at (\x,0) {\x};
+}
+\draw (0,0)--(50,0);
+\node at (25,-1.05) {给定变化后的时间/s};
+\foreach \y/\d/\h/\a/\b/\c/\p/\q/\r in {
+ 6/上调/32/7/12/20/11/18/25,
+ 5/下调/32/16/20/24/17/22/27,
+ 4/上调/64/7/12/20/12/20/29,
+ 3/下调/64/17/21/34/22/34/54,
+ 2/上调/96/6/10/18/12/20/30,
+ 1/下调/96/16/20/26/21/33/47}{
+ \node[anchor=east] at (-1,\y) {\h~s\quad\d};
+ \draw[shaftline,line width=1.1pt,|-|] (\a,\y+.17)--(\c,\y+.17);
+ \fill[shaftline] (\b,\y+.17) circle[radius=2.3pt];
+ \draw[heatline,line width=1.1pt,|-|] (\p,\y-.17)--(\r,\y-.17);
+ \fill[heatline] (\q,\y-.17) ++(-2.2pt,-2.2pt) rectangle ++(4.4pt,4.4pt);
+}
+\draw[black!22] (-12,4.5)--(55,4.5) (-12,2.5)--(55,2.5);
+\draw (50,0)--(55,0);
+\draw[shaftline,line width=1.1pt] (4,7.15)--(9,7.15);
+\fill[shaftline] (6.5,7.15) circle[radius=2.3pt];
+\node[anchor=west] at (9.5,7.15) {燃气发生器转速};
+\draw[heatline,line width=1.1pt] (26,7.15)--(31,7.15);
+\fill[heatline] (28.5,7.15) ++(-2.2pt,-2.2pt) rectangle ++(4.4pt,4.4pt);
+\node[anchor=west] at (31.5,7.15) {动力涡轮出口均温};
+\end{tikzpicture}

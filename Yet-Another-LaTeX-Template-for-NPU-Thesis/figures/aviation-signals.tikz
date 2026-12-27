@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{10pt}{12pt}\selectfont,
+ every node/.style={inner sep=1.6pt,align=center},
+ group/.style={anchor=east,text=signalink},
+ boundary/.style={draw=signalink,dashed,line width=.55pt,text=signalink,inner xsep=4pt},
+ code/.style={text=signalink,font=\fontsize{10.5pt}{12pt}\selectfont\bfseries}]
+\definecolor{signalink}{RGB}{40,52,61}
+\definecolor{signalblue}{RGB}{32,78,111}
+\definecolor{signalbrown}{RGB}{146,65,33}
+\node[group] at (1.76,0) {截面编号};
+\foreach \x/\s in {2.65/2,4.27/21,5.89/24,7.51/30,9.13/40,10.75/48,12.37/50,14.20/15}{
+ \draw[signalink!25,densely dashed] (\x,-.32)--(\x,-2.62);
+ \node[code] at (\x,0) {\s};}
+\draw[signalink!55] (13.22,.33)--(13.22,-2.65);
+\node[group] at (1.76,-.76) {总温};
+\node[group] at (1.76,-1.52) {总压};
+\node[group] at (1.76,-2.28) {静压};
+\foreach \y in {-.76,-1.52,-2.28}{
+ \draw[signalink!24] (2.03,\y)--(12.96,\y) (13.49,\y)--(14.91,\y);}
+\node[boundary,fill=white] at (2.65,-.76) {T2};
+\foreach \x/\s in {5.89/T24,7.51/T30,10.75/T48,12.37/T50}
+ \node[code,fill=white,text=signalbrown] at (\x,-.76) {\s};
+\foreach \x/\s in {2.65/P2,4.27/P21,5.89/P24,9.13/P40,12.37/P50,14.20/P15}
+ \node[code,fill=white,text=signalblue] at (\x,-1.52) {\s};
+\node[code,fill=white,text=signalblue] at (7.51,-2.28) {Ps30};
+\draw[signalink!60,line width=.6pt] (.34,-2.78)--(14.91,-2.78);
+\node[group] at (1.76,-3.22) {辅助量};
+\node[anchor=west] at (2.16,-3.22) {\textbf{Nf}\quad 风扇转速};
+\node[anchor=west] at (6.14,-3.22) {\textbf{Nc}\quad 核心机转速};
+\node[anchor=west] at (10.84,-3.22) {\textbf{Wf}\quad 燃油流量};
+\end{tikzpicture}

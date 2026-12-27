@@ -1,0 +1,56 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+ every node/.style={align=center,inner sep=2pt,font=\fontsize{10pt}{12.5pt}\selectfont},
+ hdr/.style={font=\fHei\fontsize{10.5pt}{13pt}\selectfont},
+ box/.style={draw=black!68,line width=.6pt,fill=white,minimum height=.84cm},
+ main/.style={box,minimum width=8.6cm},
+ side/.style={box,minimum width=5.34cm},
+ flow/.style={-{Stealth[length=2mm,width=1.5mm]},line width=.69pt,draw=black!78},
+ annot/.style={font=\fontsize{9.5pt}{12pt}\selectfont}]
+\definecolor{navy}{RGB}{26,72,109}
+\definecolor{rust}{RGB}{149,69,34}
+% Left: online path. Right: fixed bias computed from earlier segments.
+\node[hdr,text=navy] at (4.30,0) {当前调节的条件序列};
+\node[hdr,text=rust] at (12.27,0) {建模运行段的实测响应};
+\draw[navy,line width=.95pt] (0,-.32)--(8.60,-.32);
+\draw[rust,line width=.95pt] (9.60,-.32)--(14.94,-.32);
+\node at (4.30,-.69) {给定功率\quad 实测功率\quad 进口总温\quad 进气压力代理量};
+\node at (12.27,-.69) {燃气发生器转速或出口截面均温};
+\node[main,draw=navy,fill=navy!5] (patch) at (4.3,-1.69) {64 秒条件历史\quad 每块 16 秒，步长 4 秒\\四通道各 13 块，按实际时距编码位置};
+\node[main] (pre) at (4.3,-3.04) {第 1 至 8 层\quad 时间注意力、组注意力与前馈网络};
+\draw[flow] (4.30,-.94)--(patch.north);
+\draw[flow] (patch)--(pre);
+\draw[navy,densely dashed,line width=.73pt] (0,-3.93) rectangle (8.60,-9.12);
+\node[hdr,text=navy,fill=white,anchor=west] at (.27,-3.93) {第 9 至 12 层};
+\node[annot,anchor=east,fill=white] at (8.30,-3.93) {原有参数冻结};
+\node[box,minimum width=5.50cm] (qk) at (5.43,-4.88) {时间注意力\quad 查询与键的内积 $\ell_{h,ij}$};
+\node[box,annot,minimum width=5.50cm,draw=rust,fill=rust!5,minimum height=1.11cm] (score) at (5.43,-6.33)
+ {给定功率通道的注意力权重\\$\alpha^{(y)}_{h,ij}=\operatorname{softmax}_{j}(\ell_{h,ij}+m_{ij}+b_y(d))$};
+\node[box,minimum width=1.62cm] (v) at (1.39,-4.88) {值向量\\$\boldsymbol v_{h,j}$};
+\node[box,minimum width=7.76cm] (agg) at (4.30,-7.60) {加权求和\quad $\sum_j\alpha^{(y)}_{h,ij}\boldsymbol v_{h,j}$\qquad 多头拼接与映射};
+\node[box,minimum height=.65cm,minimum width=7.76cm] (ffn) at (4.30,-8.60) {同一事件内的组注意力\quad $\longrightarrow$\quad 逐位置前馈网络};
+\draw[flow] (pre.south)--(4.30,-4.23)-|(qk.north);
+\draw[flow] (4.30,-4.23)-|(v.north);
+\fill[black!75] (4.3,-4.23) circle(1.05pt);
+\draw[flow] (qk)--(score);
+\draw[flow] (score.south)--(score.south |- agg.north);
+\draw[flow] (v.south)--(v.south |- agg.north);
+\draw[flow] (agg)--(ffn);
+\node[side] (align) at (12.27,-1.69) {按给定功率变化时刻对齐\\求各目标的代表性响应};
+\node[side] (diff) at (12.27,-3.04) {每隔 4 秒取样并求差\\保留正向增量 $q^+_{y,d}$};
+\node[side] (prior) at (12.27,-4.88) {归一化为时间权重 $\pi^+_{y,d}$\\转速与均温分别计算};
+\node[side,draw=rust,fill=rust!5,minimum height=1.11cm] (bias) at (12.27,-6.33) {时间偏置，$d=i-j$\\$b_y(d)=\log[\rho+(1-\rho)J\pi^+_{y,d}]$};
+\draw[flow] (12.27,-.94)--(align.north);
+\foreach \s/\t in {align/diff,diff/prior,prior/bias}\draw[flow] (\s)--(\t);
+\draw[flow,draw=rust,line width=.85pt] (bias.west)--(score.east);
+% Keep the value path independent of the additive bias.
+\node[hdr,text=navy] at (12.27,-7.63) {工作点与调节历史};
+\draw[navy,line width=.95pt] (9.60,-7.95)--(14.94,-7.95);
+\node at (12.27,-8.66) {初始负荷与进气条件\\功率变化与调节前趋势};
+\node[main] (z) at (4.30,-9.98) {末块表征逐通道归一化，拼接后按给定变化缩放\\时序表征核 $\boldsymbol K_z$};
+\node[side] (f) at (12.27,-9.98) {物理特征核 $\boldsymbol K_f$};
+\draw[flow] (ffn.south)--(z.north);
+\draw[flow] (12.27,-9.21)--(f.north);
+\node[box,draw=navy,fill=navy!5,minimum width=14.94cm] (mix) at (7.47,-11.41)
+ {归一化核加权\quad $0.1\,\boldsymbol K_z/s_z+0.9\,\boldsymbol K_f/s_f$\qquad 核岭回归估计折算转速增量或均温增量};
+\foreach \n in {z,f}\draw[flow] (\n.south)--(\n.south |- mix.north);
+\end{tikzpicture}

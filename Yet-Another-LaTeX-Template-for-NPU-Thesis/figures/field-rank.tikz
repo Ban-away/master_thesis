@@ -1,0 +1,28 @@
+\begin{tikzpicture}[font=\fontsize{10pt}{12pt}\selectfont]
+\definecolor{onech}{RGB}{24,73,109}
+\definecolor{twoch}{RGB}{177,78,26}
+\definecolor{threech}{RGB}{29,114,97}
+\foreach \offset/\name/\a/\b/\c/\d/\e/\f/\g/\h/\i in {
+0/恒定/64.8/84.4/97.4/56.9/79.6/94/49.6/74.2/91.3,
+4.48/随负荷增大/59.1/82.6/98.1/50/75.3/95/43.5/67.5/88.7,
+8.96/局部脉冲/57.7/82.5/98.4/50.3/78.7/97.1/46.1/74.4/95.9}{
+\begin{scope}[xshift=\offset cm,x=.114cm,y=.051cm]
+\foreach \t in {40,60,80,100}{
+ \draw[black!20] (8,\t)--(42,\t);
+ \ifdim\offset pt=0pt \node[left] at (8,\t) {\t};\fi
+}
+\draw (8,102)--(8,38)--(42,38);
+\foreach \v in {10,20,40}{\node[below] at (\v,38) {\v};}
+\draw[onech,line width=.9pt] (10,\a)--(20,\b)--(40,\c);
+\draw[twoch,dashed,line width=.9pt] (10,\d)--(20,\e)--(40,\f);
+\draw[threech,densely dotted,line width=1.1pt] (10,\g)--(20,\h)--(40,\i);
+\foreach \u/\v in {10/\a,20/\b,40/\c}{\fill[onech] (\u,\v) circle[radius=2.2pt];}
+\foreach \u/\v in {10/\d,20/\e,40/\f}{\fill[twoch] (\u,\v) ++(-1.9pt,-1.9pt) rectangle ++(3.8pt,3.8pt);}
+\foreach \u/\v in {10/\g,20/\h,40/\i}{\draw[threech,fill=white,line width=.9pt] (\u,\v) circle[radius=2.2pt];}
+\node at (25,109) {\name};
+\end{scope}}
+\node[rotate=90] at (-.21,3.54) {辨识成功率/\%};
+\node at (7.33,1.08) {模拟幅值参数/$^\circ$C};
+\foreach \x/\colorx/\linekind/\z in {3/onech/solid/单点,6.35/twoch/dashed/两点,9.7/threech/densely dotted/三点}{
+ \draw[\colorx,\linekind,line width=1.05pt] (\x,.42)--++(1,0) node[anchor=west,black] {\z};}
+\end{tikzpicture}

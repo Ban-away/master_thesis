@@ -1,0 +1,62 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{10pt}{12pt}\selectfont,
+ every node/.style={inner sep=1.6pt,align=center},
+ wall/.style={draw=airink,line width=.9pt,line join=round},
+ flow/.style={line width=1.2pt,draw=airblue,-{Stealth[length=2.5mm,width=2mm]}},
+ guide/.style={draw=airink!70,line width=.42pt,dash pattern=on 2pt off 1.4pt},
+ cold/.style={draw=airblue,fill=airblue!10,line width=.7pt},
+ hot/.style={draw=airbrown,fill=airbrown!10,line width=.7pt},
+ shaft/.style={draw=airink,line width=1.2pt},
+ station/.style={font=\fontsize{10pt}{12pt}\selectfont\bfseries,text=airink}]
+\definecolor{airink}{RGB}{41,52,61}
+\definecolor{airblue}{RGB}{32,78,111}
+\definecolor{airbrown}{RGB}{146,65,33}
+% Upper half of the two-spool core and bypass duct. Not to scale.
+\draw[airink!60,dash pattern=on 6pt off 1.3pt on 1.2pt off 1.3pt]
+   (.1,-.15)--(15.15,-.15);
+\draw[wall] (.18,4.14) .. controls (.80,4.32) and (1.45,4.30) .. (2.12,4.27)
+   --(4.85,4.02);
+\draw[wall] (2.50,3.10)--(4.85,3.21);
+\draw[wall] (2.50,3.10)--(4.70,2.77)--(6.65,2.57)
+   --(9.50,2.57)--(12.87,2.95)--(13.45,2.95)--(14.55,2.67);
+\draw[wall] (.22,.30) .. controls (.54,.95) and (1.41,1.00) .. (2.38,1.00)
+   --(4.70,1.28)--(6.65,1.46)--(9.5,1.46)
+   --(12.87,1.02)--(13.45,1.02)--(14.55,1.37);
+% Mechanical links, separated vertically for legibility.
+\draw[shaft] (1.64,.13)--(11.98,.13);
+\draw[shaft] (5.70,.69)--(10.02,.69);
+\foreach \x/\bottom/\top in {1.64/.13/1.00,3.49/.13/1.20,5.70/.69/1.38,10.02/.69/1.40,11.98/.13/1.15}{
+ \draw[shaft] (\x,\bottom)--(\x,\top);
+ \fill[airink] (\x,\bottom) circle[radius=1.8pt];}
+\node[fill=white] at (7.86,.13) {低压轴\quad Nf};
+\node[fill=white] at (7.86,.69) {高压轴\quad Nc};
+% Fan, compressors, turbines and combustor.
+\draw[cold] (1.34,.96) --(1.34,4.19)--(1.94,4.19)--(1.94,1.0)--cycle;
+\node at (1.64,2.65) {风\\扇};
+\draw[cold] (2.82,1.06)--(2.82,3.05)--(4.15,2.85)--(4.15,1.21)--cycle;
+\draw[cold] (5.02,1.31)--(5.02,2.74)--(6.38,2.60)--(6.38,1.44)--cycle;
+\draw[hot] (9.42,1.46)--(9.42,2.57)--(10.62,2.70)--(10.62,1.31)--cycle;
+\draw[hot] (11.37,1.21)--(11.37,2.78)--(12.59,2.92)--(12.59,1.056)--cycle;
+\foreach \x/\name in {3.49/{低压\\压气机},5.70/{高压\\压气机},10.02/{高压\\涡轮},11.98/{低压\\涡轮}}{
+ \node at (\x,2.03) {\name};}
+\draw[hot] (7.24,1.66)--(7.47,1.51)--(8.57,1.51)--(8.81,1.74)
+   --(8.81,2.30)--(8.57,2.53)--(7.47,2.53)--(7.24,2.38)--cycle;
+\node at (8.015,2.02) {燃烧室};
+\draw[-{Stealth[length=2.0mm]},airbrown,line width=.85pt] (8.015,3.80)--(8.015,2.54);
+\node[above] at (8.015,3.80) {燃油流量 Wf};
+% Direction of flow. Section numbers correspond to the dataset definitions.
+\draw[flow] (0,3.67)--(1.32,3.67);
+\draw[flow] (1.97,3.67)--(5.28,3.67) node[right,text=airblue] {外涵气流};
+\draw[flow] (0,2.05)--(1.32,2.05);
+\draw[flow] (1.98,2.05)--(2.80,2.05);
+\draw[flow] (4.17,2.02)--(5.01,2.02);
+\draw[flow] (6.4,2.02)--(7.22,2.02);
+\draw[flow,draw=airbrown] (8.82,2.02)--(9.4,2.02);
+\draw[flow,draw=airbrown] (10.64,2.02)--(11.35,2.02);
+\draw[flow,draw=airbrown] (12.61,2.02)--(15.12,2.02);
+\node[text=airbrown] at (14.24,2.32) {内涵排气};
+\foreach \x/\s in {.63/2,2.36/21,4.55/24,6.82/30,9.115/40,11.00/48,13.08/50}{
+ \draw[guide] (\x,1.47)--(\x,2.22);
+ \node[station,fill=white,inner sep=.5pt] at (\x,2.37) {\s};}
+\draw[guide] (4.33,3.20)--(4.33,4.07);
+\node[station,above] at (4.33,4.15) {15};
+\end{tikzpicture}

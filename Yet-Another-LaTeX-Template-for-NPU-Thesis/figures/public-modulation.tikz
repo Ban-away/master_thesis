@@ -1,0 +1,25 @@
+\begin{tikzpicture}[
+  font=\fontsize{10.5pt}{13pt}\selectfont,
+  unit/.style={draw=black!76,minimum height=8mm,minimum width=20mm,
+      line width=0.62pt,fill=white,inner sep=3pt,align=center},
+  op/.style={circle,draw=navy,fill=navy!6,line width=0.62pt,inner sep=0pt,minimum size=7.8mm},
+  arr/.style={-{Stealth[length=2mm,width=1.5mm]},line width=.62pt},
+  txt/.style={font=\fontsize{10pt}{12pt}\selectfont,inner sep=2pt}]
+\definecolor{navy}{RGB}{26,72,109}
+\node[unit] (z) at (0,0) {隐变量 $z$};
+\node[op] (mul) at (5,0) {$\odot$};
+\node[op] (a) at (8.8,0) {$+$};
+\node[unit] (out) at (11.8,0) {调制结果 $z'$};
+\node[unit] (c) at (0,-2.31) {条件向量 $c$};
+\node[unit] (g) at (5,-1.94) {$1+W_\gamma c+b_\gamma$};
+\node[unit] (d) at (8.8,-3.15) {$W_\delta c+b_\delta$};
+\draw[arr] (z) -- (mul);
+\draw[arr] (mul) -- node[txt,above] {$z\odot(1+\gamma)$} (a);
+\draw[arr] (a) -- (out);
+\draw[arr] (g) -- node[txt,right] {$1+\gamma$} (mul);
+\draw[arr] (d) -- node[txt,right] {$\delta$} (a);
+\draw[line width=.62pt] (c.east) -- (2.12,-2.31);
+\fill (2.12,-2.31) circle (1.3pt);
+\draw[arr] (2.12,-2.31) |- (g.west);
+\draw[arr] (2.12,-2.31) |- (d.west);
+\end{tikzpicture}

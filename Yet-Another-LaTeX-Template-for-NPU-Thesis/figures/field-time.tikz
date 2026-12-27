@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=0.31cm,y=1cm, every node/.style={font=\fontsize{10pt}{12pt}\selectfont,inner sep=1.5pt}]
+\definecolor{bluep}{RGB}{36,78,111}
+\definecolor{greenp}{RGB}{36,101,87}
+\draw[-{Stealth[length=2mm]}] (-.5,0)--(33.5,0);
+\foreach \x/\lab in {0/-32,4/-28,8/-24,12/-20,16/-16,20/-12,24/-8,28/-4,32/0}{
+ \draw[gray!45,dashed] (\x,0)--(\x,-3.48);
+ \draw (\x,0)--(\x,.1) node[above] {$\lab$};}
+\node[anchor=east] at (-1,.2) {相对时刻 / s};
+\foreach \j in {0,1,2,3,4}{
+ \pgfmathtruncatemacro{\k}{\j+1}
+ \node[anchor=east] at (-1,{-0.48-0.64*\j}) {第 $\k$ 块};
+ \draw[bluep,fill=bluep!9] ({4*\j},{-.7-.64*\j}) rectangle ++(16,.44);
+ \foreach \i in {1,...,15}{\draw[bluep!45] ({4*\j+\i},{-.7-.64*\j})--++(0,.44);}
+ \fill[bluep] ({16+4*\j},{-.48-.64*\j}) circle (1.45pt);}
+\draw[bluep,thick,|-|] (12,-3.74)--(28,-3.74) node[below,midway] {每块覆盖 16 秒};
+\draw[greenp,thick,|-|] (28,-3.74)--(32,-3.74);
+\node[greenp,anchor=west] at (26,-4.18) {步长 4 秒};
+\node[anchor=east] at (-1,-4.92) {历史块末端};
+\foreach \x/\lab in {16/16,20/12,24/8,28/4,32/0}{\node[draw=bluep,minimum width=1.01cm] at (\x,-4.92) {$\lab$};}
+\node[anchor=east] at (13.7,-4.92) {回看时长 / s};
+\end{tikzpicture}

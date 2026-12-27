@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{10.5pt}{13pt}\selectfont,
+ every node/.style={align=center,inner sep=2pt},
+ unit/.style={draw=black!72,line width=.62pt,fill=white,minimum height=.92cm},
+ head/.style={font=\fHei\fontsize{10.5pt}{13pt}\selectfont},
+ main/.style={unit,minimum width=7.1cm},
+ cond/.style={unit,minimum width=5.55cm},
+ arr/.style={-{Stealth[length=2.1mm,width=1.5mm]},line width=.72pt},
+ ref/.style={arr,dashed,draw=black!70},
+ note/.style={font=\fontsize{9.5pt}{12pt}\selectfont,inner sep=3pt,fill=white}]
+\definecolor{navy}{RGB}{26,72,109}
+\definecolor{rust}{RGB}{149,69,34}
+\node[head,text=navy] at (4.39,.33) {气路量测与辅助运行量\quad $14\times60$};
+\node[head,text=rust] at (11.6,.33) {同步运行条件\quad $4\times60$};
+\draw[navy,line width=.9pt] (.84,0)--(7.94,0);
+\draw[rust,line width=.9pt] (8.825,0)--(14.375,0);
+\node[main] (x) at (4.39,-.89) {健康训练集标准化\quad 入口恒等映射 $x$};
+\node[cond] (c) at (11.6,-.89) {窗内取均值后逐项标准化};
+\node[main,draw=navy,fill=navy!5,minimum height=1.16cm] (enc) at (4.39,-2.62)
+ {Chronos-2 编码器（联合微调）\\通道内时间注意力与同窗组注意力};
+\node[cond] (map) at (11.6,-2.62) {条件向量 $c\in\mathbb R^4$};
+\node[main] (pool) at (4.39,-4.35) {对时间块取均值，按通道拼接表征};
+\node[cond,draw=rust,fill=rust!5] (coef) at (11.6,-4.35) {仿射映射\quad $4\rightarrow128$};
+\node[main] (z) at (4.39,-5.95) {估计后验分布并采样\quad $z\in\mathbb R^{64}$};
+\node[cond] (param) at (11.6,-5.95) {缩放修正 $\gamma$ 与平移量 $\delta$};
+\node[main,fill=navy!5,draw=navy] (film) at (4.39,-7.55) {条件调制\quad $z'=z\odot(1+\gamma)+\delta$};
+\node[main] (out) at (4.39,-9.15) {逐通道解码\quad $\hat{x}\in\mathbb{R}^{14\times60}$};
+\node[main] (error) at (4.39,-10.85) {重构残差\quad $x-\hat{x}$};
+\node[cond,minimum height=1.2cm] (score) at (11.6,-10.85) {沿时间计算各通道均方误差\\取通道最大值};
+\node[cond,draw=navy,fill=navy!5] (alarm) at (11.6,-9.15) {连续越限确认告警};
+\foreach \s/\t in {x/enc,enc/pool,pool/z,z/film,film/out,out/error,c/map,map/coef,coef/param,error/score,score/alarm}
+  \draw[arr] (\s) -- (\t);
+\draw[arr,draw=rust] (param.south) |- (film.east);
+\node[note] at (9.82,-7.23) {$\gamma,\delta \in\mathbb{R}^{64}$};
+\draw[ref] (x.west) -- (.16,-.89) |- (error.west);
+\node[note,rotate=90] at (.16,-5.72) {残差计算的量测参照 $x$};
+\end{tikzpicture}
