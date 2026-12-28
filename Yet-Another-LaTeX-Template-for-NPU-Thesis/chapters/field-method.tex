@@ -298,6 +298,34 @@
 
 五条序列来自同一组温度观测，彼此的差异由功率修正项产生。为检验不同尺度间的信息交换，在第 6 层与第 12 层的组注意力中分别计算各路独立编码的结果 $S_i$ 和同一窗口内五路联合编码的结果 $A_i$，其中 $i=1,\ldots,5$。令 $\bar D=\sum_i(A_i-S_i)/5$，以 $S_i+\bar D$ 和 $A_i-\bar D$ 分别考察共享变化量及尺度间相对变化的作用。后一种计算保持该层五路输出的平均向量与独立编码时一致，从而可以检查单独改变尺度间的表示差异能否改善均温估计。
 
+\subsection{升降负荷分量在编码器末层的引入}
+\label{sec:split-heat}
+
+实发功率的净变化相同，调节过程却可能不同。例如，功率先升高再回落时，排温在功率回落之初可能仍随前一次调节上升。若只按起点和终点划分升降方向，便难以描述同一过程中两次调节对排温的共同影响。为检验两个方向是否需要不同的响应时间分布，将整窗的实发功率按每 8 秒一组取均值，记为 $p_i$，$i=1,\ldots,20$。从第二组起，分别累加正向和负向变化量
+\begin{equation}
+ A_i^+=\sum_{k=2}^i\max(p_k-p_{k-1},0),\qquad
+ A_i^-=\sum_{k=2}^i\min(p_k-p_{k-1},0).
+ \label{eq:split-power}
+\end{equation}
+两条序列均从零开始，满足 $A_i^++A_i^-=p_i-p_1$。对每条序列按式~\eqref{eq:thermal-recursion} 的形式递推，衰减系数改为 $\exp(-8/\tau)$，再保留一条未经平滑的序列。记方向 $s$ 在第 $k$ 个尺度上的结果为 $B_{i,k}^{s}$。为与排温估计的起止区间一致，定义
+\begin{equation}
+ v_k^s=b\left(\frac{B_{19,k}^s+B_{20,k}^s}{2}-B_{8,k}^s\right),
+ \qquad s\in\{+,-\},\quad k=1,\ldots,5 .
+ \label{eq:split-gain}
+\end{equation}
+
+取式~\eqref{eq:thermal-context} 中 $\tau=8$ 秒的温度偏差序列，在 Chronos-2 第 12 层组注意力之后读取末个预测块的隐向量 $\boldsymbol h$。由该向量和两组功率响应量共同计算各方向的尺度权重 $\alpha_k^s$，在每个方向上分别归一化。将两个加权结果映射回隐空间，送入该层原有的前馈网络
+\begin{equation}
+ u_s=\sum_{k=1}^5\alpha_k^s v_k^s,\qquad
+ \boldsymbol h'=\boldsymbol h+
+ \boldsymbol W\begin{bmatrix}
+ \operatorname{arsinh}(u_+/T_*)\\
+ \operatorname{arsinh}(u_-/T_*)
+ \end{bmatrix}.
+ \label{eq:split-write}
+\end{equation}
+其中 $T_*$ 为 $1\,^{\circ}\mathrm{C}$ 的温差，$\boldsymbol W$ 为无偏置的线性映射。利用更新前后原预测头输出之差修正均温增量，计算方法见附录~\ref{sec:app-split}。若全窗功率恒定，两个方向的加权结果均为零，原有隐向量保持不变。若功率先升后降并回到初值，两个分量仍可保留不同的变化过程。为判断这种区分能否改善估计，另将两个方向的响应量相加后共用一组尺度权重，并与直接从加权结果估计温差的方式比较。
+
 \section{同功率条件下的历史参照与表征校正}
 
 \subsection{时间对齐与功率对齐的区别}
@@ -584,6 +612,18 @@
  0\leq \psi_a(L-E+u)-\psi_a(L-E)\leq\min\{\delta,2a\}.
 \end{equation}
 因此，在偏移已完全形成的观测窗内，排温偏差至少保留 $\max\{0,\delta-2a\}$ 的增量。持续降温时按绝对值可得相同的界。若从本段第一窗开始各窗已经包含等量偏移，则 $E$ 与 $L$ 同时平移，段内偏差无法反映该项变化。这也是跨段水平差需要另行保留的原因。
+
+\subsection{截面均温的局部变化量}
+
+段初参照可以反映均温相对初始水平的偏离程度。若运行段开始时的温度水平与此后长时间运行时相差较大，较小的新增温差容易与原有偏差叠加或抵消。为考察近期均温是否仍在变化，以最近四窗的修正均温与约一天前的记录比较，定义
+\begin{equation}
+ d_j=\frac14\sum_{i=0}^3 c_{j-i}-\sum_{\ell=22}^{31}a_{j\ell}c_{j-\ell},
+ \qquad \sum_{\ell=22}^{31}a_{j\ell}=1,\quad a_{j\ell}\geq0 .
+ \label{eq:local-thermal}
+\end{equation}
+历史窗与当前窗的起点相距 23 小时 50 分钟至 33 小时 35 分钟。按实发功率、进口温度和过滤间入口静压计算运行条件的相似程度，将相似度权重与等权平均各取一半，以减小单个历史窗的影响。
+
+若均温在两组窗口之间升高并保持稳定，局部变化量可完整反映新增温差。待历史窗也全部移至升温后的时段，式~\eqref{eq:local-thermal} 中两项增加相同的量，局部变化量随之回落。此时式~\eqref{eq:limited-reference} 中已固定的参照仍保留原来的温度水平。因此，$d_j$ 用于检查近期发生的变化，$e_j$ 用于跟踪相对段初的持续偏离，二者分别计算。
 
 \section{本章小结}
 
