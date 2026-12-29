@@ -387,6 +387,63 @@
 
 为了区分改变层间计算与平滑最终输出的作用，设置两种对照。一种仅在第六层结束时对两条路径的排温隐向量之差递推一次，另一种保持编码器原有计算过程，仅对预测头输出的逐块温度均值之差作同样的递推。各方法均保留恒功率参照及末块相对于参照的增量，再用相同的回归模型估计排温。递推只使用当前块及其前面的差值，编码器则读取整个响应期的实发功率。给定观测窗后，计算估计值所需的功率序列在窗末齐备。回放时若按半小时内的最大功率变化选择窗口，还需等到该半小时结束才能确定入选位置。
 
+\subsection{以实发功率为参照的通道状态递推}
+\label{sec:field-channel-dynamics}
+
+从给定功率变化到排温达到指定幅值，其间既有机组调整实际出力所需的时间，也有气路和测温元件的响应时间。若把这段时间全部用于平滑实发功率，可能重复计入出力调整的影响。为此，以逐秒记录的实发功率为输入，先求各通道在功率变化过程之外还需要多长的平滑时间，再将这一时间引入编码器。
+
+以式~\eqref{eq:thermal-recursion} 平滑相对功率 $p_t$，初值取 320 秒历史的首个相对功率值。平滑时长 $\tau$ 从 0 至 60 秒逐秒取值，$\tau=0$ 时规定 $\rho_0=0$，即直接使用当秒的相对功率。对第 $i$ 个窗口，分别将平滑功率和第 $j$ 项响应减去各自在历史末 8 秒的均值，记随后 96 秒的两条轨迹为 $\boldsymbol z_i(\tau)$ 和 $\boldsymbol y_{ij}$。为减小不同负荷下响应幅度的影响，先在每个窗口拟合一个非负比例系数，再比较轨迹形状。设拟合运行段集合为 $\mathcal G$，段 $g$ 中参与辨识的窗口数为 $n_g$，则
+\begin{equation}
+ \widehat{\tau}_j=\underset{\tau\in\{0,1,\ldots,60\}\,\mathrm{s}}{\arg\min}
+ \frac{1}{|\mathcal G|}\sum_{g\in\mathcal G}\frac{1}{n_g}\sum_{i\in g}
+ \frac{\displaystyle\min_{a\geq 0}\|\boldsymbol y_{ij}-a\boldsymbol z_i(\tau)\|_2^2}
+ {\|\boldsymbol y_{ij}\|_2^2}.
+ \label{eq:field-shape-identification}
+\end{equation}
+式中比例系数只用于辨识。由多窗辨识的时间特性受控制回路、测点位置及采集环节共同影响。取到零秒表明在这一组候选曲线中直接采用功率轨迹的拟合效果最好，转子自身的惯性仍由轴系运动方程描述。
+
+Chronos-2 每个响应块包含 16 个样本。对于相同的块均功率，负荷在块首和块末上升，留给热端响应的时间不同。为保留这一差别，本文在块内逐秒更新状态，将每块末值传给下一块，块内均值用于估计相应时段的气路响应，如图~\ref{fig:field-second-state} 所示。
+
+\begin{figure}[htbp]
+\centering
+\gasfigure{field-second-state}
+\caption{实发功率驱动的逐秒状态传递及编码器末层修正}
+\label{fig:field-second-state}
+\end{figure}
+
+记 $\boldsymbol h_{bj}$ 为第十二层组注意力残差相加后第 $b$ 个响应块的通道表示，$s_{bj}$ 为其均方根。将 $\boldsymbol h_{bj}/s_{bj}$ 的投影与初始工作点及历史均值的仿射变换结果相加，引入块位置和通道编码，经双曲正切函数得到 $\boldsymbol q_{bj}$。令 $\boldsymbol B_{bj}=[1,\,(\boldsymbol W^{\mathrm{in}}\boldsymbol q_{bj})^{\mathsf T}]^{\mathsf T}$，其中输入投影在各块间共享。以 $20\,\mathrm{kW}$ 为尺度将 $p_t$ 化为无量纲量 $u_t$。令 $r_j=\rho_{\widehat{\tau}_j}$，逐秒更新
+\begin{equation}
+ \boldsymbol x_{tj}=r_j\boldsymbol x_{t-1,j}
+ +(1-r_j)\boldsymbol B_{bj}u_t .
+ \label{eq:field-second-update}
+\end{equation}
+历史部分沿用第一块的输入系数，首个状态取该系数与首个 $u_t$ 的乘积。状态向量的第一项保留平滑后的相对功率，其余 12 项随各块表征改变对功率激励的响应。
+
+记第 $b$ 块起点前一秒为 $t_b=16(b-1)$，则该块的状态均值可以直接写成
+\begin{equation}
+ \overline{\boldsymbol x}_{bj}
+ =\left(\frac{1}{16}\sum_{m=1}^{16}r_j^m\right)\boldsymbol x_{t_b,j}
+ +\frac{\boldsymbol B_{bj}}{16}\sum_{m=1}^{16}
+ (1-r_j^{17-m})u_{t_b+m}.
+ \label{eq:field-mean-update}
+\end{equation}
+第一项表示上一块末状态在本块内的延续作用。第二项中，越接近块末的输入，影响本块均值的时间越短。若 $r_j=0$，第一项为零，块内各秒的功率权重相同。
+
+将块均状态减去历史末 8 秒的状态均值，得到 $\Delta\boldsymbol x_{bj}$。令 $F$ 表示含残差连接的末层前馈网络，计算
+\begin{equation}
+ \begin{aligned}
+ \boldsymbol v_{bj}&=0.15s_{bj}\boldsymbol W_v\Delta\boldsymbol x_{bj},\\
+ \boldsymbol d_{bj}&=\big[F(\boldsymbol h_{bj}+\boldsymbol v_{bj})
+                   -F(\boldsymbol h_{bj})\big]/s_{bj},\\
+ \widehat y_{bj}&=\sigma_j^{\mathrm{s}}\big[k_j\Delta x_{bj,1}
+              +f(\boldsymbol q_{bj})+\boldsymbol w^{\mathsf T}\boldsymbol d_{bj}\big].
+ \end{aligned}
+ \label{eq:field-ff-delta}
+\end{equation}
+式中，$\sigma_j^{\mathrm{s}}$ 为拟合期末块实测增量绝对值的中位数，$k_j$ 由拟合期六个块的标准化响应对第一项状态增量作过原点回归得到，$f$ 为仿射变换。将状态投影移到前馈层之后时，式中 $\boldsymbol d_{bj}$ 化为 $\boldsymbol v_{bj}/s_{bj}$。两种结构的可训练参数数量相同，差别在于状态投影是否参与原前馈网络的非线性计算。
+
+上述递推在时间上从前向后进行，但生成输入系数的编码器可读取整个响应期的实发功率。六个块的转速、压力与排温均不参与本窗估计，到第 96 秒末才统一比较估计与实测轨迹。若某项偏差在历史参照形成前已经存在，并在整个响应期保持不变，其影响会在计算增量时抵消，仍需另行保留相对于固定参照的水平偏差。
+
 \section{同功率条件下的历史参照与表征校正}
 
 \subsection{时间对齐与功率对齐的区别}
@@ -771,11 +828,11 @@
  G_h\boldsymbol b=R_h(\boldsymbol 1_{48}\boldsymbol b^{\mathsf T})-R_h(\boldsymbol 0).
  \label{eq:future-level}
 \end{equation}
-$G_h$ 的对角元表示某一通道在整窗增加一个单位时，该通道预测值随之改变的幅度。非对角元表示其他通道预测值的变化，量纲随输入和输出而定。固定回归系数，将 $G_h$ 换成单位阵，便可在保留相同变化序列和截距的条件下，单独考察偏差水平传递的影响。对满足式~\eqref{eq:future-shift} 的预测器，在其第 $h$ 个小时的输出上加 $(G_h-I_3)\boldsymbol a_t$，则可考察同一传递矩阵对不同轨迹估计方法的作用。
+当某通道整窗平移一个单位时，$G_h$ 的对角元和非对角元分别给出本通道和其余通道的预测变化量。固定回归项 $R_h(V_t)$，将 $G_h$ 换成单位阵，可单独考察偏差水平传递的影响。对满足式~\eqref{eq:future-shift} 的预测器，在其第 $h$ 个小时的输出上加 $(G_h-I_3)\boldsymbol a_t$，则可考察同一传递矩阵对不同轨迹估计方法的作用。
 
 \subsection{运行条件与气路响应的历史差分}
 
-带载调节以后，气流状态和部件温度达到新平衡所需的时间不同，金属与气流之间的换热还会受到调节前温度分布的影响\cite{kratz2026thermal}。对于相同的近期均温，较早时段的温度可能高于或低于当前水平，所对应的变化方向也有差异。为使模型分别利用运行条件的变化和已经观测到的气路响应，将实发功率、进口总温与过滤间入口压力组成向量 $\boldsymbol z_i$，以 $\boldsymbol d_i$ 表示式~\eqref{eq:future-reference} 的三项气路偏差。对任一向量序列 $\boldsymbol v$，计算
+负荷调节后的气固换热与调节前的温度分布有关\cite{kratz2026thermal}。两次调节即使近期均温相同，较早时段的温度变化方向也可能相反。为区分条件与响应的变化，将实发功率、进口总温与过滤间入口压力组成向量 $\boldsymbol z_i$，以 $\boldsymbol d_i$ 表示式~\eqref{eq:future-reference} 的三项气路偏差。对任一向量序列 $\boldsymbol v$，计算
 \begin{equation}
  \boldsymbol D_{\ell,t}(\boldsymbol v)=
  \frac{1}{\ell}\sum_{i=0}^{\ell-1}\boldsymbol v_{t-i}
@@ -783,7 +840,7 @@ $G_h$ 的对角元表示某一通道在整窗增加一个单位时，该通道�
  \qquad \ell\in\{1,6,12,24,48\}.
  \label{eq:gas-lag}
 \end{equation}
-两项均值的截止时刻相同。$\ell=1$ 时，差值反映最近 10 分钟相对最近半小时的变化。$\ell>3$ 时，较早记录在第一项中占有一定比重。每个分量除以拟合期相应绝对差的第 75 百分位数后，取反双曲正弦，得到两组无量纲历史差分 $\boldsymbol v_{\ell}^{(d)}$ 和 $\boldsymbol v_{\ell}^{(z)}$。
+两项均值均截至 $t$ 时刻，第一项的时长从 10 分钟至 8 小时，第二项固定为半小时。每个分量除以拟合期相应绝对差的第 75 百分位数后，取反双曲正弦，得到两组无量纲历史差分 $\boldsymbol v_{\ell}^{(d)}$ 和 $\boldsymbol v_{\ell}^{(z)}$。
 
 首先考察在编码器内引入两组差分的效果。由 $\boldsymbol h_{jk}$ 和通道及块位置编码生成查询，在每一组内按五个尺度分别计算注意力。键由差分绝对值和尺度编码构成，值由保留正负号的差分经无截距线性变换得到。在式~\eqref{eq:future-update} 的修正基础上，原前馈层接收的表示为
 \begin{equation}
@@ -794,14 +851,14 @@ $G_h$ 的对角元表示某一通道在整窗增加一个单位时，该通道�
 \end{equation}
 其中 $\alpha_{jk\ell}^{(b)}$ 为组内归一化权重，$V_{\ell}^{(b)}$ 和 $W_o$ 为投影矩阵。任一组序列在整个历史窗内保持恒定时，该组的附加量为零。若某项偏差在整个窗口内增加相同数值，式~\eqref{eq:gas-lag} 的两项均值同步改变，差分保持不变。结合原模型的标准化和量纲还原过程，预测值仍满足式~\eqref{eq:future-shift}。这一性质适用于覆盖完整历史窗的平移，不能直接推及逐渐形成的偏移。
 
-另一种估计方式按目标小时计算修正量。若边界条件在局部保持不变，记该条件下响应量的平衡值为 $u$，则一阶响应 $\tau\dot x=u-x$ 在时距 $\Delta t$ 内的增量为 $(u-x_0)[1-\exp(-\Delta t/\tau)]$。借用这一时间函数，对五个尺度分别构造
+按目标小时估计修正量时，考虑平衡值 $u$ 固定的一阶响应 $\tau\dot x=u-x$。其增量为 $(u-x_0)[1-\exp(-\Delta t/\tau)]$，对五个历史尺度分别构造
 \begin{equation}
  K_{h\ell}=\frac{1}{6}\sum_{i=6h-5}^{6h}
  \left[1-\exp\left(-\frac{10i}{\tau_\ell}\right)\right],
  \qquad \tau_\ell=10\ell\ \mathrm{min}.
  \label{eq:gas-horizon}
 \end{equation}
-式中 $10i$ 表示以分钟计的时距。$\tau_\ell$ 随历史窗长选取，用于比较相同历史差在不同预测时距的作用。现场记录中的轴系运动、气流换热及测量响应共同影响观测曲线，因而这些尺度不能直接作为部件的热时间常数。
+式中 $10i$ 为以分钟计的时距。$\tau_\ell$ 取相应历史窗长，用于比较不同预测时距下历史差分的作用，不能直接解释为部件的热时间常数。
 
 \begin{figure}[htbp]
 \centering
@@ -820,4 +877,4 @@ $\sigma_j$ 为拟合期第 $j$ 个通道各历史窗标准差的中位数。查�
 
 \section{本章小结}
 
-本章从燃气发生器轴系与动力涡轮排温的响应差异出发，利用实测调节曲线构造时间权重，并在编码器内分离历史负荷的延续作用和当前激励。跨段比较保留前段末窗与本段首窗的均温参照，以区分段间水平差和段内变化。对出口截面的局部偏移，按实际功率位置比较测点间温差，推导了不同历史参照下偏移量的上下界及首位测点保持不变的充分条件。对段内温压偏差的后续变化，固定初期参照以保留偏差水平，将运行条件与响应量的历史差分分别引入末层预测块和目标小时的增量估计。
+本章依据轴系与排温的响应差异，在编码器内逐秒传递各通道的状态，区分前次调节的延续作用与当前功率变化的影响。对出口截面按功率位置比较测点间温差，推导了偏移量的上下界和首位测点保持不变的充分条件。跨段监测保留相邻运行段的水平差，段内则固定初期参照，利用条件与响应的历史差分估计温压偏差的后续变化。

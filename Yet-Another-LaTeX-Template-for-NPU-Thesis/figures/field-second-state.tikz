@@ -1,0 +1,40 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9.5pt}{11.5pt}\selectfont,
+ statebox/.style={draw=heat,fill=heat!5,line width=.55pt,align=center,inner sep=2.3pt,minimum height=.8cm},
+ modelbox/.style={draw=shaft,fill=shaft!5,line width=.55pt,align=center,inner sep=2.3pt,minimum height=.8cm},
+ pass/.style={draw=shaft,line width=.65pt,-{Stealth[length=4pt]}},
+ force/.style={draw=heat,line width=.65pt,-{Stealth[length=4pt]}}]
+\definecolor{shaft}{RGB}{26,72,109}
+\definecolor{heat}{RGB}{149,69,34}
+\node[shaft,anchor=west] at (0,5.79) {第十二层组注意力};
+\node[shaft,anchor=east] at (13.25,5.79) {通道 $j$ 的第 $b$ 个响应块};
+\draw[shaft!50] (0,5.47)--(13.25,5.47);
+\node[modelbox,minimum width=2.5cm] (h) at (1.30,4.67) {原表示 $\boldsymbol h_{bj}$};
+\node[modelbox,minimum width=2.7cm] (q) at (5.04,4.67) {输入系数 $\boldsymbol B_{bj}$};
+\node[align=center,shaft] (c) at (9.71,4.67) {初始工作点与历史均值};
+\draw[pass] (h)--(q);
+\draw[pass] (c)--(q);
+\node[statebox,minimum width=2.5cm] (prev) at (1.30,2.96) {前一块末状态};
+\node[statebox,minimum width=2.7cm] (step) at (5.04,2.96) {逐秒递推 16 次};
+\node[statebox,minimum width=2.4cm] (last) at (8.51,2.96) {本块末状态};
+\node[heat,anchor=east] (next) at (13.15,2.96) {传至下一块};
+\draw[force] (prev)--(step);
+\draw[pass] (q)--(step);
+\draw[force] (step)--(last);
+\draw[force] (last)--(next);
+\node[heat,anchor=west] (p) at (0,3.84) {逐秒实发功率};
+\draw[force] (p.east) -| (4.05,3.36);
+\node[statebox,minimum width=2.7cm] (v) at (5.04,1.50) {块均状态差投影\\$\boldsymbol v_{bj}$};
+\draw[force] (step)--(v);
+\node[modelbox,minimum width=2.8cm] (a) at (8.51,1.50) {$F(\boldsymbol h_{bj}+\boldsymbol v_{bj})$};
+\node[modelbox,minimum width=2.8cm] (b) at (8.51,.10) {$F(\boldsymbol h_{bj})$};
+\node[modelbox,minimum width=2.20cm] (out) at (12.05,.80) {前馈输出差\\归一化};
+\draw[force] (v)--(a);
+\draw[pass] (a.east)--(10.34,1.50)|-(10.95,1.03);
+\draw[pass] (b.east)--(10.34,.10)|-(10.95,.57);
+\node[shaft] at (10.60,1.40) {$+$};
+\node[shaft] at (10.60,.20) {$-$};
+\node[shaft,align=left,anchor=west] (skip) at (0,.10) {原表示 $\boldsymbol h_{bj}$};
+\draw[pass] (skip)--(b);
+\draw[pass] (5.86,.10)--(5.86,.78)-|(a.south);
+\fill[shaft] (5.86,.10) circle (1.25pt);
+\end{tikzpicture}
