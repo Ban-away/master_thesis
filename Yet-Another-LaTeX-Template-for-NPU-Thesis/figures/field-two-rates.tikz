@@ -1,0 +1,47 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9.5pt}{11.5pt}\selectfont,
+ a/.style={draw=bluegas,line width=.6pt,-{Stealth[length=4pt]}},
+ b/.style={draw=redgas,line width=.6pt,-{Stealth[length=4pt]}},
+ bx/.style={draw=bluegas,fill=bluegas!4,align=center,minimum height=.79cm,line width=.55pt},
+ fx/.style={draw=redgas,fill=redgas!4,align=center,minimum height=.79cm,line width=.55pt}]
+\definecolor{bluegas}{RGB}{26,72,109}
+\definecolor{redgas}{RGB}{149,69,34}
+\definecolor{silvgas}{RGB}{89,101,112}
+\node[bluegas] at (4.40,5.85) {历史偏差（320 秒）};
+\node[redgas] at (9.90,5.85) {待估计区间（480 秒）};
+\draw[bluegas,line width=.6pt] (2.20,5.53)--(6.57,5.53);
+\draw[redgas,line width=.6pt] (6.63,5.53)--(13.20,5.53);
+\node[anchor=west] at (0,5.05) {一秒采样};
+\node[anchor=west] at (0,4.28) {五秒均值};
+\foreach \k in {0,...,49}{
+ \ifnum\k<20
+  \draw[bluegas,fill=bluegas!15,line width=.4pt] (2.2+.22*\k,4.84) rectangle ++(.192,.42);
+ \else
+  \draw[redgas!76,fill=redgas!3,line width=.4pt] (2.2+.22*\k,4.84) rectangle ++(.192,.42);
+ \fi}
+\foreach \k in {0,...,9}{
+ \ifnum\k<4
+  \draw[bluegas,fill=bluegas!15,line width=.4pt] (2.2+1.1*\k,4.07) rectangle ++(1.072,.42);
+ \else
+  \draw[redgas!76,fill=redgas!3,line width=.4pt] (2.2+1.1*\k,4.07) rectangle ++(1.072,.42);
+ \fi}
+\draw[silvgas,densely dashed] (6.587,5.62)--(6.587,3.98);
+\node[bluegas] at (4.40,3.70) {20 个细块与 4 个粗块};
+\node[redgas] at (9.90,3.70) {30 个细块与 6 个粗块};
+\draw[silvgas!40] (0,3.28)--(13.2,3.28);
+\node[bx,minimum width=2.33cm] (h) at (1.23,2.45) {三项历史偏差\\$h_{tj}$};
+\node[bx,minimum width=3.07cm] (e) at (4.86,2.45) {两路 Chronos-2\\共享预训练参数};
+\node[bx,minimum width=2.53cm] (m) at (8.58,2.45) {两路中位估计\\按 16 秒对齐};
+\node[fx,minimum width=2.33cm] (p) at (1.23,.82) {起始工作点\\实发功率};
+\node[fx,minimum width=3.07cm] (u) at (4.86,.82) {功率响应分量\\$\bar u_{bj}$};
+\node[draw=black!65,align=center,fill=black!2,line width=.55pt,minimum width=2.16cm,minimum height=.92cm] (w) at (12.04,2.45) {分块回归\\估计延续量};
+\node[draw=black!65,circle,inner sep=1pt,minimum size=.46cm,line width=.6pt] (add) at (12.04,.82) {$+$};
+\draw[a] (h)--(e);
+\draw[a] (e)--(m);
+\draw[a] (m)--(w);
+\draw[b] (p)--(u);
+\draw[b] (u)--(add);
+\draw[black!70,line width=.6pt,-{Stealth[length=4pt]}] (w)--(add);
+\draw[black!70,line width=.6pt,-{Stealth[length=4pt]}] (add)--(12.04,.22);
+\node[anchor=north] at (12.04,.20) {响应增量};
+\node[anchor=west,silvgas] at (0,.02) {回归另含工作点、历史统计量及截至本块的功率特征};
+\end{tikzpicture}
