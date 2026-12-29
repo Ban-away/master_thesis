@@ -1,0 +1,85 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9.5pt}{11pt}\selectfont]
+\definecolor{shafttone}{RGB}{26,72,109}
+\definecolor{hot}{RGB}{149,69,34}
+\begin{scope}[shift={(0.00,-0.00)}]
+\draw[black!65] (0,0.4337) node[left,black] {$0$}--(5.45,0.4337);
+\draw[black!16] (0,1.1566) node[left,black] {$10$}--(5.45,1.1566);
+\draw[black!16] (0,1.8794) node[left,black] {$20$}--(5.45,1.8794);
+\draw[black!65] (0,2.53)--(0,0)--(5.45,0);
+\fill[hot!83] (0.3900,0.4337) rectangle (1.0100,1.8514);
+\node[above,inner sep=1.7pt] at (0.7000,1.8514) {$+19.6$};
+\node[below] at (0.7000,0) {升高后};
+\fill[hot!83] (1.7400,0.4337) rectangle (2.3600,2.0276);
+\node[above,inner sep=1.7pt] at (2.0500,2.0276) {$+22.1$};
+\node[below] at (2.0500,0) {回落前};
+\fill[hot!83] (3.0900,0.4337) rectangle (3.7100,0.5641);
+\node[above,inner sep=1.7pt] at (3.4000,0.5641) {$+1.8$};
+\node[below] at (3.4000,0) {回落后};
+\fill[hot!83] (4.4400,0.4337) rectangle (5.0600,0.5598);
+\node[above,inner sep=1.7pt] at (4.7500,0.5598) {$+1.7$};
+\node[below] at (4.7500,0) {后期};
+\node at (2.73,-.78) {（a）修正均温差/$^{\circ}\mathrm{C}$};
+\end{scope}
+\begin{scope}[shift={(6.60,-0.00)}]
+\draw[black!65] (0,0.4845) node[left,black] {$0$}--(5.45,0.4845);
+\draw[black!16] (0,1.0228) node[left,black] {$10$}--(5.45,1.0228);
+\draw[black!16] (0,1.5611) node[left,black] {$20$}--(5.45,1.5611);
+\draw[black!16] (0,2.0994) node[left,black] {$30$}--(5.45,2.0994);
+\draw[black!65] (0,2.53)--(0,0)--(5.45,0);
+\fill[shafttone!83] (0.3900,0.4845) rectangle (1.0100,1.8937);
+\node[above,inner sep=1.7pt] at (0.7000,1.8937) {$+26.2$};
+\node[below] at (0.7000,0) {升高后};
+\fill[shafttone!83] (1.7400,0.4845) rectangle (2.3600,1.7999);
+\node[above,inner sep=1.7pt] at (2.0500,1.7999) {$+24.4$};
+\node[below] at (2.0500,0) {回落前};
+\fill[shafttone!83] (3.0900,0.4845) rectangle (3.7100,0.4347);
+\node[below,inner sep=1.7pt] at (3.4000,0.4347) {$-0.9$};
+\node[below] at (3.4000,0) {回落后};
+\fill[shafttone!83] (4.4400,0.4845) rectangle (5.0600,0.4435);
+\node[below,inner sep=1.7pt] at (4.7500,0.4435) {$-0.8$};
+\node[below] at (4.7500,0) {后期};
+\node at (2.73,-.78) {（b）修正压力差/kPa};
+\end{scope}
+\begin{scope}[shift={(0.00,-4.03)}]
+\draw[black!65] (0,0.3027) node[left,black] {$0$}--(5.45,0.3027);
+\draw[black!16] (0,0.7352) node[left,black] {$20$}--(5.45,0.7352);
+\draw[black!16] (0,1.1677) node[left,black] {$40$}--(5.45,1.1677);
+\draw[black!16] (0,1.6002) node[left,black] {$60$}--(5.45,1.6002);
+\draw[black!16] (0,2.0326) node[left,black] {$80$}--(5.45,2.0326);
+\draw[black!65] (0,2.53)--(0,0)--(5.45,0);
+\fill[shafttone!83] (0.3900,0.3027) rectangle (1.0100,1.8228);
+\node[above,inner sep=1.7pt] at (0.7000,1.8228) {$+70.3$};
+\node[below] at (0.7000,0) {升高后};
+\fill[shafttone!83] (1.7400,0.3027) rectangle (2.3600,1.9506);
+\node[above,inner sep=1.7pt] at (2.0500,1.9506) {$+76.2$};
+\node[below] at (2.0500,0) {回落前};
+\fill[shafttone!83] (3.0900,0.3027) rectangle (3.7100,0.3261);
+\node[above,inner sep=1.7pt] at (3.4000,0.3261) {$+1.1$};
+\node[below] at (3.4000,0) {回落后};
+\fill[shafttone!83] (4.4400,0.3027) rectangle (5.0600,0.4093);
+\node[above,inner sep=1.7pt] at (4.7500,0.4093) {$+4.9$};
+\node[below] at (4.7500,0) {后期};
+\node at (2.73,-.78) {（c）折合转速修正值之差/$(\mathrm{r/min})$};
+\end{scope}
+\begin{scope}[shift={(6.60,-4.03)}]
+\draw[black!16] (0,0.2701) node[left,black] {$-300$}--(5.45,0.2701);
+\draw[black!16] (0,0.7203) node[left,black] {$-200$}--(5.45,0.7203);
+\draw[black!16] (0,1.1705) node[left,black] {$-100$}--(5.45,1.1705);
+\draw[black!65] (0,1.6206) node[left,black] {$0$}--(5.45,1.6206);
+\draw[black!16] (0,2.0708) node[left,black] {$100$}--(5.45,2.0708);
+\draw[black!65] (0,2.53)--(0,0)--(5.45,0);
+\fill[hot!83] (0.3900,1.6206) rectangle (1.0100,2.1113);
+\node[above,inner sep=1.7pt] at (0.7000,2.1113) {$+109.0$};
+\node[below] at (0.7000,0) {升高后};
+\fill[hot!83] (1.7400,1.6206) rectangle (2.3600,0.5331);
+\node[below,inner sep=1.7pt] at (2.0500,0.5331) {$-241.6$};
+\node[below] at (2.0500,0) {回落前};
+\fill[hot!83] (3.0900,1.6206) rectangle (3.7100,0.4435);
+\node[below,inner sep=1.7pt] at (3.4000,0.4435) {$-261.5$};
+\node[below] at (3.4000,0) {回落后};
+\fill[hot!83] (4.4400,1.6206) rectangle (5.0600,0.6557);
+\node[below,inner sep=1.7pt] at (4.7500,0.6557) {$-214.4$};
+\node[below] at (4.7500,0) {后期};
+\node at (2.73,-.78) {（d）供气流量差/$(\mathrm{Nm^3/h})$};
+\end{scope}
+\end{tikzpicture}
