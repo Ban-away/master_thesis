@@ -1,0 +1,41 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9pt}{11pt}\selectfont,
+ every node/.style={align=center,inner sep=1.6pt},
+ lab/.style={font=\fHei\fontsize{9.5pt}{11.5pt}\selectfont},
+ block/.style={draw=navy,fill=navy!5,minimum height=.56cm,line width=.6pt},
+ arrow/.style={-{Stealth[length=1.7mm,width=1.25mm]},draw=black!75,line width=.6pt}]
+\definecolor{navy}{RGB}{26,72,109}
+\definecolor{rust}{RGB}{149,69,34}
+\definecolor{jade}{RGB}{36,101,87}
+\node[lab,text=navy] at (3.25,5.25) {较早的 256 秒};
+\node[lab,text=navy] at (9.85,5.25) {最近 64 秒及待估计区间};
+\foreach \i in {0,...,15}{
+ \draw[navy,fill=navy!9] (.3+.37*\i,4.59) rectangle ++(.32,.33);}
+\foreach \i in {0,...,3}{
+ \draw[navy,fill=navy!9] (7.12+.37*\i,4.59) rectangle ++(.32,.33);}
+\draw[black!60,fill=black!6] (8.85,4.59) rectangle ++(.32,.33);
+\foreach \i in {0,...,5}{
+ \draw[jade,fill=jade!8] (9.45+.53*\i,4.59) rectangle ++(.46,.33);}
+\node at (3.25,4.31) {16 个历史块};
+\node at (7.83,4.31) {4 个历史块};
+\node at (9,4.31) {REG};
+\node at (11.01,4.31) {6 个预测块};
+\node[block,minimum width=5.86cm] (old) at (3.25,3.54) {第 1 至 6 层（共享参数）};
+\node[block,minimum width=5.86cm] (recent) at (9.85,3.54) {第 1 至 6 层（共享参数）};
+\draw[arrow] (3.25,4.09)--(old);
+\draw[arrow] (9.85,4.09)--(recent);
+
+\foreach \y/\t in {2.74/128,2.14/32}{
+ \node[anchor=west,text=rust] at (.27,\y) {$\lambda=\t\ \mathrm{s}$};
+ \foreach \i in {0,...,15}{
+  \pgfmathsetmacro{\height}{.37*exp(-16*(15-\i)/\t)}
+  \fill[rust!80] (1.84+.27*\i,\y-.17) rectangle ++(.217,\height);}
+ \draw[rust!70,line width=.45pt] (1.84,\y-.17)--(6.11,\y-.17);}
+\node[block,draw=rust,fill=rust!6,minimum width=5.86cm] (states) at (3.25,1.39) {2 个历史状态及各自的加权位置};
+\node[block,minimum width=5.86cm] (current) at (9.85,1.39) {保留 11 个向量及原位置};
+\draw[arrow] (recent)--(current);
+\node[anchor=west,text=navy] at (9.99,2.45) {保持时间顺序};
+\node[block,draw=jade,fill=jade!6,minimum width=12.46cm] (merge) at (6.55,.29)
+ {第 7 至 12 层联合编码  $\longrightarrow$  原预测头  $\longrightarrow$  末 16 秒排温历史延续量};
+\draw[arrow] (states.south)--(3.25,.58);
+\draw[arrow] (current.south)--(9.85,.58);
+\end{tikzpicture}
