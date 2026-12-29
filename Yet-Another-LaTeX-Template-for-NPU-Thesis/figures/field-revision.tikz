@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9.5pt}{11.5pt}\selectfont]
+\definecolor{shafttone}{RGB}{26,72,109}
+\definecolor{hot}{RGB}{149,69,34}
+\foreach \dx in {0,6.9}{
+ \begin{scope}[shift={(\dx,0)}]
+  \node[anchor=west] at (-.44,3.74) {片段数};
+  \foreach \y in {0,5,10,15,20}{
+   \draw[black!16] (0,.165*\y)--(5.53,.165*\y);
+   \node[anchor=east,inner sep=2pt] at (0,.165*\y) {\y};
+  }
+  \draw[black!75,line width=.45pt] (0,3.31)--(0,0)--(5.53,0);
+ \end{scope}
+}
+\foreach \x/\v in {1/18,2/11,3/9,4/8,5/6,6/6}{
+ \fill[shafttone!82] (.9*\x-.64,0) rectangle (.9*\x-.12,.165*\v);
+ \node[above,inner sep=1.7pt] at (.9*\x-.38,.165*\v) {\v};
+ \node[below,inner sep=2.6pt] at (.9*\x-.38,0) {\x};
+}
+\node at (2.76,-.81) {目标小时};
+\node at (2.76,-1.46) {（a）原方向超限的片段数};
+\begin{scope}[shift={(6.9,0)}]
+ \fill[shafttone!82] (.99,3.60) rectangle (1.29,3.84);
+ \node[anchor=west] at (1.30,3.72) {漏判};
+ \fill[hot!85] (2.82,3.60) rectangle (3.12,3.84);
+ \node[anchor=west] at (3.13,3.72) {误判持续};
+ \foreach \x/\l/\a/\b in {.98/0/0.6/11.2,2.77/3/3/3.8,4.56/5/1/1}{
+  \fill[shafttone!82] (\x-.57,0) rectangle (\x-.05,.165*\a);
+  \fill[hot!85] (\x+.05,0) rectangle (\x+.57,.165*\b);
+  \node[above,inner sep=1.7pt] at (\x-.31,.165*\a) {\a};
+  \node[above,inner sep=1.7pt] at (\x+.31,.165*\b) {\b};
+  \node[below,inner sep=2.6pt] at (\x,0) {\l};
+ }
+ \node at (2.76,-.81) {确认后已观测时长（h）};
+ \node at (2.76,-1.46) {（b）分时距估计的平均判断错误数};
+\end{scope}
+\end{tikzpicture}

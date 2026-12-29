@@ -1,0 +1,49 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9.5pt}{11.5pt}\selectfont,
+ block/.style={draw=shafttone,fill=shafttone!5,line width=.55pt,inner sep=2.2pt,minimum height=.78cm,align=center},
+ op/.style={draw=hot,fill=hot!5,line width=.55pt,inner sep=2.2pt,minimum height=.78cm,align=center},
+ pipe/.style={draw=shafttone,line width=.65pt,-{Stealth[length=4pt]}},
+ feed/.style={draw=hot,line width=.65pt,-{Stealth[length=4pt]}}]
+\definecolor{shafttone}{RGB}{26,72,109}
+\definecolor{hot}{RGB}{149,69,34}
+\foreach \i in {0,1,2}{
+ \draw[draw=shafttone,fill=shafttone!5] (4*\i,0) rectangle ++(4,.58);
+ \node[shafttone] at (4*\i+2,.29) {预测块 \the\numexpr\i+1\relax};
+}
+\foreach \i in {0,...,47}{
+ \draw[black!22,line width=.3pt] (.25*\i,-.14) rectangle ++(.25,-.4);
+}
+\foreach \i in {0,1,2,3,4,5,12,13,14,15,16,17,30,31,32,33,34,35}{
+ \draw[white,line width=.35pt,fill=hot!84] (.25*\i,-.14) rectangle ++(.25,-.4);
+}
+\foreach \i in {0,16,32,48}{
+ \draw[shafttone,line width=.7pt] (.25*\i,0) -- ++(0,-.62);
+}
+\foreach \i in {0,16,32,48}{
+ \node[above] at (.25*\i,.6) {\the\numexpr\i*10\relax\ min};
+}
+\node[below,align=center] at (.75,-.59) {第 1 小时\\$6+0+0$};
+\node[below,align=center] at (3.75,-.59) {第 3 小时\\$4+2+0$};
+\node[below,align=center] at (8.25,-.59) {第 6 小时\\$0+2+4$};
+\node at (6,-1.86) {（a）目标小时在三个预测块中的取点数};
+\node[block,minimum width=2.5cm] (token) at (1.26,-2.91) {末层预测块表示};
+\node[block,minimum width=2.5cm] (forecast) at (1.26,-4.12) {原生预测增量};
+\node[block,minimum width=2.5cm] (lag) at (1.26,-5.33) {两类历史均值差};
+\node[op,minimum width=2.57cm] (query) at (4.78,-2.91) {按点数加权\\生成时距查询};
+\node[op,minimum width=2.03cm] (gain) at (7.88,-4.12) {增量缩放};
+\node[op,minimum width=2.03cm] (effect) at (7.88,-5.33) {分尺度修正};
+\node[block,minimum width=2.4cm] (a) at (10.77,-2.91) {最近半小时均值};
+\node[circle,draw=shafttone,line width=.7pt,minimum size=.51cm,inner sep=1pt] (sum) at (10.77,-4.12) {$+$};
+\draw[pipe] (token)--(query);
+\draw[pipe] (forecast)--(gain);
+\draw[pipe] (lag)--node[below,black] {按时距计算响应比例} (effect);
+\draw[feed] (query.east)-|(gain.north);
+\draw[feed] (query.east)--++(.43,0) |- ([yshift=.21cm]effect.west);
+\fill[white] (6.5,-4.12) circle (2.1pt);
+\draw[shafttone,line width=.65pt] (6.38,-4.12)--(6.62,-4.12);
+\draw[pipe] (a)--(sum);
+\draw[feed] (gain)--(sum);
+\draw[feed] (effect.east)--++(.71,0)|-([yshift=-.19cm,xshift=-.19cm]sum.center);
+\draw[pipe] (sum)--(10.77,-4.98);
+\node[align=center] at (10.77,-5.32) {目标小时偏差};
+\node at (6,-6.38) {（b）近期水平与变化增量的分离估计};
+\end{tikzpicture}
