@@ -2,22 +2,22 @@
   {
     "file": "CHARTER.md",
     "source": "s7_dsh_local/codex_sprint/CHARTER.md",
-    "source_sha256": "390425414d34b79c8fd396cb7dc065a5adc17ff720e2cf9ee19bd7415d0060e5",
-    "archive_sha256": "299fe605f891e8074e1f44d0f3fa51e5de8bfd8694d1008ac0e2dde23364bd1c",
+    "source_sha256": "6b82b808e010020851b43ae0213f99d49075448ac3a6c9fce9fe3ef0f376f060",
+    "archive_sha256": "71814a4c971ef2eeafb4fa6e9aa9300b8a728a50e621df2e695d97abbbd8639a",
     "changes": "Added archive notice and replaced experiment absolute links with fixed GitHub links"
   },
   {
     "file": "STATE.md",
     "source": "s7_dsh_local/codex_sprint/STATE.md",
-    "source_sha256": "c12d23fe6b89e3e9801fb74e96bb9a495ebaeeacec25cde26622681bc2e673d9",
-    "archive_sha256": "f3ff853137eda93447ce3a3f401b5df4d3dee8f7e560a55052d214aa48f4f261",
+    "source_sha256": "04b219282a49d7336f9b5f677782f7edac9ebf73b0c7f4e6f1eea942f6d04463",
+    "archive_sha256": "263cbf00047688f0bcb35228d0685306d1fae9b7ffa8a4edcda1b1dd4835bb7d",
     "changes": "Added archive notice and replaced experiment absolute links with fixed GitHub links"
   },
   {
     "file": "EVIDENCE.md",
     "source": "s7_dsh_local/codex_sprint/EVIDENCE.md",
-    "source_sha256": "429467176d5bdd8149041fe41561733aa35f527f42c3a0a80665a255e58b5e6b",
-    "archive_sha256": "899e5d84044ca2738b4df9d9f5588e7c93eacbe1a6f31f233843d639deb0f1b5",
+    "source_sha256": "09bceb545636bfb2fd1356803518ab743035d28bc83b8940e6965a2c6e882de7",
+    "archive_sha256": "1d8ab2d38c4cc4c201085842aaa8330b5a96f607277e7a813ec781105dc19355",
     "changes": "Added archive notice and replaced experiment absolute links with fixed GitHub links"
   },
   {
