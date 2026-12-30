@@ -14,7 +14,7 @@
 \node[lab,text=navy] at (6.65,7.77) {第一章\quad 变负荷条件下的燃机气路健康监测问题};
 \node[core,minimum width=12.8cm,minimum height=.76cm] (data) at (6.65,6.83) {第二章\quad 燃机公司数据集的测点选择与样本构造};
 \draw[art] (6.65,7.52)--(data);
-\foreach \x/\i/\a/\b in {3.32/1/按调节时刻估计转速与截面均温/响应时间差与估计误差,9.98/2/按同向功率位置比较八点温差/受扰测点辨识与排序稳定性}{
+\foreach \x/\i/\a/\b in {3.32/1/分解功率响应与历史延续量/响应估计与持续偏移判读,9.98/2/按同向功率位置比较八点温差/受扰测点辨识与排序稳定性}{
 \node[core,minimum width=6.14cm,minimum height=1.05cm] (model\i) at (\x,5.46) {第三章\quad \a};
 \node[fitm,minimum width=6.14cm,minimum height=1.05cm] (test\i) at (\x,3.98) {第四章\quad \b};
 \draw[art] (\x,6.45)--(model\i);
