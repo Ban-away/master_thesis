@@ -454,6 +454,54 @@ A4 无主干 & 2.206 & 1.940 & 0.3466 & 0.2977 & 0.2566 & 0.2478\\
 
 表~\ref{tab:app-carry} 的末行与基准中的末 16 秒合在一起，覆盖全部 320 秒逐点偏差。相较于该组，加入块末状态剩余量的回归在四折中误差均略高。投影前后与基准输入共同构成的线性空间相同，惩罚项对不同表示的约束有所差别。
 
+\subsection{排温滞后分量的提取和前馈层对照}
+\label{sec:app-thermal-coordinate}
+
+设逐秒实发功率为 $P_t$，指数平滑值为 $s_{\tau,t}$。取历史首秒的实发功率为初值，按时间顺序计算
+\begin{equation}
+  s_{\tau,t}=a_\tau s_{\tau,t-1}+(1-a_\tau)P_t,\qquad
+  a_\tau=\exp(-\Delta t/\tau),\qquad
+  d_{\tau,t}=s_{\tau,t}-P_t ,
+  \label{eq:app-excitation}
+\end{equation}
+其中 $\Delta t=1\ \mathrm{s}$。若功率长时间以固定速率变化，每秒增量为 $\Delta P$，则 $d_{\tau,t}$ 逐渐趋近于常量 $-a_\tau\Delta P/(1-a_\tau)$。此时仅凭该段响应难以区分滞后引起的差值与恒定偏移。功率变化速率发生改变时，滞后量的变化可为两者的区分提供依据。
+
+在回顾性分析中，对每窗后 480 秒内的响应和两项滞后量分别扣除由常量及当秒功率线性解释的部分。按运行段等权拟合剩余响应与剩余滞后量的线性关系，在留出段逐窗计算均方根误差。统计时先在段内平均，再对各段等权平均。计入全部 8719 窗后，增加 6 秒项使排温均值的相应误差由 $0.2393\,^{\circ}\mathrm C$ 降至 $0.2329\,^{\circ}\mathrm C$，降幅小于强动态条件下的结果。
+
+前馈层对照只用前 320 秒提取排温历史。扣除这段历史内的排温均值水平和功率线性项后，剩余序列作为单通道输入。将 $d_{6\,\mathrm s,t}$ 按每 16 秒一块取均值，在 20 个历史块上扣除常量及块均功率的线性项，将余量归一化为单位向量 $\boldsymbol z$。若余量的二范数不超过 $10^{-8}\ \mathrm{kW}$，则保留原前馈层。设 $\boldsymbol H$ 以各历史块的隐向量为行，$F$ 为含残差连接的原前馈变换。第 9 至第 11 层对历史块采用
+\begin{equation}
+ \begin{aligned}
+  \boldsymbol c&=\boldsymbol z^{\mathsf T}\boldsymbol H,\qquad
+  \boldsymbol R=\boldsymbol H-\boldsymbol z\boldsymbol c,\\
+  \widetilde{\boldsymbol H}
+  &=\boldsymbol z F(\boldsymbol c)
+    +(\boldsymbol I-\boldsymbol z\boldsymbol z^{\mathsf T})F(\boldsymbol R).
+ \end{aligned}
+ \label{eq:app-thermal-coordinate}
+\end{equation}
+两项共用原前馈层参数。其余位置仍按原方式计算，后续时间注意力将历史信息传至待估位置。另将滞后量的块均值循环平移 10 块，再按同一步骤提取方向，检验分离效果是否依赖于激励与测量的时间对应关系。
+
+各组先用功率增量、两项滞后量的增量及其与起点运行条件的交互项估计排温增量，均相对历史末 8 秒取差。随后用历史排温余量的末 16 个逐秒值、20 个块均值和沿原方向与平移方向的两个投影系数估计剩余偏差。网络组另加入相应时间块的中位数预测均值与历史余量末 8 秒均值之差。各时间块分别拟合，按训练段等权标准化，岭惩罚系数为 0.0053，截距不受惩罚。四折均按完整运行段留出。
+
+\begin{table}[htbp]
+\centering
+\caption{不同历史处理方式下排温块均值的平均绝对误差}
+\label{tab:app-thermal-coordinate}
+\begin{tabular*}{.97\textwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+估计方法 & 全部窗口前 96 秒/$^{\circ}\mathrm C$ & 强动态窗口全程/$^{\circ}\mathrm C$\\
+\midrule
+仅用功率及滞后量回归 & 0.17433 & 0.64540\\
+补充历史排温余量 & 0.17065 & 0.65088\\
+原前馈层 & 0.16948 & 0.65307\\
+沿滞后方向分离 & 0.16943 & 0.65256\\
+沿平移方向分离 & 0.16954 & 0.65293\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+表~\ref{tab:app-thermal-coordinate} 中的网络均保留原预训练权重。以沿滞后方向分离后的误差减去原前馈层误差，两列差值的运行段配对重抽 $95\%$ 区间分别为 $[-0.00016,0.00006]\,^{\circ}\mathrm C$ 和 $[-0.00201,0.00091]\,^{\circ}\mathrm C$。强动态窗口中，仅用功率及滞后量回归的误差低于三种网络方案。该对照使用单路历史编码，与逐秒和五秒双路共同估计的条件有别。
+
 \section{工作点与轨迹交互的计算及联合判读}
 \label{sec:app-mixed}
 
