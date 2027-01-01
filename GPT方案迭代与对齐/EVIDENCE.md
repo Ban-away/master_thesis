@@ -1011,3 +1011,18 @@ S55 两批全部窗和强动态窗中，七项联合条件对原十项均为 0/1
 四折强动态降幅同向，单独采用两组压力各降 0.422% 和 0.456%。未达到 3% 主门槛，差值区间含零，四次训练的条件系数均负。独立数值复算 72 项最大差小于 1.23×10⁻¹³。物理前提不获支持，未启动任何神经网络对照。无本轮结构效应量。
 
 [现场复审](https://github.com/Ban-away/tsfm-acpe/tree/ddd708392e153e7c57b627e75a57ecee992ec380/docs/supplemental/gaspath-health/S64/field.md)覆盖 64 份资料、嵌入图件、历史库、平台线索和已授权检索来源。新增 142 项可映射的信号在评价日期范围内为空。86 条线索无一通过全部资格要求。真实监测优势不可估计，保留未知。
+
+## DecisionAudit01　冻结联合判读的可识别边界
+
+[计算前规则](https://github.com/Ban-away/tsfm-acpe/tree/8fc84654080aa35c33a9e2589b9fbd43ec15dbdd/docs/supplemental/gaspath-health/DecisionAudit01/protocol.md)与[完整交叉表](https://github.com/Ban-away/tsfm-acpe/tree/8fc84654080aa35c33a9e2589b9fbd43ec15dbdd/docs/supplemental/gaspath-health/DecisionAudit01/disagreement.csv)。主比较 A 为预训练双路，B 为原时间卷积网络三次估计均值。两种算法复核全部 12 行交叉计数、时钟与权重。原 27/17/30 段隔离与 480 秒规则不变。
+
+| 时钟与范围 | 同时超限 | 仅 A | 仅 B | 同时未超限 | 真阳性窗数差可能范围 | 段等权错判比例差绝对上界，百分点 |
+|---|---:|---:|---:|---:|---:|---:|
+| 原时刻全部 | 53 | 5 | 0 | 17650 | 0 至 5 | 0.01618 |
+| 平移后全部 | 46 | 7 | 0 | 17599 | 0 至 7 | 0.04320 |
+| 原时刻强动态 | 29 | 0 | 0 | 504 | 0 | 0 |
+| 平移后强动态 | 21 | 2 | 0 | 481 | 0 至 2 | 0.34796 |
+
+这是同一完整窗口总体的代数边界，不是置信区间，不适用于事件检出率或报警时延。平移后两个强动态分歧窗若确诊异常 k 个，则多检出 k 窗且多误报 2−k 窗。相对配平末端信息的历史回归，强动态仅对照多报 4 和 7 窗。相对冻结随机同构三次估计均值，强动态分歧结构与原 TCN 相同。
+
+补查旧文档、图件、数据库结果表和 522 个分钟摘要字段，未新增同机同点同时且独立的现场诊断。[结构复核](https://github.com/Ban-away/tsfm-acpe/tree/8fc84654080aa35c33a9e2589b9fbd43ec15dbdd/docs/supplemental/gaspath-health/DecisionAudit01/mechanism.md)只核查拟合期字段覆盖与既有结构证据。无新增预训练或结构优势，未计算新的模型效应和置信区间。
