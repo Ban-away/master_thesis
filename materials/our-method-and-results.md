@@ -390,3 +390,12 @@ P 保留预训练编码器，H 在相同预训练输入和末层接口下仅将�
 表中对照先平均三个种子的预测。按段配对重抽 5000 次。两种汇总、两批、两类对照下逐秒路 8/8 项区间均高于零，五秒均值路 0/8 项通过。两路各 12 项单种子点估计均为正。两种截断的判断一致。相对 TCN，逐秒路占排温余量贡献差的 90.51% 和 91.18%，占排温总误差减小量的 47.18% 和 46.34%。二者分母不同。原 S54 强动态综合降幅相对原 TCN 为 6.26% 和 6.62%，相对随机同构为 6.83% 和 7.07%，没有新的外推样本或整体性能增量。
 
 [研究仓库 87c4cde](https://github.com/Ban-away/tsfm-acpe/blob/87c4cdea35c880706c8e7496e846754f95ea3db8/docs/supplemental/gaspath-health/G0j/README.md)及 [Gitee 同版](https://gitee.com/wei-xiaowei_1/tsfm-acpe/blob/87c4cdea35c880706c8e7496e846754f95ea3db8/docs/supplemental/gaspath-health/G0j/README.md)收录计算前协议、匿名汇总和核验脚本。
+
+## 2027 年 1 月 1 日　答辩前的模型与证据复核
+
+正文主模型固定为 S54。图 3-1 表示连续观测模型，图 3-2 对应短时调节事件的时间注意力修正试验。前者保留原生中位数预测头，逐通道估计起点前历史偏差的延续量，采用 45 项公共变量、16 项末端逐秒偏差和两路输出分块回归。连续观测模型不采用后者的注意力偏置或核岭读出。本轮未重新训练、改动判据或引入新时段。
+
+- 逐行核对 [S59_TCN 的配对误差表](https://github.com/Ban-away/tsfm-acpe/blob/87c4cdea35c880706c8e7496e846754f95ea3db8/docs/supplemental/gaspath-health/S59_TCN/effects.csv) 中两批取窗与三种评价范围的结果。第 4 章主表同时保留原时间卷积设置和嵌套选参设置。对调整后网络三次预测的均值，全部窗口全程综合误差降低 1.28% 和 1.66%，低于预定 3%。前 96 秒降低 4.79% 和 5.12%，强动态全程降低 6.54% 和 6.59%。差值区间按完整运行段计算。
+- [去头比较](https://github.com/Ban-away/tsfm-acpe/blob/87c4cdea35c880706c8e7496e846754f95ea3db8/docs/supplemental/gaspath-health/S52/effects.csv) 与 [保留原生头并统一近期观测](https://github.com/Ban-away/tsfm-acpe/blob/87c4cdea35c880706c8e7496e846754f95ea3db8/docs/supplemental/gaspath-health/S54/effects.csv) 分别有 34 和 40 个条件与对照组合同时满足区间和幅度要求。两轮还涉及读出等差异，不能用数量之差估计预测头贡献。两批共用同一组长运行段，40 项比较不构成独立重复。
+- 按 [S55 汇总](https://github.com/Ban-away/tsfm-acpe/blob/87c4cdea35c880706c8e7496e846754f95ea3db8/docs/supplemental/gaspath-health/S55/metrics.csv) 重算七项联合条件，两批的全部窗与强动态窗分别对原十项、末端配平九项对照均无一同时满足。两组有交集。按 [G0j 汇总](https://github.com/Ban-away/tsfm-acpe/blob/87c4cdea35c880706c8e7496e846754f95ea3db8/docs/supplemental/gaspath-health/G0j/estimates.csv) 核对强动态排温余量贡献差，逐秒路八个区间均在零以上，五秒均值路八个区间均含零。区间针对固定预测与回归，无法预测删除任一路后重新拟合的性能。
+- 监测的证据限于现场背景超限与受控偏移。按运行段重算的区间未计入历轮选择，仍无独立机组或检修事件检验。核对附录窗口数时，另计入短段的 189 和 188 窗。仿真主成分重构的输入按 60 个采样时刻与 14 路量测计为 840 维。第 6 章另列验证阈值与按测试健康标记事后给定误报上限的结果。

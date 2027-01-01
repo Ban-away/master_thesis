@@ -1,0 +1,50 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{9pt}{11.2pt}\selectfont,
+ every node/.style={align=center,inner sep=1.3pt},
+ head/.style={font=\fHei\fontsize{9.5pt}{11.5pt}\selectfont},
+ box/.style={draw=navy,fill=navy!4,minimum height=1.04cm,line width=.55pt},
+ fixed/.style={box,draw=tealmon,fill=tealmon!6},
+ obs/.style={box,draw=rust,fill=rust!5},
+ arr/.style={-{Stealth[length=1.65mm,width=1.25mm]},line width=.6pt,draw=black!76},
+ skip/.style={arr,draw=rust},
+ note/.style={text=black!76,font=\fontsize{8.4pt}{10.6pt}\selectfont}]
+\definecolor{navy}{RGB}{26,72,109}
+\definecolor{tealmon}{RGB}{36,101,87}
+\definecolor{rust}{RGB}{149,69,34}
+\node[head,text=navy] at (6.60,7.96) {起点前 320 秒\quad 逐通道估计历史偏差的延续量};
+\node[box,minimum width=2.55cm] (context) at (1.33,6.58) {历史测量增量\\扣除功率响应};
+\node[box,minimum width=2.00cm,minimum height=.75cm] (f) at (4.23,7.16) {逐秒值};
+\node[box,minimum width=2.00cm,minimum height=.75cm] (s) at (4.23,6.00) {五秒均值};
+\draw[navy!80,fill=navy!2,line width=.55pt] (5.86,5.49) rectangle (10.33,7.67);
+\node[head,text=navy] at (8.095,7.32) {冻结的 Chronos-2};
+\node at (8.095,6.79) {逐路归一化与分块};
+\node at (8.095,6.33) {12 层编码\quad 各测点单独成组};
+\node at (8.095,5.87) {原生预测头取中位数};
+\node[box,minimum width=2.27cm] (z) at (12.03,6.58) {两路延续量\\按 16 秒对齐};
+\draw[arr] (context.east)--(2.93,6.58)|-(f.west);
+\draw[arr] (2.93,6.58)|-(s.west);
+\draw[arr] (f.east)--(5.86,7.16);
+\draw[arr] (s.east)--(5.86,6.00);
+\draw[arr] (10.33,6.58)--(z.west);
+\draw[arr] (context.south)--(1.33,5.19)-|(8.84,4.24);
+\node[head,text=tealmon] at (4.25,4.74) {观测期内\quad 每 16 秒更新一次参考响应};
+\node[fixed,minimum width=2.55cm] (init) at (1.33,3.72) {起始进气条件\\截至块末的功率};
+\node[fixed,minimum width=3.16cm] (power) at (4.90,3.72) {分段线性功率响应\\排温分量逐秒平滑};
+\node[fixed,minimum width=3.22cm] (reg) at (8.84,3.72) {45 项公共变量\\末 16 秒逐点偏差};
+\node[fixed,minimum width=2.27cm] (fit) at (12.03,3.72) {分块稳健回归\\估计偏差增量};
+\draw[arr] (init)--(power);
+\draw[arr] (power)--(reg);
+\draw[arr] (reg)--(fit);
+\draw[arr] (z.south)--(fit.north);
+\node[circle,draw=tealmon,line width=.65pt,minimum size=.48cm,fill=white] (add) at (8.84,2.50) {$+$};
+\draw[arr] (fit.south)|-(add.east);
+\draw[arr] (power.south)|-(add.west);
+\node[note] at (6.68,2.78) {功率响应增量};
+\node[obs,minimum width=3.16cm] (meas) at (4.90,1.25) {实测块均值\\减历史末 8 秒均值};
+\node[obs,minimum width=3.22cm] (err) at (8.84,1.25) {实测增量减估计增量\\保留残差方向};
+\node[obs,minimum width=2.27cm] (limit) at (12.03,1.25) {30 块平均\\三通道联合判读};
+\draw[skip] (meas)--(err);
+\draw[skip] (err)--(limit);
+\draw[arr] (add.south)--(err.north);
+\node[head,text=rust] at (1.33,1.25) {480 秒窗末\\持续偏移复核};
+\node[note] at (6.60,.22) {三项响应为折合燃气发生器转速、压气机出口压力和动力涡轮出口八支排温均值};
+\end{tikzpicture}

@@ -1,16 +1,14 @@
 \begin{abstract}
 
-燃气轮机在变负荷过程中，即使实发功率相同，燃气发生器转速和动力涡轮出口温度也会随先前的调节过程而异。按当前功率确定气路测点的参考值，容易将尚未消退的响应判为异常。若持续用近期测量值修正参考值，又可能掩盖逐渐形成的偏移。本文以燃机公司数据集为基础，研究变负荷条件下气路测点的响应估计与持续偏移监测方法。
+燃气轮机升负荷和降负荷经过相同功率时，燃气发生器转速与动力涡轮出口温度仍可能不同。若按当前功率确定测点参考值，尚未消退的调节响应会进入监测残差。若随时用近期读数更新参考值，又可能掩盖持续偏移。本文以燃机公司数据集中一台发电燃机的运行记录为基础，研究变负荷条件下气路响应的估计方法，考察偏移发生时刻与参照选取对监测结果的影响。
 
-从分钟记录中筛选连续升降负荷过程，以给定功率变化时刻对齐秒级测量值，比较转速与动力涡轮出口八支排温均值达到各自末段变化量一半所需的时间。在具备 96 秒观测条件的 85 次补充调节中，21 个运行段有 20 个表现为均温响应较晚，段内时间差的中位数为 10 秒。根据轴系功率平衡与排温响应特点，按进气条件和实发功率估计折合转速、压气机出口压力与排温均值的变化量，对排温的功率响应分量另作逐秒平滑。
+以给定功率变化时刻对齐秒级记录，比较燃气发生器转速与动力涡轮出口八支排温均值达到各自末段变化量一半所需的时间。在具备 96 秒观测条件的 85 次补充调节中，21 个运行段有 20 个表现为均温响应较晚，段内时间差的中位数为 10 秒。根据进气条件与实发功率估计折合转速、压气机出口压力和排温均值随工作点变化的分量，对排温分量另作逐秒平滑。
 
-在观测起点固定各测点的参照水平，从此前 320 秒的测量增量中扣除功率响应分量。将所得历史偏差分别按逐秒值和五秒均值输入冻结的时序大模型 Chronos-2，逐测点估计历史变化在随后 480 秒内的延续量。每隔 16 秒，结合两路估计值、观测前末 16 秒的逐秒偏差以及截至该时刻的功率信息，通过稳健回归计算参考响应。观测期间的测点读数仅用于计算残差，以保留起点以后形成的偏移。
+以观测前末 8 秒的测量均值为参照，从起点前 320 秒的测量增量中扣除功率响应分量。将所得偏差的逐秒值和五秒均值分别输入参数冻结的时序大模型 Chronos-2，逐通道估计历史偏差在随后 480 秒内的延续量。每隔 16 秒，用稳健回归结合两路输出、历史信息与截至该块末的功率特征，修正功率响应估计。观测期间的三项实测值仅用于计算残差，起始参照保持不变。
 
-在同一机组后期的 30 个长运行段上，按相隔 15 分钟的两组时刻取窗。以末 16 秒逐点回归为基准，加入预训练双路输出后，两批窗口前 96 秒的三通道综合误差分别降低 $5.01\%$ 和 $5.31\%$，强动态窗口全程分别降低 $6.65\%$ 和 $6.85\%$。与同结构网络三次随机初始化的平均误差相比，四项降幅为 $5.04\%$ 至 $7.07\%$。
+在同一机组后期的 30 个长运行段中，按相隔 15 分钟的两组时刻取窗。与按完整运行段交叉验证选参的时间卷积网络三次估计均值相比，预训练双路模型在两批全部窗口 480 秒内的综合误差分别降低 $1.28\%$ 和 $1.66\%$。分时段和功率变化幅度考察时，前 96 秒的降幅分别为 $4.79\%$ 和 $5.12\%$，强动态窗口全程的降幅分别为 $6.54\%$ 和 $6.59\%$。另按功率净变化方向比较，升负荷时排温误差的降幅较为稳定。
 
-按完整运行段进行嵌套交叉验证，为时间卷积网络选择学习率和训练轮次。与该网络三次估计的均值相比，预训练双路在两批前 96 秒的综合误差分别降低 $4.79\%$ 和 $5.12\%$，强动态全程分别降低 $6.54\%$ 和 $6.59\%$。将评价范围扩大到全部窗口的 480 秒后，两批降幅均不足 $2\%$。
-
-以 17 个运行段标定三通道平均残差的联合界限，校准超限比例取 $1\%$。两批强动态窗口的背景超限比例分别为 $19.94\%$ 和 $16.93\%$。在实测背景上叠加逐渐增至 $1\,^{\circ}\mathrm C$ 的排温偏移后，新增超限比例仅为 $0.83\%$ 和 $0.00\%$。分块估计误差减小后，正负残差仍可能在整窗平均时相互抵消。为进一步辨识截面内部的局部变化，按调节方向和功率匹配历史过程，以测点间温差确定现场复核次序。在 37 个变负荷过程中模拟三支测点同向偏移，幅值随负荷增至 $20\,^{\circ}\mathrm C$ 时，全部受扰测点排在其余测点之前的比例为 $67.5\%$，与稳健中心法的 $67.4\%$ 接近。另用 N-CMAPSS 与 AGTF30 的状态标记，考察正常操纵变化对仿真机组退化判别的影响。
+以 17 个运行段标定三项平均残差的联合界限，校准超限预算取 $1\%$。两批全部窗口的背景超限比例分别为 $0.59\%$ 和 $0.54\%$，强动态窗口中则达 $19.94\%$ 和 $16.93\%$。在强动态窗口中叠加逐渐增至 $1\,^{\circ}\mathrm C$ 的排温偏移，新增超限比例仅为 $0.83\%$ 和 $0.00\%$。另以同向负荷过程中的测点间温差辨识局部偏移，并利用 N-CMAPSS 与 AGTF30 的健康标记分析操纵变化与健康期误报的关系。结果表明，历史偏差有助于估计短时响应，但分块误差的减小未能稳定提高持续偏移的检出能力。现场残差可用于筛选复核时段，部件退化的判定仍需结合独立量测与检修记录。
 
 \begin{keywords}
 燃气轮机\sep 气路健康监测\sep 时序大模型\sep 变负荷响应\sep 排温偏移
@@ -19,15 +17,15 @@
 
 \begin{engabstract}
 
-Gas generator speed and exhaust temperature depend on recent load changes even at the same power output. A static reference can flag a normal transient, whereas frequent updates may absorb a persistent shift. This study estimates gas path responses and monitors deviations on an industrial gas turbine.
+Gas generator speed and exhaust temperature can differ at the same power output during loading and unloading. A static reference may flag normal transients, whereas frequent updates may absorb persistent offsets. This study examines gas path monitoring on one industrial gas turbine, focusing on how the reference level and the onset of an offset affect the residuals.
 
-Load changes were identified in minute records and aligned with power commands in one-second records. In 85 additional events, mean exhaust temperature reached half its final change later than speed in 20 of 21 runs, with a median lag of 10 seconds across runs. Power output and inlet conditions were used to estimate corrected speed, compressor discharge pressure and mean exhaust temperature, with recursive smoothing for temperature.
+For 85 additional load changes with 96 seconds of observations, the half-response time of the mean exhaust temperature from eight probes exceeded that of gas generator speed in 20 of 21 runs. The median within-run difference was 10 seconds. Inlet conditions and power output were used to estimate the load-dependent components of corrected speed, compressor discharge pressure and mean exhaust temperature. The temperature component was smoothed recursively.
 
-With the reference level fixed, a frozen Chronos-2 model used 320 seconds of power-adjusted history at one-second and five-second resolutions to estimate the continuation of deviations for each channel. For each subsequent 16-second block, robust regression combined both outputs with the last 16 historical deviations and power data up to that block. Measured responses were reserved for calculating residuals.
+The reference was fixed at the mean over the last eight seconds before observation. After removing the power response from the preceding 320 seconds of measurements relative to that reference, a frozen Chronos-2 model processed one-second samples and five-second averages separately for each channel. Every 16 seconds over the next 480 seconds, robust regression combined both outputs with historical features and power data available by the end of the block. Observed responses entered only the residuals.
 
-Two window schedules offset by 15 minutes covered the same 30 later runs. Adding both pretrained outputs to regression with the last 16 deviations reduced the aggregate error over the first 96 seconds by $5.01\%$ and $5.31\%$. The reductions over 480 seconds during large power excursions were $6.65\%$ and $6.85\%$. Error reductions relative to the mean error of three randomly initialized networks of the same architecture ranged from $5.04\%$ to $7.07\%$. Against a temporal convolutional network tuned by nested cross-validation over whole runs, the reductions were $4.79\%$ and $5.12\%$ over 96 seconds and $6.54\%$ and $6.59\%$ during large excursions. Across all 480-second windows, both gains fell below $2\%$.
+Two sampling schedules offset by 15 minutes covered the same 30 later runs. Relative to the mean predictions of three temporal convolutional networks tuned by run-level cross-validation, aggregate error fell by $1.28\%$ and $1.66\%$ over all 480-second windows. Reductions reached $4.79\%$ and $5.12\%$ over the first 96 seconds and $6.54\%$ and $6.59\%$ over 480 seconds during large power excursions. Exhaust temperature estimates improved more consistently during loading in a separate comparison by load direction.
 
-With a joint exceedance budget of $1\%$ on 17 calibration runs, background exceedance rates during large power excursions reached $19.94\%$ and $16.93\%$. Temperature ramps reaching $1\,^{\circ}\mathrm C$ triggered additional exceedances in only $0.83\%$ and $0.00\%$ of windows. Pairwise temperature differences ranked all three perturbed probes ahead of the others in $67.5\%$ of simulated shifts across 37 load changes, compared with $67.4\%$ for a robust center. Separate experiments on N-CMAPSS and AGTF30 assessed the effects of operating changes on degradation detection.
+Joint limits were calibrated on 17 runs with a $1\%$ exceedance budget. Background exceedance rates were $0.59\%$ and $0.54\%$ overall but reached $19.94\%$ and $16.93\%$ during large excursions. In these windows, temperature offsets ramping to $1\,^{\circ}\mathrm C$ triggered additional exceedances in only $0.83\%$ and $0.00\%$ of cases. Pairwise temperature differences were also used to assess local offsets. Separate tests on N-CMAPSS and AGTF30 examined false alarms during changes in operating conditions. Lower short-term estimation errors did not consistently improve persistent offset detection. Field residuals can guide inspection, but identifying component degradation requires independent measurements and maintenance records.
 
 \begin{engkeywords}
 gas turbine\ensep gas path health monitoring\ensep time series foundation model\ensep transient load response\ensep exhaust temperature deviation
