@@ -369,6 +369,52 @@ A4 无主干 & 2.206 & 1.940 & 0.3466 & 0.2977 & 0.2566 & 0.2478\\
 
 {\interlinepenalty=10000 若将预训练双路使排温误差增大的时间块全部换回逐点回归结果，保持其余估计不变，两批窗口的排温平均绝对误差最多可减小 $0.02635\,^{\circ}\mathrm C$ 和 $0.01755\,^{\circ}\mathrm C$，综合误差相应降低 $2.22\%$ 和 $1.78\%$。这一上限利用实测值逐块计算，实际监测时无法提前确定需要替换的时间块。\par}
 
+上述分析按修正方向和幅值划分误差变化。为进一步区分网络输出与原有回归变量的作用，将原有 45 项变量与末 16 秒逐点偏差排成一行，增补常数项后记为 $\boldsymbol{x}$，逐秒路和五秒均值路的输出组成行向量 $\boldsymbol{z}$。对每一测点和每一预测时距，利用拟合期 27 个运行段中 $8\,719$ 个窗口的折外输出，按运行段等权求解从 $\boldsymbol{x}$ 到 $\boldsymbol{z}$ 的最小二乘映射 $\boldsymbol{A}$。仅用拟合期统计量标准化非常数列，求解时保留大于最大奇异值 $10^{-10}$ 倍的奇异值。后期两批窗口沿用同一映射和原有回归系数。
+
+设逐点回归的系数为 $\boldsymbol{\beta}_0$，引入双路输出后，原有变量及双路输出的系数分别为 $\boldsymbol{\beta}$ 与 $\boldsymbol{\gamma}$。将相对逐点回归的修正量分解为
+\begin{equation}
+  d_{\parallel}=\boldsymbol{x}(\boldsymbol{\beta}-\boldsymbol{\beta}_0)
+  +\boldsymbol{x}\boldsymbol{A}\boldsymbol{\gamma},\qquad
+  d_{\perp}=(\boldsymbol{z}-\boldsymbol{x}\boldsymbol{A})\boldsymbol{\gamma}.
+  \label{eq:app-tail-projection}
+\end{equation}
+其中，$d_{\parallel}$ 为原有变量的线性组合，包含回归系数变化的影响。$d_{\perp}$ 来自双路输出扣除线性投影后的余量。投影余量仅在拟合样本中与保留的线性子空间正交。
+
+以实测值减去逐点回归估计值得到偏差 $e$，则修正 $d$ 使绝对误差减小 $V(d)=|e|-|e-d|$。考虑到先后加入两项修正时各自引起的误差变化可能不同，对两种次序下的贡献取平均，得到
+\begin{equation}
+  \begin{aligned}
+    C_{\perp}&=\tfrac{1}{2}\big[V(d_{\perp})+V(d_{\parallel}+d_{\perp})-V(d_{\parallel})\big],\\
+    C_{\parallel}&=V(d_{\parallel}+d_{\perp})-C_{\perp}.
+  \end{aligned}
+  \label{eq:app-tail-credit}
+\end{equation}
+
+表~\ref{tab:app-tail-projection} 中，$\Delta C$ 为预训练双路与对照模型的贡献之差，两项之和等于对照模型的平均绝对误差减去预训练双路的平均绝对误差。两类对照均先对三个随机种子所得的估计取均值，再计算误差。折合转速、出口压力和排温均值的单位分别为 $\mathrm{r/min}$、$\mathrm{kPa}$ 和 $^{\circ}\mathrm C$。
+
+\begin{table}[htbp]
+\centering
+\caption{强动态条件下原有变量可表示部分与双路输出余量的贡献差}
+\label{tab:app-tail-projection}
+\begingroup
+\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+对照模型 & 取窗 & \multicolumn{2}{c}{折合转速} & \multicolumn{2}{c}{出口压力} & \multicolumn{2}{c}{排温均值}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+ & & $\Delta C_{\parallel}$ & $\Delta C_{\perp}$ & $\Delta C_{\parallel}$ & $\Delta C_{\perp}$ & $\Delta C_{\parallel}$ & $\Delta C_{\perp}$\\
+\midrule
+时间卷积网络 & 原时刻 & 0.04022 & 0.17815 & 0.00146 & 0.01882 & 0.03077 & 0.03351\\
+ & 平移后 & $-0.08900$ & 0.36587 & 0.00595 & 0.00982 & 0.02594 & 0.02681\\
+随机同构网络 & 原时刻 & 0.03757 & 0.19046 & 0.00522 & 0.01924 & 0.03530 & 0.03542\\
+ & 平移后 & $-0.08412$ & 0.33380 & 0.00830 & 0.01215 & 0.02887 & 0.02936\\
+\bottomrule
+\end{tabular*}
+\endgroup
+\end{table}
+
+{\interlinepenalty=10000 以时间卷积网络为对照，按运行段配对重抽样 5000 次，两批排温余量贡献差的 $95\%$ 置信区间分别为 $[0.00897,0.06294]\,^{\circ}\mathrm C$ 和 $[0.00520,0.05283]\,^{\circ}\mathrm C$。将三个测点的余量贡献差按综合误差的尺度折算并取平均，再减去综合误差减小量的一半，所得差值的区间分别为 $[-0.00855,0.01061]$ 和 $[-0.00008,0.00893]$。据此尚不能确定余量对综合误差减小的贡献超过一半。\par}
+
 为考察时间卷积网络对训练设置的敏感性，保留上述 20 轮结果，在拟合期按完整运行段作嵌套交叉验证。用于估计功率响应的 28 个运行段分为四组，其中满足长窗要求的段数依次为 7、7、6 和 7。每次留出一组作为外折，其余三组轮流用于内层验证。仅用剩余两组确定功率折点、估计功率响应系数并训练网络。排温平滑时长沿用前述辨识结果，校准段与后期段均不参与选参。
 
 学习率取 0.0005、0.002 和 0.005，从第 5 轮至第 80 轮每隔 5 轮评价一次。以两路输出的平滑绝对误差为依据，先在各段内对时间块和样本取平均，再对运行段及三次训练等权平均。四个外折均选中学习率 0.0005 和第 20 轮。与原设置相比，四组留出段的损失分别降低 $3.71\%$、$1.24\%$、$1.73\%$ 和 $3.42\%$。汇总 27 段后，损失由 0.17849 降至 0.17392。两种设置的外折训练轮次相同，差别主要来自学习率。
