@@ -399,3 +399,13 @@ P 保留预训练编码器，H 在相同预训练输入和末层接口下仅将�
 - [去头比较](https://github.com/Ban-away/tsfm-acpe/blob/87c4cdea35c880706c8e7496e846754f95ea3db8/docs/supplemental/gaspath-health/S52/effects.csv) 与 [保留原生头并统一近期观测](https://github.com/Ban-away/tsfm-acpe/blob/87c4cdea35c880706c8e7496e846754f95ea3db8/docs/supplemental/gaspath-health/S54/effects.csv) 分别有 34 和 40 个条件与对照组合同时满足区间和幅度要求。两轮还涉及读出等差异，不能用数量之差估计预测头贡献。两批共用同一组长运行段，40 项比较不构成独立重复。
 - 按 [S55 汇总](https://github.com/Ban-away/tsfm-acpe/blob/87c4cdea35c880706c8e7496e846754f95ea3db8/docs/supplemental/gaspath-health/S55/metrics.csv) 重算七项联合条件，两批的全部窗与强动态窗分别对原十项、末端配平九项对照均无一同时满足。两组有交集。按 [G0j 汇总](https://github.com/Ban-away/tsfm-acpe/blob/87c4cdea35c880706c8e7496e846754f95ea3db8/docs/supplemental/gaspath-health/G0j/estimates.csv) 核对强动态排温余量贡献差，逐秒路八个区间均在零以上，五秒均值路八个区间均含零。区间针对固定预测与回归，无法预测删除任一路后重新拟合的性能。
 - 监测的证据限于现场背景超限与受控偏移。按运行段重算的区间未计入历轮选择，仍无独立机组或检修事件检验。核对附录窗口数时，另计入短段的 189 和 188 窗。仿真主成分重构的输入按 60 个采样时刻与 14 路量测计为 840 维。第 6 章另列验证阈值与按测试健康标记事后给定误报上限的结果。
+
+## 2027 年 1 月 1 日　现场事件的证据等级及幅值回放
+
+计算前方案为 1fed0e7，结果为 4d664eb。[实验报告与脚本](https://github.com/Ban-away/tsfm-acpe/tree/4d664eb2ab3e5ecbe92ae9699c88cc583f30fbf8/docs/supplemental/gaspath-health/FieldEvents01/) · [Gitee 同版](https://gitee.com/wei-xiaowei_1/tsfm-acpe/tree/4d664eb2ab3e5ecbe92ae9699c88cc583f30fbf8/docs/supplemental/gaspath-health/FieldEvents01/)
+
+主模型、校准界限及时间轴均保持原样。新补充的内容见第 2 章数据说明、第 4 章渐增排温偏移及前级滤芯差压的两小节。参考记录仅能核对部分运行事件，未获得可用于真实退化检出率评估的独立检修结论。文档时间、控制器动作、差压越限复现与气路退化分开记录。
+
+- 主案例所在段未进入 S54 原评分样本。按固定时刻取 17 个候选窗，1 个缺秒，16 个合格窗未报警。后期两批判读窗中有 9 和 13 个与差压越限秒重合，均未触发联合超限。两批的同段匹配得分差为 +0.132 和 −0.059。对应运行段只有 5 和 4 个，未作总体显著性推断。
+- 表 4-26 使用原 TCN 三次预测均值。原时刻和平移后强动态窗口的 1 ℃ 渐增排温新增超限比例仍为 0.83% 和 0，5 ℃ 时分别为 76.32% 与 80.42%。预训练模型在两批强动态中达到 80% 新增超限的终幅下界分别约为 7.17 ℃ 和 4.95 ℃。受初始超限比例限制，第一批理论上限仅约 80.06%。幅值曲线为固定规则的灵敏度描述，不能据此确定现场维修阈值。
+- 运行段时刻、信号字典、现场文件索引和查询信息仅在授权环境保存。未训练新模型，未以代理事件调参。
